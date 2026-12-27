@@ -1,0 +1,56 @@
+# Story
+
+All people, institutions, exams and security systems are fictional. All characters are adults. Working foundation, not a locked script.
+
+**Setting:** Margin Coaching Centre, a coaching institute preparing students for the fictional Sanjeevani Entrance Test. Mock papers are scored out of 180.
+
+## Cast
+
+| Name | Age | Who | Wants | Flaw |
+|---|---|---|---|---|
+| **Kabir** (player) | 20 | backbencher aspirant | a result his family can be proud of | overconfident, edits the truth |
+| **Manu** | 21 | Kabir's closest friend | to get through the year together | jokes first, notices late |
+| **Ira** | 20 | top-ranked student; her parent sits high in exam administration | to be seen apart from her family; to check something that bothers her | trusts evidence more than people |
+
+Ira has her own investigation and her own decisions; she is never a reward or a key to be used. Supporting: a teacher-invigilator, Kabir's parents (phone), a corrupt guard (Ch 03).
+
+## Slice: "Result Day"
+
+1. Classroom. Mock results go up. Kabir: **38/180**.
+2. Manu messages: *"mock ka result aa gaya na? Kitna bana?"*
+3. Choice:
+
+| | Confide (`truth`) | Lie (`lie`) |
+|---|---|---|
+| Kabir sends | "38 aaya. 180 mein se." | "142 ke aas paas. Chill." |
+| Manu | offers to go through mistakes over chai | asks Kabir to teach him Rotation |
+| Aura | +50 | −30 |
+| Slice payoff | Manu sits beside him with the paper | Manu asks for the Rotation lesson in front of Ira |
+| Later | Manu can talk Kabir down in Ch 04/06 | Manu believes Kabir less when it matters in Ch 05 |
+
+Neither is the "good ending": the truth costs pride now, the lie buys time. Live text is in `src/story.js`.
+
+## Chapters
+
+| Ch | Title | Beat | Decision that carries |
+|---|---|---|---|
+| 01 | The Backbencher | result, friends, family; Manu says Ira has noticed Kabir | confide or lie |
+| 02 | Love, Lies & Attendance | Kabir and Ira get close; she knows something is off | honest about his motives, or not |
+| 03 | Everybody Has a Price | a guard at a dhaba sells information Kabir cannot afford | who he tells |
+| 04 | Dirty Money | a blackmail subplot in a richer world, scripted confrontations only | what he is willing to break |
+| 05 | The Deal | guard cooperates, refuses or betrays, based on 01–04 | go ahead or walk away |
+| 06 | Operation AIR 1 | stylised night stealth in a fictional office; capture branches | what he takes, what he leaves |
+| 07 | The Morning After | exam hall; messages arrive; the document is not what it seemed | use it, or not |
+| 08 | The Butterfly Effect | the scandal goes public | confess, deflect, protect |
+
+Declining the scheme stays possible at 05 and leads to its own route through 06–08.
+
+**Endings** (from flags, not one final button): redemption; confession; investigation; rank with a private price; betrayed; manipulated all along; lost relationships; comedic dropper year.
+
+## Flags
+
+`mockChoice` (truth|lie), `trust.manu`, `trust.ira`, `money`, `suspicion`, `evidence[]`, `aura`. Add one only when a scene reads it.
+
+## Voice
+
+Natural Hinglish. Memes come from characters, sparingly ("academic comeback postponed"). Betrayal, family and revelation scenes are played straight.

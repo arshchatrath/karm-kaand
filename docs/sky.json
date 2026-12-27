@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "name": "urban_alley_01",
+      "channel": "hdri",
+      "authors": {
+        "Andreas Mischok": "All"
+      },
+      "source": "https://polyhaven.com/a/urban_alley_01",
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/urban_alley_01_1k.hdr",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "originalBytes": 1708553,
+      "shippedBytes": 1708553,
+      "resolution": "1K",
+      "chapter": "01",
+      "path": "public/urban_alley_01_1k.hdr",
+      "modifications": "none",
+      "sha256": "61aeab087aae22c1b4da31bc04e54987659d3bb0ee684d2b09df7a0bb81db476",
+      "upstreamMd5": "9715c38fea5725219c64ba312cced80a",
+      "permissions": {
+        "commercialUse": true,
+        "modification": true,
+        "redistribution": true,
+        "creditRequired": false
+      },
+      "licenseUrl": "https://polyhaven.com/license",
+      "licenseDeed": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "metadataSources": [
+        "https://api.polyhaven.com/info/urban_alley_01",
+        "https://api.polyhaven.com/files/urban_alley_01"
+      ],
+      "description": "Sunlit narrow European alley, clear morning light (Poly Haven). Captured at 38.117961, 13.357968.",
+      "retrieved": "2026-12-27",
+      "notes": "Real photograph: graffiti and Italian shop signage exist in some directions. src/sky.js ROTATION turns the windows towards the unsigned buildings and lane."
+    }
+  ]
+}

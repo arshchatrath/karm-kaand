@@ -1,0 +1,88 @@
+{
+  "retrieved": "2026-12-27",
+  "repository": "https://github.com/google/fonts",
+  "commit": "d50d12f162efc7bde4ce60f64b03949c56c9f317",
+  "license": "SIL Open Font License 1.1",
+  "permissions": [
+    "Use, embed and bundle in the game, including commercially",
+    "Modify and redistribute under the OFL"
+  ],
+  "conditions": [
+    "Ship the copyright notice and OFL text with the fonts",
+    "Do not sell the fonts by themselves",
+    "Modified versions stay under the OFL and may not use any Reserved Font Name declared in the license file"
+  ],
+  "edits": "none",
+  "families": [
+    {
+      "family": "Yatra One",
+      "use": "Display signage: title and phone name",
+      "page": "https://fonts.google.com/specimen/Yatra+One",
+      "author": "Copyright 2014 The Yatra Project Authors.",
+      "licenseFile": {
+        "file": "public/fonts/OFL-yatraone.txt",
+        "source": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/yatraone/OFL.txt",
+        "bytes": 4438,
+        "sha256": "71e5222c549d85a1403b6e709b4328b81d7b51ba021b8bd20df89550da80c087"
+      },
+      "fonts": [
+        {
+          "weight": 400,
+          "file": "public/fonts/YatraOne-Regular.ttf",
+          "source": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/yatraone/YatraOne-Regular.ttf",
+          "bytes": 276324,
+          "sha256": "c47a94a4edf30f4eae0ca1c84777f4b70bc350221b6249de6b64fefdded2d3cd"
+        }
+      ]
+    },
+    {
+      "family": "Hind",
+      "use": "UI text",
+      "page": "https://fonts.google.com/specimen/Hind",
+      "author": "Copyright (c) 2014, Indian Type Foundry (info@indiantypefoundry.com).",
+      "licenseFile": {
+        "file": "public/fonts/OFL-hind.txt",
+        "source": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/hind/OFL.txt",
+        "bytes": 4373,
+        "sha256": "f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f"
+      },
+      "fonts": [
+        {
+          "weight": 400,
+          "file": "public/fonts/Hind-Regular.ttf",
+          "source": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/hind/Hind-Regular.ttf",
+          "bytes": 299532,
+          "sha256": "01de158022f53077b52303e46de3b0ab5fb245222a7ffe25a2a57fdd9e969162"
+        },
+        {
+          "weight": 600,
+          "file": "public/fonts/Hind-SemiBold.ttf",
+          "source": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/hind/Hind-SemiBold.ttf",
+          "bytes": 281940,
+          "sha256": "1742a1b0aba97b49da1d3ee3af568fa997c59a3cfe73829f7bec293f416d25dd"
+        }
+      ]
+    },
+    {
+      "family": "Kalam",
+      "use": "Chalk handwriting",
+      "page": "https://fonts.google.com/specimen/Kalam",
+      "author": "Copyright (c) 2014, Indian Type Foundry (info@indiantypefoundry.com).",
+      "licenseFile": {
+        "file": "public/fonts/OFL-kalam.txt",
+        "source": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/kalam/OFL.txt",
+        "bytes": 4373,
+        "sha256": "f62ef357d3a1c3d27edd35a6e1ba350e8a8d13499797964eeadefbf0b3b15d1f"
+      },
+      "fonts": [
+        {
+          "weight": 400,
+          "file": "public/fonts/Kalam-Regular.ttf",
+          "source": "https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/ofl/kalam/Kalam-Regular.ttf",
+          "bytes": 427360,
+          "sha256": "57cecb63d4608019371954274ae1d8c397764debd5b19d4a33c1efa4dc923c0b"
+        }
+      ]
+    }
+  ]
+}

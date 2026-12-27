@@ -1,0 +1,479 @@
+{
+  "version": 1,
+  "assets": [
+    {
+      "name": "plywood",
+      "channel": "Diffuse",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "source": "https://polyhaven.com/a/plywood",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plywood/plywood_diff_1k.jpg",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "originalBytes": 882059,
+      "shippedBytes": 882059,
+      "resolution": "1K",
+      "chapter": "01",
+      "path": "public/plywood_Diffuse.jpg",
+      "modifications": "none",
+      "sha256": "800905650fc6cab2fe7c77c41851f8ea89669f1287ad5ce67c48f435654c0af8"
+    },
+    {
+      "name": "plywood",
+      "channel": "nor_gl",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "source": "https://polyhaven.com/a/plywood",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plywood/plywood_nor_gl_1k.jpg",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "originalBytes": 648222,
+      "shippedBytes": 648222,
+      "resolution": "1K",
+      "chapter": "01",
+      "path": "public/plywood_nor_gl.jpg",
+      "modifications": "none",
+      "sha256": "a0d8459eb2586435790225440319586775c9b7dff8441062e077501fd0811e53"
+    },
+    {
+      "name": "plywood",
+      "channel": "Rough",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "source": "https://polyhaven.com/a/plywood",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/plywood/plywood_rough_1k.jpg",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "originalBytes": 729997,
+      "shippedBytes": 729997,
+      "resolution": "1K",
+      "chapter": "01",
+      "path": "public/plywood_Rough.jpg",
+      "modifications": "none",
+      "sha256": "c4600551fa90bf1222de07b5d92e09456501f0449a4f315c203770bfcbd97aaf"
+    },
+    {
+      "name": "granite_tile",
+      "channel": "Diffuse",
+      "authors": {
+        "Charlotte Baglioni": "All"
+      },
+      "source": "https://polyhaven.com/a/granite_tile",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/granite_tile/granite_tile_diff_2k.jpg",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "originalBytes": 2938829,
+      "shippedBytes": 2938829,
+      "resolution": "2K",
+      "chapter": "01",
+      "path": "public/granite_tile_Diffuse.jpg",
+      "modifications": "none",
+      "sha256": "758f9b1cdce11bc6f6a805cdea18fb789639befe40608020ab6087c5c1cba1e5"
+    },
+    {
+      "name": "granite_tile",
+      "channel": "nor_gl",
+      "authors": {
+        "Charlotte Baglioni": "All"
+      },
+      "source": "https://polyhaven.com/a/granite_tile",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/granite_tile/granite_tile_nor_gl_2k.jpg",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "originalBytes": 2486724,
+      "shippedBytes": 2486724,
+      "resolution": "2K",
+      "chapter": "01",
+      "path": "public/granite_tile_nor_gl.jpg",
+      "modifications": "none",
+      "sha256": "53a80f10b8a8b38ac6551e4a838d1ef77602e74858dfb2364f96be5450c3bc11"
+    },
+    {
+      "name": "granite_tile",
+      "channel": "Rough",
+      "authors": {
+        "Charlotte Baglioni": "All"
+      },
+      "source": "https://polyhaven.com/a/granite_tile",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/granite_tile/granite_tile_rough_1k.jpg",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "originalBytes": 674755,
+      "shippedBytes": 674755,
+      "resolution": "1K",
+      "chapter": "01",
+      "path": "public/granite_tile_Rough.jpg",
+      "modifications": "none",
+      "sha256": "0bb28aebdb75b850714f936bfb180ffcbb6607342f925ad27f0bfcb5a31ca8de"
+    },
+    {
+      "name": "white_plaster_02",
+      "channel": "Diffuse",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "source": "https://polyhaven.com/a/white_plaster_02",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_diff_2k.jpg",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "originalBytes": 2568315,
+      "shippedBytes": 2568315,
+      "resolution": "2K",
+      "chapter": "01",
+      "path": "public/white_plaster_02_Diffuse.jpg",
+      "modifications": "none",
+      "sha256": "0ca5245ba70777d3e41ff4566c9f8d363855461891802c55cb7dc0f6f85f084e"
+    },
+    {
+      "name": "white_plaster_02",
+      "channel": "nor_gl",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "source": "https://polyhaven.com/a/white_plaster_02",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/white_plaster_02/white_plaster_02_nor_gl_2k.jpg",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "originalBytes": 3379814,
+      "shippedBytes": 3379814,
+      "resolution": "2K",
+      "chapter": "01",
+      "path": "public/white_plaster_02_nor_gl.jpg",
+      "modifications": "none",
+      "sha256": "083579b03a8f31ec1886512e5972f3b893610bf26a2098f97910e0f46745cdc9"
+    },
+    {
+      "name": "white_plaster_02",
+      "channel": "Rough",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "source": "https://polyhaven.com/a/white_plaster_02",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_plaster_02/white_plaster_02_rough_1k.jpg",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "originalBytes": 295900,
+      "shippedBytes": 295900,
+      "resolution": "1K",
+      "chapter": "01",
+      "path": "public/white_plaster_02_Rough.jpg",
+      "modifications": "none",
+      "sha256": "4ff1fe957cd161b07f721fe6c28a9459c8c2e8ec65627a26c16e483a07c80d85"
+    },
+    {
+      "name": "white_rough_plaster",
+      "channel": "Diffuse",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "source": "https://polyhaven.com/a/white_rough_plaster",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/white_rough_plaster/white_rough_plaster_diff_1k.jpg",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "originalBytes": 726568,
+      "shippedBytes": 726568,
+      "resolution": "1K",
+      "chapter": "01",
+      "path": "public/white_rough_plaster_Diffuse.jpg",
+      "modifications": "none",
+      "sha256": "8de3dbca955bc3c719863015b6542326d76e2004c5d4a1f60928525a2031a71a"
+    },
+    {
+      "name": "green_rough_planks",
+      "channel": "Diffuse",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "source": "https://polyhaven.com/a/green_rough_planks",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/green_rough_planks/green_rough_planks_diff_1k.jpg",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "originalBytes": 538085,
+      "shippedBytes": 538085,
+      "resolution": "1K",
+      "chapter": "01",
+      "path": "public/green_rough_planks_Diffuse.jpg",
+      "modifications": "none",
+      "sha256": "c14e48538f5fca3d8e9aaa14900be805c11cc5b5c95cde7e6ff9b409decb8ce4"
+    },
+    {
+      "name": "green_rough_planks",
+      "channel": "nor_gl",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "source": "https://polyhaven.com/a/green_rough_planks",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/green_rough_planks/green_rough_planks_nor_gl_1k.jpg",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "originalBytes": 565054,
+      "shippedBytes": 565054,
+      "resolution": "1K",
+      "chapter": "01",
+      "path": "public/green_rough_planks_nor_gl.jpg",
+      "modifications": "none",
+      "sha256": "14758b4235e477586d1ef314b7f583a5b941c22ed0ece1a9282117b134e5ba78"
+    },
+    {
+      "name": "green_rough_planks",
+      "channel": "Rough",
+      "authors": {
+        "Rob Tuytel": "All"
+      },
+      "source": "https://polyhaven.com/a/green_rough_planks",
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/green_rough_planks/green_rough_planks_rough_1k.jpg",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "originalBytes": 199172,
+      "shippedBytes": 199172,
+      "resolution": "1K",
+      "chapter": "01",
+      "path": "public/green_rough_planks_Rough.jpg",
+      "modifications": "none",
+      "sha256": "c2da757eb14da7033a2968a4cf38bd3c2dca567356d4888e585e2f53a326bc66"
+    },
+    {
+      "name": "classroom-preview",
+      "channel": "screenshot",
+      "authors": {
+        "Project Margin": "Original scene screenshot"
+      },
+      "source": "qa/room.jpg",
+      "license": "project-original",
+      "underlyingLicense": "CC0-1.0",
+      "attribution": false,
+      "redistribution": false,
+      "originalBytes": 193010,
+      "shippedBytes": 193010,
+      "chapter": "01",
+      "path": "public/classroom-preview.jpg",
+      "modifications": "none",
+      "sha256": "921f1ada5987dbbbcdf256e88d39aac1ab3488a761eab7605602a7970ee61708"
+    },
+    {
+      "name": "Old Locker",
+      "channel": "Diffuse",
+      "authors": {
+        "mihittak55": "Model"
+      },
+      "source": "https://sketchfab.com/3d-models/f4ade4a68b32449ba07c9dd9fcd9338b",
+      "url": "https://sketchfab.com/3d-models/f4ade4a68b32449ba07c9dd9fcd9338b",
+      "license": "CC-BY-4.0",
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 4347324,
+      "shippedBytes": 155668,
+      "resolution": "1K",
+      "chapter": "01",
+      "path": "public/prop-almirah_Diffuse.jpg",
+      "modifications": "extracted, resized, simplified",
+      "sha256": "743dd766219be75b264b232ad561395c2631dbe9fe7f41d41ae0925b8a6ce18c"
+    },
+    {
+      "name": "Old Locker",
+      "channel": "nor_gl",
+      "authors": {
+        "mihittak55": "Model"
+      },
+      "source": "https://sketchfab.com/3d-models/f4ade4a68b32449ba07c9dd9fcd9338b",
+      "url": "https://sketchfab.com/3d-models/f4ade4a68b32449ba07c9dd9fcd9338b",
+      "license": "CC-BY-4.0",
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 4347324,
+      "shippedBytes": 94477,
+      "resolution": "1K",
+      "chapter": "01",
+      "path": "public/prop-almirah_nor_gl.jpg",
+      "modifications": "extracted, resized, simplified",
+      "sha256": "fcac15d33bc92b5831c97a7582a9191ca4f12114f10e49945c2b7b85c457d679"
+    },
+    {
+      "name": "Old Locker",
+      "channel": "Rough",
+      "authors": {
+        "mihittak55": "Model"
+      },
+      "source": "https://sketchfab.com/3d-models/f4ade4a68b32449ba07c9dd9fcd9338b",
+      "url": "https://sketchfab.com/3d-models/f4ade4a68b32449ba07c9dd9fcd9338b",
+      "license": "CC-BY-4.0",
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 4347324,
+      "shippedBytes": 279374,
+      "resolution": "1K",
+      "chapter": "01",
+      "path": "public/prop-almirah_Rough.jpg",
+      "modifications": "extracted, resized, simplified",
+      "sha256": "53643ac9a64f2c75a52065fd7a9499779bacf29ec301a079cea1adbbe6cbb8de"
+    },
+    {
+      "name": "Ceiling Fan",
+      "channel": "Diffuse",
+      "authors": {
+        "_kii": "Model"
+      },
+      "source": "https://sketchfab.com/3d-models/1381483fce6542bd8755baf37752f89e",
+      "url": "https://sketchfab.com/3d-models/1381483fce6542bd8755baf37752f89e",
+      "license": "CC-BY-4.0",
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 1697304,
+      "shippedBytes": 99692,
+      "resolution": "1K",
+      "chapter": "01",
+      "path": "public/prop-fan_Diffuse.jpg",
+      "modifications": "extracted, resized, simplified",
+      "sha256": "f671eb79aebb918105eb187e89dadda49d45d552ca7b14d6bdea39154ae8b8a7"
+    },
+    {
+      "name": "Ceiling Fan",
+      "channel": "nor_gl",
+      "authors": {
+        "_kii": "Model"
+      },
+      "source": "https://sketchfab.com/3d-models/1381483fce6542bd8755baf37752f89e",
+      "url": "https://sketchfab.com/3d-models/1381483fce6542bd8755baf37752f89e",
+      "license": "CC-BY-4.0",
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 1697304,
+      "shippedBytes": 17108,
+      "resolution": "1K",
+      "chapter": "01",
+      "path": "public/prop-fan_nor_gl.jpg",
+      "modifications": "extracted, resized, simplified",
+      "sha256": "d8e8b4c12105c99654144144c4941fb55e533fd4c7772abdae2ef79279b86736"
+    },
+    {
+      "name": "Ceiling Fan",
+      "channel": "Rough",
+      "authors": {
+        "_kii": "Model"
+      },
+      "source": "https://sketchfab.com/3d-models/1381483fce6542bd8755baf37752f89e",
+      "url": "https://sketchfab.com/3d-models/1381483fce6542bd8755baf37752f89e",
+      "license": "CC-BY-4.0",
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 1697304,
+      "shippedBytes": 238986,
+      "resolution": "1K",
+      "chapter": "01",
+      "path": "public/prop-fan_Rough.jpg",
+      "modifications": "extracted, resized, simplified",
+      "sha256": "76d0e91548f8f819cb67d01be54fe134da08752989208726a8efa673a49e1d93"
+    },
+    {
+      "name": "Grey backpack",
+      "channel": "Diffuse",
+      "authors": {
+        "kj3987": "Model"
+      },
+      "source": "https://sketchfab.com/3d-models/e00d974c4e994e76a8f69e7e3fdf0a30",
+      "url": "https://sketchfab.com/3d-models/e00d974c4e994e76a8f69e7e3fdf0a30",
+      "license": "CC-BY-4.0",
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 2035664,
+      "shippedBytes": 187942,
+      "resolution": "1K",
+      "chapter": "01",
+      "path": "public/prop-bag-a_Diffuse.jpg",
+      "modifications": "extracted, resized, simplified",
+      "sha256": "c8b05e43f76476bec29d87a4d03b7b73d2c235ae7cba1005a5008abbee234738"
+    },
+    {
+      "name": "Grey backpack",
+      "channel": "nor_gl",
+      "authors": {
+        "kj3987": "Model"
+      },
+      "source": "https://sketchfab.com/3d-models/e00d974c4e994e76a8f69e7e3fdf0a30",
+      "url": "https://sketchfab.com/3d-models/e00d974c4e994e76a8f69e7e3fdf0a30",
+      "license": "CC-BY-4.0",
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 2035664,
+      "shippedBytes": 83343,
+      "resolution": "1K",
+      "chapter": "01",
+      "path": "public/prop-bag-a_nor_gl.jpg",
+      "modifications": "extracted, resized, simplified",
+      "sha256": "591f90317043d84406ede3311a965150d7619f9ae12bc9f14d082cf849ea4068"
+    },
+    {
+      "name": "Small Black Backpack",
+      "channel": "Diffuse",
+      "authors": {
+        "jungle_jim": "Model"
+      },
+      "source": "https://sketchfab.com/3d-models/3f584ae6b16e45c8ae69081f4609d75a",
+      "url": "https://sketchfab.com/3d-models/3f584ae6b16e45c8ae69081f4609d75a",
+      "license": "CC-BY-4.0",
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 2357624,
+      "shippedBytes": 316223,
+      "resolution": "1K",
+      "chapter": "01",
+      "path": "public/prop-bag-b_Diffuse.jpg",
+      "modifications": "extracted, resized, simplified",
+      "sha256": "0edf0d22e16788153c81b9342d54fdd3f673650484526206153a8d3ede158fce"
+    },
+    {
+      "name": "Soviet Panel Apartment Block",
+      "channel": "Diffuse",
+      "authors": {
+        "narighillya": "Model"
+      },
+      "source": "https://sketchfab.com/3d-models/dcb907f2986b4b0c80a5f6606eaed576",
+      "url": "https://sketchfab.com/3d-models/dcb907f2986b4b0c80a5f6606eaed576",
+      "license": "CC-BY-4.0",
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 15631060,
+      "shippedBytes": 889819,
+      "resolution": "4K",
+      "chapter": "01",
+      "path": "public/prop-street_Diffuse.jpg",
+      "modifications": "extracted, resized, simplified",
+      "sha256": "26e3d2e5ec89726c789b56f258d26fb3980bcde5c2beff23661e831580552b8e"
+    },
+    {
+      "name": "room-light",
+      "channel": "lightmap",
+      "authors": {
+        "Project": "Path traced with tools/bake.py"
+      },
+      "source": "tools/bake.py",
+      "license": "project-original",
+      "underlyingLicense": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "originalBytes": 520494,
+      "shippedBytes": 520494,
+      "resolution": "4096px",
+      "chapter": "01",
+      "path": "public/room-light.webp",
+      "modifications": "none",
+      "sha256": "e8343a3ca3c739a66d43ad4a44a629176f0ec7326ffb7ce914b1ff01c6b834d9"
+    }
+  ]
+}

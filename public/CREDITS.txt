@@ -1,0 +1,25 @@
+3D models used in this game
+
+"Old Locker" by mihittak55, https://sketchfab.com/3d-models/f4ade4a68b32449ba07c9dd9fcd9338b
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, resized and recoloured for this game.
+
+"Ceiling Fan" by _kii, https://sketchfab.com/3d-models/1381483fce6542bd8755baf37752f89e
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, resized and recoloured for this game.
+
+"Grey backpack" by kj3987, https://sketchfab.com/3d-models/e00d974c4e994e76a8f69e7e3fdf0a30
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, resized and recoloured for this game.
+
+"Small Black Backpack" by jungle_jim, https://sketchfab.com/3d-models/3f584ae6b16e45c8ae69081f4609d75a
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, resized and recoloured for this game.
+
+"Steel water Bottle" by Ngenstudio, https://sketchfab.com/3d-models/01b5c143b426490ca1364dd74b0f4ff4
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, resized and recoloured for this game.
+
+"Soviet Panel Apartment Block" by narighillya, https://sketchfab.com/3d-models/dcb907f2986b4b0c80a5f6606eaed576
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, resized and recoloured for this game.

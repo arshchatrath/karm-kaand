@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.jpg binary
+*.png binary
+*.webp binary
+*.bin binary
+*.glb binary
+*.woff2 binary
+src/props/*.json -diff

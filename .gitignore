@@ -1,0 +1,22 @@
+node_modules/
+dist/
+release/
+qa/
+*.log
+__pycache__/
+.pytest_cache/
+*.blend1
+.env*
+
+.taste-skill/
+
+# Raw downloads and source models live outside git (C:/dev/karm-assets).
+# Only converted files in public/ and src/props/ are committed.
+*.crdownload
+*.blend
+*.fbx
+*.zip
+*.uasset
+
+# Mood image names a real exam
+Karm Kaand_ Exam Scandal Files.png

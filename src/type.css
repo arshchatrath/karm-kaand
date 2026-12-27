@@ -1,0 +1,31 @@
+/* Indian signage type. Fonts and OFL texts: public/fonts, manifest: docs/fonts.json.
+   Vite rewrites /fonts/ to a relative path under --base=./. The `html` prefix outranks index.html and story.css in any load order. */
+@font-face { font-family: 'Yatra One'; font-weight: 400; font-display: swap; src: url('/fonts/YatraOne-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Hind'; font-weight: 400; font-display: swap; src: url('/fonts/Hind-Regular.ttf') format('truetype'); }
+@font-face { font-family: 'Hind'; font-weight: 600 700; font-display: swap; src: url('/fonts/Hind-SemiBold.ttf') format('truetype'); }
+/* Kalam is for chalk on canvas: load it with document.fonts.load("48px Kalam"), no DOM text requests it. */
+@font-face { font-family: 'Kalam'; font-weight: 400; font-display: swap; src: url('/fonts/Kalam-Regular.ttf') format('truetype'); }
+
+html body { font: 15px/1.5 'Hind', 'Segoe UI', sans-serif; }
+html body > header h1 {
+  margin: 2px 0 0; font: 400 clamp(32px, min(5vw, 9vh), 56px)/1.2 'Yatra One', Georgia, serif;
+  color: #ffd98a; text-shadow: 2px 2px 0 #7a2614, 0 4px 14px rgb(0 0 0 / .7);
+}
+html body > header small { font: 600 13px/1.4 'Hind', sans-serif; letter-spacing: 2.5px; }
+html body > footer { font: 400 15px/1.45 'Hind', sans-serif; }
+
+html #story-prompt, html #story-phone, html #story-toast { font: 400 16px/1.5 'Hind', 'Segoe UI', sans-serif; }
+html #story-prompt kbd { font: 600 19px/1 'Hind', sans-serif; }
+html #story-prompt small { font: 600 12px/1.4 'Hind', sans-serif; letter-spacing: 1.5px; }
+html #story-phone h2 { font: 400 28px/1.3 'Yatra One', Georgia, serif; color: #ffd98a; }
+html #story-phone header p, html #story-phone .story-note { font-size: 14px; }
+html #story-phone button { font: 400 16px/1.45 'Hind', sans-serif; min-height: 44px; }
+html #story-phone b, html #story-prompt strong { font-weight: 600; }
+html #story-toast { font-weight: 600; text-align: center; }
+
+@media (max-width: 1000px) {
+  html #story-toast { top: 132px; } /* clear of the title block */
+}
+@media (max-width: 640px) {
+  html body > footer { font-size: 14px; line-height: 20px; }
+}
