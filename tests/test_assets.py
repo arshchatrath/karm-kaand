@@ -9,7 +9,10 @@ ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = json.loads((ROOT / "docs" / "assets.json").read_text(encoding="utf-8"))
 ASSETS = MANIFEST["assets"]
 MAPS = [a for a in ASSETS if a["license"] == "CC0-1.0"]
+BAKED = [a for a in ASSETS if a["channel"] == "baked light"]
+PLACES = sorted({a.get("place", "exterior") for a in BAKED})
 PREVIEW = "public/classroom-preview.jpg"
+LOOSE = [a for a in ASSETS if a["channel"] == "loose model"]
 SKY = json.loads((ROOT / "docs" / "sky.json").read_text(encoding="utf-8"))["assets"]
 
 
@@ -23,7 +26,8 @@ def test_manifest_lists_every_shipped_texture_once():
 
 def test_preview_is_project_original_and_not_cleared_for_distribution():
     [preview] = [a for a in ASSETS if a["path"] == PREVIEW]
-    assert {a["path"] for a in ASSETS if a not in MAPS and a["license"] != "CC-BY-4.0"} <= {PREVIEW, "public/room-light.webp"}
+    assert {a["path"] for a in ASSETS if a not in MAPS and a["license"] != "CC-BY-4.0"
+            and a not in BAKED + LOOSE} <= {PREVIEW, "public/room-light.webp"}
     assert preview["path"] == PREVIEW
     assert preview["license"] == "project-original"
     assert preview["underlyingLicense"] == "CC0-1.0"
@@ -82,4 +86,45 @@ def test_every_cc_by_author_is_credited_in_the_game():
     for asset in models:
         assert asset["attribution"] is True
         assert asset["source"] in credits and all(author in credits for author in asset["authors"])
+    for asset in ASSETS:  # models and textures inside a baked place or person
+        for used in asset.get("underlyingSources", []):
+            if "Attribution" in used["license"] or "BY" in used["license"]:
+                assert used["url"] in credits and used["author"] in credits, used
     assert "CREDITS.txt" in (ROOT / "src" / "menu.js").read_text(encoding="utf-8")
+
+
+def test_loose_models_are_project_original_and_used():
+    places = (ROOT / "src" / "place.js").read_text(encoding="utf-8")
+    for asset in LOOSE:
+        assert asset["license"] == "project-original" and (ROOT / asset["source"]).is_file()
+        assert Path(asset["path"]).name in places
+
+
+@pytest.mark.parametrize("prefix", PLACES)
+def test_baked_place_data_is_complete(prefix):
+    public = ROOT / "public"
+    info = json.loads((public / f"{prefix}.json").read_text(encoding="utf-8"))
+    size = (public / f"{prefix}.bin").stat().st_size
+    assert set(info) - {"detail"} == {"version", "parts", "spawn", "walk", "obstacles", "entrance", "sky"}
+    names = {part["name"] for part in info["parts"]}
+    for name, detail in info.get("detail", {}).items():  # optional close-up grain, read by src/street.js
+        assert name in names and set(detail) == {"metres", "strength", "fade"}
+        assert all(value > 0 for value in detail.values())
+    assert info["version"] == 1
+    end = 0
+    for part in info["parts"]:
+        assert part["positionsOffset"] == end
+        assert part["uvsOffset"] == end + part["vertices"] * 12
+        assert part["indicesOffset"] == part["uvsOffset"] + part["vertices"] * 8
+        end = part["indicesOffset"] + part["indices"] * 4
+        assert (public / part["texture"]).is_file()
+    assert end == size
+    assets = [a for a in BAKED if a.get("place", "exterior") == prefix]
+    assert sorted(a["path"] for a in assets) == sorted(f"public/{part['texture']}" for part in info["parts"])
+    assert all(a["license"] == "project-original" and a["redistribution"] is False for a in assets)
+    assert all("place" in a or a["source"] == "tools/coaching.py" for a in assets)
+
+
+def test_street_building_is_credited():
+    assert "exterior" in PLACES
+    assert "mirzaev3d" in (ROOT / "public" / "CREDITS.txt").read_text(encoding="utf-8")

@@ -11,9 +11,14 @@ body{margin:0;background:#171610;color:ivory;font:14px 'Segoe UI',sans-serif}
 canvas{display:block;width:100vw;height:100vh;outline:none;touch-action:none}
 canvas:focus-visible{outline:3px solid #f2b85a;outline-offset:-3px}
 body>header{position:fixed;top:0;left:0;padding:4vh 4vw 9vh;pointer-events:none;text-shadow:0 2px 6px #000;background:radial-gradient(ellipse at top left,#170f09ab,transparent 70%)}
-body>header small{font:600 11px monospace;letter-spacing:3px;color:#ffe3a9}
+body>header small{font:600 11px monospace;letter-spacing:3px;color:#ffe3a9;text-transform:uppercase}
+/* The chapter title stays while the place loads and a little after, then leaves the picture alone, as in a film. */
+body[data-ready]>header{animation:title-out 1.6s 4s forwards}
+@keyframes title-out{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){body[data-ready]>header{animation-duration:1ms}}
 h1{margin:.25em 0;font:italic 30px Georgia}
 body>footer{position:fixed;bottom:0;left:0;padding:3vh 4vw;color:#fff9e5;text-shadow:0 1px 4px black;pointer-events:none;background:linear-gradient(0deg,#10090088,transparent);width:92vw}
+#door-prompt:not(:empty){display:table;margin-bottom:6px;padding:4px 8px;background:#171610;font-size:16px;line-height:22px;white-space:pre}
 @media(max-width:640px){body>footer{padding:12px;width:auto;right:0;font-size:13px;line-height:18px}}
 #fallback{max-width:720px;margin:auto;padding:110px 16px 80px;overflow-wrap:break-word}
 #fallback a{color:#ffe3a9;display:inline-block;padding:12px 0}
@@ -24,6 +29,27 @@ body>footer{position:fixed;bottom:0;left:0;padding:3vh 4vw;color:#fff9e5;text-sh
 <link rel="stylesheet" href="./src/menu.css">
 <link rel="stylesheet" href="./src/phone.css">
 <script>
+// Words for the player before any script has loaded. tests/street.test.js keeps them in step with src/place.js and docs/STORY_DRAFT.md.
+const chapters = { 1: 'The Backbencher', 2: 'Love, Lies & Attendance', 3: 'Everybody Has a Price', 4: 'Dirty Money', 5: 'The Deal', 6: 'Operation AIR 1', 7: 'The Morning After' }
+// Place: what is loading, its chapter, the line over the title, and the chapter it moves on to once another place's mission is done.
+const scenes = {
+  classroom: ['classroom', 1, 'Morning batch'],
+  street: ['street', 1, 'Coaching street'],
+  basti: ['lane', 1, 'The way home', { office: 7 }],
+  rooftop: ['rooftop', 2, 'After class'],
+  house: ['house', 2, 'Tea with the family'],
+  site: ['building', 3, 'Third floor, no lift', { junkyard: 5 }],
+  junkyard: ['junkyard', 4, 'Behind the rail sheds'],
+  office: ['office', 6, 'Night shift'],
+  hall: ['exam hall', 7, 'Exam morning']
+}
+const asked = new URLSearchParams(location.search).get('scene')
+let [sceneWord, chapter, line, later = {}] = scenes[Object.hasOwn(scenes, asked) ? asked : 'classroom']
+for (const [mission, next] of Object.entries(later)) {
+  try { if (JSON.parse(localStorage.getItem('margin.mission.' + mission))?.done) chapter = next } catch {}
+}
+document.title = `Project Margin | ${chapters[chapter]} \u00b7 ${line}`
+const titleCard = `<small>0${chapter} &nbsp; / &nbsp; ${line}</small><h1>${chapters[chapter].replace('&', '&amp;')}</h1>`
 // Catches a script that fails to load and any error thrown before the room is ready.
 addEventListener('error',function fail(e){
   if(document.body?.dataset.ready || (e.target!==window && e.target.tagName!=='SCRIPT')) return
@@ -31,8 +57,8 @@ addEventListener('error',function fail(e){
   const why=/WebGL2/.test(e.message)
     ? 'This browser or device could not start WebGL2. Turn on hardware acceleration or use a current Chrome, Edge or Firefox, then reload.'
     : 'The game files did not load or start correctly. Reload to try again.'
-  const show=()=>{ document.body.innerHTML=`<header><small>01 / MORNING BATCH</small><h1>The Backbencher</h1></header>
-    <main id="fallback"><div role="alert"><h2>The 3D classroom could not start</h2><p>${why}</p></div>
+  const show=()=>{ document.body.innerHTML=`<header>${titleCard}</header>
+    <main id="fallback"><div role="alert"><h2>The 3D ${sceneWord} could not start</h2><p>${why}</p></div>
     <a href="">Reload</a><p>Still picture of the classroom (not playable):</p>
     <img src="./classroom-preview.jpg" alt="Coaching classroom with rows of wooden benches facing a chalkboard"></main>` }
   document.readyState==='loading' ? addEventListener('DOMContentLoaded',show) : show()
@@ -48,7 +74,12 @@ addEventListener('error',function fail(e){
     </filter>
   </defs>
 </svg>
-<header><small>01 &nbsp; / &nbsp; MORNING BATCH</small><h1>The Backbencher</h1></header>
-<footer>Loading classroom…</footer>
+<header></header>
+<footer><div id="door-prompt" role="status"></div><span id="controls">Loading classroom&#8230;</span></footer>
+<script>
+document.querySelector('header').innerHTML = titleCard
+document.querySelector('canvas').setAttribute('aria-label', sceneWord[0].toUpperCase() + sceneWord.slice(1) + ' camera. W A S D to move, arrow keys or drag to look, P for phone.')
+document.querySelector('#controls').textContent = 'Loading ' + sceneWord + '\u2026'
+</script>
 <script type="module" src="./src/start.js"></script>
 </body></html>

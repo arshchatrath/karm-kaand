@@ -24,7 +24,7 @@ void main() {
   gl_FragColor = c;
 }`
 
-export function installGrade (scene, camera, sun, shadows) {
+export function installGrade (scene, camera, shadows, exposure = 2.2, motionBlur = true, look = {}) {
   const engine = scene.getEngine()
   const cleanups = []
   const hdr = engine.getCaps().textureHalfFloatRender
@@ -32,15 +32,17 @@ export function installGrade (scene, camera, sun, shadows) {
 
   // Softer PCF: 5x5 kernel over larger texels. PCSS was tried and rejected: with the
   // air pass it raised WebGL sampler-type mismatches and dropped draw calls.
-  const old = { quality: shadows.filteringQuality, size: shadows.mapSize, darkness: shadows.darkness }
-  shadows.filteringQuality = ShadowGenerator.QUALITY_HIGH
-  shadows.mapSize = 1536
-  shadows.setDarkness(0.04)
-  cleanups.push(() => {
-    shadows.filteringQuality = old.quality
-    shadows.mapSize = old.size
-    shadows.setDarkness(old.darkness)
-  })
+  if (shadows) {
+    const old = { quality: shadows.filteringQuality, size: shadows.mapSize, darkness: shadows.darkness }
+    shadows.filteringQuality = ShadowGenerator.QUALITY_HIGH
+    shadows.mapSize = 1536
+    shadows.setDarkness(0.04)
+    cleanups.push(() => {
+      shadows.filteringQuality = old.quality
+      shadows.mapSize = old.size
+      shadows.setDarkness(old.darkness)
+    })
+  }
 
   // No SSAO: the baked room light (light.js) already holds finer contact shadows, and SSAO was
   // most of the frame time on integrated graphics.
@@ -49,21 +51,20 @@ export function installGrade (scene, camera, sun, shadows) {
     'colorCurves', 'vignetteEnabled', 'vignetteWeight', 'vignetteColor', 'vignetteBlendMode', 'ditheringEnabled']
   const saved = keys.map(k => [k, config[k]])
   const curves = new ColorCurves()
-  curves.globalSaturation = 0
-  curves.highlightsHue = 35
-  curves.highlightsDensity = 8
-  curves.shadowsHue = 215
-  curves.shadowsDensity = 8
+  const { contrast = 1.1, vignette = .9, ...tones } = look // one look per place, from its effects in place.js
+  Object.assign(curves, {
+    globalSaturation: 0, highlightsHue: 35, highlightsDensity: 8, shadowsHue: 215, shadowsDensity: 8, ...tones
+  })
   Object.assign(config, {
     toneMappingEnabled: true,
     // Khronos neutral keeps material colours and does not crush shadows the way ACES does.
     toneMappingType: ImageProcessingConfiguration.TONEMAPPING_KHR_PBR_NEUTRAL,
-    exposure: 2.2,
-    contrast: 1.1,
+    exposure,
+    contrast,
     colorCurvesEnabled: true,
     colorCurves: curves,
     vignetteEnabled: true,
-    vignetteWeight: .9,
+    vignetteWeight: vignette,
     vignetteColor: new Color4(0, 0, 0, 0),
     vignetteBlendMode: ImageProcessingConfiguration.VIGNETTEMODE_MULTIPLY,
     ditheringEnabled: true
@@ -84,7 +85,7 @@ export function installGrade (scene, camera, sun, shadows) {
   const addBlur = () => {
     camera.getDirectionToRef(Vector3.Forward(), previous)
     lastPosition.copyFrom(camera.position)
-    blur = new PostProcess('cameraBlur', 'cameraBlur', ['velocity', 'zoom'], null, 1, camera)
+    blur = new PostProcess('cameraBlur', 'cameraBlur', ['velocity', 'zoom'], null, 1, camera, undefined, undefined, false, null, shadows ? Constants.TEXTURETYPE_UNSIGNED_BYTE : hdr)
     blur.onApply = effect => {
       camera.getDirectionToRef(Vector3.Forward(), forward)
       Vector3.TransformNormalToRef(previous, camera.getViewMatrix(), local)
@@ -103,7 +104,7 @@ export function installGrade (scene, camera, sun, shadows) {
     }
   }
   const syncMotion = () => {
-    if (media.matches && blur) { blur.dispose(camera); blur = null } else if (!media.matches && !blur) addBlur()
+    if (media.matches && blur) { blur.dispose(camera); blur = null } else if (motionBlur && !media.matches && !blur) addBlur()
   }
   syncMotion()
   media.addEventListener('change', syncMotion)

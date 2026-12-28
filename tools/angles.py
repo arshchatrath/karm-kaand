@@ -23,6 +23,18 @@ VIEWS = {  # x, y, z, yaw, pitch
     "almirah": (2.2, 1.5, -2.9, 2.55, .1),
     "wall": (-2.6, 1.5, -4.4, -2.2, 0),
 }
+STREET = {
+    "street": (-15, 1.6, -25, .55, -.2),
+    "street-gate": (6.5, 1.6, -18.5, -.7, -.13),
+    "street-spawn": (-9, 1.6, -21, .42, -.08),
+    "street-across": (3, 1.6, -12, math.pi + .55, -.1),
+    "street-left": (6, 1.6, -20, -math.pi / 2, -.04),
+    "street-right": (-6, 1.6, -20, math.pi / 2, -.04),
+    "street-bikes": (-2.2, 1.6, -17, -.45, .12),
+    "street-masala": (-15.6, 1.6, -14.8, -.42, .1),
+    "street-pots": (14.2, 1.6, -14.6, .48, .1),
+    "street-chai": (.4, 1.6, -13.6, .55, .1),
+}
 
 
 def main():
@@ -34,12 +46,17 @@ def main():
         page = browser.new_page(viewport={"width": 1280, "height": 720})
         page.on("console", lambda m: m.type in ("error", "warning") and print("CONSOLE", m.text[:600]))
         page.route("**/*.js", expose_camera)
-        page.goto(f"http://127.0.0.1:{server.server_port}/index.html")
-        page.wait_for_function("document.body.dataset.ready && window.__cam", timeout=60_000)
-        for name in sys.argv[1:] or VIEWS:
-            page.evaluate("([x,y,z,yaw,pitch])=>{const c=window.__cam;c.position.set(x,y,z);c.rotation.set(pitch,yaw,0)}", VIEWS[name])
-            smoke.frames(page, 30)
-            page.screenshot(path=str(OUT / f"{name}.jpg"), type="jpeg", quality=90)
+        wanted = sys.argv[1:] or [*VIEWS, *STREET]
+        for views, query in ((VIEWS, ""), (STREET, "?scene=street")):
+            names = [n for n in wanted if n in views]
+            if not names:
+                continue
+            page.goto(f"http://127.0.0.1:{server.server_port}/index.html{query}")
+            page.wait_for_function("document.body.dataset.ready && window.__cam", timeout=60_000)
+            for name in names:
+                page.evaluate("([x,y,z,yaw,pitch])=>{const c=window.__cam;c.position.set(x,y,z);c.rotation.set(pitch,yaw,0)}", views[name])
+                smoke.frames(page, 30)
+                page.screenshot(path=str(OUT / f"{name}.jpg"), type="jpeg", quality=90)
         browser.close()
     server.shutdown()
 

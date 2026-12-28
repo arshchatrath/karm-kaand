@@ -35,6 +35,16 @@ Night chapters: same materials, one practical light per space, deep but readable
 
 Adult proportions, contemporary Indian students: varied skin tones, builds and hair; everyday clothes. No frozen or identical NPCs: each has an idle and one habit.
 
+**Close-up target** (set by the user, 28 December 2026; picture in `qa/casting/character-target.png`, not in git, source unknown: a quality reference only, never copy the face). Kabir and other main characters must hold up with the face filling the frame:
+
+- pores and fine lines that catch the light; uneven colour, redder at nose, ears and lips
+- soft light bleeding through skin at shadow edges and ears
+- wet eyes with depth, a clear highlight and a shadow under the lid
+- separate hair strands with flyaways; brows and stubble made of hairs, not painted on
+- one strong side light with real shadow, never flat front light
+
+Background students use a lighter version.
+
 ## UI
 
 Phone and dialogue are plain and legible; collage texture stays behind text, never under it. Text contrast ≥ 4.5:1, body ≥ 16 px at 1080p.

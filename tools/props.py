@@ -20,7 +20,15 @@ MODELS = {"almirah": "locker-old", "fan": "fan", "bag-a": "backpack-grey", "bag-
 def main():
     subprocess.run([BLENDER, "-b", "--factory-startup", "--python-exit-code", "1", "--python",
                     str(ROOT / "tools" / "props_blender.py"), "--", str(SRC), str(ROOT), *sys.argv[1:]], check=True)
-    rows, credits = [], []
+    rows = []
+    # The coaching centre is baked by coaching.py, so it has no prop-*.jpg of its own.
+    credits = ['"Residential building" by mirzaev3d, https://www.fab.com/listings/3fe096ca-0dc7-4420-acbd-166bb748fef0\n'
+               "Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/\n"
+               "Changes: simplified, repainted and dressed as a coaching centre.\n"]
+    for model in ("auto-simple", "motorcycle", "scooter-green", "cycle"):  # parked in the baked street
+        info = json.loads((SRC / model / "source.json").read_text())
+        credits.append(f'"{info["name"]}" by {info["author"]}, {info["url"]}\nLicence: CC BY 4.0, {info["licenseUrl"]}\n'
+                       "Changes: simplified, resized and repainted for this game.\n")
     for name, model in MODELS.items():
         info = json.loads((SRC / model / "source.json").read_text())
         if info["license"] not in ("CC Attribution", "CC0 Public Domain"):

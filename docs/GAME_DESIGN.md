@@ -22,9 +22,9 @@ Explore → talk or use phone → choose → see the immediate reaction (reply, 
 | Objectives, checkpoint save (versioned JSON) | yes | chapter select, export/import |
 | Aura toast (cosmetic; gates nothing) | yes | achievements, failure screens |
 | Trust and narrative flags | yes | suspicion, money, reputation, evidence |
-| Stealth (fictional guards, visibility, suspicion) | no | Ch 06 |
+| Stealth (fictional guards, visibility, suspicion, hiding, caught screen) | no | Ch 02, 04, 06 |
 
-State is deterministic and serialisable. Branches reconverge at chapter ends; flags carry the differences. Crime is abstract game mechanics, never a real-world procedure. Getting caught branches the story rather than ending it.
+State is deterministic and serialisable. Branches reconverge at chapter ends; flags carry the differences. Crime is abstract game mechanics, never a real-world procedure. Getting caught in a mission shows a full-screen fail moment and restarts from the last checkpoint (user's decision, 28 December 2026).
 
 ## Milestones and gates
 
@@ -61,4 +61,4 @@ One coaching classroom, 8–12 minutes: enter, take the objective, walk the room
 | 11 | Visual | `docs/VISUAL_BIBLE.md` acceptance passes |
 | 12 | Playtest | 4 of 5 adult players finish unaided and can say what their choice changed |
 
-The current authorization covers the classroom test only. Wait for user sign-off before progressing.
+**Sign-off, 28 December 2026:** the user authorised work beyond the classroom: "let us plan the whole scope which we might need in the city and then make it one by one", then, when asked whether to start the next place, "run agents too ... we need it faster". This covers building the places, missions and background people in `CITY_PLAN.md` and `STORY_DRAFT.md`. It does not cover publishing, spending money, or calling any place finished: the user still reviews each one. The M1 gates above still apply to the classroom slice.

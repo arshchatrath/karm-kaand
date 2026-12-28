@@ -27,5 +27,41 @@ Bounced light is path traced in Blender Cycles and shipped as a lightmap (`publi
 - `tools/bake.py` bakes bounced light into `public/room-light.*`. Moving or adding fixed geometry in `src/room.js` makes that bake stale and needs a new one.
 - `tools/angles.py` photographs the room into `qa/angles/` for review.
 - Known weak spots: green dustbin, very clean posters, flat ground outside, dark almirah corner, teacher's chair.
-- Next for the set: the coaching centre exterior. The source model is downloaded but not converted.
+- Coaching centre street: in the game. Press E at the classroom door, or open `?scene=street`. 136,000 triangles in 7 draw pieces, 14 MB, all light baked into `public/exterior-*.webp`. This is above the 120,000 triangle and 12 MB limits in `CITY_PLAN.md`; drawing is still fast, so trim it only if loading suffers. After changing the street, run `python tools/coaching.py scene`, then `python tools/coaching.py ship 4096 96` (18 to 25 minutes; `ship 1024 8` is a two-minute test).
+- Added 28 December: auto, motorcycle, scooter, cycles, painted Hindi wall adverts, washing, masala stall and pot stall (Quixel Bazaar pieces).
+- `tools/frame_time.py`, 1080p on the RTX 3050 laptop: street draws in 2.1 ms (median), classroom in 5.6 ms. `tools/smoke_street.py dist` checks walking, the door both ways and missing files.
+- Street weak spots: no people, dark empty shops, plain sky.
+- New places: add an entry to `places` in `src/place.js` and ship `<prefix>.json`, `.bin` and `-*.webp` in the street's format.
+- Face study: `face.html` with `npm run dev`. Skin is promising; beard and closed eyes come from the stand-in head. Not in the game.
+- Story and place order: [story draft](STORY_DRAFT.md), [city plan](CITY_PLAN.md).
 - Working with a teammate: [prompt for their AI](TEAMMATE_PROMPT.md).
+
+## Morning of 28 December 2026, 7:52 AM
+
+Ten Claude workers are building. Claude ran out about 4:50 and came back 7:40; GPT comes back at 9:30. Orders: `qa/briefs/00-night-orders.md`. The user has not reviewed any of this yet.
+
+| Work | State | Orchestrator's review |
+| --- | --- | --- |
+| Coaching street | in the game, final bake 5:10 (127,707 triangles, 11.7 MB) | good; realism round running |
+| Junkyard and den | in the game, final bake 5:50 (118,114 triangles, 11.2 MB) | good mood; heaps look plastic, realism round running |
+| Unfinished building | in the game, final bake 4:31 (57,021 triangles, 9.4 MB) | good; more detail being added |
+| Exam office and storehouse | in the game, final bake 5:32 (117,286 triangles, 11.1 MB) | strong; accepted by the orchestrator |
+| Slum lane and PG room | in the game with a test bake (102,161 triangles) | one of the best; last fixes, then final bake |
+| Coaching rooftop | not in the game | look is very good; polish, then bake |
+| Exam hall | not in the game | sent back: too dark, wrong chairs, bare walls and floor |
+| Ira's house | not in the game | sent back: study good, living and dining nearly black and empty |
+| Missions 2 and 3 | play in the real game with guards, noticed meter and caught screen | one failing test: the handcart clips a wall; being fixed |
+| Mission 1 | waits for Ira's house | |
+| Guard, shopkeeper, two students | in the game files | accepted for street distance; faces plain close up |
+| People standing in the places | being built (`src/cast.js`) | |
+| Ira and her father, close-up | started 7:48 | |
+| Effects | in every place that is in the game; guide in `qa/graphics/README.md` | |
+
+Nothing here is committed.
+
+## GPT workers resumed · 28 December 2026
+
+- Restarted the original Sol workers for the exam hall, Ira's house, the coaching street, Basti, and background people. The hall and house have registry entries and still need public bakes. Basti and the street retain their playable bakes during this pass.
+- The rooftop has a registry entry and a bake on disk. An in-game smoke check is pending.
+- The exam office has its final bake. `node --test tests/missions.test.js` passed all 12 checks, including the junkyard handcart route.
+- The unfinished building and junkyard remain playable. Their visual polish is pending. With about 1 GB of RAM free during worker startup, no other workers were started in this batch. All places still await user review.

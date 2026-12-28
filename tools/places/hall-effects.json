@@ -1,0 +1,33 @@
+{
+  "place": "hall",
+  "prefix": "hall",
+  "exposure": 1.85,
+  "spawn": [-2.25, 1.6, -11.7, 0.92],
+  "exits": [{ "at": [0, -11.05], "label": "Leave the exam hall", "to": "street", "spawn": [5.2, -16.6, 0.25] }],
+  "seat": { "number": "15", "desk": [-1.1, 0.78, 1.8], "approach": [-0.42, 1.8] },
+  "fanRotors": [
+    { "part": "fan-rear", "pivot": [0, 3.538, -4.45], "radiansPerSecond": 2.4 },
+    { "part": "fan-front", "pivot": [0, 3.538, 4.45], "radiansPerSecond": 2.1 }
+  ],
+  "effects": {
+    "sky": { "mood": "morning", "level": 0.75, "tint": [0.91, 0.95, 1], "dome": true },
+    "shafts": [
+      { "at": [-6.99, 2.02, -7.65], "into": [1, 0], "size": [1.94, 1.46], "to": [1, -0.28, 0.05], "length": 3.3, "colour": [0.82, 0.89, 1], "strength": 0.023 },
+      { "at": [-6.99, 2.02, -4.6], "into": [1, 0], "size": [1.94, 1.46], "to": [1, -0.28, 0.05], "length": 3.5, "colour": [0.82, 0.89, 1], "strength": 0.021 },
+      { "at": [-6.99, 2.02, -1.55], "into": [1, 0], "size": [1.94, 1.46], "to": [1, -0.28, 0.05], "length": 3.4, "colour": [0.82, 0.89, 1], "strength": 0.025 },
+      { "at": [-6.99, 2.02, 1.55], "into": [1, 0], "size": [1.94, 1.46], "to": [1, -0.28, 0.05], "length": 3.5, "colour": [0.82, 0.89, 1], "strength": 0.026 },
+      { "at": [-6.99, 2.02, 4.6], "into": [1, 0], "size": [1.94, 1.46], "to": [1, -0.28, 0.05], "length": 3.3, "colour": [0.82, 0.89, 1], "strength": 0.024 },
+      { "at": [-6.99, 2.02, 7.65], "into": [1, 0], "size": [1.94, 1.46], "to": [1, -0.28, 0.05], "length": 3.1, "colour": [0.82, 0.89, 1], "strength": 0.021 }
+    ],
+    "motes": [
+      { "kind": "dust", "at": [-5.7, 1.72, -4.1], "box": [2.2, 1.52, 8], "count": 86, "colour": [0.85, 0.87, 0.89], "alpha": 0.037 },
+      { "kind": "dust", "at": [-5.7, 1.81, 4.15], "box": [2.2, 1.45, 8], "count": 88, "colour": [0.85, 0.87, 0.89], "alpha": 0.032 }
+    ],
+    "surfaces": {
+      "ground": { "kind": "plaster", "metres": 0.62, "depth": 0.24, "gloss": 0.06, "fade": 9 },
+      "walls": { "kind": "plaster", "metres": 0.71, "depth": 0.29, "gloss": 0.04, "fade": 11 }
+    },
+    "people": 1,
+    "look": { "globalSaturation": -8, "highlightsHue": 215, "highlightsDensity": 6, "shadowsHue": 207, "shadowsDensity": 8, "contrast": 1.05, "vignette": 0.16 }
+  }
+}

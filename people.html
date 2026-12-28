@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>People review</title>
+  <style>
+    body { margin: 0; background: #202325; color: #eee; font: 15px system-ui; }
+    main { display: grid; grid-template-rows: auto 1fr; height: 100dvh; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; padding: .9rem; }
+    button, select { font: inherit; padding: .4rem .65rem; }
+    canvas { width: 100%; height: 100%; min-height: 0; touch-action: none; display: block; }
+    [role=status] { margin: 0; }
+    #still { padding: .9rem; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <p id="still">Run <code>npm run dev</code> to open the interactive character viewer through Vite.</p>
+  <main hidden>
+    <nav aria-label="Character viewer controls">
+      <label>Person <select id="person"></select></label>
+      <button data-clip="idle">Idle</button><button data-clip="walk">Walk</button>
+      <button data-clip="habit">Habit</button><button id="move">Cross floor</button>
+      <output role="status"></output>
+    </nav>
+    <canvas aria-label="3D character review"></canvas>
+  </main>
+  <script type="module">
+    if (import.meta.env?.DEV) {
+      document.querySelector('#still').hidden = true
+      document.querySelector('main').hidden = false
+      await import('./src/people-test.js')
+    }
+  </script>
+</body>
+</html>

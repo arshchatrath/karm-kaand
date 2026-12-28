@@ -23,3 +23,137 @@ Changes: simplified, resized and recoloured for this game.
 "Soviet Panel Apartment Block" by narighillya, https://sketchfab.com/3d-models/dcb907f2986b4b0c80a5f6606eaed576
 Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
 Changes: simplified, resized and recoloured for this game.
+
+"Residential building" by mirzaev3d, https://www.fab.com/listings/3fe096ca-0dc7-4420-acbd-166bb748fef0
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, repainted and dressed as a coaching centre.
+
+"Autorikshaw - Indian Tuk Tuk" by bhagathartworks, https://sketchfab.com/3d-models/5775d012693741008acff9dad410e92d
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, resized and repainted for this game.
+
+"Red motorcycle" by Chenzoss, https://sketchfab.com/3d-models/94cbc0051ad6490b94a99ad4e047a9eb
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, resized and repainted for this game.
+
+"Indian Scooter 3d model low poly" by Shiveloper, https://sketchfab.com/3d-models/0162842f5bda4ef3b30972fd634c10bb
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, resized and repainted for this game.
+
+"Old Bicycle" by tidominer, https://sketchfab.com/3d-models/17ab00cb733443a2b552a2b620a68087
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, resized and repainted for this game.
+
+"Air Cooler" by Pradeep.Kumar2, https://sketchfab.com/3d-models/6efe3aed95494d1eacd8ba662818ab17
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, resized and repainted for this game.
+
+"Document File Folder" by kuroderuta, https://sketchfab.com/3d-models/11390179bba7462484d344e2fe22c703
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, resized and repainted for this game.
+
+"Office Building Hallway" by jimbogies, https://sketchfab.com/3d-models/9e4fb236747e45ca8e186979cfa811a3
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, resized and repainted for this game.
+
+"Indian Truck" by afjalymail78692, https://sketchfab.com/3d-models/8c7650b96d6846de8cc54391ab16cf20
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, resized and repainted for this game.
+
+"Asian Charpai - Wooden Bed (Low Poly)" by 00amza, https://sketchfab.com/3d-models/179b11c138204f8597fdba64887d73b2
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, resized and repainted for this game.
+
+"Super Low-poly Background Buildings" by jungle_jim, https://sketchfab.com/3d-models/6525f2a9d4a84ab6817e78e50b7b21e5
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, resized and repainted for this game.
+
+Background people (guard, shopkeeper, two students), prepared by tools/people.py
+
+"MakeHuman base mesh, targets and system assets" by MakeHuman Community, https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html
+Licence: CC0 1.0
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"Universal Animation Library Standard" by Quaternius, https://quaternius.itch.io/universal-animation-library
+Licence: CC0 1.0
+Changes: retargeted and adjusted for this game.
+
+"Skin Male African Middleage (normal map; colour too on the guard)" by Mindfront, https://static.makehumancommunity.org/assets/assetpacks/skins02.html
+Licence: CC0 1.0
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"Male shirt tie tucked 1" by Elvaerwyn, https://static.makehumancommunity.org/assets/assetpacks/shirts02.html
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"Male trouser" by Elvaerwyn, https://static.makehumancommunity.org/assets/assetpacks/pants02.html
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"Shoes Oxford Male" by Mindfront, https://static.makehumancommunity.org/assets/assetpacks/shoes02.html
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"Patrol Cap" by Mindfront, https://static.makehumancommunity.org/assets/assetpacks/hats03.html
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"Tactical Flashlight" by tevy, https://tevy.dev/models/tactical-flashlight
+Licence: CC0 1.0
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"Male shirt untucked bd1" by Elvaerwyn, https://static.makehumancommunity.org/assets/assetpacks/shirts02.html
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"Male trousers 2" by Mindfront, https://static.makehumancommunity.org/assets/assetpacks/pants02.html
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"Male flip flop sandals 1" by Elvaerwyn, https://static.makehumancommunity.org/assets/assetpacks/shoes02.html
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"Indian female enhanced (skin)" by CutOff3D, https://static.makehumancommunity.org/assets/assetpacks/skins01.html
+Licence: CC0 1.0
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"Lara hair" by Elvaerwyn, https://static.makehumancommunity.org/assets/assetpacks/hair02.html
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"Mycenaean tunic" by WDG, https://static.makehumancommunity.org/assets/assetpacks/dress01.html
+Licence: CC0 1.0
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"Female tight jeans" by punkduck, https://static.makehumancommunity.org/assets/assetpacks/pants02.html
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"Flatshoe plain 1" by Elvaerwyn, https://static.makehumancommunity.org/assets/assetpacks/shoes02.html
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"Smartphone" by smallbigsquare, https://poly.pizza/m/4DRZmTs3jq
+Licence: CC0 1.0
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"Male polo shirt" by namuhekam, https://static.makehumancommunity.org/assets/assetpacks/shirts01.html
+Licence: CC0 1.0
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"Male classic jeans" by punkduck, https://static.makehumancommunity.org/assets/assetpacks/pants02.html
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"Tennis shoes" by punkduck, https://static.makehumancommunity.org/assets/assetpacks/shoes02.html
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"Grey backpack" by kj3987, https://sketchfab.com/3d-models/e00d974c4e994e76a8f69e7e3fdf0a30
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"Rusty House Satellite Dish" by TomasKiniulis, https://sketchfab.com/3d-models/929f056abe02416da19d7b1aa805d235
+Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes: resized, simplified, retinted and baked into light textures.

@@ -15,7 +15,7 @@ At import, record the exact file, author, original URL, license version, access 
 
 ## Kept for later: Indian setting
 
-Checked 27 December 2026 from listing data and thumbnails only. Nothing here is downloaded. Recheck licence, triangle count and AI terms at import. Fab "Personal" and "Professional" are its two price tiers: confirm which one the team needs. Raw Fab files stay out of a public repository.
+Checked 27 December 2026 from listing data and thumbnails. Downloaded so far: the first-choice building, Bazaar and one Historic Pakistan Street facade (in `C:/dev/karm-assets`, not in git or the game). Recheck licence, triangle count and AI terms at import. Fab "Personal" and "Professional" are its two price tiers: confirm which one the team needs. Raw Fab files stay out of a public repository.
 
 ### Coaching centre exterior
 
@@ -37,10 +37,35 @@ Checked 27 December 2026 from listing data and thumbnails only. Nothing here is 
 | Shop shutter | [Working Roller Shutter](https://www.fab.com/listings/ae15585c-eccc-4639-bbc3-11286a65e2d9) | Free, FBX/.blend. |
 | Tea stall | [Chai glass](https://www.fab.com/listings/963cffa4-88ec-42de-a557-c64a92ad8f7a), [tea shop bench](https://www.fab.com/listings/cdc72744-2f1a-4f92-a5d7-a7dd1f87d8e7) | CC BY, free. |
 | Street food, autos | [Indian street food cart](https://sketchfab.com/search?q=indian+street+food+cart&type=models), [auto rickshaw](https://sketchfab.com/search?q=auto+rickshaw&type=models) | Several CC BY models on Sketchfab. Not compared yet. |
+| Vehicles | [Scanned auto rickshaw](https://sketchfab.com/3d-models/none-9075b08e08b149f099f601c3a239cfa1) (117k faces), [simpler auto](https://sketchfab.com/3d-models/none-5775d012693741008acff9dad410e92d) (8k), [scanned old scooter](https://sketchfab.com/3d-models/none-6626b3fab6554d5e8e6f7a0d4b6e22ab) (395k), [red motorcycle](https://sketchfab.com/3d-models/none-94cbc0051ad6490b94a99ad4e047a9eb) (39k), [old bicycle](https://sketchfab.com/3d-models/none-17ab00cb733443a2b552a2b620a68087) (55k) | CC BY on Sketchfab, judged from thumbnails only. Remove brand names and number plates. |
 | Chairs | [Chair set](https://www.fab.com/listings/36d6e0f6-d881-49ae-a6c8-11bbc98e5361) | Suggested by the user. |
+
+### Realistic people (checked 28 December 2026)
+
+MetaHumans may be used in any engine, royalty-free; an Unreal seat licence is needed only above $1M yearly revenue. They may be used in workflows that include AI, but not to train or test AI ([Epic's licence page](https://www.metahuman.com/en-US/license)). A creator's own "no AI" mark on Fab is separate and still applies.
+
+| Choice | Source | Notes |
+| --- | --- | --- |
+| First | Our own face in MetaHuman Creator | Free. Needs Unreal Engine to make and export. |
+| Reference | [Kabir](https://www.fab.com/listings/f36b3632-40ce-4edf-8a9f-bd5e67f4de49) (free), [Davinder](https://www.fab.com/listings/2264b481-f0ac-4f01-a4e8-db1ae7ae25cb) (paid) | Closest looks found, but both are marked "no AI", so project rules exclude them. |
+| Paid backup | [Man in Quilted Jacket](https://www.fab.com/listings/40ee69b3-ee9f-437e-9bc2-5b18ab954536) | .blend/.fbx, face and body rigged, no AI mark. Not Indian-looking. |
+
+### Permissions from creators
+
+The user reports (28 December 2026) having written permission by email from the owners of items marked "no AI", on condition that the work is used for good. Still to fill in: which items each email covers. Keep the emails outside git. Known candidates: [Arabic apartment tower](https://www.fab.com/listings/3bfa0491-13d2-487b-8609-b9e040a30906), Kabir and Davinder MetaHumans. An item may be used once it is listed here by name.
 
 ### Not usable as they stand
 
+- [Indian Street Environment, Block 3D](https://www.fab.com/listings/9d3e481f-d1cf-4f29-8f52-7a4a88cf5abf): paid (₹1,671.69). Good reference. Real brands on shutters and vehicles; the Blender/GLB files leave out people, decals and animations; no ratings yet.
+
 - Unreal files only, so they need Unreal to open: [Derelict Corridor](https://www.fab.com/listings/d825ff9c-77da-45a4-9619-c989e6dfdda6) (its green half-painted walls are a good reference for an Indian office), [Horror Hospital](https://www.fab.com/listings/39aa7aa2-1a49-4654-88ad-c159c7716347).
 - Unreal only and marked "no AI": [Vehicle Pack 2](https://www.fab.com/listings/591e3b3f-9d49-4cd2-8e28-d471c1a10cab), [Coffee Shop](https://www.fab.com/listings/a0c7819e-a61d-4a19-8d3b-f0f5e584e6e0).
-- Marked "no AI": [Arabic apartment tower](https://www.fab.com/listings/3bfa0491-13d2-487b-8609-b9e040a30906) (Professional tier is paid), [Mumbai Police barriers](https://www.fab.com/listings/455e1549-5f6b-4131-b5f4-f54ac021dd33) (also a real force's name).
+- Marked "no AI": [Arabic apartment tower](https://www.fab.com/listings/3bfa0491-13d2-487b-8609-b9e040a30906) (Professional tier is paid; suggested again by the user on 28 December for the richer area), [Mumbai Police barriers](https://www.fab.com/listings/455e1549-5f6b-4131-b5f4-f54ac021dd33) (also a real force's name).
+
+### Code libraries suggested by the user (27 December 2026)
+
+None added yet. Check licence and size, and state the reason, before adding one.
+
+- Likely useful: [meshoptimizer](https://github.com/zeux/meshoptimizer) when models grow (smaller, faster meshes); [Recast Navigation](https://github.com/recastnavigation/recastnavigation) when students and guards must find their own way.
+- Maybe: [Material Maker](https://github.com/RodZill4/material-maker) for authoring textures; [Effekseer](https://github.com/effekseer/Effekseer) for smoke or rain; [Jolt Physics](https://github.com/jrouwe/JoltPhysics) if objects must fall or be thrown; [FastNoiseLite](https://github.com/Auburn/FastNoiseLite) for noise.
+- Not for this engine: Wicked Engine is a separate engine; godot_voxel and Terrain3D are for Godot; ozz-animation is C++ and Babylon already plays skeletal animation.

@@ -1,0 +1,17 @@
+{
+  "spawn": [-2.9, -2.85, 0.48],
+  "checkpoints": [[-2.9, -2.85, 0.48], [6.43, 1.8, 1.5707963267948966]],
+  "hides": [
+    {"at": [-1.75, -1.58], "radius": 0.48, "name": "Behind the sofa"},
+    {"at": [7.32, 0.27], "radius": 0.48, "name": "Beside the almirah"}
+  ],
+  "routes": [
+    [[3.52, -2.59], [3.52, -0.92], [3.61, 0.96]]
+  ],
+  "objectives": [
+    {"id": "enter", "at": [-2.62, -2.55], "radius": 0.8, "label": "Start the visit", "seconds": 0},
+    {"id": "study", "at": [6.45, 1.77], "radius": 0.65, "label": "Reach the study", "seconds": 0},
+    {"id": "mic", "at": [8.43, 1.54], "radius": 0.62, "label": "Plant the microphone", "seconds": 1.35, "noise": 0.85},
+    {"id": "return", "at": [-2.78, -2.12], "radius": 0.8, "label": "Return to the living room", "seconds": 0}
+  ]
+}

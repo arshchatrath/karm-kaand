@@ -1,0 +1,23 @@
+{
+  "spawn": [-13, 0, 1.5707963267948966],
+  "checkpoints": [[-13, 0, 1.5707963267948966], [0, 0.6, 0], [7.6, 2.7, 0]],
+  "hides": [
+    {"at": [-12.9, 4.4], "radius": 0.65, "name": "Behind the lobby wardrobe"},
+    {"at": [5.5, 8.75], "radius": 0.6, "name": "Behind the controller's shelf"},
+    {"at": [14.35, 6.9], "radius": 0.6, "name": "Behind the last records rack"},
+    {"at": [11.06, 5.47], "radius": 0.5, "name": "Gap between the records racks"},
+    {"at": [11.05, 9.38], "radius": 0.45, "name": "Under the records desk"},
+    {"at": [6.5, -9.95], "radius": 0.5, "name": "Behind the waiting room files"}
+  ],
+  "routes": [
+    [[-13, -2], [-10.3, -2], [-10.3, 0.9], [-4, 0.9], [-4, 0], [-10.3, 0], [-13, 0]],
+    [[-3, -0.8], [7.6, -0.8], [7.6, -4.2], [12.8, -4.2], [12.8, -0.8], [13.6, 0], [-3, 0]],
+    [[7.6, 0], [7.6, 2.65], [7.45, 5.5], [7.45, 8.25], [9.85, 8.25], [12.28, 8.25], [12.28, 5.5], [12.28, 2.65], [12.8, 2.65], [12.8, 0]],
+    [[-7.1, 0.2], [-7.1, 4.1], [-7.1, 6.75], [-3.4, 6.75], [-3.4, 0.2]]
+  ],
+  "objectives": [
+    {"id": "paper", "at": [2, 5.45], "label": "Take the exam paper", "seconds": 1.5},
+    {"id": "photocopier", "at": [8.5, 8.4], "label": "Photostat the paper", "seconds": 5},
+    {"id": "exit", "at": [-14.3, 0], "label": "Leave the office", "seconds": 1}
+  ]
+}

@@ -4,14 +4,14 @@ Copy everything below the line into your AI from inside the cloned repository. C
 
 ---
 
-You are working with me on Karm-Kaand (working title "Project Margin"), a realistic, cinematic, third-person story game: a satire about a fictional exam scandal in India. It uses Babylon.js, Vite, Electron and plain JavaScript, and runs in the browser and on Windows. My teammate owns the classroom and other sets. I own the characters.
+You are working with me on Karm-Kaand (working title "Project Margin"), a cinematic third-person satire about a fictional exam scandal in India. It uses Babylon.js, Vite, Electron and JavaScript. My teammate owns the environments and existing missions. I own Kabir.
 
-**MY JOB:** Kabir, the player character. Age 20, adult, a backbencher at a coaching centre: overconfident, tired, likeable. He sets the quality bar for every later character.
+**MY JOB** is Kabir, the player character. He is a 20-year-old backbencher at a coaching centre, overconfident, tired and likeable. Continue any work already on my branch. Start by getting his rig and controls working in the classroom. Keep the existing movement, doors, phone, pause and mission controls usable. Once the classroom works, check that Kabir enters the coaching street correctly. Stop at that handoff so the set owner can review the integration.
 
 ## Before you change anything
 
-1. Read `AGENTS.md`, `docs/PROGRESS.md`, `docs/VISUAL_BIBLE.md`, `docs/STORY.md`, `docs/GAME_DESIGN.md` and `docs/SOURCING.md`. Open `docs/BRIEF.md` only for details those do not answer.
-2. Run `npm ci`, `npm test`, `python -m pytest -q tests` and `npm run dev` (on Windows PowerShell use `npm.cmd`). Look at the running classroom. Your work must look as if it belongs in that room.
+1. Check `git status` and fetch the private GitHub repository. Start `character/kabir` from current `origin/main` if no Kabir branch exists. Preserve any existing branch or uncommitted work.
+2. Read `AGENTS.md`, `docs/PROGRESS.md`, `docs/GAME_DESIGN.md`, `docs/STORY_DRAFT.md`, `docs/VISUAL_BIBLE.md`, and `docs/SOURCING.md`. Run `npm ci`, `npm test`, `python -m pytest -q tests` and `npm run dev` (on Windows PowerShell use `npm.cmd`). Look at the classroom and `?scene=street`. Local Blender downloads are outside the repo, so work from the baked game files and report any missing local sources.
 3. Tell me in a few lines what you understood, your plan and the files you will touch. Wait for my OK.
 
 `AGENTS.md` describes an orchestrator and workers. For this job you are the worker and I give the orders. Its rules on spending, sourcing, licences and fiction always apply.
@@ -43,16 +43,16 @@ You are working with me on Karm-Kaand (working title "Project Margin"), a realis
 
 ## Fiction
 
-All people, institutions and exams are fictional, and all characters are adults. No real exam names, brands, logos or police forces. Crime stays abstract, with no real-world methods. Build only for the classroom until the project owner approves the next scene.
+All people, institutions and exams are fictional, and all characters are adults. No real exam names, brands, logos or police forces. Keep crime abstract. Leave Kabir's story choices, the contents of the bag, and new scenes for the project owner.
 
 ## Sharing the repository
 
-- Never work on `main`. Run `git pull`, then create a branch such as `character/kabir`. Make small commits and open a pull request with pictures.
-- Put character code in a new file, `src/character.js`, and files in `public/characters/`. In `src/main.js` add only the lines that load it.
+- Work only on the Kabir branch. Make small commits, and report the branch and commit when ready for the team to review. Ask before pushing or opening a pull request.
+- Put character code in `src/character.js` and files in `public/characters/`. Inspect the existing people and movement code for patterns. Coordinate with the set owner before changing `src/main.js`, the shared place registry, missions, or NPC files.
 - These belong to the set owner. Ask before touching them: `src/room.js`, `src/light.js`, `src/air.js`, `src/sky.js`, `src/grade.js`, `src/props/`, `public/room-light.*`, and the bake and props tools.
 - The room's lighting is baked into binary files that git cannot merge, so only the set owner bakes. The character is lit in real time: make sure it sits naturally in the light and casts a shadow, without changing the room's lights.
 - Never commit passwords, tokens, `.env` files or personal details.
-- Update `docs/PROGRESS.md` with what changed and what still looks weak.
+- Report what changed and what still looks weak so the set owner can update `docs/PROGRESS.md`.
 
 ## Before you say it is done
 
