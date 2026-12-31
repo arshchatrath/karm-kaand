@@ -4,8 +4,9 @@ import { rememberMeeting } from './story.js'
 import './ira-meet.css'
 import { createDateStage, TABLE } from './date-stage.js'
 
+import captions from './voiced-lines.json' with { type: 'json' }
 import { LANDING } from './rooftop-landing.js'
-import { line, playVoice, stopVoice } from './dialogue.js'
+import { line, loadVoices, playVoice, stopVoice } from './dialogue.js'
 
 const voiced = (id, expression) => {
   const { speaker, text } = line(id)
@@ -21,7 +22,7 @@ const date = [
   choices([reply('C071', 'C072'), reply('C073', 'C074', true), reply('C075', 'C076')]),
   ['Phone', 'Mummy calling', null, [
     { label: 'Call uthao', advances: true, beats: ['C080', 'C081', 'C082', 'C083'].map(id => voiced(id)) },
-    { label: 'Call rehne do', advances: true, beats: [['Mummy ? SMS', line('C080').text]] }
+    { label: 'Call rehne do', advances: true, beats: [['Mummy · SMS', line('C080').text]] }
   ]],
   choices([reply('C091', 'C092'), reply('C093', 'C094', true), reply('C095', 'C096')]),
   ['Margin | All Batches', 'Kal mock discussion apne batch mein hoga. Original paper le aana.'],
@@ -60,6 +61,7 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
   const lines = dialog.querySelector('section'), card = dialog.querySelector('.date-fail')
   const shakMeter = dialog.querySelector('.date-shak')
   let shak = 0
+  if (stage) loadVoices(Object.keys(captions).filter(id => /^C\d/.test(id)))
   let answer, beat = 0
   const heading = dialog.querySelector('small')
   heading.textContent = roofDay ? 'THE NEXT DAY  /  BETWEEN BATCHES' : '5 PM  /  CHAI POINT'
@@ -76,11 +78,13 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
     actor.express(expression, amount)
   })
   // A line lasts as long as its voice. Without one it lasts as long as it takes to read.
-  let timer, skip, closing = false, lost = false
+  let timer, skip, closing = false, lost = false, over = false
   const autoplay = (clip, words) => {
     clearTimeout(timer)
     const after = ms => { clearTimeout(timer); timer = setTimeout(() => dialog.open && !next.hidden && next.click(), ms) }
-    after(1500 + words.length * 62)
+    const reading = 1500 + words.length * 62
+    after(clip ? 6000 + reading : reading) // a voice still on its way gets time to arrive
+    clip?.addEventListener('error', () => after(reading), { once: true })
     clip?.addEventListener('playing', () => after((clip.duration || 6) * 1000 + 1500), { once: true })
     clip?.addEventListener('ended', () => after(420), { once: true })
   }
@@ -109,7 +113,7 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
   url.searchParams.delete('via')
   const draw = () => {
     const choices = script[i][3]
-    const failed = shak === 3
+    const failed = over
     const choosing = Boolean(choices && !answer)
     const [who, words, , , cue] = failed ? voiced('C097') : answer?.beats[beat] ?? script[i]
     dialog.querySelector('b').textContent = who
@@ -144,7 +148,7 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
       replies.firstElementChild.focus()
     }
     next.textContent = stage || failed ? 'Next' : i < script.length-1 ? 'Next' :
-      'Sunday ? Visit Ira'
+      'Sunday · Visit Ira'
   }
   let completed = false, rooftopFloor = 0
   const finish = async () => {
@@ -166,7 +170,7 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
   }
   next.onclick = () => {
     if (next.hidden) return
-    if (shak === 3) {
+    if (over) {
       if (!stage) return dialog.close()
       clearTimeout(timer)
       lost = lines.hidden = true
@@ -176,7 +180,12 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
     }
     if (answer && beat < answer.beats.length - 1) {
       beat++
-      if (!answer.advances && beat === answer.beats.length - 1) shak++
+      // The first question only stalls. Suspicion starts with the second, when the meter is on screen.
+      if (!answer.advances && i > 5 && beat === answer.beats.length - 1) shak++
+      return draw()
+    }
+    if (shak === 3) {
+      over = true // her answer has been heard; now the line she leaves on
       return draw()
     }
     if (i === script.length - 1) return finish()
@@ -199,7 +208,7 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
   card.querySelector('button').onclick = () => {
     i = shak = 0
     answer = undefined
-    lost = false
+    lost = over = false
     roll(false)
   }
   let saved
@@ -215,7 +224,7 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
     if (shak === 3) {
       i = shak = 0
       answer = undefined
-      lost = false
+      lost = over = false
     }
     camera.position.copyFrom(saved[0])
     camera.rotation.copyFrom(saved[1])

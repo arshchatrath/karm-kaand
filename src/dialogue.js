@@ -1,6 +1,7 @@
 import captions from './voiced-lines.json' with { type: 'json' }
 
 let audio
+const ready = new Map()
 let enabled = true
 
 export const line = id => captions[id]
@@ -15,10 +16,23 @@ export function setVoiceEnabled(on) {
   if (!enabled) stopVoice()
 }
 
+const load = id => {
+  const clip = new Audio((import.meta.env?.BASE_URL ?? './') + 'dialogue/' + id + '.ogg')
+  clip.preload = 'auto'
+  return clip
+}
+
+/** Fetches a scene's lines ahead, so a slow connection does not leave the captions talking alone. */
+export function loadVoices(ids) {
+  if (typeof Audio === 'undefined') return
+  for (const id of ids) if (captions[id] && !ready.has(id)) ready.set(id, load(id))
+}
+
 export function playVoice(id) {
   stopVoice()
   if (!enabled || !captions[id] || typeof Audio === 'undefined') return
-  const clip = new Audio((import.meta.env?.BASE_URL ?? './') + 'dialogue/' + id + '.ogg')
+  const clip = ready.get(id) ?? load(id)
+  if (clip.currentTime) clip.currentTime = 0
   audio = clip
   clip.play().catch(() => {
     if (audio === clip) audio = null

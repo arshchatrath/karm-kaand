@@ -48,6 +48,7 @@ Already done: all 99 spoken lines match the script word for word, and each has a
 
 ## Across the game
 
+- [ ] **Auto ride: Kabir sits in the air beside the auto.** He should be on the back seat, inside it, for the whole ride. Reported by the user on 31 December 2026.
 - [ ] Change the chapter menu from the old 7 chapters to the script's 5.
 - [ ] Match every objective, hint and map marker to the script.
 - [ ] The aunt faces the camera when she opens the door.

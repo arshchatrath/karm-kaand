@@ -515,7 +515,7 @@ async function start() {
             finish(zip) { journey.zip = zip; saveJourney(storage, journey); talkAgain() }
           }) })
         } else {
-          playScene({ title: 'Shamsher?s offer', cues: offer, finish: () => { remember('job'); storyCut() } })
+          playScene({ title: 'Shamsher’s offer', cues: offer, finish: () => { remember('job'); storyCut() } })
         }
       }
     })

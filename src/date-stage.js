@@ -187,6 +187,7 @@ export async function createDateStage(scene, view, place, floor) {
     async open(fresh) {
       film ??= createCinema(scene, view)
       await film.toBlack(350)
+      walk = voice = undefined // a retry follows fail(), which leaves her walking away
       active = true
       film.bars(true)
       sound.unlock()
