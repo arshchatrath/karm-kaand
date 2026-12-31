@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createCheckpoints, HISTORY } from '../src/checkpoints.js'
+import { createCheckpoints, HISTORY, isNewGame } from '../src/checkpoints.js'
 import { saveChoice, rememberMeeting, rememberGuardCall } from '../src/story.js'
 import { writeProgress } from '../src/stealth.js'
 import { saveJourney } from '../src/city-route.js'
@@ -70,12 +70,15 @@ test('Continue survives restarting at the classroom and rolls all later story fl
 test('manual saves survive auto rotation and new game keeps settings and history',()=>{
   const s=device(), cp=setup(s)
   s.setItem('margin.panels','solid')
+  s.setItem('karm-kaand:life','{"v":1}')
   for(let i=0;i<10;i++) assert.ok(cp.save())
   for(let i=0;i<57;i++) saveChoice(cp.storage,i%2?'lie':'truth')
   assert.equal(cp.list().length,56)
   assert.equal(cp.list().filter(x=>x.manual).length,8)
   assert.ok(cp.newGame())
   assert.equal(s.getItem('margin.panels'),'solid')
+  assert.equal(s.getItem('karm-kaand:life'),null)
+  assert.ok(isNewGame(cp.list()[0].id))
   assert.equal(s.getItem('karm-kaand:story'),null)
   assert.equal(cp.list().length,56)
   assert.deepEqual(cp.list().at(-1).pose,[1,2,.1,.5])

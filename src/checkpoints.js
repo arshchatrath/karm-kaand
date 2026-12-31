@@ -1,5 +1,6 @@
 import { travelURL } from './city-route.js'
 import { epilogue } from './epilogue.js'
+import { LIFE_KEY } from './interact.js'
 import { OLD_SITE_KEY, SITE_KEY, relocateSiteProgress } from './site-save.js'
 
 // Only story progress travels with a save. Preferences and account data stay on the device.
@@ -153,8 +154,12 @@ export function createCheckpoints({storage, scene: pickScene, pose = () => null,
     list, arrive: () => capture(), save: () => capture(true),
     restore: id => apply(list().find(entry => entry.id === id)),
     importSave: apply,
-    newGame: () => apply({v:2,id:'new-' + Date.now(),at:Date.now(),manual:false,
-      scene:'classroom',label:'New game',data:{}}),
+    newGame() {
+      const started = apply({v:2,id:'new-' + Date.now(),at:Date.now(),manual:false,
+        scene:'classroom',label:'New game',data:{}})
+      if (started) try { storage.removeItem(LIFE_KEY) } catch {} // doors, switches and small talk start over too
+      return started
+    },
     storage: {
       getItem: key => storage.getItem(key),
       setItem(key, text) {
@@ -165,6 +170,9 @@ export function createCheckpoints({storage, scene: pickScene, pose = () => null,
     }
   }
 }
+
+/** A story that has just begun, so it opens on the dream. */
+export const isNewGame = id => /^new-/.test(id ?? '')
 
 /** Where opening the game should carry on from: the newest save, or null for a new player. */
 export function continueURL(getStorage, href) {

@@ -22,7 +22,7 @@ import { createBeacon, HOME } from './beacon.js'
 import { prepareMeet } from './ira-meet.js'
 import { mountMenu } from './menu.js'
 import { consumeStoryReturn } from './levels.js'
-import { createCheckpoints } from './checkpoints.js'
+import { createCheckpoints, isNewGame } from './checkpoints.js'
 import { mountAccount } from '../website/player-account.js'
 import '../website/player-account.css'
 import { firebaseConfig } from '../website/firebase-config.js'
@@ -161,7 +161,7 @@ async function start() {
   const connected = oneWorld && Boolean(outdoorPlace(asked))
   const join = connected ? { host: 'street', ...joins.street } : legacyJoin
   // A new story opens on the dream. It ends on the street outside Kabir's PG, on his way to Ira.
-  if (oneWorld && asked === 'classroom' && (params.get('level') === 'dream' || !journey.dream && !initial.choice && !demo && !params.has('resume') && !params.has('level'))) {
+  if (oneWorld && asked === 'classroom' && (params.get('level') === 'dream' || !journey.dream && !initial.choice && !demo && (!params.has('resume') || isNewGame(params.get('resume'))) && !params.has('level'))) {
     const { playDream } = await import('./dream.js')
     await playDream(engine, canvas)
     saveJourney(device, { ...journey, dream: true })
@@ -259,6 +259,8 @@ async function start() {
       const gate = places.road.exits.findIndex(exit => exit.to === entry.scene)
       if (entry.fromRoad && gate >= 0) url.searchParams.set('via', 'road:' + gate)
       if (entry.room === 'B') url.searchParams.set('via', 'street:6') // coaching-access.js: the door to B
+      // Where the player stood or which chapter was being reviewed means nothing to a new story.
+      if (isNewGame(entry.id)) for (const key of ['level', 'after-scene']) url.searchParams.delete(key)
       url.searchParams.set('resume', entry.id)
       location.replace(url.href)
     }
