@@ -28,10 +28,12 @@
 </head>
 <body>
   <nav><button data-clip="idle">Idle</button><button data-clip="walk">Walk</button><button data-clip="habit">Habit</button>
+    <button data-clip="talk">Talk</button><button data-clip="sit">Sit</button><button data-clip="sittalk">Sit and talk</button>
     <button id="move">Cross floor</button><output></output></nav>
   <canvas></canvas>
   <!-- Review page for characters in the packed format, which people.html does not list.
-       npm run dev, then /tools/studio_review.html?person=manu (add &shipped for public/people). -->
+       npm run dev, then /tools/studio_review.html?person=manu (add &shipped for public/people).
+       Leads: ?person=ira&outfit=casual&poly=low; review.sheets() returns every picture the brief asks for. -->
   <script type="module">
     import { Engine } from '@babylonjs/core/Engines/engine.js'
     import { Scene } from '@babylonjs/core/scene.js'
@@ -63,9 +65,35 @@
     const assetRoot = import.meta.env?.DEV
       ? query.has('shipped') ? '/people/' : '/qa/people/'
       : '../public/people/'
-    const person = await loadPerson(scene, name, { assetRoot, portraitLighting: true })
+    if (query.get('poly') === 'low') scene.metadata = { highPolyPeople: false }
+    const moods = {
+      day: { sky: [.30, .31, .32], sun: [-.6, -1, .55], colour: [1, 1, 1], level: 1 },
+      warm: { sky: [.52, .44, .35], sun: [-.95, -.62, .45], colour: [1, .88, .72], level: 1.15 },
+      shade: { sky: [.34, .38, .42], sun: [.25, -1, .5], colour: [.84, .92, 1], level: .42 },
+      night: { sky: [.035, .045, .07], sun: [.9, -.7, .35], colour: [1, .74, .46], level: .34 },
+    }
+    const person = await loadPerson(scene, name, { assetRoot, portraitLighting: true, iraOutfit: query.get('outfit') ?? 'formal' })
+    const lamp = scene.lights.find(light => light.name === 'people sun')
+    function setMood(key) {
+      const { sky, sun, colour, level } = moods[key]
+      scene.clearColor = new Color4(...sky, 1)
+      lamp.direction = Vector3.FromArray(sun)
+      person.setLight({ level, colour: Color3.FromArray(colour) })
+    }
+    function shape(key) {
+      for (const manager of scene.meshes.flatMap(mesh => mesh.morphTargetManager ?? [])) {
+        for (let i = 0; i < manager.numTargets; i++) {
+          const target = manager.getTarget(i)
+          target.influence = target.name === key || (target.name === 'seated-kurta' && key?.startsWith('sit')) ? 1 : 0
+        }
+      }
+    }
     const angles = { front: -90, side: 0, back: 90, quarter: -48, face: -84, 'face-side': -6, 'face-quarter': -46, 'face-back': 80 }
-    async function still(view, clip, at) {
+    const expressions = ['blink', 'lids-down', 'half-smile', 'worried', 'suspicious', 'jaw-open',
+      'viseme-aa', 'viseme-ee', 'viseme-m', 'viseme-oo']
+    async function still(view, clip, at, face = null, mood = 'day') {
+      setMood(mood)
+      shape(face ?? clip)
       const { skeleton } = person
       const range = skeleton.getAnimationRange(clip)
       scene.animationsEnabled = true
@@ -77,10 +105,12 @@
       skeleton.computeAbsoluteMatrices(true)
       const head = skeleton.bones.find(bone => bone.name === 'head').getAbsolutePosition(person.root)
       const close = view.startsWith('face')
-      camera.setTarget(close ? new Vector3(head.x, head.y + .065, head.z) : new Vector3(0, .87, 0))
+      const eyes = ['eye_l', 'eye_r'].map(key => skeleton.bones.find(bone => bone.name === key)?.getAbsolutePosition(person.root))
+      const aim = eyes[0] ? eyes[0].add(eyes[1]).scale(.5).add(new Vector3(0, -.012, .06)) : head.add(new Vector3(0, .065, 0))
+      camera.setTarget(close ? aim : new Vector3(0, .87, 0))
       camera.alpha = angles[view] * Math.PI / 180
       camera.beta = close ? 1.53 : 1.47
-      camera.radius = close ? .62 : 2.6
+      camera.radius = close ? (eyes[0] ? .56 : .62) : 2.6
       await scene.whenReadyAsync()
       scene.render()
     }
@@ -104,6 +134,23 @@
       engine.runRenderLoop(() => scene.render())
       return new Promise(resolve => page.toBlob(resolve, 'image/jpeg', .93))
     }
+    /** Every picture the brief asks for, as named image blobs. */
+    async function sheets() {
+      const seated = Boolean(person.skeleton.getAnimationRange('sit'))
+      const faces = ['face', 'face-quarter', 'face-side', 'face-back'].map(view => [view, 'idle', 0])
+      const list = {
+        face: [faces, 800, 1000, 4],
+        body: [['front', 'quarter', 'side', 'back'].map(view => [view, 'idle', 0]), 640, 1000, 4],
+        motion: [[...[0, .25, .5, .75].map(at => ['quarter', 'walk', at]), ['quarter', 'habit', .4],
+          ...(seated ? [['quarter', 'talk', .3], ['quarter', 'sit', 0], ['side', 'sit', 0], ['quarter', 'sittalk', .25], ['side', 'sittalk', .5]] : [])],
+        480, 640, 5],
+        light: [['warm', 'shade', 'night'].flatMap(mood => [['face-quarter', 'idle', 0, null, mood], ['quarter', 'idle', 0, null, mood]]), 480, 600, 6],
+      }
+      if (seated) list.expressions = [[null, ...expressions].map(key => ['face', 'idle', 0, key ?? 'none']), 480, 560, 6]
+      const done = {}
+      for (const [key, values] of Object.entries(list)) done[key] = await sheet(...values)
+      return done
+    }
     for (const button of document.querySelectorAll('[data-clip]')) {
       button.addEventListener('click', () => { scene.animationsEnabled = true; person.play(button.dataset.clip) })
     }
@@ -116,7 +163,7 @@
     addEventListener('resize', () => engine.resize())
     engine.runRenderLoop(() => scene.render())
     await scene.whenReadyAsync()
-    window.review = { scene, person, still, sheet, ready: true }
+    window.review = { scene, person, still, sheet, sheets, ready: true }
     status.value = name
   </script>
 </body>

@@ -233,17 +233,6 @@ M1911 ~2K Polys by blackhart2012 (CC BY 3.0). Mesh simplified and materials repl
 https://blendswap.com/blend/11816
 https://creativecommons.org/licenses/by/3.0/
 
-Ira uses Amber with direct permission from the model maker for this game.
-Changes include the skin and eye maps, brown groom, game rig and wardrobe fitting.
-
-"3D Kurta" by UmarSajjad1208, https://sketchfab.com/3d-models/3d-kurta-1746898247374f39a193dce82d9a00fb
-Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
-Changes include Olive and maroon colour, normal and roughness transferred to the fitted CLO cut and pleated dupatta. Dupatta fitted over the shoulder and chest, with hem weights and a lap correction for the seated pose.
-
-"Kurta and palazzo" by virtualpandora, https://sketchfab.com/3d-models/kurta-and-palazzo-8f0e0e368fa9401ba93e5ae2f7703335
-Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
-Changes include CLO garment and palazzo fitted to Amber in metres and skinned. Mint colour, teal pants, block print and cotton weave. Source collar label removed. Kurta hem weights and lap clearance refined for the seated pose. Also used as the adaptable formal cut.
-
 Manu, prepared by tools/studio_cast.py
 
 "Aksel skin (normal map)" by Mindfront, https://static.makehumancommunity.org/assets/assetpacks/skins02.html
@@ -265,3 +254,39 @@ Changes: simplified, refitted, recoloured and baked together for this game.
 "TBM glasses frames 01" by spamrakuen, https://static.makehumancommunity.org/assets/assetpacks/glasses01.html
 Licence: CC0 1.0
 Changes: simplified, refitted, recoloured and baked together for this game.
+
+Ira, prepared by tools/leads.py
+
+"ICT-FaceKit face model" by USC Institute for Creative Technologies, https://github.com/ICT-VGL/ICT-FaceKit
+Changes: an original face mixed from its shape modes, with new expressions, eyes and textures.
+Licence:
+
+MIT License
+
+Copyright (c) 2020 USC Institute for Creative Technologies
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+"CutOff3D Indian female skin (hands and feet)" by CutOff3D, https://static.makehumancommunity.org/assets/assetpacks/skins01.html
+Licence: CC0 1.0
+Changes: simplified, refitted and recoloured for this game.
+
+"Flat shoes pointy 1" by Elvaerwyn, https://static.makehumancommunity.org/assets/assetpacks/shoes02.html
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, refitted and recoloured for this game.
