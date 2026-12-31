@@ -29,7 +29,7 @@ function prepareLens() {
 
 // Megabytes each scene fetches before it is ready, measured on a first visit. Only the bar uses them,
 // so a stale number makes it finish early or late and nothing worse.
-const weigh = { dream: 34, classroom: 60 }, usual = 93
+const weigh = { dream: 34 }, usual = 60
 
 /** A real bar on the loading card: what has arrived out of what this scene usually needs. */
 function showLoading() {
@@ -43,16 +43,20 @@ function showLoading() {
   const scene = new URLSearchParams(location.search).get('scene')
   const total = (scene ? weigh[scene] ?? usual : weigh.dream) * 1e6
   let got = 0
+  const show = percent => {
+    bar.style.transform = `scaleX(${percent / 100})`
+    text.textContent = `Loading · ${percent}% · ${Math.round(got / 1e6)} MB`
+  }
+  show(0)
   performance.setResourceTimingBufferSize?.(3000)
   const watch = new PerformanceObserver(list => {
     for (const file of list.getEntries()) got += file.encodedBodySize || file.decodedBodySize || 0
     // Past the usual size it creeps, so it never claims to be done before the scene is.
     const share = got < total * .9 ? got / total : 1 - .1 * Math.exp(-(got / total - .9) * 6)
-    bar.style.transform = `scaleX(${share.toFixed(3)})`
-    text.textContent = got ? `Loading · ${Math.round(got / 1e6)} MB` : 'Loading'
+    show(Math.min(99, Math.floor(share * 100)))
   })
   watch.observe({ type: 'resource', buffered: true })
-  new MutationObserver((_, self) => { if (document.body.dataset.ready) { watch.disconnect(); self.disconnect() } })
+  new MutationObserver((_, self) => { if (document.body.dataset.ready) { watch.disconnect(); self.disconnect(); show(100) } })
     .observe(document.body, { attributes: true, attributeFilter: ['data-ready'] })
 }
 
