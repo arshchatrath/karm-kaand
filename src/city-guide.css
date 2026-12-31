@@ -1,0 +1,345 @@
+#city-guide-trigger {
+  position: fixed;
+  z-index: 2;
+  top: max(2.5vh, env(safe-area-inset-top));
+  left: min(50%, calc(100% - 176px));
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 4px 12px 4px 7px;
+  border: 1px solid #bb8f60;
+  border-radius: 4px;
+  background: #2b1912;
+  color: #fff0cf;
+  box-shadow: 0 3px 12px #180d0880;
+  font: 600 15px/1 'Hind', 'Segoe UI', sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+#city-guide-trigger[hidden],
+body.on-date #city-guide-trigger,
+body:has(dialog[open]:not(#city-guide)) #city-guide-trigger,
+body:has(#story-toast:popover-open) #city-guide-trigger {
+  display: none;
+}
+
+#city-guide-trigger:hover { background: #49281a; }
+
+#city-guide-trigger kbd,
+#city-guide kbd {
+  padding: 4px 6px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font: 600 12px/1 ui-monospace, monospace;
+}
+
+/* Leave the HUD controls their own row while the chapter title is on screen. */
+@media (max-width: 1200px) {
+  body:has(#city-guide-trigger) > header { top: 44px; }
+}
+
+#city-guide {
+  --paper: #f3e6c9;
+  --ink: #302117;
+  --muted: #64503d;
+  --rule: #ad916d;
+  --seal: #8b3023;
+  box-sizing: border-box;
+  inset: 0;
+  width: min(1120px, calc(100% - 32px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--rule);
+  border-radius: 9px 9px 4px 4px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 16px 68px #140a06a6;
+  font: 400 16px/1.35 'Hind', 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+
+#city-guide::backdrop { background: rgb(20 12 9 / .72); }
+#city-guide :is(h2, h3, p, ul) { margin: 0; }
+#city-guide button { font: inherit; }
+
+#city-guide-trigger:focus-visible,
+#city-guide button:focus-visible {
+  outline: 3px solid #23635c;
+  outline-offset: 3px;
+}
+
+#city-guide-trigger:focus-visible,
+#city-guide .guide-close:focus-visible { outline-color: #ffd18b; }
+
+#city-guide .guide-cover {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: clamp(15px, 2.4vw, 27px) clamp(14px, 3vw, 34px);
+  border-bottom: 4px double #bb9262;
+  background: repeating-linear-gradient(110deg, #fff0d305 0 1px, transparent 1px 6px), #472319;
+  color: #fff0cf;
+}
+
+#city-guide h2 {
+  margin-top: 3px;
+  font: 400 clamp(34px, 5vw, 60px)/1 'Yatra One', Georgia, serif;
+}
+
+#city-guide .guide-label {
+  font: 600 12px/1.3 ui-monospace, monospace;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}
+
+#city-guide .guide-cover .guide-label { color: #f3cb95; }
+
+#city-guide .guide-chapters {
+  display:flex;
+  align-self:center;
+  gap:clamp(5px,1vw,14px);
+  padding:0;
+  margin:0;
+  list-style:none;
+  background:linear-gradient(#9e7454,#9e7454) center / 90% 1px no-repeat;
+  font:600 14px/1 ui-monospace,monospace;
+}
+#city-guide .guide-chapters li {
+  display:grid;
+  place-content:center;
+  box-sizing:border-box;
+  width:clamp(25px,3vw,34px);
+  aspect-ratio:1;
+  color:#dbbc94;
+  background:#472319;
+  border:1px solid #a8805d;
+  border-radius:50%;
+}
+#city-guide .guide-chapters .cleared { color:#ffdb9d; border-color:currentColor; }
+#city-guide .guide-chapters [aria-current] {
+  color:#472319;
+  background:#ffce86;
+  outline:1px solid #ffce86;
+  outline-offset:2px;
+}
+@media (max-width:720px) {
+  #city-guide .guide-cover { flex-wrap:wrap; }
+  #city-guide .guide-chapters { order:3; width:100%; justify-content:space-between; }
+}
+
+#city-guide :is(.guide-close, .guide-continue) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 7px 13px;
+  border: 1px solid currentColor;
+  border-radius: 3px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#city-guide .guide-close { background: transparent; color: inherit; }
+#city-guide .guide-close:hover { background: #663725; }
+
+#city-guide .guide-route {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  padding: 15px clamp(14px, 3vw, 34px);
+  border-bottom: 1px solid var(--rule);
+  background: #e7d6af;
+}
+
+#city-guide .guide-route > div { flex: 1 1 25ch; }
+#city-guide .guide-route .guide-label { color: var(--seal); }
+#city-guide .guide-objective { margin-top: 4px; font-size: 19px; font-weight: 600; }
+
+#city-guide .guide-continue {
+  max-width: 100%;
+  border-color: var(--seal);
+  background: var(--seal);
+  color: #fff8e8;
+}
+
+#city-guide .guide-continue::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  flex: none;
+  rotate: -45deg;
+  border-right: 2px solid;
+  border-bottom: 2px solid;
+}
+
+#city-guide .guide-continue:hover { background: #6d241b; }
+#city-guide .guide-index { padding: 18px clamp(14px, 3vw, 34px) 24px; }
+#city-guide .guide-index > h3 { margin-bottom: 10px; color: var(--muted); }
+
+#city-guide .guide-destinations {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+#city-guide .guide-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  background: #fff6df;
+  color: var(--ink);
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+#city-guide .guide-card:disabled { cursor: default; }
+#city-guide .guide-card:not(:disabled):hover { border-color: var(--seal); background: #f9e5b6; }
+#city-guide .guide-next .guide-card { border-color: var(--seal); box-shadow: inset 0 0 0 1px var(--seal); }
+
+#city-guide .guide-photo {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 2;
+  overflow: hidden;
+  border-radius: 2px 2px 0 0;
+  border-bottom: 1px solid var(--rule);
+  background: repeating-linear-gradient(135deg, #dfc9a5 0 1px, #ebdaba 1px 6px);
+}
+
+#city-guide .guide-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#city-guide .guide-card:disabled:not([aria-current]) img { filter: saturate(.5); }
+
+#city-guide .guide-stamp {
+  position: absolute;
+  bottom: 5px;
+  left: 5px;
+  max-width: calc(100% - 20px);
+  padding: 3px 5px;
+  border: 1px solid #fff0cf;
+  border-radius: 2px;
+  background: #3b2c20;
+  color: #fff8e8;
+  font: 600 11px/1.2 ui-monospace, monospace;
+  text-transform: uppercase;
+}
+
+#city-guide .guide-next .guide-stamp { background: var(--seal); }
+#city-guide .guide-details { display: grid; gap: 2px; padding: 8px 9px 10px; }
+#city-guide .guide-details strong { font-size: 17px; line-height: 1.16; }
+#city-guide .guide-details span { color: var(--muted); font-size: 14px; }
+#city-guide [hidden] { display: none; }
+
+@media (max-width: 900px) {
+  #city-guide .guide-destinations { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 545px) {
+  #city-guide { width: calc(100% - 16px); max-height: calc(100dvh - 16px); }
+  #city-guide .guide-destinations { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  #city-guide .guide-continue { width: 100%; }
+}
+
+@media (max-width: 300px) {
+  #city-guide-trigger { left: 8px; translate: none; }
+  #city-guide .guide-destinations { grid-template-columns: 1fr; }
+}
+
+@media (forced-colors: active) {
+  #city-guide .guide-next .guide-card { outline: 2px solid Highlight; outline-offset: -2px; }
+  #city-guide .guide-next .guide-card:focus-visible { outline-offset: 3px; }
+  #city-guide .guide-stamp { background: Canvas; color: CanvasText; }
+}
+
+/* Illustrated city map */
+/* A short header leaves the height to the map. */
+#city-guide .guide-cover { padding-block: 8px; }
+#city-guide .guide-cover h2 { font-size: 30px; margin-block: 0; line-height: 1.1; }
+#city-guide .guide-cover .guide-label { margin-block: 0; }
+#city-guide { width: min(1780px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); }
+.guide-atlas { display: grid; grid-template-columns: auto minmax(240px, 1fr); gap: 16px; padding: 14px 20px; }
+.guide-map {
+  --map-height: calc(100dvh - 135px);
+  position: relative; margin: 0; aspect-ratio: 3 / 2;
+  width: min(calc(var(--map-height) * 1.5), calc(100vw - 340px), 1400px);
+  border: 2px solid var(--ink); border-radius: 6px; overflow: hidden;
+}
+.guide-map > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+/* The plate covers the picture's "concept map" title, the key covers its Existing / Planned legend. */
+.guide-plate, .guide-key {
+  position: absolute; left: 0; margin: 0; display: flex; flex-direction: column; justify-content: center;
+  background: var(--paper); color: var(--ink); border: 2px solid var(--ink);
+}
+.guide-plate { top: 0; width: 22.6%; height: 13%; align-items: center; border-radius: 0 0 8px 0; }
+.guide-plate strong { color: var(--seal); font-size: clamp(15px, 1.9vw, 30px); text-transform: uppercase; line-height: 1; }
+.guide-plate span { font-size: clamp(10px, 1vw, 16px); letter-spacing: .2em; text-transform: uppercase; }
+.guide-key { bottom: 0; width: 13%; height: 10%; padding: 0 1%; font-size: clamp(9px, .75vw, 13px); line-height: 1.25; border-radius: 0 8px 0 0; }
+.guide-key span::before { content: ''; display: inline-block; width: .8em; height: .8em; margin-right: .5em; border-radius: 50%; }
+.key-here::before { background: var(--seal); }
+.key-next::before { background: #f2b32c; }
+.key-locked::before { background: #57534c; }
+.guide-markers { position: absolute; inset: 0; }
+.guide-you {
+  position: absolute; z-index: 2; width: 34px; height: 40px; translate: -50% -50%; pointer-events: none;
+  background: #e0231c; clip-path: polygon(50% 0, 100% 100%, 50% 74%, 0 100%);
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 2px 3px #000a);
+}
+#city-guide .guide-marker {
+  position: absolute; width: 30px; height: 30px; padding: 0; translate: -50% -50%;
+  border: 3px solid #fff8e7; border-radius: 50%; background: #13685f; box-shadow: 0 2px 6px #0009; cursor: pointer;
+}
+#city-guide .guide-marker::after { content: ''; position: absolute; inset: 8px; border-radius: 50%; background: #fff8e7; }
+#city-guide .guide-marker[aria-disabled] { cursor: default; }
+#city-guide .guide-marker.is-next { background: #f2b32c; outline: 3px solid #9b2d20; }
+#city-guide .guide-marker[aria-current] { background: var(--seal); width: 36px; height: 36px; }
+#city-guide .guide-marker.is-locked { background: #57534c; }
+/* A small padlock, drawn so it needs no icon file. */
+#city-guide .guide-marker.is-locked::after { inset: 11px 7px 5px; border-radius: 2px; }
+#city-guide .guide-marker.is-locked::before {
+  content: ''; position: absolute; left: 8px; top: 4px; width: 4px; height: 6px;
+  border: 2px solid #fff8e7; border-bottom: 0; border-radius: 5px 5px 0 0;
+}
+#city-guide .guide-marker:focus-visible { outline: 4px solid #1457ff; outline-offset: 2px; z-index: 2; }
+#city-guide .guide-marker:hover { scale: 1.15; z-index: 2; }
+.guide-marker span {
+  position: absolute; top: 100%; left: 50%; translate: -50% 4px; white-space: nowrap; pointer-events: none;
+  padding: 1px 6px; border-radius: 3px; background: var(--ink); color: var(--paper); font-size: 12px; font-weight: 700;
+}
+.guide-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+#city-guide .guide-side .guide-route { display: flex; flex-direction: column; align-items: stretch; gap: 12px; margin: 0; }
+.guide-info { margin: 0; padding: 12px; border: 1px dashed var(--ink); border-radius: 4px; }
+
+@media (max-width: 900px) {
+  .guide-atlas { grid-template-columns: 1fr; padding: 10px; }
+  .guide-map { width: 100%; }
+  #city-guide .guide-marker { width: 22px; height: 22px; }
+  #city-guide .guide-marker::after { inset: 5px; }
+  #city-guide .guide-marker.is-locked::after, #city-guide .guide-marker.is-locked::before { display: none; }
+  .guide-marker span { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  #city-guide .guide-marker.is-next { animation: guide-pulse 1.6s ease-in-out infinite; }
+}
+@keyframes guide-pulse { 50% { outline-offset: 5px; } }
+@media (forced-colors: active) {
+  #city-guide .guide-marker.is-locked { border-style: dashed; }
+}

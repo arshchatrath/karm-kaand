@@ -166,7 +166,33 @@ function painted(scene, name, width, height, draw) {
 }
 
 const BOARD_H = 1280, BOARD_CANVAS_H = 1664 // sign strip sits under the board in the same canvas
-function drawBoard(g, w) {
+// Room B, the evening batch: the same room with other words and paint. Strings are swapped inside the
+// painters, so every rnd() call, mesh and position (and so the baked light) stays as in room A.
+const ROOM_B = {
+  dado: '#679a9e', band: '#1f3f6e', batchPaper: '#7a2742',
+  words: {
+    'Morning Batch': 'Evening Batch', 'लाभ और हानि': 'साधारण ब्याज', 'Profit & Loss': 'Simple Interest', 'Class - 14': 'Class - 9',
+    'क्रय मूल्य (CP) = ₹ 800': 'मूलधन (P) = ₹ 800',
+    'विक्रय मूल्य (SP) = ₹ 1000': 'दर (R) = 10 %,  समय (T) = 2 वर्ष',
+    'लाभ = SP - CP = ₹ 200': 'SI = P×R×T / 100 = ₹ 160',
+    'Profit %  =  200/800 × 100  =  25 %': 'मिश्रधन  =  800 + 160  =  ₹ 960',
+    'Margin %  =  200/1000 × 100  =  20 %': 'CI  =  800 × 1.1² − 800  =  ₹ 168',
+    'ध्यान दें :  लाभ हमेशा CP पर,  margin हमेशा SP पर !': 'ध्यान दें :  SI हर साल बराबर,  CI बढ़ता जाता है !',
+    'Q.  एक दुकानदार 20% छूट देकर भी': 'Q.  साधारण ब्याज से कोई धन',
+    '20% लाभ कमाता है।  MP = ?': '5 वर्ष में दोगुना।  दर = ?',
+    '(a) 125    (b) 140    (c) 150    (d) 160': '(a) 10%    (b) 15%    (c) 20%    (d) 25%',
+    'CP = 100   →   SP = 120': 'SI = P ,   T = 5',
+    'MP × 80/100 = 120': 'P × R × 5 / 100 = P',
+    'MP = 150': 'R = 20%',
+    'गृहकार्य : Q. 21 – 40': 'गृहकार्य : Q. 41 – 60',
+    'Mock Test : रविवार, 8 बजे': 'Mock Test : शनिवार, 5 बजे',
+    'MARGIN COACHING CENTRE': 'EVENING BATCH · ROOM B',
+  },
+  batch: { 'नया बैच': 'शाम का बैच', 'UDAAN 2.0': 'LAKSHYA B', 'सोमवार से': 'कमरा B', 'सुबह 6:30  |  शाम 5:30': 'रोज़ शाम 5:30 बजे' },
+}
+
+function drawBoard(g, w, room) {
+  const say = text => room?.words[text] ?? text
   g.fillStyle = '#1d3a30'
   g.fillRect(0, 0, w, BOARD_H)
   // Old lessons, wiped but never washed.
@@ -191,9 +217,9 @@ function drawBoard(g, w) {
     g.font = `${size}px ${HAND}`
     g.fillStyle = color
     g.globalAlpha = .88
-    g.fillText(text, 0, 0)
+    g.fillText(say(text), 0, 0)
     g.globalAlpha = .22
-    g.fillText(text, 3, 2)
+    g.fillText(say(text), 3, 2)
     g.restore()
   }
   const line = (points, color = white, width = 7) => {
@@ -246,7 +272,7 @@ function drawBoard(g, w) {
     g.fillRect(rnd() * w, rnd() * BOARD_H, 1 + rnd() * 5, 1 + rnd() * 3)
   }
 
-  g.fillStyle = '#7c1f1a'
+  g.fillStyle = room?.band ?? '#7c1f1a'
   g.fillRect(0, BOARD_H, w, BOARD_CANVAS_H - BOARD_H)
   g.strokeStyle = '#e8c873'
   g.lineWidth = 8
@@ -256,7 +282,7 @@ function drawBoard(g, w) {
   g.font = '172px "Yatra One",serif'
   g.fillText('मार्जिन कोचिंग सेंटर', w * .27, BOARD_H + 252)
   g.font = '142px "Yatra One",serif'
-  g.fillText('MARGIN COACHING CENTRE', w * .73, BOARD_H + 242, 1960)
+  g.fillText(say('MARGIN COACHING CENTRE'), w * .73, BOARD_H + 242, 1960)
   g.fillRect(w * .492, BOARD_H + 90, 6, 204)
   g.textAlign = 'left'
 }
@@ -268,7 +294,7 @@ const cell = i => {
 }
 const [FORMULA, RANKS, BATCH, TIMETABLE, RULES, NOTEBOOK, MOCK, CLOCK] = [0, 1, 2, 3, 4, 5, 6, 7]
 
-function drawPrints(g) {
+function drawPrints(g, room) {
   const sheet = (i, paper, draw) => {
     g.save()
     g.translate((i % COLS) * CELL_W, Math.floor(i / COLS) * CELL_H)
@@ -284,7 +310,7 @@ function drawPrints(g) {
     g.font = `${weight} ${size}px ${HINDI}`
     g.fillStyle = color
     g.textAlign = align
-    g.fillText(s, x, y, CELL_W - 50)
+    g.fillText(room?.batch[s] ?? s, x, y, CELL_W - 50)
   }
   const bar = (y, h, color) => { g.fillStyle = color; g.fillRect(0, y, CELL_W, h) }
 
@@ -317,7 +343,7 @@ function drawPrints(g) {
     })
     text('अगला नाम आपका !', 360, 965, 60, '#8d1f1c', 'center', 700)
   })
-  sheet(BATCH, '#174a86', () => {
+  sheet(BATCH, room?.batchPaper ?? '#174a86', () => {
     g.fillStyle = '#f2b430'
     g.beginPath()
     g.moveTo(0, 520); g.lineTo(720, 380); g.lineTo(720, 720); g.lineTo(0, 830)
@@ -503,7 +529,7 @@ function drawScribbles(g, w, h) {
 
 /* ---------- materials ---------- */
 
-function createMaterials(scene) {
+function createMaterials(scene, room) {
   const plain = (name, roughness, metallic = 0) => {
     const m = new PBRMaterial(name, scene)
     m.metallic = metallic
@@ -582,25 +608,27 @@ function createMaterials(scene) {
     paint: plain('paint', .52),
     // Kept mostly dielectric: with no environment map a true metal would render black.
     steel: plain('steel', .34, .25),
-    board: canvas('board', .93, 4096, BOARD_CANVAS_H, drawBoard),
-    prints: canvas('prints', .8, CELL_W * COLS, CELL_H * ROWS, drawPrints),
+    board: canvas('board', .93, 4096, BOARD_CANVAS_H, (g, w) => drawBoard(g, w, room)),
+    prints: canvas('prints', .8, CELL_W * COLS, CELL_H * ROWS, g => drawPrints(g, room)),
     glow, outside, contact,
   }
 }
 
 /* ---------- the room ---------- */
 
-const CREAM = '#fbf6e8', DADO = '#8fb3a0', TRIM = '#7a3a26', STEEL = '#8d979b', FRAME = '#3d5558'
+const CREAM = '#fbf6e8', DADO = '#6fa5a2', TRIM = '#7a3a26', STEEL = '#8d979b', FRAME = '#3d5558'
 const WOOD = { grain: true, tile: .9, gain: 1.15 }
 const DESK_X = [-3.75, -1.6, 1.6, 3.75], DESK_Z = [-3.4, -2, -.6, .8, 2.2]
 const DESK_W = 1.5, DESK_D = .9
 const FLAT = [HALF_PI, 0, 0] // card lying face up, its top pointing away from the reader
 
-export function classroom(scene, shadows) {
+/** variant 'B' is the evening-batch room; anything else is the original. */
+export function classroom(scene, shadows, variant = 'A') {
+  const room = variant === 'B' ? ROOM_B : null
   seed = 1729
   const kit = createKit()
   const { put, box, rod, card, disc, within } = kit
-  const materials = createMaterials(scene)
+  const materials = createMaterials(scene, room)
   const obstacles = []
   const blob = (x, z, w, d) => card('contact', [w, d], [x, .004, z], undefined, FLAT)
 
@@ -635,7 +663,7 @@ export function classroom(scene, shadows) {
   /* oil-painted dado, stripe and skirting */
   const dado = (w, x, z, along) => {
     const run = (mat, y, h, t, tint, o) => box(mat, along ? [t, h, w] : [w, h, t], [x, y, z], tint, o)
-    run('plaster', .52, .86, .014, DADO, shell)
+    run('plaster', .52, .86, .014, room?.dado ?? DADO, shell)
     run('paint', .955, .022, .02, TRIM, { bevel: .002 })
     run('paint', .06, .12, .036, '#5a3a2c')
   }

@@ -1,0 +1,55 @@
+/* Shamsher’s offer and the bag reveal share the same dialogue panel. */
+#guard-offer, #guard-meeting { color: #fff6e2; font: 400 18px/1.5 'Hind', 'Segoe UI', sans-serif; }
+#guard-offer, #guard-meeting button {
+  box-sizing: border-box; min-height: 44px; border: 1px solid #ffe8be73; border-radius: 10px;
+  background: #1a1209; color: #fff6e2; font: 600 16px/1.4 'Hind', 'Segoe UI', sans-serif; cursor: pointer;
+}
+#guard-offer:hover, #guard-meeting button:hover:enabled { border-color: #f7c26a; }
+#guard-offer[hidden] { display:none }
+:is(#guard-offer, #guard-meeting button):focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* One row above the phone's own prompt, which keeps the corner. */
+#guard-offer {
+  position: fixed; right: 2.5vw; bottom: calc(3vh + 76px); z-index: 2;
+  display: flex; align-items: center; gap: 12px; padding: 7px 16px 7px 8px;
+}
+#guard-offer kbd { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 7px; background: #f7c26a; color: #2a1a05; font: inherit; }
+body:has(dialog[open]) #guard-offer,
+body:has(#guard-meeting[open]) > :is(header, footer, #pause-trigger, #story-prompt) { visibility: hidden; }
+
+#guard-meeting {
+  position: fixed; inset: 0; box-sizing: border-box; width: 100%; max-width: none; height: 100%; max-height: none;
+  margin: 0; padding: 20px; border: 0; overflow: auto; background: linear-gradient(transparent 45%, #0b0805d9);
+}
+#guard-meeting[open] { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+#guard-meeting::backdrop { background: transparent; }
+#guard-meeting.bag-choice.headlights {
+  background: radial-gradient(ellipse at 50% 18%, #fff3cb53, transparent 55%), linear-gradient(transparent 45%, #0b0805d9);
+}
+#guard-meeting output { color: #f7c26a; font-variant-numeric: tabular-nums }
+#guard-meeting section {
+  box-sizing: border-box; width: min(100%, 840px); margin-top: auto; padding: 14px 18px; border-radius: 12px;
+  display: flex; gap: 20px; align-items: end; justify-content: space-between; background: #1a1209;
+}
+#guard-meeting b { color: #f7c26a; font-weight: 600; }
+#guard-meeting p { margin: 0; text-wrap: pretty; }
+#guard-meeting nav { display: flex; gap: 8px; }
+#guard-meeting button { padding: 8px 16px; white-space: nowrap; }
+#guard-meeting button:disabled { opacity: .45; cursor: default; }
+#guard-meeting #guard-next { border-color: #f7c26a; background: #f7c26a; color: #2a1a05; }
+#guard-meeting #guard-leave { order: -1; align-self: end; }
+
+#guard-plan { box-sizing: border-box; width: min(100%, 420px); margin: auto 0; padding: 18px 22px; border-radius: 4px; background: #efe6d0; color: #2a1a05; }
+#guard-plan[hidden] { display: none; }
+#guard-plan h2 { margin: 0 0 10px; font: 600 20px/1.3 'Hind', 'Segoe UI', sans-serif; }
+#guard-plan dl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0; }
+#guard-plan dl div { padding: 10px 12px; border: 2px solid #2a1a05; }
+#guard-plan dt { font-weight: 600; line-height: 1.3; }
+#guard-plan dd { margin: 4px 0 0; }
+
+@media (max-width: 640px) {
+  #guard-offer { right: 12px; bottom: 150px; }
+  #guard-meeting { padding: 12px; }
+  #guard-meeting section { display: block; }
+  #guard-meeting nav { justify-content: end; margin-top: 10px; }
+}

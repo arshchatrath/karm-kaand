@@ -1,0 +1,1 @@
+{"version":1,"parts":[{"name":"metalwork","texture":"shutter-metalwork.webp","scale":0.2339,"vertices":6042,"indices":17904,"positionsOffset":0,"uvsOffset":72504,"indicesOffset":120840}],"walk":[-3,3,-6,-0.1],"spawn":[0,1.6,-2,0],"obstacles":[],"entrance":[0,0],"sky":{"top":[0.5,0.6,0.7],"horizon":[0.8,0.8,0.8]}}

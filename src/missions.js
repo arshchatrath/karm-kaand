@@ -1,57 +1,39 @@
 import { Vector3 } from '@babylonjs/core/Maths/math.vector.js'
-import junkyardLevel from '../tools/places/junkyard-level.json' with { type: 'json' }
+import { denLevel, removeBakedDenProps, renderDen, showBagChoice } from './den.js'
+import { readSiteProgress } from './site-save.js'
 import officeLevel from '../tools/places/office-level.json' with { type: 'json' }
 import houseLevel from '../tools/places/house-level.json' with { type: 'json' }
+import { houseStory, nightHouseStory } from './house-story.js'
+import { officeStory, officeWorldStory } from './office-story.js'
 import { createGuardFallback, installMission } from './mission.js'
 import { loadPerson } from './people.js'
-import { canWalk } from './place.js'
 import { readProgress } from './stealth.js'
-
-const [handcart, bag, yardExit] = junkyardLevel.objectives
-const [file, copier, officeExit] = officeLevel.objectives
-const desk = officeLevel.hides.find(spot => spot.name === 'Under the records desk')
 
 // One entry per place in place.js. guards: one name from src/people.js per route in the level.
 // The level comes from the place's builder, and an entry may rewrite its words. Its rules are in src/stealth.js.
 const missions = {
-  junkyard: {
-    guards: ['shopkeeper', 'guard'],
-    level: {
-      ...junkyardLevel,
-      objectives: [
-        { ...handcart, label: 'Find a handcart', hint: handcart.label, noise: 1.4 },
-        { ...bag, label: 'Find the sports bag in the store', hint: bag.label, noise: 1.6 },
-        { ...yardExit, label: 'Get the bag out', hint: yardExit.label, noise: 0 }
-      ]
-    }
-  },
+  site: { guards: ['shopkeeper', 'guard'] },
   office: {
     guards: officeLevel.routes.map(() => 'guard'),
-    level: {
-      ...officeLevel,
-      hides: officeLevel.hides.map(spot => spot === desk ? { ...spot, eye: .6 } : spot),
-      objectives: [
-        { ...file, label: 'Find the exam paper in the controller’s office', hint: file.label, noise: .8 },
-        { ...copier, label: 'Start the photocopier in records', hint: 'Start the photocopier', seconds: 0, noise: 1.6 },
-        { id: 'wait', at: desk.at, label: 'Hide under the records desk while it copies',
-          hide: desk.name, seconds: copier.seconds, noise: 0 },
-        { ...copier, id: 'copy', label: 'Collect the copy', seconds: .4, noise: .65 },
-        { ...file, id: 'return', label: 'Put the original back', seconds: .8, noise: .8 },
-        { ...officeExit, noise: 0 }
-      ]
-    }
+    level: officeStory(officeLevel)
   },
   house: {
-    // The shopkeeper stands in for Ira's father until his own model is in public/people.
-    guards: houseLevel.routes.map(() => 'shopkeeper'),
+    guards: houseLevel.routes.map(() => 'ira-father'),
     // Kabir is a guest in the living and dining room. Only the passage and the study are off limits.
-    level: { welcome: [[-4.04, 4.04, -3.54, 3.58]], ...houseLevel }
+    // At the far end of his round he stops for one whole play of his habit: he sets his glasses straight.
+    level: houseStory({
+      welcome: [[-4.04, 4.04, -3.54, 3.58]], ...houseLevel,
+      routes: houseLevel.routes.map(([[x, z], ...rest]) => [[x, z, 6], ...rest])
+    })
   }
 }
 
-export function missionLevel(name, place) {
+export function missionLevel(name, place, worldStory = false) {
   if (!Object.hasOwn(missions, name)) return null
-  return { ...missions[name].level, id: name, walk: place.walk, obstacles: place.obstacles }
+  const level = name === 'site' ? denLevel(place) : worldStory
+    ? name === 'office' ? officeWorldStory(officeLevel) : nightHouseStory(houseLevel)
+    : missions[name].level
+  return { ...level, id: name, walk: place.walk, obstacles: place.obstacles }
 }
 
 const TOW = 1.55
@@ -100,31 +82,50 @@ export function towCart({ bag, handcart }, clear) {
 /** Load only local game assets. A missing costume still leaves a visible patrol.
  * null when the place has no mission, or when it is already done: then it is an ordinary place again. */
 export async function installPlaceMission(scene, camera, name, place, options = {}) {
-  const level = missionLevel(name, place)
+  const level = missionLevel(name, place, options.preserveEntry)
   if (!level) return null
   const saveKey = 'margin.mission.' + name
   let storage
   try { storage = options.storage === undefined ? globalThis.localStorage : options.storage } catch {}
-  if (readProgress(storage, saveKey, level).progress === level.objectives.length) return null
+  const saved = name === 'site' ? readSiteProgress(storage) : readProgress(storage, saveKey, level)
+  if (name === 'site' && place.props) {
+    removeBakedDenProps(scene?.getMeshByName?.('stock'), level, place.props)
+    if (saved?.done) {
+      place.props.bag?.setEnabled(false)
+      place.props.handcart?.setEnabled(false)
+    }
+  }
+  if (saved?.progress === level.objectives.length) return null
   const assetRoot = (import.meta.env?.BASE_URL ?? './') + 'people/'
   const load = options.loadPerson ?? loadPerson
   const live = await place.live?.().catch(() => null)
   const guards = await Promise.all(missions[name].guards.map(async (person, index) => {
     const [x, z] = level.routes[index][0]
+    const y = level.floors?.[level.guardFloors?.[index]]?.y ?? 0
     try {
-      const actor = await load(scene, person, { assetRoot, position: new Vector3(x, 0, z), sunDirection: options.sunDirection })
-      const stop = live?.follow(actor.root, { shadow: false }) // the person draws their own
+      const actor = await load(scene, person, { assetRoot, position: new Vector3(x, y, z), sunDirection: options.sunDirection, terrain: options.parent ? place.terrain : undefined })
+      if (options.parent) actor.root.parent = options.parent
+      const stop = (options.live ?? live)?.follow(actor.root, { shadow: false }) // the person draws their own
       return { ...actor, dispose() { stop?.(); actor.dispose() } }
     } catch {
-      return scene.isDisposed ? null : createGuardFallback(scene)
+      if (scene.isDisposed) return null
+      const actor = createGuardFallback(scene)
+      if (options.parent) actor.root.parent = options.parent
+      actor.root.position.y += y
+      return actor
     }
   }))
   if (scene.isDisposed) return null
   return installMission(scene, camera, level, {
-    paused: options.paused, storage, onComplete: options.onComplete, idlePrompt: options.idlePrompt,
-    saveKey, eyeHeight: place.spawn?.[1], guards,
-    onFrame: name === 'junkyard' && place.props
-      ? towCart(place.props, (x, z) => canWalk(x, z, place.walk, place.obstacles))
+    paused: options.paused, onProgress: options.onProgress, storage, motor: options.motor, idlePrompt: options.idlePrompt, playCue: options.playCue,
+    noCatch: options.noCatch, preserveEntry: options.preserveEntry,
+    saveOnComplete: name !== 'site' || options.preserveEntry,
+    onComplete: name === 'site' && !options.preserveEntry
+      ? state => showBagChoice(storage, state.checkpoint, options.onComplete)
+      : options.onComplete,
+    saved, saveKey, eyeHeight: place.spawn?.[1], guards,
+    onFrame: name === 'site' && place.props
+      ? renderDen(place.props, level)
       : undefined
   })
 }

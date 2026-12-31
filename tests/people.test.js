@@ -10,7 +10,8 @@ for (const name of personNames) {
     const data = JSON.parse(readFileSync(new URL(`${name}.babylon`, folder), 'utf8'))
     for (const map of ['colour', 'normal', 'surface']) assert.ok(existsSync(new URL(`${name}-${map}.webp`, folder)))
     const [skeleton] = data.skeletons
-    assert.deepEqual(skeleton.ranges.map(range => range.name).sort(), ['habit', 'idle', 'walk'])
+    const traversal = name.startsWith('student-') ? ['cover', 'hardland'] : []
+    assert.deepEqual(skeleton.ranges.map(range => range.name).sort(), ['habit', 'idle', 'walk', ...traversal].sort())
     assert.ok(skeleton.metadata.walkSpeed > .6 && skeleton.metadata.walkSpeed < 1.8)
     assert.deepEqual(data.meshes.map(mesh => mesh.name), ['solid', 'strands'])
     let triangles = 0
@@ -22,8 +23,9 @@ for (const name of personNames) {
       assert.ok(mesh.matricesIndices.every(index => index < skeleton.bones.length))
     }
     assert.ok(triangles < 17000)
-    // Every clip must end where it starts, or it jumps when it loops.
-    for (const { from, to } of skeleton.ranges) {
+    // Ambient clips loop. Cover and landing each play once.
+    for (const { name: clip, from, to } of skeleton.ranges) {
+      if (traversal.includes(clip)) continue
       for (const bone of skeleton.bones) {
         const keys = bone.animation.keys
         const at = frame => keys.findLast(key => key.frame <= frame).values

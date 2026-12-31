@@ -1,0 +1,30 @@
+{
+  "place": "road",
+  "name": "Station Road",
+  "prefix": "road",
+  "exposure": 1.28,
+  "spawn": [-38.2, 1.6, 0, 1.5707963267948966],
+  "exits": [
+    { "at": [-40.5, 0], "label": "Walk to Coaching Street", "to": "street", "arrival": [-38.2, 0, 1.5707963267948966] },
+    { "at": [-27, 7.05], "label": "Enter Ira’s house", "to": "house", "arrival": [-27, 4.7, 3.141592653589793] },
+    { "at": [0, 29.5], "label": "Enter the construction site", "to": "site", "arrival": [0, 27.1, 3.141592653589793] },
+    { "at": [0, -29.5], "label": "Enter the junkyard", "to": "junkyard", "arrival": [0, -27.1, 0] },
+    { "at": [20, 7.05], "label": "Enter the exam office", "to": "office", "arrival": [20, 4.7, 3.141592653589793] },
+    { "at": [40.5, 0], "label": "Enter the railway station", "to": "platform", "arrival": [38.2, 0, -1.5707963267948966] },
+    { "at": [27, -7.05], "label": "Enter the news studio", "to": "studio", "arrival": [27, -4.7, 0] },
+    { "at": [-20, -7.05], "label": "Enter the exam hall", "to": "hall", "arrival": [-20, -4.7, 0] }
+  ],
+  "effects": {
+    "sky": { "mood": "morning", "level": 0.88 },
+    "sun": { "to": [0.37, -0.81, 0.47], "colour": [2.2, 1.86, 1.47] },
+    "haze": { "colour": [0.65, 0.59, 0.49], "density": 0.0055, "start": 17, "base": -1, "height": 18, "sun": [0.25, 0.14, 0.06] },
+    "surfaces": {
+      "ground": { "kind": "tar", "metres": 0.75, "depth": 0.38, "gloss": 0.11, "fade": 14 },
+      "sidewalk": { "kind": "concrete", "metres": 0.65, "depth": 0.35, "gloss": 0.08, "fade": 10 },
+      "fronts": { "kind": "plaster", "metres": 0.58, "depth": 0.25, "gloss": 0.08, "fade": 9 }
+    },
+    "bounce": [0.10, 0.12, 0.14],
+    "people": 1.0,
+    "look": { "highlightsHue": 39, "highlightsDensity": 10, "shadowsHue": 212, "shadowsDensity": 8 }
+  }
+}

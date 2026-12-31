@@ -1,0 +1,134 @@
+﻿import { places, isOpen } from './place.js'
+import { epilogue } from './epilogue.js'
+
+const stops = [
+  ['classroom', 'Classroom', 'Morning batch · Mock results'],
+  ['street', 'Coaching street', 'Chai Point and the auto stand'],
+  ['basti', 'Kabir’s room', 'Daytime · Take the lane home'],
+  ['rooftop', 'Coaching rooftop', 'Between batches'],
+  ['house', 'Ira’s house', 'Sunday · A study visit'],
+  ['junkyard', 'Junkyard', 'Shamsher · Behind the rail sheds'],
+  ['site', 'Unfinished building', 'Bajrangi den'],
+  ['office', 'Exam office', 'Night shift'],
+  ['basti-night', 'Study night', 'After the office mission'],
+  ['hall', 'Exam hall', 'Morning of the exam'],
+  ['road', 'Station Road', 'Station crossing and market'],
+  ['platform', 'Railway platform', 'Chandreep Road station'],
+  ['studio', 'News studio', 'Darpan Samachar']
+]
+
+export const placeName = id => stops.find(stop => stop[0] === id)?.[1] ?? ''
+
+const journeyKey = 'karm-kaand:journey'
+export function loadJourney(storage) {
+  let data
+  try { data = JSON.parse(storage.getItem(journeyKey)) } catch { /* unavailable or invalid */ }
+  const old = Object.fromEntries(['job','deal'].map(k => [k, data?.v === 1 && data[k] === true]))
+  if (data?.v !== 1) return old
+  for (const key of ['dream', 'visited', 'micOffer']) if (data[key] === true) old[key] = true
+  if (data.zip === 'open' || data.zip === 'closed') old.zip = data.zip
+  return old
+}
+
+// Outside Kabir's PG, looking down the lane. main.js reads after-scene as x, z, yaw.
+export const PG_DOOR = [-27, 5, 3.1416]
+export function afterDream(href) {
+  const url = new URL(travelURL(href, 'street'))
+  for (const key of ['level', 'resume']) url.searchParams.delete(key)
+  url.searchParams.set('after-scene', PG_DOOR.join(','))
+  return url.href
+}
+
+export function saveJourney(storage, journey) {
+  try { storage.setItem(journeyKey, JSON.stringify({ ...journey, v: 1 })) } catch { /* session only */ }
+}
+
+// All routes use this single unlock list, including scene links and walking exits.
+// A completed mission from an earlier build still unlocks visits to that place.
+export function chapterAccess(state, done) {
+  const office = done('office'), yard = done('site') || office, house = done('house') || yard
+  const invitations = house || state.ira === 'house'
+  const afterExam = office && state.examOver
+  const visited = house || state.oneWorld && state.visited
+  return {
+    classroom:true, street:true, basti:true, road:true,
+    rooftop:invitations || state.ira === 'rooftop' || 'Meet Ira for chai first',
+    house:invitations || 'Meet Ira on the rooftop first',
+    junkyard:yard || state.oneWorld && visited || (house && (state.guardCalled || state.job)) || 'Call the guard after visiting Ira',
+    site:yard || (visited && state.job) || 'Hear the guard’s offer',
+    office:office || (yard && state.deal) || 'Return to the guard with the bag',
+    'basti-night':office || 'Finish the exam office mission',
+    hall:(office && (state.studied || state.examOver)) || 'Finish studying at home',
+    platform:afterExam || 'Finish the exam first',
+    studio:afterExam || 'Finish the exam first'
+  }
+}
+
+export function stageNumber(state, done) {
+  if (state.oneWorld) {
+    if (state.deal || done('office')) return 5
+    if (state.micOffer || done('house')) return 4
+    if (state.visited || state.job || done('site')) return 3
+    return ['rooftop','house'].includes(state.ira) ? 2 : 1
+  }
+  if (done('office')) return 7
+  if (done('site')) return state.deal ? 6 : 5
+  if (done('house')) return state.job ? 4 : 3
+  return ['rooftop','house'].includes(state.ira) ? 2 : 1
+}
+
+export function cityRoute(name, state, done) {
+  const access = chapterAccess(state,done)
+  const chapter = stageNumber(state,done)
+  const destinations = stops.filter(([id]) => places[id]).map(([id,label,note]) => {
+    const locked = !isOpen(places[id],done) || access[id] !== true
+    return { id, label, note: locked ? access[id] : note, locked }
+  })
+  const beat = (next, objective, action, mode = 'travel') => ({ next, objective, action, mode, destinations, chapter, chapterCount: state.oneWorld ? 5 : 7 })
+  if (done('office')) {
+    const ending = state.examOver && epilogue[state.endBeat]
+    if (ending) {
+      const here = name === ending.scene
+      return beat(ending.scene, ending.lead, here ? 'Continue the scene' : 'Go to ' + placeName(ending.scene),
+        here ? (state.reading ? 'read' : 'walk') : 'travel')
+    }
+    if (state.examOver && state.endBeat === 'complete') return beat(null, 'To be continued', 'Keep exploring', 'stay')
+    if (state.examOver) return beat(null, 'The station and Darpan Samachar are open on Station Road.', 'Keep exploring', 'stay')
+    if (state.reading) return beat(name, name === 'hall' ? 'Find seat 15 and wait for the bell.' : 'Read through the night before the exam.', 'Resume the scene', 'read')
+    if (state.studied && name === 'hall') return beat('hall','Walk to seat 15.','Find your seat','walk')
+    if (state.studied) return beat('hall', 'The bell is about to ring. Find seat 15.', 'Go to the exam hall')
+    if (name === 'basti-night') return beat(name,'Walk to the desk in your room.','Find the desk','walk')
+    return beat('basti-night', 'Get home before sunrise. Your notes are on the desk.', 'Return to your room')
+  }
+  if (state.oneWorld && (state.visited || done('site') || done('house'))) {
+    if (state.deal) return beat('office', 'Kal raat Sanjeevani exam office jao.', 'Exam office')
+    if (done('house')) return beat('junkyard', 'Shamsher ke paas wapas jao. Naksha lo.', 'Talk to Shamsher', 'guard')
+    if (state.micOffer) return beat('house', 'Rao ki study mein mic rakho, aur bina pakde niklo.', 'Ira’s house')
+    if (done('site')) return beat('junkyard', 'Bag le kar Shamsher ke paas wapas jao.', 'Talk to Shamsher', 'guard')
+    if (state.job) return beat('site', 'Adhoori building se Bajrangi ka bag lao.', 'Unfinished building')
+    return beat('junkyard', 'Junkyard mein Shamsher se milo.', 'Meet Shamsher', 'guard')
+  }
+  if (done('site')) {
+    if (state.deal) return beat('office', 'The guard has handed over the plan.', 'Go to the exam office')
+    return beat('junkyard', 'Bring the bag back to Shamsher.', name === 'junkyard' ? 'Talk to Shamsher' : 'Return to the junkyard', 'guard')
+  }
+  if (done('house')) {
+    if (state.job) return beat('site', 'Shamsher wants Bajrangi’s bag from the unfinished building.', 'Go to the building')
+    if (state.guardCalled) return beat('junkyard', 'Find Shamsher in the junkyard.', name === 'junkyard' ? 'Talk to Shamsher' : 'Meet the guard', 'guard')
+    return beat('street', 'Ira has a message about the guard.', name === 'street' ? 'Read Ira’s message' : 'Return to the street', 'call')
+  }
+  if (state.ira === 'house') return beat('house', 'Bring your mock paper to Ira’s on Sunday.', 'Visit Ira')
+  if (state.ira === 'rooftop') return beat('rooftop', state.oneWorld ? 'Kal shaam Margin ki chhat par Ira se milo. Apna mock paper le jaana.' : 'Ira is waiting by the two chairs.', 'Meet Ira on the roof', 'date')
+  if (state.meeting || state.oneWorld && state.choice) return beat('street', state.oneWorld ? 'Shaam 5 baje Chai Point par Ira se milo.' : 'Find Ira at Chai Point.', 'Find Ira', 'walk')
+  if (state.choice) return beat('street', 'You matched with Ira. Read her message before meeting for chai.', name === 'basti' ? 'Return to the street' : 'Open Hinge', 'match')
+  return beat('classroom', 'Manu wants to know your mock score.', name === 'classroom' ? 'Reply to Manu' : 'Return to class', 'manu')
+}
+
+export function travelURL(href, destination, meeting = false) {
+  const url = new URL(href)
+  url.searchParams.delete('via')
+  url.searchParams.delete('meet')
+  url.searchParams.set('scene', destination)
+  if (meeting) url.searchParams.set('meet','ira')
+  return url.href
+}

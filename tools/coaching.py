@@ -3,18 +3,69 @@
 Needs coaching-building/residential_building.blend and the Poly Haven items (tools/polyhaven_models.py) in KARM_ASSETS.
 Draws the signs in a browser (Devanagari needs real text shaping), then runs coaching_blender.py. Pictures: qa/coaching/.
 """
+import hashlib
+import json
 import math
 import os
 from pathlib import Path
 import sys
+from zipfile import ZipFile
 
 import numpy as np
-from playwright.sync_api import sync_playwright
 
 from place import ROOT, blender, file_lock, ship as ship_place
 
 SRC = Path(os.environ.get("KARM_ASSETS", "C:/dev/karm-assets"))
 FONT = (ROOT / "public" / "fonts").as_uri()
+BAZAAR_SCAN_GROUPS = {
+    4096: "xdwkber xdyibgr",
+    2048: (
+        "rlctbdhqx ueihbhefa vlrjcdc xd0pbbt xdghefg xdhhdfp xdhlbde xdhlccu "
+        "xdjkbcy xdjlfbl xdjlfcw xdjmdc1 xdwkbin xdwlcar xdyjaex xelvejo xemmcdc "
+        "xemmcdz xemnbiu xesjeay xetncfm xetodbs xfpkdhe xfthfgf xftjbbv xfxibbe xhllfcq "
+        "xhllfjb xhtobeb xihlde1 xiihday xj0kbig xj1iehq yccqdcq yexjfhk"
+    ),
+    1024: (
+        "riiveayqx tgmsdc0fa tlwlachjw tlzleaihw ukqpfhsaw vd4kbcljw vdsicd0jw "
+        "veujfawjw vewlad1iw vhnmbdcs"
+    ),
+}
+BAZAAR_CHANNELS = ("BaseColor", "Normal", "Roughness", "AO")
+
+
+def prepare_bazaar(source):
+    """Add maps beside the original scans. Other scenes still see the old root-level JPGs."""
+    from PIL import Image
+
+    library = source / "bazaar"
+    with ZipFile(source / "fab" / "bazaar_high.zip") as archive:
+        members = {name.lower(): name for name in archive.namelist()}
+        for size, ids in BAZAAR_SCAN_GROUPS.items():
+            for asset in ids.split():
+                maps = library / asset / "pbr"
+                maps.mkdir(parents=True, exist_ok=True)
+                for channel in ("FBX", *BAZAAR_CHANNELS):
+                    stem = f"{asset}.fbx" if channel == "FBX" else f"{asset}_4K_{channel}.jpg"
+                    name = members.get(f"{asset}/{stem}".lower())
+                    if name is None and channel == "AO" and asset in {"xdghefg", "xdhhdfp"}:
+                        name = members[f"{asset}/{asset}_4k_cavity.jpg"]
+                        stem = f"{asset}_4K_Cavity.jpg"
+                    old = library / asset / stem
+                    original = maps / stem
+                    if channel == "FBX":
+                        original = old
+                    if not original.exists():
+                        with original.open("xb") as file:
+                            file.write(archive.read(name))
+                    if channel != "FBX" and size < 4096:
+                        target = maps / stem.replace("4K", f"{size // 1024}K")
+                        if not target.exists():
+                            with Image.open(original) as image:
+                                image.thumbnail((size, size), Image.Resampling.LANCZOS)
+                                with target.open("xb") as file:
+                                    image.save(file, format="JPEG", quality=95, subsampling=0)
+
+
 CSS = f"""<style>
 @font-face{{font-family:H;src:url({FONT}/Hind-Regular.ttf)}}@font-face{{font-family:H;font-weight:700;src:url({FONT}/Hind-SemiBold.ttf)}}
 @font-face{{font-family:Y;src:url({FONT}/YatraOne-Regular.ttf)}}@font-face{{font-family:K;src:url({FONT}/Kalam-Regular.ttf)}}
@@ -181,15 +232,37 @@ SIGNS = {  # name: (width, height, html)
     "shop-2": (1536, 232, '<div class=s style="background:#f3efe4;color:#b01c1c;padding:0 44px"><b style="font-size:134px;padding-top:20px">COPY ₹1</b><span style="font:84px Y;color:#17336b">फोटोकॉपी · प्रिंट</span></div>'),
     "shop-3": (1536, 232, '<div class=s style="background:#c9461a;padding:0 44px"><span style="font:122px Y;color:#ffe9a8;padding-top:20px">चाय नाश्ता पॉइंट</span><b style="font-size:80px;text-align:right">CHAI<br>POINT</b></div>'),
     "shop-4": (1536, 232, '<div class=s style="background:#40206b;padding:0 44px"><b style="font-size:106px;padding-top:16px">BOYS HOSTEL / PG</b><span style="font:78px Y;color:#ffd23c">कमरा खाली है</span></div>'),
+    "vijay-nagar": (1024, 216, '<div class=s style="background:#b3261e;color:#ffe25a;padding:0 34px"><span style="font:98px Y;padding-top:18px">विजय नगर</span>'
+                    '<b style="font-size:54px;text-align:right">VIJAY NAGAR</b></div>'),
     **{f"side-{i}": (1024, 216, f'<div class=s style="background:{bg};color:{fg};padding:0 34px"><span style="font:98px Y;padding-top:18px">{hi}</span>'
                      f'<b style="font-size:54px;text-align:right">{en}</b></div>') for i, (bg, fg, hi, en, _) in enumerate(SHOPS)},
 }
 
 
-def signs(folder):
+PRICES = {
+    "market-masala": ("हल्दी ₹32 / 100 ग्राम", "लाल मिर्च ₹45 / 100 ग्राम"),
+    "market-dal": ("मसूर ₹98 / किलो", "चना ₹86 / किलो"),
+    "market-baskets": ("बाँस की टोकरी", "₹120 से"),
+    "market-cloth": ("दरी ₹240", "गद्दी ₹160"),
+    "market-sabzi": ("लहसुन ₹120 / किलो", "तोरी ₹48 / किलो"),
+    "market-fruit": ("बही ₹90 / किलो", "आज का भाव"),
+}
+
+
+def price_slate(lines):
+    return '<div class="s v" style="background:linear-gradient(163deg,#303837,#1f2725);color:#e6e4d1;padding:9px;border:4px solid #827461">' + "".join(
+        f'<span style="font:36px K;transform:rotate({i * 2 - 1}deg);border-bottom:1px solid #b5b9a763">{line}</span>'
+        for i, line in enumerate(lines)
+    ) + "</div>"
+
+
+def signs(folder, *, market=False):
+    from playwright.sync_api import sync_playwright
+
     folder.mkdir(parents=True, exist_ok=True)
     edited = Path(__file__).stat().st_mtime
-    stale = {name: sign for name, sign in SIGNS.items() if not (folder / f"{name}.png").exists() or (folder / f"{name}.png").stat().st_mtime < edited}
+    art = {name: (440, 240, price_slate(lines)) for name, lines in PRICES.items()} if market else SIGNS
+    stale = {name: sign for name, sign in art.items() if not (folder / f"{name}.png").exists() or (folder / f"{name}.png").stat().st_mtime < edited}
     if not stale:
         return
     page_file = folder / "sign.html"  # a file page, so the local fonts load
@@ -434,16 +507,76 @@ def ship(size, samples):
                source="tools/coaching.py", chapter="01")
 
 
+def test_bake(folder, size, samples, market_size):
+    """Run the real exporter with small surroundings and a separate market resolution."""
+    from PIL import Image
+
+    folder = folder.resolve()
+    if not folder.is_relative_to(ROOT / "qa" / "bazaar"):
+        raise ValueError("Private bake output must be inside qa/bazaar")
+    folder.mkdir(parents=True, exist_ok=True)
+    blender(ROOT / "tools" / "coaching_export.py", folder, size, samples, "exterior", market_size,
+            blend=SRC / "coaching-building" / "coaching.blend")
+    info = json.loads((folder / "exterior.json").read_text(encoding="utf-8"))
+    total = sum((folder / f"exterior.{ext}").stat().st_size for ext in ("json", "bin"))
+    for entry in info["parts"]:
+        with Image.open(folder / f"{entry['name']}.png") as image:
+            out = folder / entry["texture"]
+            image.convert("RGB").save(out, quality=90, method=5)
+            total += out.stat().st_size
+            print("PACKED", entry["name"], image.width, out.stat().st_size, flush=True)
+    print("PACKED TOTAL", total, "bytes", flush=True)
+
+
+def market_credits(source):
+    library = source / "bazaar"
+    pack = json.loads((library / "source.json").read_text(encoding="utf-8"))
+    records = []
+    with ZipFile(source / "fab" / "bazaar_high.zip") as archive:
+        members = {name.lower(): name for name in archive.namelist()}
+        for size, ids in BAZAAR_SCAN_GROUPS.items():
+            for asset in ids.split():
+                names = [f"{asset}.fbx", *(f"{asset}_4K_{channel}.jpg" for channel in BAZAAR_CHANNELS)]
+                if asset in {"xdghefg", "xdhhdfp"}:
+                    names[-1] = f"{asset}_4K_Cavity.jpg"
+                hashes = {}
+                for name in names:
+                    member = members[f"{asset}/{name}".lower()]
+                    hashes[member] = hashlib.sha256(archive.read(member)).hexdigest()
+                records.append(dict(
+                    **(pack | {"name": f"Bazaar {asset}"}),
+                    id=asset, source=pack["url"], sha256=hashes, redistribution=False,
+                    modifications=f"LOD0 reduced per instance, resized and tinted, {size}px maps; baked into Coaching Street.",
+                ))
+    return records
+
+
 if __name__ == "__main__":
     if sys.argv[1:2] == ["ship"]:
         ship(*(int(n) for n in (sys.argv[2:] + ["4096", "128"][len(sys.argv) - 2:])))
         raise SystemExit
+    if sys.argv[1:2] == ["bazaar-credits"]:
+        fragment = ROOT / "qa" / "bazaar" / "assets-fragment.json"
+        fragment.write_text(json.dumps({"underlyingSources": market_credits(SRC)}, indent=2) + "\n", encoding="utf-8")
+        raise SystemExit
+    if sys.argv[1:2] == ["bazaar-test"]:
+        folder, size, samples, market_size = sys.argv[2:]
+        test_bake(Path(folder), int(size), int(samples), int(market_size))
+        raise SystemExit
     mode = sys.argv[1] if len(sys.argv) > 1 else "look"
     out = ROOT / "qa" / "coaching" / "realism"
+    if mode == "bazaar":
+        out = ROOT / "qa" / "bazaar" / (sys.argv[2] if len(sys.argv) > 2 else "look")
+        if not out.resolve().is_relative_to(ROOT / "qa" / "bazaar"):
+            raise ValueError("Bazaar looks belong in qa/bazaar")
+    prepare_bazaar(SRC)
     out.mkdir(parents=True, exist_ok=True)
-    signs(SRC / "coaching-building" / "signs")
+    signs(SRC / "coaching-building" / "signs", market=True)
+    if mode != "bazaar":
+        signs(SRC / "coaching-building" / "signs")
     painted = SRC / "coaching-building" / "signs" / "ground-data.png"
-    if not painted.exists() or painted.stat().st_mtime < Path(__file__).stat().st_mtime:  # two minutes, so only after an edit
+    if not painted.exists() or mode != "bazaar" and painted.stat().st_mtime < Path(__file__).stat().st_mtime:  # two minutes, so only after an edit
         ground(painted.parent)
-    blender(ROOT / "tools" / "coaching_blender.py", SRC, out, mode,
+    views = sys.argv[3:] if mode == "bazaar" else []
+    blender(ROOT / "tools" / "coaching_blender.py", SRC, out, mode, *views,
             blend=SRC / "coaching-building" / "residential_building.blend")

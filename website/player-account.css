@@ -1,0 +1,18 @@
+.player-profile { width: min(420px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 24px; overflow: auto; border: 1px solid #bf9e6e; background: #17150f; color: #f4e2bd; font: 1rem/1.45 Georgia, serif; }
+.player-profile::backdrop { background: #0b0a07d9; }
+.player-profile h2 { margin: 0 0 16px; font-size: 2.2rem; line-height: 1; }
+.player-profile label { display: grid; gap: 5px; margin-top: 14px; }
+.player-profile :is(input, select) { width: 100%; min-height: 46px; padding: 8px 10px; border: 1px solid #97805f; border-radius: 0; background: #0e0d09; color: inherit; font: inherit; }
+.player-profile :is(input, select):focus-visible { outline: 2px solid #fa805c; outline-offset: 2px; }
+.player-profile [aria-invalid] { border-color: #ff9a7a; }
+.player-profile small, .player-profile p { display: block; margin: 6px 0 0; color: #d3bd97; font-size: .9rem; }
+.player-profile [role="alert"] { min-height: 1.45em; margin-top: 12px; color: #ffb095; }
+.player-profile div { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.player-profile button { min-height: 46px; padding: 8px 14px; border: 1px solid #97805f; background: transparent; color: inherit; font: inherit; }
+.player-profile button[type="submit"] { border-color: #fa805c; background: #fa805c; color: #18100b; }
+.player-profile button:hover { border-color: #f4e2bd; }
+#player-account .google { display: inline-flex; align-items: center; gap: 9px; min-height: 44px; padding: 5px 16px 5px 6px; border: 0; border-radius: 40px; background: #fa805c; color: #18100b; font: bold .8rem/1.3 "Courier New", monospace; letter-spacing: .02em; text-transform: uppercase; white-space: nowrap; transition: transform .2s, background-color .2s; }
+#player-account .google i { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: #fff; }
+#player-account .google:hover { background: #ff9a7a; }
+#player-account .google:active { transform: scale(.97); }
+#player-account .google:disabled { opacity: .6; }

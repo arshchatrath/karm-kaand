@@ -5,6 +5,7 @@ import { DirectionalLight } from '@babylonjs/core/Lights/directionalLight.js'
 import { Mesh } from '@babylonjs/core/Meshes/mesh.js'
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode.js'
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData.js'
+import { Texture } from '@babylonjs/core/Materials/Textures/texture.js'
 import { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial.js'
 
 const sizes = { SCALAR: 1, VEC2: 2, VEC3: 3, VEC4: 4 }
@@ -25,12 +26,22 @@ export function readGlb(buffer) {
     if (byteStride && byteStride !== sizes[type] * arrays[componentType].BYTES_PER_ELEMENT) throw new Error('GLB needs a full loader')
     return new arrays[componentType](buffer.slice(start + offset + byteOffset, start + offset + byteOffset + count * sizes[type] * arrays[componentType].BYTES_PER_ELEMENT))
   }
+  const image = index => {
+    if (index === undefined) return null
+    const source = json.images[json.textures[index].source]
+    const { byteOffset = 0, byteLength } = json.bufferViews[source.bufferView]
+    return { data: buffer.slice(start + byteOffset, start + byteOffset + byteLength), type: source.mimeType }
+  }
   // glTF looks down +z with x to the left of ours, so z changes sign.
   const mirror = values => values.map((value, i) => i % 3 === 2 ? -value : value)
   return json.nodes.flatMap(node => json.meshes[node.mesh].primitives.map(({ attributes, indices, material }) => {
-    const { name, pbrMetallicRoughness: { baseColorFactor = [1, 1, 1, 1], metallicFactor = 1, roughnessFactor = 1 } = {} } = json.materials[material]
+    const { name, normalTexture, pbrMetallicRoughness: { baseColorFactor = [1, 1, 1, 1], metallicFactor = 1, roughnessFactor = 1, baseColorTexture, metallicRoughnessTexture } = {} } = json.materials[material]
     return { name, colour: baseColorFactor.slice(0, 3), metallic: metallicFactor, roughness: roughnessFactor,
-      positions: mirror(read(attributes.POSITION)), normals: mirror(read(attributes.NORMAL)), indices: read(indices) }
+      positions: mirror(read(attributes.POSITION)), normals: mirror(read(attributes.NORMAL)), indices: read(indices),
+      ...(attributes.TEXCOORD_0 !== undefined && {
+        uvs: read(attributes.TEXCOORD_0), albedo: image(baseColorTexture?.index),
+        finish: image(metallicRoughnessTexture?.index), normal: image(normalTexture?.index)
+      }) }
   }))
 }
 
@@ -45,13 +56,30 @@ export async function loadProp(scene, { name, file, at, yaw = 0 }) {
   for (const piece of pieces) {
     const mesh = new Mesh(name + ' ' + piece.name, scene)
     const vertices = new VertexData()
-    Object.assign(vertices, { positions: piece.positions, normals: piece.normals, indices: piece.indices })
+    Object.assign(vertices, { positions: piece.positions, normals: piece.normals, indices: piece.indices, ...(piece.uvs && { uvs: piece.uvs }) })
     vertices.applyToMesh(mesh)
     const material = new PBRMaterial(mesh.name, scene)
     material.albedoColor = Color3.FromArray(piece.colour)
     material.metallic = piece.metallic
     material.roughness = piece.roughness
     material.backFaceCulling = false
+    const embedded = (asset, gammaSpace) => {
+      if (!asset) return null
+      const url = URL.createObjectURL(new Blob([asset.data], { type: asset.type }))
+      const release = () => URL.revokeObjectURL(url)
+      const texture = new Texture(url, scene, false, false, Texture.TRILINEAR_SAMPLINGMODE, release, release)
+      texture.gammaSpace = gammaSpace
+      texture.onDisposeObservable.addOnce(release)
+      return texture
+    }
+    if (piece.albedo) material.albedoTexture = embedded(piece.albedo, true)
+    if (piece.normal) material.bumpTexture = embedded(piece.normal, false)
+    if (piece.finish) {
+      material.metallicTexture = embedded(piece.finish, false)
+      material.useRoughnessFromMetallicTextureAlpha = false
+      material.useRoughnessFromMetallicTextureGreen = true
+      material.useMetallnessFromMetallicTextureBlue = true
+    }
     mesh.material = material
     mesh.parent = node
     mesh.isPickable = false

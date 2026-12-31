@@ -1,0 +1,398 @@
+{
+  "D010": {
+    "speaker": "Kabir",
+    "text": "Good morning bhi bol sakta tha."
+  },
+  "D020": {
+    "speaker": "Mummy",
+    "text": "Mera beta engineer banega!"
+  },
+  "D030": {
+    "speaker": "Mausi",
+    "text": "Koi baat nahi. Kabhi kabhi ho jaata hai."
+  },
+  "D040": {
+    "speaker": "Papa",
+    "text": "Agli baar, beta."
+  },
+  "D050": {
+    "speaker": "Papa",
+    "text": "Hmm."
+  },
+  "D060": {
+    "speaker": "Mummy",
+    "text": "Dekh, yeh bhi toh tumhari coaching se hai."
+  },
+  "D070": {
+    "speaker": "Kabir",
+    "text": "Daant dete toh theek tha."
+  },
+  "D080": {
+    "speaker": "Ira",
+    "text": "Zara side. Bhaari hai."
+  },
+  "C010": {
+    "speaker": "Ira",
+    "text": "Kabir?"
+  },
+  "C020": {
+    "speaker": "Kabir",
+    "text": "Haan. Itni jaldi pehchaana?"
+  },
+  "C030": {
+    "speaker": "Ira",
+    "text": "Main road cross kar rahi thi. Tumne mujhe dekh ke phone ulta kar diya."
+  },
+  "C040": {
+    "speaker": "Kabir",
+    "text": "Screen pe dhoop pad rahi thi."
+  },
+  "C050": {
+    "speaker": "Ira",
+    "text": "Achha. Ek sach do, ek sach lo. Main pehle bolun?"
+  },
+  "C061": {
+    "speaker": "Kabir",
+    "text": "Tumne poochha nahi, par bata deta hoon… mere thirty-eight aaye."
+  },
+  "C062": {
+    "speaker": "Ira",
+    "text": "Khud bata diya? Achha. Ab mera sach. Mere Papa Sanjeevani exam office mein kaam karte hain."
+  },
+  "C063": {
+    "speaker": "Kabir",
+    "text": "Sach? Main bilkul nervous nahi hoon."
+  },
+  "C064": {
+    "speaker": "Ira",
+    "text": "Tumne abhi tak cup ki plate nahi chhodi."
+  },
+  "C065": {
+    "speaker": "Kabir",
+    "text": "Main topper hoon."
+  },
+  "C066": {
+    "speaker": "Ira",
+    "text": "Achha. Kis cheez mein?"
+  },
+  "C071": {
+    "speaker": "Kabir",
+    "text": "Uncle ghar pe bhi exam ke papers laate hain?"
+  },
+  "C072": {
+    "speaker": "Ira",
+    "text": "Tum hamesha itni jaldi doosre sawaal pe aa jaate ho?"
+  },
+  "C073": {
+    "speaker": "Kabir",
+    "text": "Mere Papa toh dukaan ka hisaab bhi khaane ki mez pe karte hain."
+  },
+  "C074": {
+    "speaker": "Ira",
+    "text": "Mere Papa ki alag study hai. Usme unko ek file bhi idhar se udhar nahi chahiye."
+  },
+  "C075": {
+    "speaker": "Kabir",
+    "text": "Toh tumhe paper pehle mil jaata hoga?"
+  },
+  "C076": {
+    "speaker": "Ira",
+    "text": "Yeh joke school se sun rahi hoon. Agla."
+  },
+  "C080": {
+    "speaker": "Mummy",
+    "text": "Papa ka scooter bik gaya. Fees bhar denge. Tu fikr mat kar."
+  },
+  "C081": {
+    "speaker": "Kabir",
+    "text": "Achha… Papa wahin hain?"
+  },
+  "C082": {
+    "speaker": "Mummy",
+    "text": "Haan. Doon phone?"
+  },
+  "C083": {
+    "speaker": "Kabir",
+    "text": "Nahi. Main ghar jaake karta hoon."
+  },
+  "C091": {
+    "speaker": "Kabir",
+    "text": "Agli baar tumhare ghar chalein?"
+  },
+  "C092": {
+    "speaker": "Ira",
+    "text": "Abhi toh yahaan ki chai bhi baaki hai."
+  },
+  "C093": {
+    "speaker": "Kabir",
+    "text": "Agli baar mock saath mein dekhte hain? Pehle meri galtiyaan."
+  },
+  "C094": {
+    "speaker": "Ira",
+    "text": "Haan, mera bhi dekhna. Ek sawaal mein gyaarah minute laga diye maine."
+  },
+  "C095": {
+    "speaker": "Kabir",
+    "text": "Main tumhe padha doon?"
+  },
+  "C096": {
+    "speaker": "Ira",
+    "text": "Sir, pehle apna paper toh le aao."
+  },
+  "C097": {
+    "speaker": "Ira",
+    "text": "Tum date pe aaye the ya interview lene?"
+  },
+  "C100": {
+    "speaker": "Ira",
+    "text": "Tum bhi Margin mein ho?"
+  },
+  "C110": {
+    "speaker": "Kabir",
+    "text": "Haan. Shaam wala batch. Tum?"
+  },
+  "C120": {
+    "speaker": "Ira",
+    "text": "Dopahar. Tum log aate ho tab tak main nikal chuki hoti hoon."
+  },
+  "C130": {
+    "speaker": "Kabir",
+    "text": "Toh tumhara gyaarah minute wala sawaal kab dekhun?"
+  },
+  "C140": {
+    "speaker": "Ira",
+    "text": "Kal shaam chhat pe aa jao. Mera paper main laaungi. Tum apna le aana."
+  },
+  "C150": {
+    "speaker": "Kabir",
+    "text": "Marks dikh rahe honge."
+  },
+  "C160": {
+    "speaker": "Ira",
+    "text": "Kabir, tum bata chuke ho."
+  },
+  "RF010": {
+    "speaker": "Ira",
+    "text": "Paper laaye?"
+  },
+  "RF020": {
+    "speaker": "Kabir",
+    "text": "Haan. Tum seedha gyaarah minute wale pe pahunch gayi?"
+  },
+  "RF030": {
+    "speaker": "Ira",
+    "text": "Haan, par pehle udhar chalo. Tanki wali chhat se sunset poora dikhta hai."
+  },
+  "RF040": {
+    "speaker": "Ira",
+    "text": "Haan. Yahaan se dekho."
+  },
+  "RF050": {
+    "speaker": "Kabir",
+    "text": "Achha hai. Paper kholne ka mann nahi kar raha ab."
+  },
+  "RF060": {
+    "speaker": "Ira",
+    "text": "Toh kal ghar aa jao. Dopahar ko. Dono papers dekh lenge."
+  },
+  "RF070": {
+    "speaker": "Kabir",
+    "text": "Uncle bhi honge?"
+  },
+  "RF080": {
+    "speaker": "Ira",
+    "text": "Haan. Subah Shamsher se milne jaayenge, phir ghar pe hi hain."
+  },
+  "RF090": {
+    "speaker": "Kabir",
+    "text": "Shamsher?"
+  },
+  "RF100": {
+    "speaker": "Ira",
+    "text": "Papa ke office ka guard. Junkyard mein ek kamra hai, wahin rehte hain. Papa bolte hain, unse koi favour mat lena. Baad mein yaad dilaate hain."
+  },
+  "RF110": {
+    "speaker": "Kabir",
+    "text": "Achha. Kal dopahar, pakka."
+  },
+  "RF120": {
+    "speaker": "Ira",
+    "text": "Red pen le aana. Mera wala khatam hai."
+  },
+  "IH010": {
+    "speaker": "Ira",
+    "text": "Papa, yeh Kabir hai. Hum mock dekh rahe hain."
+  },
+  "IH020": {
+    "speaker": "Rao",
+    "text": "Achha hai. Jahaan atko, mujhe bula lena."
+  },
+  "IH030": {
+    "speaker": "Ira",
+    "text": "Ruko. Abhi aadha hi check hua hai. Paper chhod jao."
+  },
+  "IH040": {
+    "speaker": "Kabir",
+    "text": "Pen bhi?"
+  },
+  "IH050": {
+    "speaker": "Ira",
+    "text": "Woh toh isi kaam ke liye mangwaaya tha."
+  },
+  "IH060": {
+    "speaker": "Ira",
+    "text": "Woh dekho. Shamsher. Kal bataaya tha na?"
+  },
+  "JY010": {
+    "speaker": "Shamsher",
+    "text": "Kuch loge? Chai, ya…"
+  },
+  "JY020": {
+    "speaker": "Kabir",
+    "text": "Ya?"
+  },
+  "JY030": {
+    "speaker": "Shamsher",
+    "text": "Chai nahi peete? … Exam ka kuch kaam hai?"
+  },
+  "JY035": {
+    "speaker": "Kabir",
+    "text": "Sir, aapko kaise pata main aise kisi kaam ke liye aaya hoon?"
+  },
+  "JY036": {
+    "speaker": "Shamsher",
+    "text": "Shakal dekhi hai apni? Aankhon ke neeche gaddhe. Aur yeh bag… zip kab se tooti hai?"
+  },
+  "JY037": {
+    "speaker": "Shamsher",
+    "text": "Bahut saal ho gaye is sheher mein. Har saal chehre naye hote hain. Exam se pehle wali shakal wahi rehti hai."
+  },
+  "JY040": {
+    "speaker": "Kabir",
+    "text": "Sir, Sanjeevani office ka naksha chahiye."
+  },
+  "JY070": {
+    "speaker": "Shamsher",
+    "text": "Adhoori building mein Bajrangi ka bag hai. Woh le aa. Naksha tera."
+  },
+  "JY100": {
+    "speaker": "Kabir",
+    "text": "Bag mein kya hai?"
+  },
+  "JY110": {
+    "speaker": "Shamsher",
+    "text": "Imaandaari. Kilo ke hisaab se deta hoon."
+  },
+  "JY115": {
+    "speaker": "Shamsher",
+    "text": "Laayega?"
+  },
+  "JY210": {
+    "speaker": "Kabir",
+    "text": "Le aaya, sir. Naksha?"
+  },
+  "JY220": {
+    "speaker": "Shamsher",
+    "text": "Pehle bag andar rakh. Phir mere paas aa."
+  },
+  "BG010": {
+    "speaker": "Nakul",
+    "text": "Koi hai?"
+  },
+  "BG020": {
+    "speaker": "Kabir",
+    "text": "Nakul Sethi?"
+  },
+  "BG030": {
+    "speaker": "Nakul",
+    "text": "Shamsher bahar hai?"
+  },
+  "BG040": {
+    "speaker": "Kabir",
+    "text": "Haan."
+  },
+  "BG050": {
+    "speaker": "Nakul",
+    "text": "Zip khuli rehne de. Please."
+  },
+  "JY230": {
+    "speaker": "Shamsher",
+    "text": "Kuch dekha?"
+  },
+  "JY240": {
+    "speaker": "Kabir",
+    "text": "Nahi. Naksha de dijiye."
+  },
+  "JY250": {
+    "speaker": "Shamsher",
+    "text": "Ek kaam aur hai."
+  },
+  "JY260": {
+    "speaker": "Kabir",
+    "text": "Aapne bola tha bag ke badle naksha."
+  },
+  "JY270": {
+    "speaker": "Shamsher",
+    "text": "Rao sahab ko mujh pe shak hai. Mujhe sunna hai woh kya jaante hain. Aaj raat yeh unki study mein rakh de."
+  },
+  "JY280": {
+    "speaker": "Kabir",
+    "text": "Main Ira ke ghar wapas nahi jaa raha."
+  },
+  "JY290": {
+    "speaker": "Shamsher",
+    "text": "Ira ko bhej doon? Woh poochhegi bag mein kya tha. Usko bhi “nahi dekha” bolega?"
+  },
+  "JY300": {
+    "speaker": "Shamsher",
+    "text": "Kaam ho jaaye toh aa jaana. Naksha mil jaayega."
+  },
+  "MH010": {
+    "speaker": "Kabir",
+    "text": "Sorry, sir."
+  },
+  "MP010": {
+    "speaker": "Kabir",
+    "text": "Mic laga diya. Ab naksha."
+  },
+  "MP020": {
+    "speaker": "Shamsher",
+    "text": "Study mein?"
+  },
+  "MP030": {
+    "speaker": "Kabir",
+    "text": "Haan. Study mein."
+  },
+  "MP040": {
+    "speaker": "Shamsher",
+    "text": "Yeh controller ka cabin. Paper wahin hai. Yeh records room. Yahaan photocopier hai."
+  },
+  "MP050": {
+    "speaker": "Kabir",
+    "text": "Kal raat tak wahin rahega?"
+  },
+  "MP060": {
+    "speaker": "Shamsher",
+    "text": "Kal raat hi jaana. Parson subah tera exam hai."
+  },
+  "MP070": {
+    "speaker": "Kabir",
+    "text": "Aur photo?"
+  },
+  "MP080": {
+    "speaker": "Shamsher",
+    "text": "Ira ko nahi bheji."
+  },
+  "END005": {
+    "speaker": "News anchor",
+    "text": "Photocopier mein ek copy zyada. Register mein sirf ek naam. M. Rao."
+  },
+  "END010": {
+    "speaker": "Ira",
+    "text": "Main tumhare ghar pe hoon. Shuru tum karoge, ya main karun?"
+  },
+  "END020": {
+    "speaker": "Papa",
+    "text": "Kabir? Kya baat hai, beta?"
+  }
+}

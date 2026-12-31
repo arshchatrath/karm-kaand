@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { AIR, bakedShader, bumpPixels, noiseHeight, skyShader } from '../src/atmosphere.js'
-import { places, readEffects, swayWeights } from '../src/place.js'
+import { places, readEffects, surfaceKinds, swayWeights } from '../src/place.js'
 
 const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8')
 
@@ -12,6 +12,14 @@ test('every effect a place asks for is well formed and names real parts', () => 
     const parts = soon ? undefined : JSON.parse(read(`public/${prefix}.json`)).parts.map(part => part.name)
     assert.deepEqual(readEffects(effects, parts).bad, [], name)
   }
+})
+
+test('the scan tile pack matches the runtime material classes and layer layout', () => {
+  if (!existsSync(new URL('../qa/graphics/baked-detail.bin', import.meta.url))) return
+  const manifest = JSON.parse(read('qa/graphics/assets-fragment.json'))
+  assert.deepEqual(manifest.sources.map(source => source.kind), surfaceKinds)
+  const pack = readFileSync(new URL('../qa/graphics/baked-detail.bin', import.meta.url))
+  assert.equal(pack.length, (surfaceKinds.length + Math.ceil(surfaceKinds.length / 4)) * 256 * 256 * 4)
 })
 
 test('a place without effects loads as before', () => {
@@ -25,8 +33,8 @@ test('a bad effect is left out and the rest stay', () => {
     { sky: { mood: 'noon' } }, { sky: null }, { sun: { to: [0, 0, 0], colour: [1, 1, 1] } }, { haze: { ...base.haze, density: NaN } },
     { haze: { ...base.haze, extra: 1 } }, { water: { ...base.water, part: 'lake' } }, { water: { ...base.water, pools: [[0, 0, 0, 1]] } },
     { motes: [{ ...base.motes[0], count: 1e6 }] }, { motes: [] }, { sway: [{ ...base.sway[0], to: base.sway[0].from }] }, { sway: [null] },
-    { surfaces: { ground: { ...base.surfaces.ground, kind: 'glass' } } }, { surfaces: { moon: base.surfaces.ground } },
-    { surfaces: null }, { look: { colour: 1 } }, { people: '1' }, { sparkle: 1 }, { constructor: {} }
+    { surfaces: { ground: { ...base.surfaces.ground, kind: 'unknown' } } }, { surfaces: { moon: base.surfaces.ground } },
+    { surfaces: null }, { bounce: [0, .2, 1] }, { bounce: [.2, .3] }, { look: { colour: 1 } }, { people: '1' }, { sparkle: 1 }, { constructor: {} }
   ]) {
     const { good, bad } = without(changes), [name] = Object.keys(changes)
     assert.deepEqual(bad, [name], JSON.stringify(changes))

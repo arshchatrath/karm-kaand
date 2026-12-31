@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="data:,">
+  <title>Studio cast review</title>
+  <style>
+    body { margin: 0; background: #202325; color: #eee; font: 14px system-ui; }
+    canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
+    nav { position: fixed; padding: .6rem; display: flex; gap: .5rem; }
+  </style>
+</head>
+<body>
+  <nav><button data-clip="idle">Idle</button><button data-clip="walk">Walk</button><button data-clip="habit">Habit</button>
+    <button id="move">Cross floor</button><output></output></nav>
+  <canvas></canvas>
+  <!-- Review page for characters in the packed format, which people.html does not list.
+       npm run dev, then /tools/studio_review.html?person=manu (add &shipped for public/people). -->
+  <script type="module">
+    import { Engine } from '@babylonjs/core/Engines/engine.js'
+    import { Scene } from '@babylonjs/core/scene.js'
+    import { ArcRotateCamera } from '@babylonjs/core/Cameras/arcRotateCamera.js'
+    import { Vector3 } from '@babylonjs/core/Maths/math.vector.js'
+    import { Color3, Color4 } from '@babylonjs/core/Maths/math.color.js'
+    import { CreateGround } from '@babylonjs/core/Meshes/Builders/groundBuilder.js'
+    import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial.js'
+    import { installGrade } from '/src/grade.js'
+    import { loadPerson } from '/src/people.js'
+
+    const query = new URLSearchParams(location.search)
+    const status = document.querySelector('output')
+    const canvas = document.querySelector('canvas')
+    const engine = new Engine(canvas, true, { preserveDrawingBuffer: true })
+    const scene = new Scene(engine)
+    scene.clearColor = new Color4(.30, .31, .32, 1)
+    const camera = new ArcRotateCamera('review', -Math.PI / 2, 1.42, 3.2, new Vector3(0, .87, 0), scene)
+    camera.minZ = .04
+    camera.wheelDeltaPercentage = .02
+    camera.attachControl(canvas, true)
+    installGrade(scene, camera, null, 1.5, false)
+    const floor = CreateGround('floor', { width: 200, height: 200 }, scene)
+    floor.material = new StandardMaterial('floor', scene)
+    floor.material.disableLighting = true
+    floor.material.emissiveColor = new Color3(.30, .30, .29)
+
+    const name = query.get('person') ?? 'manu'
+    const person = await loadPerson(scene, name, { assetRoot: query.has('shipped') ? '/people/' : '/qa/people/',
+      portraitLighting: true })
+    const angles = { front: -90, side: 0, back: 90, quarter: -48, face: -84, 'face-side': -6, 'face-quarter': -46, 'face-back': 80 }
+    async function still(view, clip, at) {
+      const { skeleton } = person
+      const range = skeleton.getAnimationRange(clip)
+      scene.animationsEnabled = true
+      scene.stopAllAnimations()
+      for (const bone of skeleton.bones) for (const track of bone.animations) track.enableBlending = false
+      scene.beginAnimation(skeleton, range.from, range.to, true).goToFrame(range.from + at * (range.to - range.from))
+      scene.animationsEnabled = false
+      scene.stopAllAnimations()
+      skeleton.computeAbsoluteMatrices(true)
+      const head = skeleton.bones.find(bone => bone.name === 'head').getAbsolutePosition(person.root)
+      const close = view.startsWith('face')
+      camera.setTarget(close ? new Vector3(head.x, head.y + .065, head.z) : new Vector3(0, .87, 0))
+      camera.alpha = angles[view] * Math.PI / 180
+      camera.beta = close ? 1.53 : 1.47
+      camera.radius = close ? .62 : 2.6
+      await scene.whenReadyAsync()
+      scene.render()
+    }
+    /** Photographs the given [view, clip, share of the loop] list side by side. */
+    async function sheet(views, width = 480, height = 640, columns = 4) {
+      engine.stopRenderLoop()
+      const saved = canvas.style.cssText
+      canvas.style.cssText = `width:${width}px;height:${height}px`
+      engine.setSize(width, height)
+      const page = document.createElement('canvas')
+      page.width = width * Math.min(columns, views.length)
+      page.height = height * Math.ceil(views.length / columns)
+      const context = page.getContext('2d')
+      for (const [i, view] of views.entries()) {
+        await still(...view)
+        scene.render()
+        context.drawImage(canvas, i % columns * width, Math.floor(i / columns) * height)
+      }
+      canvas.style.cssText = saved
+      engine.resize()
+      engine.runRenderLoop(() => scene.render())
+      return new Promise(resolve => page.toBlob(resolve, 'image/jpeg', .93))
+    }
+    for (const button of document.querySelectorAll('[data-clip]')) {
+      button.addEventListener('click', () => { scene.animationsEnabled = true; person.play(button.dataset.clip) })
+    }
+    let side = 1
+    document.querySelector('#move').addEventListener('click', () => {
+      scene.animationsEnabled = true
+      person.moveTo(new Vector3(side * 1.2, 0, 0))
+      side *= -1
+    })
+    addEventListener('resize', () => engine.resize())
+    engine.runRenderLoop(() => scene.render())
+    window.review = { scene, person, still, sheet, ready: true }
+    status.value = name
+  </script>
+</body>
+</html>

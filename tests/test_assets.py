@@ -13,26 +13,96 @@ BAKED = [a for a in ASSETS if a["channel"] == "baked light"]
 PLACES = sorted({a.get("place", "exterior") for a in BAKED})
 PREVIEW = "public/classroom-preview.jpg"
 LOOSE = [a for a in ASSETS if a["channel"] == "loose model"]
+CARRIED = [a for a in ASSETS if a["channel"] == "carried prop"]
+DIALOGUE = [a for a in ASSETS if a["channel"] == "dialogue"]
+CITY_MAP = [a for a in ASSETS if a["channel"] == "city map"]
+MIXAMO = [a for a in ASSETS if a["license"] == "Mixamo royalty-free"]
 SKY = json.loads((ROOT / "docs" / "sky.json").read_text(encoding="utf-8"))["assets"]
+
+
+def test_website_credits_match_the_project_manifest():
+    credits = json.loads((ROOT / "website" / "credits.json").read_text(encoding="utf-8"))
+    assert credits["assets"] == MANIFEST["websiteAssets"]
+
+
+@pytest.mark.parametrize("key,base,folder", [
+    ("websiteAssets", ROOT / "website", "assets"),
+    ("reelAssets", ROOT, "src/reel/assets"),
+])
+def test_website_and_game_reel_have_independent_verified_assets(key, base, folder):
+    entries = MANIFEST[key]
+    shipped = [p.relative_to(base).as_posix() for p in (base / folder).rglob("*") if p.is_file()]
+    assert sorted(item["path"] for item in entries) == sorted(shipped)
+    for item in entries:
+        assert item["license"] and item["source"] and item["author"]
+        assert hashlib.sha256((base / item["path"]).read_bytes()).hexdigest() == item["sha256"], item["path"]
+
+
+def test_website_walk_frames_match_their_record_and_index():
+    walk = MANIFEST["websiteWalk"]
+    assert json.loads((ROOT / "website/credits.json").read_text(encoding="utf-8"))["walk"] == walk
+    index = json.loads((ROOT / "website/walk/walk.json").read_text(encoding="utf-8"))
+    for name, record in walk["frames"].items():
+        frames = sorted((ROOT / "website/walk" / name).glob("*.webp"))
+        assert [f.stem for f in frames] == [f"{i:03d}" for i in range(index[name]["count"])]
+        assert hashlib.sha256(b"".join(f.read_bytes() for f in frames)).hexdigest() == record["sha256"]
+
+
+def test_mixamo_people_are_recorded_and_never_cleared_for_redistribution():
+    people = {a["person"] for a in MIXAMO}
+    cast = (ROOT / "src/people.js").read_text(encoding="utf-8")
+    assert len(people) == 14 and all(name in cast for name in people)
+    assert all(a["redistribution"] is False for a in MIXAMO)
+    for name in people:
+        for file in MANIFEST["characterModels"][name]["files"]:
+            assert hashlib.sha256((ROOT / file["path"]).read_bytes()).hexdigest() == file["sha256"], file["path"]
 
 
 def test_manifest_lists_every_shipped_texture_once():
     listed = sorted(a["path"] for a in ASSETS + SKY)
     shipped = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "public").rglob("*")
-                     if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp", ".glb", ".ktx2", ".hdr", ".env"})
+                     if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp", ".glb", ".ktx2", ".hdr", ".env", ".wav", ".ogg"}
+                     or (p.parent.name == "traffic" and p.suffix == ".babylon"))
     assert MANIFEST["version"] == 1
     assert listed == shipped
 
 
 def test_preview_is_project_original_and_not_cleared_for_distribution():
     [preview] = [a for a in ASSETS if a["path"] == PREVIEW]
+    guide = [a for a in ASSETS if a["channel"] == "guide still"]
+    assert {a["path"] for a in guide} == {f"public/guide/{place}.webp" for place in
+        ("classroom", "street", "basti", "rooftop", "house", "site", "junkyard", "office", "basti-night", "hall",
+         "road", "platform", "studio")}
+    for still in guide:
+        assert still["license"] == "project-original" and still["redistribution"] is False
+        assert hashlib.sha256((ROOT / still["source"]).read_bytes()).hexdigest() == still["sourceSha256"]
     assert {a["path"] for a in ASSETS if a not in MAPS and a["license"] != "CC-BY-4.0"
-            and a not in BAKED + LOOSE} <= {PREVIEW, "public/room-light.webp"}
+            and a not in BAKED + LOOSE + CARRIED + CITY_MAP + guide + MIXAMO + DIALOGUE
+            and not (a.get("person") == "ira" and a["license"].startswith("Maker's direct permission"))} <= {PREVIEW, "public/room-light.webp", "public/map-icons.webp"}
     assert preview["path"] == PREVIEW
     assert preview["license"] == "project-original"
     assert preview["underlyingLicense"] == "CC0-1.0"
     assert preview["redistribution"] is False
     assert preview["source"] == "qa/room.jpg"
+
+
+def test_approved_local_dialogue_has_matching_captions_and_private_rights():
+    lines = json.loads((ROOT / "src" / "voiced-lines.json").read_text(encoding="utf-8"))
+    assert {asset["name"] for asset in DIALOGUE} == set(lines)
+    assert len(lines) == 99 and all(line["speaker"] and line["text"] for line in lines.values())
+    assert all(asset["license"] == "release rights unconfirmed" and not asset["redistribution"] for asset in DIALOGUE)
+
+
+def test_city_map_is_one_recorded_project_original():
+    [city] = CITY_MAP
+    source = (ROOT / city["source"]).read_bytes()
+
+    assert city["path"] == "public/guide/city-map.webp"
+    assert city["source"] == "docs/reference/karm-kaand-city-map-drawn.png"
+    assert city["license"] == "project-original" and city["redistribution"] is False
+    assert hashlib.sha256(source).hexdigest() == city["sourceSha256"]
+    assert len(source) == city["sourceBytes"] == city["originalBytes"]
+    assert (ROOT / city["prompt"]).is_file() and city["terms"]
 
 
 @pytest.mark.parametrize("asset", ASSETS, ids=[a["path"] for a in ASSETS])
@@ -105,7 +175,15 @@ def test_baked_place_data_is_complete(prefix):
     public = ROOT / "public"
     info = json.loads((public / f"{prefix}.json").read_text(encoding="utf-8"))
     size = (public / f"{prefix}.bin").stat().st_size
-    assert set(info) - {"detail"} == {"version", "parts", "spawn", "walk", "obstacles", "entrance", "sky"}
+    extra = {"floors", "climbs", "drops", "cameras", "siteBoards"} if prefix == "site" else set()
+    assert set(info) - {"detail"} - extra == {"version", "parts", "spawn", "walk", "obstacles", "entrance", "sky"}
+    if prefix == "site" and "floors" in info:
+        assert extra <= set(info)
+        assert [floor["y"] for floor in info["floors"]] == [0, 3.62, 6.42]
+        assert info["floors"][0]["walk"] == info["walk"]
+        assert info["floors"][0]["obstacles"] == info["obstacles"]
+        assert [(route["from"], route["to"]) for route in info["climbs"]] == [(0, 1), (1, 2)]
+        assert [(route["from"], route["to"]) for route in info["drops"]] == [(2, 1), (1, 0)]
     names = {part["name"] for part in info["parts"]}
     for name, detail in info.get("detail", {}).items():  # optional close-up grain, read by src/street.js
         assert name in names and set(detail) == {"metres", "strength", "fade"}

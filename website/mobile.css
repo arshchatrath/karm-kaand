@@ -1,0 +1,54 @@
+/* Phones, both ways up. Loaded last. */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+a, button { touch-action: manipulation; }
+.skip, .footer a { min-height: 44px; }
+.footer a { display: inline-flex; align-items: center; }
+.topbar nav a { min-width: 44px; }
+#player-account button { font: bold .8rem/1.3 var(--mono); letter-spacing: .02em; text-transform: uppercase; }
+
+@media (max-width: 800px), (max-height: 500px) {
+  .topbar a, .sound, .eyebrow, .cta, .reel-trigger, .footer, .docket-head, .lightbox-bar,
+  .message small, fieldset, .reel-trigger b, .reel-controls button { font-size: .82rem; }
+  .docket-head { letter-spacing: .02em; }
+}
+
+@media (max-width: 600px) {
+  /* One row: badge, links, account, sound. Signed in, the account takes a second row. */
+  .topbar { display: flex; flex-wrap: wrap; gap: 0 6px; padding: 6px 12px 12px; min-height: 0; }
+  .topbar nav { flex: 1; flex-wrap: nowrap; justify-content: flex-end; gap: 6px; }
+  .topbar nav:has(#player-account:not(:empty)) { flex-wrap: nowrap; }
+  .topbar nav a { letter-spacing: 0; }
+  .topbar .mark { gap: 0; min-width: 44px; min-height: 44px; font-size: 0; }
+  .sound { width: 44px; padding: 0; }
+  .sound i, .sound span { display: none; }
+  .sound::before { content: "♪"; font-size: 1.3rem; opacity: .6; }
+  .sound[aria-pressed="true"]::before { opacity: 1; }
+  #player-account .google { gap: 6px; padding-right: 11px; }
+  #player-account .long { display: none; }
+  .topbar:has(.signed) nav { display: contents; }
+  .topbar:has(.signed) nav a:first-of-type { margin-left: auto; }
+  #player-account.signed { order: 9; width: 100%; justify-content: flex-end; margin-top: 6px; }
+}
+@media (max-width: 350px) {
+  .topbar nav a[href="#story"], .topbar nav a[href="play/"] { display: none; }
+  .topbar:has(.signed) nav a { margin-left: auto; }
+  .hero h1 { font-size: 4.6rem; }
+}
+
+/* A phone on its side has very little height. */
+@media (max-height: 500px) {
+  .topbar { min-height: 52px; padding-block: 4px 10px; }
+  .beat-in, .hero .beat-in { padding-block: 62px 18px; }
+  .hero h1 { margin: 0 0 12px; font-size: clamp(3.4rem, 19vh, 5rem); }
+  .tagline { font-size: 1.15rem; }
+  .lede { max-width: 42ch; margin-top: 6px; font-size: 1rem; line-height: 1.4; }
+  .hero-actions { margin-top: 14px; }
+  .beat h2, .locations h2 { font-size: 3.2rem; }
+  .locations { padding-top: 72px; }
+  .reel article h2 { max-width: none; font-size: 2.6rem; }
+  .reel-controls { margin-top: 12px; }
+  .lightbox[open] { display: grid; grid-template-columns: 1.5fr 1fr; align-items: center; }
+  .lightbox-bar:first-child { grid-column: 1 / -1; }
+  .lightbox img { grid-row: 2 / 4; }
+}
+.locations-head { text-shadow: 0 1px 10px #0a0b08; }

@@ -216,7 +216,49 @@ def sign_material(name, painted=False):
 
 
 
-def load(name, pick=None):
+def _fab_material(name, folder, maps):
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    tree = m.node_tree
+    bsdf = next(node for node in tree.nodes if node.type == "BSDF_PRINCIPLED")
+
+    def image(path, data=False):
+        node = tree.nodes.new("ShaderNodeTexImage")
+        node.image = bpy.data.images.load(str(path), check_existing=bool(maps))
+        if data:
+            node.image.colorspace_settings.name = "Non-Color"
+        return node.outputs["Color"]
+
+    if not maps:
+        bsdf.inputs["Roughness"].default_value = .85
+        tree.links.new(image(min(folder.glob("*.jpg"))), bsdf.inputs["Base Color"])
+        return m
+
+    def channel(key):
+        return image(folder / "pbr" / f"{name}_{maps}K_{key}.jpg", data=key != "BaseColor")
+
+    # This archive uses OpenGL normals. Green follows the height slope in the upward UV direction.
+    normal = tree.nodes.new("ShaderNodeNormalMap")
+    tree.links.new(channel("Normal"), normal.inputs["Color"])
+    tree.links.new(normal.outputs[0], bsdf.inputs["Normal"])
+    tree.links.new(channel("Roughness"), bsdf.inputs["Roughness"])
+
+    occlusion = "AO" if (folder / "pbr" / f"{name}_{maps}K_AO.jpg").exists() else "Cavity"
+    ao = tree.nodes.new("ShaderNodeMixRGB")
+    ao.blend_type, ao.inputs[0].default_value = "MULTIPLY", .52 if occlusion == "AO" else .33
+    tree.links.new(channel("BaseColor"), ao.inputs[1])
+    tree.links.new(channel(occlusion), ao.inputs[2])
+    tint = tree.nodes.new("ShaderNodeMixRGB")
+    tint.name = "Scan tint"
+    tint.blend_type, tint.inputs[0].default_value = "MULTIPLY", 1
+    tint.inputs[2].default_value = (1, 1, 1, 1)
+    tree.links.new(ao.outputs[0], tint.inputs[1])
+    tree.links.new(tint.outputs[0], bsdf.inputs["Base Color"])
+    return m
+
+
+def load(name, pick=None, *, maps=None):
+    """Use the existing preview material, or an explicit full-map Bazaar resolution in Ki pixels."""
     had = set(bpy.data.objects)
     path = next((path for library in ("bazaar", "quixel", "polyhaven")
                  for ext in ("fbx", "gltf", "glb")
@@ -238,13 +280,7 @@ def load(name, pick=None):
         lo, hi = pts.min(0), pts.max(0)
         o.data.transform(Matrix.Translation((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2])))
         if fab:
-            m = bpy.data.materials.new(name)
-            m.use_nodes = True
-            n = m.node_tree.nodes.new("ShaderNodeTexImage")
-            n.image = bpy.data.images.load(str(min(path.parent.glob("*.jpg"))))
-            bsdf = next(b for b in m.node_tree.nodes if b.type == "BSDF_PRINCIPLED")
-            bsdf.inputs["Roughness"].default_value = .85
-            m.node_tree.links.new(n.outputs[0], bsdf.inputs["Base Color"])
+            m = _fab_material(name, path.parent, maps)
             o.data.materials.clear()
             o.data.materials.append(m)
         parts[o.name.split(".")[0]] = (o.data, hi - lo)
@@ -304,6 +340,25 @@ def wheel(lo, hi, materials=None):
         faces += [(k + n, k + (n + 1) % 3, k + 3 + (n + 1) % 3, k + 3 + n) for n in range(3)]
     return [ring(radius - t, t, 32, 7, RUBBER), ring(radius * .885, t * .5, 32, 5, CHROME), ring(t * 1.2, t * .9, 8, 5, CHROME), mesh("wheel", verts, faces, CHROME)]
 
+
+
+def detailed_vehicle(name, variant, lod):
+    """Load generated vehicle mesh data in its place-builder coordinate frame."""
+    folder = SRC / "vehicles" / name
+    path = folder / variant / f"{lod}.blend"
+    with bpy.data.libraries.load(str(path), link=False) as (available, requested):
+        if "Vehicle" not in available.meshes:
+            raise ValueError(f"{path} has no Vehicle mesh")
+        requested.meshes = ["Vehicle"]
+    [vehicle_mesh] = requested.meshes
+    coordinates = np.array([vertex.co[:] for vertex in vehicle_mesh.vertices])
+    size = coordinates.max(axis=0) - coordinates.min(axis=0)
+    credit(folder, f"{name}-{variant}-{lod}")
+    reference = json.loads((folder / "source.json").read_text(encoding="utf-8"))
+    USED[f"{name}-{variant}-{lod}"].update({
+        key: reference[key] for key in ("sourceSha256", "modifications") if key in reference
+    })
+    return vehicle_mesh, size
 
 
 def vehicle(name, length, cover=(), wheels="", wheel_materials=None):
@@ -552,11 +607,11 @@ def dome(material, radius=70, low=-6):
     return o
 
 
-def finish(prefix, walk, obstacles, spawn, exits_note, sky, *, sources=(), chapter=""):
+def finish(prefix, walk, obstacles, spawn, exits_note, sky, *, sources=(), chapter="", metadata=None):
     """Save the scene and version 1 metadata. Pass the exit as [x, y]."""
     scene = bpy.context.scene
     scene["place"] = json.dumps(dict(walk=walk, obstacles=obstacles, spawn=spawn,
-                                     entrance=exits_note, sky=sky))
+                                     entrance=exits_note, sky=sky, **(metadata or {})))
     scene["place_sources"] = json.dumps(list(sources) or list(USED.values()))
     scene["place_chapter"] = chapter
     print("PLACE", scene["place"], flush=True)

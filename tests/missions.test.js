@@ -6,21 +6,26 @@ import { Vector3 } from '@babylonjs/core/Maths/math.vector.js'
 import { Scene } from '@babylonjs/core/scene.js'
 // Each leg: objective, waypoints, wait before it, sneaking or not. tools/smoke_missions.py plays the same legs in the game.
 import carefulRoutes from './mission-routes.json' with { type: 'json' }
+import site from '../public/site.json' with { type: 'json' }
+import oldYardLevel from '../tools/places/junkyard-level.json' with { type: 'json' }
 import junkyard from '../public/junkyard.json' with { type: 'json' }
 import office from '../public/office.json' with { type: 'json' }
-import { movePlayer, walkSpeed } from '../src/mission.js'
+import { installMission, movePlayer, walkSpeed } from '../src/mission.js'
+import { missionWalk } from './mission-walk.js'
 import { installPlaceMission, missionLevel, towCart } from '../src/missions.js'
 import { canWalk } from '../src/place.js'
 import { createStealth, normalizeLevel, stepStealth } from '../src/stealth.js'
 
 const levels = {
-  junkyard: normalizeLevel(missionLevel('junkyard', junkyard)),
+  junkyard: normalizeLevel({ ...oldYardLevel, walk: junkyard.walk, obstacles: junkyard.obstacles,
+    objectives: oldYardLevel.objectives.map((objective, index) => ({ ...objective, noise: [1.4, 1.6, 0][index] })) }),
   office: normalizeLevel(missionLevel('office', office))
 }
 
 function finishRoute(level, legs) {
   const dt = .05
   let at = level.spawn.slice(0, 2)
+  const walk=missionWalk(level===levels.office ? 'office' : 'junkyard',level,at)
   let state = createStealth(level)
   let elapsed = 0
 
@@ -37,11 +42,10 @@ function finishRoute(level, legs) {
       let distance = Math.hypot(x - at[0], z - at[1])
       for (let i = 0; distance > .000001; i++) {
         assert.ok(i < 1000, `Could not reach ${x},${z}`)
-        const fraction = Math.min(1, dt * walkSpeed(slow) / distance)
-        const next = movePlayer(level, ...at, (x - at[0]) * fraction, (z - at[1]) * fraction)
+        const next = walk(at,x,z,dt,slow)
         assert.notDeepEqual(next, at, `Blocked on the way to ${x},${z}`)
         at = next
-        frame({ moving: true, slow })
+        frame({ moving: true, slow, alternate: level === levels.office && state.progress === 2 })
         distance = Math.hypot(x - at[0], z - at[1])
       }
     }
@@ -49,9 +53,28 @@ function finishRoute(level, legs) {
     const progress = state.progress
     const objective = level.objectives[progress]
     assert.equal(objective.id, id)
+    if (level === levels.office && id === 'paper') {
+      frame({ interact: true })
+      for (let i = 0; i < 3; i++) frame({ alternate: true })
+      const paperAt = at
+      for (let i = 0; i < 6; i++) {
+        at = walk(at, 1.75, 5.45, dt, true)
+        frame({ moving: true, slow: true })
+      }
+      frame({ interact: true })
+      assert.equal(state.hidden?.name, 'Under the controller’s desk')
+      for (let i = 0; i < 50; i++) frame()
+      frame({ interact: true })
+      for (let i = 0; i < 6; i++) {
+        at = walk(at, ...paperAt, dt, true)
+        frame({ moving: true, slow: true })
+      }
+    }
+    if (level === levels.office && id === 'wait') frame({ alternate: true })
+    if (level === levels.office && id === 'return') frame({ alternate: true })
     const holding = !objective.hide
     frame({ interact: true, holding })
-    if (objective.hide) assert.equal(state.hidden?.name, objective.hide)
+    if (objective.hide) assert.equal(state.hidden?.name, objective.hide === '*' ? 'Under the records desk' : objective.hide)
     for (let i = 0; state.progress === progress && i <= Math.ceil(objective.seconds / dt); i++) frame({ holding })
     assert.equal(state.progress, progress + 1, `Could not finish ${id}`)
   }
@@ -154,7 +177,7 @@ test('failed people assets leave visible guards and a corrupt save starts at the
   const { scene, camera, frame } = browserFixture(t)
   const requested = []
   const saveKeys = []
-  const mission = await installPlaceMission(scene, camera, 'junkyard', junkyard, {
+  const mission = await installPlaceMission(scene, camera, 'site', site, {
     storage: { getItem(key) {
       saveKeys.push(key)
       return '{'
@@ -165,10 +188,10 @@ test('failed people assets leave visible guards and a corrupt save starts at the
     }
   })
   const guards = scene.meshes.filter(mesh => mesh.name === 'guard capsule placeholder')
-  assert.deepEqual([...new Set(saveKeys)], ['margin.mission.junkyard'])
+  assert.deepEqual([...new Set(saveKeys)], ['margin.mission.site', 'margin.mission.junkyard'])
   assert.deepEqual(requested, ['./people/shopkeeper.babylon', './people/guard.babylon'])
-  assert.equal(guards.length, levels.junkyard.routes.length)
-  assert.deepEqual(camera.position.asArray(), junkyard.spawn.slice(0, 3))
+  assert.equal(guards.length, missionLevel('site', site).routes.length)
+  assert.deepEqual(camera.position.asArray(), site.spawn.slice(0, 3))
   assert.equal(mission.complete, false)
   const start = guards.map(guard => guard.position.asArray())
   for (let i = 0; i < 30; i++) frame()
@@ -208,15 +231,15 @@ test('pause freezes player and patrols and releases keys before resume', async t
 
 test('reduced-motion catch shows the stamp and retries from the saved checkpoint', async t => {
   const { scene, camera, elements, frame, key } = browserFixture(t, true)
-  const mission = await installPlaceMission(scene, camera, 'junkyard', junkyard, {
-    loadPerson: async () => { throw new Error('Missing local people file') },
+  const mission = await installMission(scene, camera, levels.junkyard, {
+    saveKey: 'test',
     storage: { getItem: () => '{"version":1,"progress":1,"checkpoint":0}' }
   })
   const [hud, card] = elements
   const stamp = hud.querySelector('.mission-fail')
   const objective = card.querySelector('strong')
   assert.equal(stamp.hidden, true)
-  assert.equal(objective.textContent, 'Find the sports bag in the store')
+  assert.equal(objective.textContent, oldYardLevel.objectives[1].label)
   key('keydown', 'KeyW')
   for (let i = 0; i < 80 && stamp.hidden; i++) frame()
   assert.equal(stamp.hidden, false)
@@ -226,7 +249,7 @@ test('reduced-motion catch shows the stamp and retries from the saved checkpoint
   frame()
   assert.equal(stamp.hidden, true)
   assert.deepEqual(camera.position.asArray(), junkyard.spawn.slice(0, 3))
-  assert.equal(objective.textContent, 'Find the sports bag in the store')
+  assert.equal(objective.textContent, oldYardLevel.objectives[1].label)
   mission.dispose()
 })
 
@@ -251,4 +274,31 @@ test('the handcart follows the careful walk to the store and out without enterin
   }
   tow({ progress: 1 }, { x: 0, z: -10.5 }, 0, true) // a retry at the gate, with the wall right behind
   assert.ok(clear(handcart.position.x, handcart.position.z))
+})
+
+test('a mission with a final choice keeps its previous checkpoint until the choice saves', t => {
+  const { scene, frame, camera, key } = browserFixture(t)
+  const saved = { version: 1, progress: 2, checkpoint: 0 }
+  const writes = []
+  const level = {
+    spawn: [0, 0, 0], walk: [-3, 3, -3, 3], checkpoints: [[0, 0]],
+    objectives: [
+      { id: 'cart', at: [0, 0] },
+      { id: 'bag', at: [0, 0] },
+      { id: 'exit', at: [0, 0] }
+    ]
+  }
+  const completed = []
+  const mission = installMission(scene, camera, level, {
+    saveKey: 'test', saved,
+    storage: { setItem: (_, value) => writes.push(JSON.parse(value)) },
+    saveOnComplete: false,
+    onComplete: state => completed.push(state.checkpoint)
+  })
+  key('keydown', 'KeyE')
+  frame()
+  frame()
+  assert.equal(mission.complete, true)
+  assert.deepEqual(completed, [0])
+  assert.deepEqual(writes, [])
 })

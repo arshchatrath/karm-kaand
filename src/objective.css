@@ -1,0 +1,31 @@
+#stage-save:not([hidden]) {
+  position:fixed; z-index:2; top:calc(2.5vh + 56px); left:50%;
+  translate:-50% 0; max-width:70vw; pointer-events:none;
+  padding:6px 11px; border-bottom:2px solid #c98c3e;
+  color:#ffe4ae; background:#241710eb; text-align:center;
+  font:600 13px/1.35 'Hind',sans-serif;
+}
+body:has(dialog[open]) #stage-save { visibility:hidden }
+@media(max-width:850px) {
+  #stage-save:not([hidden]) { top:auto; bottom:calc(3vh + 98px); }
+}
+#stage-goal:not([hidden]) {
+  position:fixed; z-index:1; top:calc(2.5vh + 60px); left:2.5vw;
+  display:grid; grid-template-columns:1fr auto; gap:3px 16px; align-items:center;
+  box-sizing:border-box; max-width:min(345px,68vw); pointer-events:none;
+  padding:10px 15px; border-left:3px solid #f6ba56;
+  color:#ffeed2; background:linear-gradient(102deg,#201209f0,#18110bd6);
+  font:500 16px/1.25 'Hind',sans-serif; text-shadow:0 1px 2px #000;
+  animation:goal-in .45s 4.8s backwards;
+}
+#stage-goal small { grid-column:1; font:600 10px/1.5 monospace; letter-spacing:1.6px; color:#f6ba56 }
+#stage-goal strong { grid-column:1; font-weight:500 }
+#stage-goal span:not([hidden]) { grid-area:1/2/3/3; display:grid; justify-items:center; color:#ffd278 }
+#stage-goal i { font:700 24px/1.05 sans-serif }
+#stage-goal b { font:600 12px/1.5 monospace; white-space:nowrap }
+body:has(dialog[open]) #stage-goal, #exam-morning[hidden] { display:none!important }
+@keyframes goal-in { from { opacity:0; transform:translateX(-10px) } }
+@media (max-width:600px) {
+  #stage-goal:not([hidden]) { max-width:88vw; font-size:14px; padding:7px 10px; }
+}
+@media (prefers-reduced-motion:reduce) { #stage-goal:not([hidden]) { animation:none } }

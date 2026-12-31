@@ -1,8 +1,31 @@
 # Distribution plan
 
-Reviewed 27 December 2026. No deployment, DNS change or billing activation. Limits below come from provider documentation. Recheck them against the actual export and account before launch.
+## Live website and browser game, 31 December 2026
+
+- https://kaand.live/ is the promo site in `website/`. https://kaand.live/play/ is the game. Both come from one build.
+- **To publish: push to `main`.** Vercel project `karm-kaand` runs `npm run site` as set in `vercel.json` and replaces the live site when the build passes. Other branches get a private preview link and leave the live site alone.
+- Check it first with `npm run site`, then `npm run site:preview`.
+- **To undo:** `git revert` the commit and push, or promote an older deployment in Vercel.
+- The opening scene fetches about 34 MB and the street about 93 MB. The Vercel Hobby plan is free, for non-commercial use, with roughly 100 GB of transfer a month: about 1,000 short plays. Check usage before sharing the link widely.
+- Never commit `.env`, `.vercel/`, `audio/`, `qa/` or raw downloads.
+
+## Earlier private builds
+
+The connected game build has 342 files totalling 143,915,803 bytes. The largest file is 5,914,672 bytes. The Windows ZIP is 254,122,963 bytes and the web ZIP is 104,852,398 bytes. The latter needs a static HTTP origin. Browser offline restart and a clean Windows machine test remain pending.
+
+To reproduce the local candidate from the project root, run `npx vite build --base=./ --outDir node_modules/.margin-release`, then `node tools/package.cjs --candidate --isolated`. The packager prints a fresh folder under `qa/`. Compare both ZIPs and the extracted Windows game with the same build before replacing a previous release. Run `tools/smoke_story_route.py` against that build for the chapter transitions. It uses mission completion fixtures, so also run `tools/smoke_house.py` and `tools/smoke_missions.py` for gameplay.
+
+## Game hosting proposal
+
+Reviewed 27 December 2026. Recheck provider limits against the actual export and account before game launch.
 
 **Start with a static browser pilot on Cloudflare Pages and a complete Windows build on itch.io via butler.** Keep the browser version playable without installation using the local GPU. Fetch the runtime, shared dependencies and Chapter 1 first. Load later chapters on demand and offer prefetch on suitable connections. Validate full browser distribution separately once actual traffic and file sizes are known.
+
+## Earlier size estimate, before the connected build
+
+If approved, link the browser game and Windows download from the live website. Publish only staged runtime files.
+
+On the earlier `qa/street-verified` build, a clean local Edge Base-mode classroom run at 640 × 360 requested 70 distinct files totalling 27,144,526 bytes through the ready signal. This estimate uses local file sizes. Recheck Cinema mode and a real HTTPS preview before game launch.
 
 ## Provider fit
 

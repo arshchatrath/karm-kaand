@@ -33,11 +33,12 @@ if sys.argv[1:] == ["--signs"]:
     raise SystemExit
 
 import bpy
-from mathutils import Matrix, Vector, noise
+from mathutils import Matrix, Vector, geometry, noise
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import place_kit
-from place_kit import SRC, box, credit, dome, finish, load, marked_floor, mesh, model, part, put, shade, sign_material, surface, vehicle, wires
+from place_kit import SRC, box, credit, detailed_vehicle, dome, finish, load, marked_floor, mesh, model, part, put, shade, sign_material, surface, vehicle, wires
+from facades import Panel, masonry
 
 SIGNS = SRC / "places" / "junkyard-signs"
 place_kit.SIGNS = SIGNS
@@ -45,8 +46,10 @@ place_kit.SIGNS = SIGNS
 VIEWS = (
     ("gate", (0, -12.25, 1.8), (-5.6, -2.2, 1.45), 19),
     ("lanes", (-2.5, -4.9, 1.65), (7, -4.8, 1.3), 22),
+    ("den-entry", (-5.1, 2.05, 1.62), (-5.4, 5.5, 1.27), 22),
     ("den", (-4.5, 2.55, 1.67), (-4.8, 7.3, 1.42), 19),
     ("bag-room", (2.65, 8.45, 1.58), (0, 10.54, .43), 23),
+    ("store-wall", (.95, 8.25, 1.6), (-2.18, 11.76, 1.46), 19),
     ("wide", (20, -26, 18), (0, 1.3, 0), 33),
 )
 WALK = [-14.8, 14.8, -11.8, 11.8]
@@ -59,11 +62,11 @@ for obj in list(scene.objects):
 
 dirt = surface("Oily packed yard", "brown_mud_03", (1.25, 1.02, .8), 2.6, dirt=.35)
 concrete = surface("Stained concrete", "dirty_concrete", (.79, .76, .67), 3, dirt=.88)
-white = surface("Chalky plaster", "painted_plaster_wall", (.8, .82, .77), 2.5, dirt=.82)
-green = surface("Institutional green", "painted_plaster_wall", (.24, .38, .27), 2.4, dirt=.85)
+white = surface("Chalky plaster", "worn_plaster_wall", (.8, .82, .77), 1.42, dirt=.82)
+green = surface("Institutional green", "painted_plaster_wall", (.24, .38, .27), 1.3, dirt=.85)
 exposed = surface("Exposed render", "dirty_concrete", (.66, .61, .5), 1.6, dirt=.85)
 steel = surface("Rusting steel", tint=(.14, .1, .065), rough=.68, dirt=.88)
-wood = surface("Discarded timber", tint=(.22, .13, .065), dirt=.9)
+wood = surface("Discarded timber", "plywood", (.44, .32, .22), 1.25, dirt=.82)
 rubber = surface("Worn rubber", tint=(.035, .032, .028), dirt=.7)
 wet = surface("Standing water", tint=(.06, .061, .052), rough=.11, dirt=.58)
 glass = surface("Weathered window glass", tint=(.17, .22, .23), rough=.24, dirt=.55)
@@ -102,9 +105,11 @@ def flaking_paint(material, tint, scale, start, end):
 
 flaking_paint(green, (.17, .145, .11), (7, 7, 6), .63, .69)
 flaking_paint(white, (.18, .16, .135), (7, 7, .8), .65, .75)
+flaking_paint(green, (.09, .078, .051), (4.5, 4.5, .85), .54, .71)
+flaking_paint(white, (.23, .196, .142), (2.8, 2.8, .58), .45, .67)
 
 
-def weather(material):
+def weather(material, heap=False):
     """Age a downloaded model's own texture: less colour, less light, rust in patches."""
     tree = material.node_tree
     shader = next((n for n in tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
@@ -116,11 +121,16 @@ def weather(material):
         value.outputs[0].default_value = socket.default_value
         tree.links.new(value.outputs[0], socket)
     fade = tree.nodes.new("ShaderNodeHueSaturation")
-    fade.inputs["Saturation"].default_value, fade.inputs["Value"].default_value = .62, .55
+    fade.inputs["Saturation"].default_value, fade.inputs["Value"].default_value = (.76, .71) if heap else (.62, .55)
     tree.links.new(socket.links[0].from_socket, fade.inputs["Color"])
     tree.links.new(fade.outputs[0], socket)
-    shader.inputs["Metallic"].default_value = 0
-    flaking_paint(material, (.10, .045, .022), (2.3, 2.3, 1.9), .5, .6)
+    for name, value in (("Metallic", 0), ("Roughness", .85)):
+        finish_input = shader.inputs[name]
+        for link in list(finish_input.links):
+            tree.links.remove(link)
+        finish_input.default_value = value
+    flaking_paint(material, (.11, .047, .021), (6.2, 6.2, 4.1), .53 if heap else .48, .66 if heap else .61)
+    flaking_paint(material, (.043, .034, .025), (23, 23, 16), .52, .68)
 
 
 def solid(name, lo, hi, mat, atlas="den"):
@@ -153,6 +163,25 @@ def rod(name, a, b, radius, mat, atlas="den", sides=8):
     return part(mesh(name, points, faces, mat), atlas)
 
 
+def sheet_mesh(name, points, faces, material, *, match_diagonal=False):
+    """Bake thin material with a separate, offset back surface."""
+    front = [Vector(point) for point in points]
+    normals = [Vector((0, 0, 0)) for _ in front]
+    for face in faces:
+        normal = geometry.normal([front[i] for i in face])
+        for i in face:
+            normals[i] += normal
+    offset = len(front)
+    back = [point - normal.normalized() * .002 for point, normal in zip(front, normals)]
+    if match_diagonal:
+        # Keep corner zero when reversing the winding. Otherwise Blender splits the
+        # two skins across opposite diagonals and dents push the back through the paint.
+        back_faces = [(a + offset, d + offset, c + offset, b + offset) for a, b, c, d in faces]
+    else:
+        back_faces = [tuple(offset + i for i in reversed(face)) for face in faces]
+    return mesh(name, front + back, faces + back_faces, material)
+
+
 def patch(name, x, y, z, rx, ry, mat, atlas, vertical=False):
     points = []
     for i in range(14):
@@ -161,7 +190,8 @@ def patch(name, x, y, z, rx, ry, mat, atlas, vertical=False):
         dx, dy = rx * r * math.cos(a), ry * r * math.sin(a)
         points.append((x + dx, y, z + dy) if vertical else (x + dx, y + dy, z))
     face = tuple(range(len(points)))
-    return part(mesh(name, points, [face, face[::-1]] if vertical else [face], mat), atlas)
+    obj = sheet_mesh(name, points, [face], mat) if vertical else mesh(name, points, [face], mat)
+    return part(obj, atlas)
 
 
 def bulb(x, y, z, top, power, atlas):
@@ -193,7 +223,7 @@ def fence_panel(a, b, index):
         location = a.lerp(b, fraction) + .025 * math.cos(i * math.pi / 2) * normal
         panel.extend(((*location, -.018), (*location, top + .028 * math.sin(i * .8))))
     faces = [(i, i + 2, i + 3, i + 1) for i in range(0, len(panel) - 2, 2)]
-    return part(mesh("Corrugated fence sheet", panel, faces + [f[::-1] for f in faces],
+    return part(sheet_mesh("Corrugated fence sheet", panel, faces,
                      fence_mats[index % len(fence_mats)]), "fence")
 
 
@@ -218,6 +248,9 @@ for start, end in (((-15, -12), (-1.6, -12)), ((1.6, -12), (15, -12)),
         x, y = left
         solid("Fence post", (x - .052, y - .052, 0), (x + .052, y + .052, 2.48),
               steel, "fence")
+        if i % 2 == 0:
+            solid("Folded fence post cap", (x - .063, y - .063, 2.477), (x + .063, y + .063, 2.514),
+                  fence_mats[(i + 1) % len(fence_mats)], "fence")
     for z in (.42, 1.69):
         rod("Fence rail", (*a, z), (*b, z), .038, steel, "fence")
 for x in (-1.6, 1.6):
@@ -287,31 +320,84 @@ def rusted(name, paint, start=.42, end=.56, tint=(.62, .5, .42)):
 rust = surface("Bare rust", "rusty_metal_02", (.36, .24, .17), 1.4, dirt=.8)
 sheets = [rust, rusted("Old zinc", (.27, .27, .25)), rusted("Blue tin", (.07, .15, .21)),
           rusted("Green tin", (.10, .19, .14)), rusted("Cream tin", (.40, .35, .24), .46, .6)]
-paints = [rusted("White car paint", (.42, .41, .37)), rusted("Maroon car paint", (.17, .035, .028)),
-          rusted("Blue car paint", (.05, .10, .20)), rusted("Yellow car paint", (.42, .26, .05))]
+
+
+def car_paint(name, paint):
+    """Faded car paint with rust stains, runs and hard chips, thickest where carcass() marks "wear"."""
+    material = surface(name, "rusty_metal_02", (.34, .14, .055), 1.1, dirt=.5)
+    tree = material.node_tree
+    shader = next(n for n in tree.nodes if n.type == "BSDF_PRINCIPLED")
+    scan = shader.inputs["Base Color"].links[0].from_socket
+    position = tree.nodes.new("ShaderNodeNewGeometry").outputs["Position"]
+    wear = tree.nodes.new("ShaderNodeAttribute")
+    wear.attribute_name = "wear"
+
+    def layer(under, over, scale, start, end, edge):
+        stretch = tree.nodes.new("ShaderNodeVectorMath")
+        stretch.operation = "MULTIPLY"
+        stretch.inputs[1].default_value = scale
+        tree.links.new(position, stretch.inputs[0])
+        grain = tree.nodes.new("ShaderNodeTexNoise")
+        grain.inputs["Scale"].default_value, grain.inputs["Detail"].default_value = 1, 7
+        tree.links.new(stretch.outputs[0], grain.inputs["Vector"])
+        push = tree.nodes.new("ShaderNodeMath")
+        push.operation = "MULTIPLY_ADD"
+        push.inputs[1].default_value = edge
+        tree.links.new(wear.outputs["Fac"], push.inputs[0])
+        tree.links.new(grain.outputs["Fac"], push.inputs[2])
+        mask = tree.nodes.new("ShaderNodeMapRange")
+        mask.inputs["From Min"].default_value, mask.inputs["From Max"].default_value = start, end
+        tree.links.new(push.outputs[0], mask.inputs["Value"])
+        mix = tree.nodes.new("ShaderNodeMixRGB")
+        tree.links.new(mask.outputs[0], mix.inputs[0])
+        for socket, value in zip(mix.inputs[1:], (under, over)):
+            if isinstance(value, tuple):
+                socket.default_value = (*value, 1)
+            else:
+                tree.links.new(value, socket)
+        return mix.outputs[0]
+
+    color = layer(paint, tuple(c * .65 + .06 for c in paint), (2.2, 2.2, 2.2), .46, .62, 0)  # sun fade
+    color = layer(color, (.25, .085, .018), (2.4, 2.4, 2.4), .53, .66, .17)  # orange stain
+    color = layer(color, (.17, .055, .013), (17, 17, 1.6), .57, .65, .13)  # runs down the panels
+    color = layer(color, scan, (3.3, 3.3, 3.3), .565, .59, .2)  # broken-through patches
+    color = layer(color, (.052, .02, .01), (13, 13, 13), .625, .645, .22)  # chips down to dark oxide
+    tree.links.new(color, shader.inputs["Base Color"])
+    return material
+
+
+paints = [car_paint("White car paint", (.42, .41, .37)), car_paint("Maroon car paint", (.17, .035, .028)),
+          car_paint("Blue car paint", (.05, .10, .20)), car_paint("Yellow car paint", (.42, .26, .05))]
 hollow = surface("Greasy inside", tint=(.028, .024, .02), dirt=.5)
 heart = surface("Packed scrap", "rusty_metal_02", (.13, .085, .06), .7, dirt=.9)
 flaking_paint(heart, (.02, .018, .016), (5.5, 5.5, 5.5), .44, .56)
+enamel = surface("Remnants of green enamel", "green_metal_rust", (.67, .69, .65), .62, dirt=.73)
+zinc = surface("Discarded rusted corrugation", "rusty_corrugated_iron", (.69, .62, .57), .95, dirt=.7)
 
 
 def tin(width, length, material, seed):
     """A bent corrugated sheet, seen from both sides, centred on its middle."""
     columns, rows = round(width / .06), 4
     verts = []
+    dent_u = .31 * math.sin(seed * 5.4)
+    dent_v = .27 * math.cos(seed * 3.9)
     for j in range(rows + 1):
         for i in range(columns + 1):
             u, v = i / columns - .5, j / rows - .5
             bend = .22 * noise.noise(Vector((u * 1.4, v * 1.7, seed * 3.1)))
-            verts.append((u * width, v * length, .017 * (-1) ** i + bend))
+            buckle = .13 * math.exp(-((u - dent_u) / .22) ** 2 - ((v - dent_v) / .24) ** 2)
+            turn = .05 * math.sin(v * 9 + seed) * abs(2 * u) ** 4
+            verts.append((u * width, v * length + turn, .017 * (-1) ** i + bend - buckle))
     faces = [(j * (columns + 1) + i, j * (columns + 1) + i + 1, (j + 1) * (columns + 1) + i + 1, (j + 1) * (columns + 1) + i)
              for j in range(rows) for i in range(columns)]
-    obj = mesh("Bent tin sheet", verts, faces + [f[::-1] for f in faces], material)
+    obj = sheet_mesh("Bent tin sheet", verts, faces, material)
     data = obj.data
     bpy.data.objects.remove(obj)
     return data
 
 
-tins = [tin(rng.uniform(.75, 1.05), rng.uniform(1.5, 2.5), sheets[i % len(sheets)], i) for i in range(10)]
+tins = [tin(rng.uniform(.75, 1.05), rng.uniform(1.5, 2.5), zinc if i % 3 == 0 else sheets[i % len(sheets)], i)
+        for i in range(10)]
 
 BIG = (("teraccgda", 300), ("tewscfuda", 300), ("teufceuda", 300), ("wdklears", 420), ("xf3pbgi", 520), ("wdkkaar", 380),
        ("wdlkaces", 380), ("wdlifhrs", 620), ("wcvodee", 360))
@@ -322,11 +408,31 @@ MIDDLE = (("uiujbcxva", 260), ("xkzlae1", 120), ("xkzlae1", 120), ("vgyiciqaw", 
 BEAMS = (("wdkmabe", 40), ("wdktaj0aw_lod2", 40), ("wdljebz", 60), ("wdlmfbbaw", 50), ("wdljaaqbw", 60))
 
 
+scrap_meshes = {}
+scrap_materials = {}
+
+
+def heap_scan(name, limit):
+    if (name, limit) not in scrap_meshes:
+        source, size = scanned(name, limit)
+        data = source.copy()
+        for i, material in enumerate(data.materials):
+            if material is None:
+                continue
+            if material not in scrap_materials:
+                aged = material.copy()
+                weather(aged, heap=True)
+                scrap_materials[material] = aged
+            data.materials[i] = scrap_materials[material]
+        scrap_meshes[name, limit] = data, size
+    return scrap_meshes[name, limit]
+
+
 def heap(x, y, width, depth, height, count, seed, collision=True):
     """A solid mound clothed in scrap: big shapes first, then beams and tin, then small parts."""
     if collision:
         block(x, y, width, depth)
-    nx, ny = 26, 20
+    nx, ny = 19, 16
 
     def top(u, v):
         r = (abs(u) ** 2.4 + abs(v) ** 2.4) ** (1 / 2.4)
@@ -340,7 +446,7 @@ def heap(x, y, width, depth, height, count, seed, collision=True):
     verts = [tuple(at(i / nx * 2 - 1, j / ny * 2 - 1)) for j in range(ny + 1) for i in range(nx + 1)]
     faces = [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i)
              for j in range(ny) for i in range(nx)]
-    part(mesh("Heart of the heap", verts, faces, heart), "yard")
+    part(mesh("Heart of the heap", verts, faces, heart), "scrap")
 
     taken = []
 
@@ -369,12 +475,12 @@ def heap(x, y, width, depth, height, count, seed, collision=True):
         if low < 0 and here.z < .25:
             obj.location.z -= low
         obj.name = "Heaped scrap"
-        part(obj, "yard")
+        part(obj, "scrap")
 
     for i in range(max(3, count // 11)):
         name, limit = rng.choice(BIG)
-        data, size = scanned(name, limit)
-        settle(data, size, .74, .35, .6)
+        data, size = heap_scan(name, limit * 4)
+        settle(data, size, .74, .35, .6, min(.78, 1.65 / max(size)))
     for i in range(count // 8):
         data = rng.choice(tins)
         settle(data, Vector((1, 2, .05)), .74, -1.2, .3, rng.uniform(.6, .9))
@@ -384,8 +490,27 @@ def heap(x, y, width, depth, height, count, seed, collision=True):
         settle(data, size, .5, .1, .5, rng.uniform(.55, .85))
     for i in range(count):
         name, limit = rng.choice(MIDDLE)
-        data, size = scanned(name, limit)
-        settle(data, size, .95, .2, .8, rng.uniform(1, 1.7) if size[2] < .4 else rng.uniform(.85, 1.1))
+        scan = "metal_jerrycan" if name == "xkzlae1" and i % 2 == 0 else name
+        data, size = heap_scan(scan, limit * 3)
+        scale = rng.uniform(1, 1.7) if size[2] < .4 else rng.uniform(.85, 1.1)
+        settle(data, size, .95, .2, .8, min(scale, .94 / max(size)))
+
+    # Keep the random stream for the rest of the yard independent of this dressing.
+    litter = random.Random(seed * 613)
+    for i in range(count // 3):
+        a = litter.uniform(0, math.tau)
+        r = litter.uniform(.49, .90)
+        here = at(r * math.cos(a), r * math.sin(a))
+        along = Vector((math.cos(a), math.sin(a), 0))
+        across = Vector((-along.y, along.x, 0))
+        half = litter.uniform(.08, .25)
+        foot = here - along * half + Vector((0, 0, .035))
+        fold = here + across * .042 + Vector((0, 0, .13))
+        tip = here + along * half + Vector((0, 0, .12))
+        points = [tuple(p + across * offset) for p in (foot, fold, tip) for offset in (-.024, .024)]
+        faces = [(0, 1, 3, 2), (2, 3, 5, 4)]
+        material = (sheets[0], sheets[1], enamel)[i % 3]
+        part(sheet_mesh("Creased strip metal", points, faces, material), "scrap")
 
 
 def carcass(at, yaw, paint, seed, squash=1., lean=(0, 0), door=True):
@@ -416,8 +541,8 @@ def carcass(at, yaw, paint, seed, squash=1., lean=(0, 0), door=True):
                     continue
                 k = columns + 1
                 face = (j * k + i, j * k + i + 1, (j + 1) * k + i + 1, (j + 1) * k + i)
-                faces += [face, face[::-1]]
-        pieces.append(mesh("Car side", verts, faces, paint))
+                faces.append(face)
+        pieces.append(sheet_mesh("Car side", verts, faces, paint, match_diagonal=True))
 
     def panel(points, across, material):
         """A skin over the car's width: points run along the length as (x, z, half width)."""
@@ -426,7 +551,7 @@ def carcass(at, yaw, paint, seed, squash=1., lean=(0, 0), door=True):
         k = across + 1
         faces = [(i * k + j, i * k + j + 1, (i + 1) * k + j + 1, (i + 1) * k + j)
                  for i in range(len(points) - 1) for j in range(across)]
-        pieces.append(mesh("Car panel", verts, faces + [f[::-1] for f in faces], material))
+        pieces.append(sheet_mesh("Car panel", verts, faces, material, match_diagonal=True))
 
     panel([(-1.35, 1.36, .5), (-1.0, 1.42, .55), (-.4, 1.44, .57), (.1, 1.42, .56), (.38, 1.36, .52)], 5, paint)
     panel([(half, .3, .62), (half + .03, .5, .66), (half - .02, .73, .64), (half - .12, .77, .64)], 5, paint)
@@ -442,12 +567,20 @@ def carcass(at, yaw, paint, seed, squash=1., lean=(0, 0), door=True):
     spot = Matrix.Translation(at) @ Matrix.Rotation(yaw, 4, "Z") @ Matrix.Rotation(lean[0], 4, "X") @ Matrix.Rotation(lean[1], 4, "Y")
     amount = .035 if squash > .9 else .13
     for obj in pieces:
+        # Open edges (arches, sills, door gap, panel rims) lose their paint first.
+        uses = {}
+        for face in obj.data.polygons:
+            for key in face.edge_keys:
+                uses[key] = uses.get(key, 0) + 1
+        rim = {index for key, count in uses.items() if count == 1 for index in key}
+        wear = obj.data.attributes.new("wear", "FLOAT", "POINT")
+        wear.data.foreach_set("value", [float(i in rim) for i in range(len(obj.data.vertices))])
         for vertex in obj.data.vertices:
             dent = noise.noise_vector(vertex.co * 2.1 + Vector((seed * 7, 0, 0)))
             vertex.co += Vector((dent.x * amount, dent.y * amount * .7, dent.z * amount))
             vertex.co.z = max(.02, (vertex.co.z - .2) * squash + (.2 if squash > .9 else .03))
         obj.matrix_world = spot
-        part(obj, "yard")
+        part(obj, "fixtures")  # the packed "yard" atlas leaves cars ~27 px/m; this one keeps the chips sharp
 
 
 for i, settings in enumerate(((-7.2, -2.4, 5.4, 3.6, 3.1, 90), (2.2, -2.6, 6.2, 3.4, 3.3, 102), (-5.2, -8.35, 3.8, 2.8, 2.4, 64),
@@ -466,10 +599,10 @@ block(11.4, -10.35, 3.9, 1.8)
 block(-12.2, -.6, 1.8, 3.9)
 carcass((2.5, -2.5, 1.95), .5, paints[2], 9, lean=(.2, -.23))
 
-rickshaw, size = vehicle("auto-simple", 2.6)
+rickshaw, size = detailed_vehicle("auto", "wreck", "far")
 for material in rickshaw.materials:
-    weather(material)
-body = put((rickshaw, size), (-8.6, .55, .62), .3, 1, 1500)
+    weather(material, heap=True)
+body = put((rickshaw, size), (-8.6, .55, .62), .3)
 body.rotation_euler.x = 1.42
 part(body, "yard")
 block(-8.7, .6, 2.7, 1.5)
@@ -615,17 +748,20 @@ part(mesh("keepout", [(-3.7, 1.594, 1.5), (-2.95, 1.594, 1.5), (-2.95, 1.594, 2.
 
 prop("xiwcfassc", 6.05, -.6, 0, -.12, 1.05, 1500, "shelter")
 block(6.05, -.6, 1.65, 1.05)
-cycle = model("cycle", height=1.06, limit=2900)
+cycle = detailed_vehicle("bicycle", "yard", "near")
 for at, angle in (((-14.25, 1.9, 0), 1.52), ((-9.35, -5.45, 0), .12)):
-    part(put(cycle, at, angle), "shelter")
+    part(put(cycle, at, angle, limit=2900), "shelter")
     block(*at[:2], *((.72, 1.9) if at[0] < -10 else (1.9, .6)))
 
 # The room boundaries leave two separate entrances and two ways into the store.
 def wall(x0, x1, y0, y1, low=0, high=3.22, collision=True):
+    # Pack the interior partitions on the metric shelf atlas. The rear paint source stays in den.
+    interior = -7.76 <= x0 and x1 <= 7.76 and 1.6 <= y0 and y1 <= 8
+    atlas = "signs" if interior else "den"
     if low < 1.21:
-        solid("Green dado", (x0, y0, low), (x1, y1, min(1.21, high)), green)
+        solid("Green dado", (x0, y0, low), (x1, y1, min(1.21, high)), green, atlas)
     if high > 1.21:
-        solid("Peeling white plaster", (x0, y0, max(low, 1.21)), (x1, y1, high), white)
+        solid("Peeling white plaster", (x0, y0, max(low, 1.21)), (x1, y1, high), white, atlas)
     if collision:
         block((x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0)
 
@@ -650,7 +786,7 @@ def window(x0, x1, y, broken):
             h = 1.38 + i * .157
             front = ((a+.025, y-.09, h), (b-.025, y-.09, h),
                      (b-.025, y+.035, h+.105), (a+.025, y+.035, h+.105))
-            part(mesh("Dusty louvre", front, [(0, 1, 2, 3), (3, 2, 1, 0)], glass), "fixtures")
+            part(sheet_mesh("Dusty louvre", front, [(0, 1, 2, 3)], glass), "fixtures")
     solid("Concrete sill", (x0 - .07, y - .22, 1.27), (x1 + .07, y + .22, 1.34), exposed)
 
 
@@ -680,9 +816,29 @@ for x0, x1 in ((-8.2, -1.1), (1.7, 8.2)):
 for x in (-7.55, -.28, 7.54):
     solid("Concrete pillar", (x-.17, 1.46, 0), (x+.17, 1.8, 3.22), exposed)
     block(x, 1.63, .34, .34)
+
+# The original den wall and fence faces supply paint to adjacent places.
+cast_trim = masonry((.64, .59, .5), scan="dirty_concrete", tile=1.15, weather=.23)
+apron = Panel("Shed facade", (-8.2, 1.3), (8.2, 1.3), 0, 3.8, "shelter")
+for a, b in ((.16, 4.95), (5.0, 10.8), (10.85, 16.24)):
+    apron.solid("cast eaves edge", a, b, 3.26, 3.36, -.025, .08, cast_trim)
+    apron.solid("eaves drip", a + .03, b - .03, 3.238, 3.264, .035, .068, cast_trim)
+for x, z in ((-7.72, 1.21), (7.23, 1.15)):
+    u = x + 8.2
+    apron.solid("junction box", u - .09, u + .09, z, z + .23, -.18, -.095, steel)
+    apron.tube("clipped conduit", [(u, z + .23, -.12), (u, 2.67, -.152),
+                                   (u + .16, 2.86, -.15), (u + .16, 3.19, -.15)], .017, steel, 6)
+rear = Panel("Den facade", (-8, 11.77), (8, 11.77), 0, 3.22, "fixtures")
+for a, b in ((.22, 4.47), (4.5, 9.93), (9.96, 15.76)):
+    rear.solid("reinforced dado edge", a, b, 1.195, 1.243, -.015, .037, cast_trim)
+for u in (2.39, 7.61, 13.06):
+    rear.solid("old cable bracket", u - .045, u + .045, 2.62, 2.72, -.012, .12, steel)
+rear.tube("old cable", [(.19, 2.72, .1), (2.39, 2.66, .1), (5.02, 2.62, .1),
+                        (7.61, 2.67, .1), (10.48, 2.61, .1), (13.06, 2.66, .1),
+                        (15.73, 2.73, .1)], .019, steel, 6)
 for y, surface_lo, surface_hi in ((1.59, -7.4, -6.15), (1.85, -4.1, -3),
                                    (7.67, -7.1, -3.7), (7.93, -1.55, 1.55),
-                                   (11.759, -6.8, 6.8)):
+                                   (11.768, -6.8, 6.8)):
     for i in range(18):
         rx, rz = rng.uniform(.06, .3), rng.uniform(.045, .17)
         patch("Flaked paint", rng.uniform(surface_lo + rx, surface_hi - rx), y,
@@ -697,6 +853,7 @@ for x, z, radius in ((-7.43, 2.91, .073), (-7.19, 2.99, .032), (.44, 2.92, .06))
 
 bulb(-3.69, 5.28, 2.49, 3.22, 165, "fixtures")
 bulb(.23, 10.3, 2.48, 3.22, 165, "fixtures")
+bulb(-5.75, 3.18, 2.48, 3.22, 48, "fixtures")
 fixtures = "fixtures"
 card_x, card_y = -4.2, 4.7
 solid("Card table", (card_x-.65, card_y-.43, .71), (card_x+.65, card_y+.43, .79), wood, fixtures)
@@ -758,6 +915,7 @@ solid("Switch board", (-3.75, 7.62, 1.45), (-3.47, 7.68, 1.75), wood, fixtures)
 for i in range(3):
     solid("Switch", (-3.71 + i * .08, 7.6, 1.6), (-3.66 + i * .08, 7.62, 1.68), paper, fixtures)
 part(wires([((-3.6, 7.64, 1.75), (-3.62, 7.64, 3.18), .0), ((-3.62, 7.64, 3.18), (-3.69, 5.28, 3.2), .1),
+            ((-3.69, 5.28, 3.20), (-5.75, 3.18, 3.20), .065),
             ((-3.5, 7.63, 3.1), (-7.7, 7.63, 2.72), .13), ((-7.7, 7.63, 2.72), (-7.72, 2, 2.5), .22),
             ((-7.7, 7.6, 2.66), (-7.72, 2, 2.6), .4), ((-.2, 2, 2.95), (-.2, 7.6, 2.6), .28),
             ((-7.7, 11.7, 2.8), (.23, 10.3, 3.19), .3), ((.23, 10.3, 3.19), (7.7, 11.7, 2.7), .35),
@@ -784,6 +942,23 @@ for name, x, y, z, yaw, limit in (("uiujbcxva", -3.1, 11.35, 0, 0, 600), ("ui1ma
     prop(name, x, y, z + .005, yaw, 1, limit, fixtures)
 block(-3.9, 11.3, 4, .75)
 block(2.6, 11.45, .75, .55)
+
+# The back wall's fittings sit over the storage footprint, clear of the bag.
+notice("calendar", [(-1.37, 11.758, 1.47), (-.94, 11.758, 1.44),
+                    (-.94, 11.766, 2.03), (-1.37, 11.766, 2.03)])
+solid("Reused shelf board", (-4.18, 11.53, 1.41), (-2.37, 11.765, 1.45), wood, fixtures)
+for x in (-3.94, -2.63):
+    rod("Shelf bracket", (x, 11.75, 1.21), (x, 11.56, 1.41), .015, rust, fixtures, sides=5)
+for x in (-3.72, -3.18, -2.77):
+    solid("Hook backplate", (x - .032, 11.744, 1.67), (x + .032, 11.769, 1.78), steel, fixtures)
+    rod("Bent wall hook", (x, 11.744, 1.69), (x, 11.65, 1.66), .009, rust, fixtures, sides=5)
+    rod("Hook tip", (x, 11.65, 1.66), (x, 11.64, 1.706), .009, rust, fixtures, sides=5)
+hand_oil = surface("Smeared hand grime", "painted_plaster_wall", (.48, .40, .29), .42, dirt=.72)
+patch("Palm smear", -.72, 11.767, 1.31, .038, .043, hand_oil, "den", vertical=True)
+for dx, dz in ((-.032, .034), (-.014, .053), (.004, .068), (.024, .049)):
+    patch("Finger smear", -.72 + dx, 11.767, 1.31 + dz, .007, .021, hand_oil, "den", vertical=True)
+patch("Old scuff", -1.61, 11.767, 1.25, .075, .028, hand_oil, "den", vertical=True)
+prop("can_rusted", -3.44, 11.65, 1.45, 1.2, .72, 170, fixtures)
 
 world = scene.world = bpy.data.worlds.new("Dusk after a hot day")
 world.use_nodes = True
@@ -844,7 +1019,7 @@ def export_movable(name, pieces, at, yaw=0):
     obj.name = obj.data.name = name
     obj.data.transform(obj.matrix_world)
     obj.matrix_world = Matrix.Identity(4)
-    target = Path(__file__).with_name(f"junkyard-{name}.glb")
+    target = Path(os.environ.get("KARM_JUNKYARD_PROPS", Path(__file__).parent)) / f"junkyard-{name}.glb"
     bpy.ops.export_scene.gltf(filepath=str(target), export_format="GLB", use_selection=True,
                               export_apply=True)
     obj.location, obj.rotation_euler.z = at, yaw
@@ -901,41 +1076,14 @@ def duffel():
 
 
 def handcart():
-    boards = [surface(f"Cart timber plank {i}", tint=tint, rough=.86, dirt=0)
-              for i, tint in enumerate(((.17, .096, .046), (.23, .132, .067), (.14, .083, .047)))]
-    iron = surface("Blackened cart iron", tint=(.061, .055, .047), rough=.62, dirt=0, metal=.4)
-    tread = surface("Cart tyre rubber", tint=(.025, .026, .025), rough=.9, dirt=0)
-    tarp = surface("Folded blue canvas", tint=(.031, .095, .098), rough=.85, dirt=0)
-    pieces = []
-    for i in range(7):
-        y = -.36 + i * .103
-        plank = box("Split deck plank", (-.88, y, .48), (.87, y+.097, .532), boards[i % 3])
-        bevel = plank.modifiers.new("Worn edges", "BEVEL")
-        bevel.width, bevel.segments = .01, 2
-        bpy.context.view_layer.objects.active = plank
-        bpy.ops.object.modifier_apply(modifier=bevel.name)
-        pieces.append(plank)
-    for y in (-.38, .38):
-        pieces.append(box("Bed edge", (-.93, y-.029, .44), (.91, y+.029, .62), boards[0]))
-        pieces.append(rod("Pull shaft", (.48, y, .51), (1.31, y*.78, .68), .032, boards[1]))
-        pieces.append(rod("Axle", (-.11, 0, .34), (-.11, y*1.23, .34), .034, iron))
-        side = math.copysign(1, y)
-        for radius, depth, mat in ((.34, .103, tread), (.283, .082, iron), (.064, .132, iron)):
-            cy = y * 1.15
-            pieces.append(rod("Cart wheel", (-.11, cy-depth/2, .34),
-                              (-.11, cy+depth/2, .34), radius, mat, sides=24))
-        for i in range(8):
-            angle = math.tau * i / 8
-            yy = y * 1.15 + .055 * side
-            pieces.append(rod("Wheel rib", (-.11, yy, .34),
-                              (-.11 + .25*math.cos(angle), yy, .34 + .25*math.sin(angle)),
-                              .012, boards[1], sides=6))
-        pieces.append(rod("Parking foot", (.73, y, 0), (.68, y, .48), .027, iron))
-    pieces.append(rod("Pull handle", (1.31, -.3, .68), (1.31, .3, .68), .038, boards[0]))
-    for i in range(5):
-        x = -.88 + .059 * i
-        pieces.append(rod("Canvas fold", (x, -.32, .575), (x+.016, .33, .571), .043, tarp, sides=12))
-    return export_movable("handcart", pieces, (8.95, 2.31, .002), -.78)
+    asset = detailed_vehicle("handcart", "yard", "near")
+    source = SRC / "vehicles" / "handcart" / "yard" / "preview.glb"
+    target = Path(os.environ.get("KARM_JUNKYARD_PROPS", Path(__file__).parent)) / "junkyard-handcart.glb"
+    target.write_bytes(source.read_bytes())
+    cart = put(asset, (8.95, 2.31, .002), -.78)
+    cart.name = "handcart"
+    scene.collection.objects.unlink(cart)
+    return cart
 
 
 movables = [duffel(), handcart()]

@@ -70,7 +70,7 @@ export function installGrade (scene, camera, shadows, exposure = 2.2, motionBlur
     ditheringEnabled: true
   })
   const grade = new ImageProcessingPostProcess('grade', 1, camera, undefined, engine, false, hdr)
-  grade.samples = 4 // the canvas MSAA is lost once post processing is on
+  grade.samples = motionBlur ? Math.min(4, engine.getCaps().maxMSAASamples || 1) : 1
   cleanups.push(() => {
     grade.dispose(camera)
     for (const [k, v] of saved) config[k] = v
@@ -103,17 +103,36 @@ export function installGrade (scene, camera, shadows, exposure = 2.2, motionBlur
       lastPosition.copyFrom(camera.position)
     }
   }
+  let requested = true
+  try { requested = localStorage.getItem('margin.motionBlur') !== 'off' } catch {}
   const syncMotion = () => {
-    if (media.matches && blur) { blur.dispose(camera); blur = null } else if (motionBlur && !media.matches && !blur) addBlur()
+    const enabled = motionBlur && requested && !media.matches
+    if (!enabled && blur) { blur.dispose(camera); blur = null }
+    if (enabled && !blur) addBlur()
   }
+  const control = {
+    get supported() { return motionBlur && !media.matches },
+    get enabled() { return Boolean(blur) },
+    toggle() {
+      if (!this.supported) return
+      requested = !requested
+      try { localStorage.setItem('margin.motionBlur', requested ? 'on' : 'off') } catch {}
+      syncMotion()
+    }
+  }
+  scene.metadata ??= {}
+  scene.metadata.motionBlur = control
   syncMotion()
   media.addEventListener('change', syncMotion)
   cleanups.push(() => {
     media.removeEventListener('change', syncMotion)
+    if (scene.metadata.motionBlur === control) delete scene.metadata.motionBlur
     blur?.dispose(camera)
   })
 
-  return () => {
+  const dispose = () => {
     while (cleanups.length) cleanups.pop()()
   }
+  scene.onDisposeObservable.addOnce(dispose)
+  return dispose
 }

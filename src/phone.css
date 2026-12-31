@@ -117,6 +117,31 @@ html #story-phone .phone-score header { color: #111b21; }
 html #story-phone .phone-tell { flex: none; margin: 0 18px; border-radius: 24px; background: var(--teal); color: #fff; font-weight: 600; }
 html #story-phone .phone-tell:hover { background: #0a4a43; }
 
+html #story-phone :is(#story-ira-match, #story-ira-message) { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 9px; background: #fce9d9; box-shadow: inset 0 0 0 1px #d9ac90; }
+html #story-phone :is(#story-ira-match, #story-ira-message):hover { background: #f8d9c1; }
+html #story-phone :is(#story-ira-match, #story-ira-message) b { color: #883e30; }
+
+[data-view="ira"] .phone-screen { background: #fcf6ee; color: #372720; }
+[data-view="ira"] .phone-status, html #story-phone .phone-ira header { color: inherit; }
+html #story-phone .phone-ira header { margin-inline: 10px; padding-inline: 0; border-bottom: 1px solid #e2d3c6; }
+html #story-phone .phone-ira header p { color: #883e30; }
+html #story-phone .phone-ira header button:focus-visible { outline-color: var(--focus); }
+.ira-thread { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 8px; overflow-y: auto; padding: 10px 14px; scrollbar-width: thin; }
+.ira-thread:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.ira-profile { padding: 11px 13px; border-left: 3px solid #a94e37; background: #f4e5d8; }
+.ira-profile p:first-child, .ira-message b { color: #794032; font-size: 13px; }
+.ira-profile p + p { font: 600 17px/1.3 Georgia, serif; }
+.ira-message { align-self: flex-start; max-width: 90%; padding: 5px 10px 6px; border: 1px solid #e2d3c6; border-radius: 11px 11px 11px 2px; background: #fffdf9; font-size: 14px; line-height: 1.32; }
+.ira-kabir { align-self: flex-end; border-color: #d9dbc2; border-radius: 11px 11px 2px 11px; background: #ecebdc; }
+.ira-kabir b { color: #4b5534; }
+.ira-call { display: flex; flex: none; flex-direction: column; gap: 8px; padding-block: 4px; }
+.ira-call:focus-visible { outline: 3px solid var(--focus); outline-offset: -3px; }
+.ira-call h3 { margin: 0; color: #794032; font-size: 14px; }
+html #story-phone .ira-action { flex: none; margin: 3px 14px 0; padding: 6px 12px; border-radius: 14px; background: #883e30; color: #fff; font-weight: 600; }
+html #story-phone .ira-action:hover { background: #6d3025; }
+html #story-phone .ira-site-note { flex: none; margin: 3px 14px 0; color: #794032; font-size: 13px; }
+html #story-phone[data-view="ira"] .phone-bar { background: none; }
+
 @media (min-height: 1000px) and (min-width: 1000px) { html #story-phone { zoom: 1.25; } }
 @media (max-width: 640px) { html #story-phone { margin: auto; } }
 @media (max-height: 560px) { .phone-clock strong { font-size: 46px; } .phone-ring { width: 150px; } .phone-ring strong { font-size: 52px; } html #story-phone .phone-home { padding-top: 8px; } }
@@ -124,5 +149,5 @@ html #story-phone .phone-tell:hover { background: #0a4a43; }
 @media (prefers-reduced-motion: reduce) { .phone-bar::before { transition: none; } }
 @media (prefers-contrast: more), (forced-colors: active) {
   html #story-phone { -webkit-backdrop-filter: none; backdrop-filter: none; }
-  html #story-phone :is(.story-in, .story-out, .story-actions button, .phone-tiles button, .phone-tell) { border: 1px solid currentColor; }
+  html #story-phone :is(.story-in, .story-out, .story-actions button, .phone-tiles button, .phone-tell, .ira-action) { border: 1px solid currentColor; }
 }

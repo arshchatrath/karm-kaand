@@ -1,0 +1,7 @@
+#cinema-bars { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+#cinema-bars i { position: absolute; left: 0; right: 0; height: 11vh; background: #000; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+#cinema-bars i:nth-child(1) { top: 0; transform: translateY(-101%); }
+#cinema-bars i:nth-child(2) { bottom: 0; transform: translateY(101%); }
+#cinema-bars.on i { transform: none; }
+#cinema-bars b { position: absolute; inset: 0; background: #000; opacity: 0; }
+@media (prefers-reduced-motion: reduce) { #cinema-bars i { transition: none; } }

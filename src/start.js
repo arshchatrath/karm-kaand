@@ -1,3 +1,5 @@
+import { continueURL } from './checkpoints.js'
+
 // A static two-channel displacement map bends the background inward at the rim.
 // Flat centre and unfiltered foreground keep the dialogue legible.
 function prepareLens() {
@@ -14,11 +16,52 @@ function prepareLens() {
     map.data[k+3]=255
   }
   ctx.putImageData(map,0,0)
-  document.querySelector('#lens-map').setAttribute('href',canvas.toDataURL())
+  // Attach the map only once it has a URL. An empty feImage creates an
+  // unnamed resource entry that breaks Electron's local resource check.
+  const lens=document.createElementNS('http://www.w3.org/2000/svg','feImage')
+  lens.id='lens-map'
+  for (const [key,value] of Object.entries({href:canvas.toDataURL(),x:0,y:0,
+    width:'100%',height:'100%',preserveAspectRatio:'none',result:'bend'})) {
+    lens.setAttribute(key,value)
+  }
+  document.querySelector('#glass-lens').prepend(lens)
+}
+
+// Megabytes each scene fetches before it is ready, measured on a first visit. Only the bar uses them,
+// so a stale number makes it finish early or late and nothing worse.
+const weigh = { dream: 34, classroom: 60 }, usual = 93
+
+/** A real bar on the loading card: what has arrived out of what this scene usually needs. */
+function showLoading() {
+  const card = document.querySelector('.reel article')
+  if (!card || typeof PerformanceObserver === 'undefined') return
+  const box = document.createElement('div')
+  box.className = 'reel-load'
+  box.innerHTML = '<i></i><span></span><p>WASD to walk &nbsp; · &nbsp; Mouse to look &nbsp; · &nbsp; E to talk &nbsp; · &nbsp; P for phone</p>'
+  card.append(box)
+  const [bar, text] = box.children
+  const scene = new URLSearchParams(location.search).get('scene')
+  const total = (scene ? weigh[scene] ?? usual : weigh.dream) * 1e6
+  let got = 0
+  performance.setResourceTimingBufferSize?.(3000)
+  const watch = new PerformanceObserver(list => {
+    for (const file of list.getEntries()) got += file.encodedBodySize || file.decodedBodySize || 0
+    // Past the usual size it creeps, so it never claims to be done before the scene is.
+    const share = got < total * .9 ? got / total : 1 - .1 * Math.exp(-(got / total - .9) * 6)
+    bar.style.transform = `scaleX(${share.toFixed(3)})`
+    text.textContent = got ? `Loading · ${Math.round(got / 1e6)} MB` : 'Loading'
+  })
+  watch.observe({ type: 'resource', buffered: true })
+  new MutationObserver((_, self) => { if (document.body.dataset.ready) { watch.disconnect(); self.disconnect() } })
+    .observe(document.body, { attributes: true, attributeFilter: ['data-ready'] })
 }
 
 // The room paints its signs once, so the font faces must be ready first.
 async function start() {
+  // Opening the game with nothing asked for carries on from the last save, if there is one.
+  const saved = location.search ? null : continueURL(() => localStorage, location.href)
+  if (saved) return location.replace(saved)
+  showLoading()
   prepareLens()
   await Promise.allSettled(['48px Kalam','48px "Yatra One"','48px Hind','600 48px Hind']
     .map(font=>document.fonts.load(font,'कक्षा ABC')))

@@ -149,9 +149,11 @@ if sys.argv[1:] == ["--signs"]:
 
 
 def build():
+    import bmesh
     import bpy
 
     import place_kit as kit
+    from interior_detail import separate_height
 
     level = json.loads(LEVEL.read_text(encoding="ascii"))
     rng = random.Random(1206)
@@ -264,6 +266,7 @@ def build():
     wear_wall(lime, ceiling=True)
 
     floor = kit.surface("Cast mosaic tiles", "terrazzo_tiles", tint=(.70, .88, 1.05), tile=1.2, dirt=.75)
+    separate_height(floor)
     c = Coat(floor)
     tile = c.node("VectorMath", c.pos, (.5, .5, .5), operation="SNAP").outputs[0]
     tone = c.node("TexWhiteNoise", tile).outputs[0]
@@ -307,6 +310,7 @@ def build():
         c.over(c.times(c.ramp(edge, .022, .011), .75), (.04, .034, .028))
 
     trim = kit.surface("Scuffed enamel", "green_metal_rust", tint=(.55, .72, .62), tile=1.6, dirt=.45)
+    separate_height(trim)
     steel = kit.surface("Rack angle iron", "rusty_metal_sheet", tint=(.62, .72, .72), tile=1.1, dirt=.4)
     almirah_paint = [kit.surface(name, "rusty_metal_sheet", tint=tint, tile=1.9, dirt=.5) for name, tint in (
         ("Olive almirah", (.44, .62, .62)), ("Grey almirah", (.78, .92, 1.2)), ("Brown almirah", (.50, .40, .36)))]
@@ -318,18 +322,21 @@ def build():
     bakelite = kit.surface("Brown switchboard", tint=(.16, .085, .045), rough=.4, dirt=.4)
     cream = kit.surface("Yellowed switches", tint=(.68, .6, .43), rough=.4, dirt=.4)
     chrome = kit.surface("Brushed cooler steel", "rusty_metal_sheet", tint=(1.25, 1.4, 1.75), tile=3, rough=.35, dirt=.5)
+    separate_height(chrome)
     felt = kit.surface("Green baize", tint=(.055, .14, .085), rough=1, dirt=.4)
     wood = kit.surface("Varnished frame", tint=(.2, .1, .045), rough=.5, dirt=.5)
-    paper = kit.surface("Duplicating paper", tint=(.74, .68, .52), dirt=.15)
-    pages = kit.surface("Layered page edges", tint=(.72, .63, .45), dirt=.3)
+    paper = kit.surface("Duplicating paper", tint=(.61, .56, .43), dirt=.24)
+    pages = kit.surface("Layered page edges", tint=(.44, .36, .26), dirt=.34)
     c = Coat(pages)
-    c.over(c.times(c.ramp(c.noise((2, 2, 260), 2), .45, .6), .6), (.24, .18, .1))
+    c.over(c.times(c.ramp(c.noise((7, 7, 155), 2), .47, .63), .73), (.22, .15, .095))
+    c.over(c.times(c.ramp(c.noise((19, 17, 13), 4), .52, .7), .38), (.29, .25, .19))
     covers = [kit.surface(f"File cover {i}", tint=tint, dirt=.4) for i, tint in enumerate((
         (.47, .32, .17), (.55, .44, .27), (.30, .20, .12), (.42, .17, .12), (.20, .29, .25), (.50, .38, .30)))]
     cloths = [kit.surface(f"Basta cloth {i}", "cotton_jersey", tint=tint, tile=.6, dirt=.5) for i, tint in enumerate((
         (.50, .10, .08), (.82, .78, .68), (.66, .50, .30), (.40, .09, .08), (.60, .60, .60), (.72, .62, .44),
         (.30, .34, .27), (.86, .70, .62)))]
     for material in cloths:
+        separate_height(material)
         c = Coat(material)
         c.over(c.times(c.ramp(c.noise((9, 9, 16), 6), .5, .66), .7), (.42, .38, .34), "MULTIPLY")
         c.over(c.times(c.ramp(c.noise((3, 3, 3), 5), .5, .64), .5), (.17, .13, .09))
@@ -394,14 +401,24 @@ def build():
         thickness = .24
         flat = lambda mid, length, depth: (((mid, fixed), (length, depth)) if axis == "x" else ((fixed, mid), (depth, length)))
 
+        def atlas(mid):
+            # Share the foreground atlas with the worn approaches and backdrops.
+            near = (
+                axis == "x" and fixed == 2 and -8 < mid < -2.7
+                or axis == "x" and fixed == 10 and 7.9 < mid < 11.9
+                or axis == "y" and fixed == -9 and 2 <= mid <= 6
+            )
+            return "copier" if near else "walls"
+
         def section(lo, hi, bottom, top, material):
-            xy, size = flat((lo+hi)/2, hi-lo, thickness)
-            block("Painted partition", (*xy, (bottom+top)/2), (*size, top-bottom), material, "walls")
+            mid = (lo+hi)/2
+            xy, size = flat(mid, hi-lo, thickness)
+            block("Painted partition", (*xy, (bottom+top)/2), (*size, top-bottom), material, atlas(mid))
             return (*xy, *size)
 
         def bar(name, mid, z, length, depth, height, material=trim):
             xy, size = flat(mid, length, depth)
-            block(name, (*xy, z), (*size, height), material, "walls")
+            block(name, (*xy, z), (*size, height), material, atlas(mid))
 
         openings = sorted([(*door, "door") for door in doors] + [(*window, "window") for window in windows])
         left = a
@@ -564,6 +581,17 @@ def build():
     def get(name):
         return max(kit.load(name).values(), key=lambda entry: len(entry[0].polygons))
 
+    def welded_scan(name):
+        """Join split vertices before simplification so thin scan surfaces stay connected."""
+        data, dimensions = get(name)
+        editing = bmesh.new()
+        editing.from_mesh(data)
+        bmesh.ops.remove_doubles(editing, verts=list(editing.verts), dist=.00015)
+        editing.to_mesh(data)
+        editing.free()
+        data.update()
+        return data, dimensions
+
     def prop(label, asset, x, y, z, size, yaw=0, limit=1400, collide=True, group="furniture"):
         _, dimensions = asset
         if isinstance(size, (int, float)):
@@ -581,12 +609,13 @@ def build():
     box_asset = get("vgyidauaw")
     small_box = get("tkwmdexva")
     stool = get("ukknbeyaw")
-    chair = get("plastic_monobloc_chair_01")
+    chair = welded_scan("plastic_monobloc_chair_01")
     wood_chair = get("painted_wooden_chair_01")
     bench = get("painted_wooden_bench")
     bin_asset = get("metal_trash_can")
     clock = get("wall_clock")
-    lamp = get("desk_lamp_arm_01")
+    lamp = welded_scan("desk_lamp_arm_01")
+    pads = kit.load("office_notepads", {"office_notepads_yellow_pad", "office_notepads_sticky_stack"})
     cupboard = get("vjhledeaw")
     fixture = get("mounted_fluorescent_lights")
     wardrobe = kit.model("locker-old", height=1.95, limit=1500)
@@ -684,8 +713,9 @@ def build():
             t = share/sum(thick)
             x, y = lean*k*.5+rng.uniform(-.035, .035), rng.uniform(-.04, .04)
             yaw, w, d = rng.uniform(-.11, .11), rng.uniform(.8, .94), rng.uniform(.8, .94)
-            boxes.append(((x, y, z+t*.42), (w-.05, d-.05, t*.84), 0, yaw))
-            boxes.append(((x, y, z+t*.92), (w, d, t*.16), 1+(k+index) % 3, yaw))
+            # Thinner covers, with uneven page setback from one edge to the next.
+            boxes.append(((x+.008*((k+index) % 3-1), y, z+t*.47), (w-.055, d-.055, t*.94), 0, yaw))
+            boxes.append(((x, y, z+t*.97), (w, d, t*.06), 1+(k+index) % 3, yaw))
             z += t
         palette = [pages, *(covers[(index+k) % len(covers)] for k in range(3))]
         return compound(f"File pile {index}", boxes, palette)
@@ -780,8 +810,8 @@ def build():
                 parts.append(((sx*.443, -.236, z), (.016, .016, .09), 2, 0))
         almirahs.append(compound(f"Steel almirah {index}", parts, [paint, rubber, steel]))
 
-    def almirah(x, y, face, paint=None, load=True):
-        place(almirahs[rng.randrange(3) if paint is None else paint], x, y, 0, FACING[face]+rng.uniform(-.012, .012))
+    def almirah(x, y, face, paint=None, load=True, group="furniture"):
+        place(almirahs[rng.randrange(3) if paint is None else paint], x, y, 0, FACING[face]+rng.uniform(-.012, .012), group=group)
         solid(x, y, .92, .48, face)
         if rng.random() < .6:
             nx, ny = NORMAL[face]
@@ -834,18 +864,33 @@ def build():
         place(compound("Water cooler", parts, [chrome, rubber, felt]), x, y, 0, FACING[face], bevel=.006)
         solid(x, y, .66, .78, face)
 
-    def dress_desk(x, y, z=.785, busy=3):
-        for u, v in rng.sample([(-.66, .2), (-.64, -.17), (.64, .2), (.62, -.16), (-.26, .27), (.25, .27)], busy):
-            heap(x+u, y+v, z, .33, .27, rng.uniform(.12, .42), "furniture", .15)
-        prop("Office file", folder, x-.05, y-.1, z, (.33,.25,.03), rng.uniform(-.3, .3), limit=220, collide=False)
-        loose_paper(x+.1, y-.06, z+.003, 3, .2)
-        block("Ink pad and pens", (x+.3, y+.02, z+.05), (.07, .07, .1), bakelite, "furniture")
+    def desk_stamp(x, y, z, group):
+        block("Recessed stamp pad", (x, y, z+.01), (.088, .064, .02), rubber, group, .003)
+        block("Ink-stained stamp foot", (x-.10, y+.015, z+.009), (.059, .04, .018), wood, group, .004)
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=12, ring_count=6, location=(x-.10, y+.015, z+.031))
+        grip = kit.part(bpy.context.object, group)
+        grip.name = "Varnished stamp grip"
+        grip.scale = (.021, .018, .022)
+        grip.data.materials.append(bakelite)
+        for face in grip.data.polygons:
+            face.use_smooth = True
 
-    def office_desk(x, y, busy=4, seat=chair):
-        prop("Office desk", desk, x, y, 0, (1.73,.87,.78), limit=1000)
-        dress_desk(x, y, busy=busy)
+    def dress_desk(x, y, z=.785, busy=3, group="furniture"):
+        for u, v in rng.sample([(-.66, .2), (-.64, -.17), (.64, .2), (.62, -.16), (-.26, .27), (.25, .27)], busy):
+            height = rng.uniform(.12, .42)
+            heap(x+u, y+v, z, .33, .27, min(height, .23) if group == "copier" else height, group, .15)
+        prop("Office file", folder, x-.05, y-.1, z, (.33,.25,.03), rng.uniform(-.3, .3), limit=220, collide=False, group=group)
+        loose_paper(x+.1, y-.06, z+.003, 3, .2)
+        if group == "copier":
+            desk_stamp(x+.30, y+.02, z, group)
+        else:
+            block("Ink pad and pens", (x+.3, y+.02, z+.05), (.07, .07, .1), bakelite, group)
+
+    def office_desk(x, y, busy=4, seat=chair, group="furniture"):
+        prop("Office desk", desk, x, y, 0, (1.73,.87,.78), limit=1000, group=group)
+        dress_desk(x, y, busy=busy, group=group)
         prop("Clerk chair", seat, x+rng.uniform(-.08, .08), y+.92, 0, (.48,.52,.88), math.pi+rng.uniform(-.25, .25),
-             limit=400, collide=False)
+             limit=400, collide=False, group=group)
         obstacles.append((x, y+.92, .5, .54))
 
     # ---------- light ----------
@@ -982,16 +1027,18 @@ def build():
         prop("Ceiling fan", fan, x, y, 2.62, (1.28,1.28,.50), rng.uniform(0, 2), limit=360, collide=False, group="fixtures")
 
     # ---------- lobby ----------
-    prop("Guard desk", steel_desk, -11.3, 2.75, 0, (1.62,.88,.77))
+    prop("Guard desk", steel_desk, -11.3, 2.75, 0, (1.62,.88,.77), group="copier")
     prop("Guard chair", wood_chair, -11.3,3.72,0, (.48,.52,.92), math.pi, collide=False, limit=500)
-    prop("Lobby wardrobe", wardrobe, -13.08, 3.45, 0, (1.15,.52,1.95))
+    prop("Lobby wardrobe", wardrobe, -13.08, 3.45, 0, (1.15,.52,1.95), group="copier")
     heap(-13.3, 3.45, 1.95, .42, .44, .36)
     heap(-12.8, 3.45, 1.95, .42, .4, .22)
-    prop("Visitors ledger", folder, -11.62,2.66,.77,(.42,.32,.05), .18, limit=220, collide=False)
-    heap(-10.75, 2.9, .77, .32, .27, .3, "furniture", 0)
-    heap(-11.95, 3.0, .77, .3, .27, .2, "furniture", 0)
+    prop("Visitors ledger", folder, -11.62,2.66,.77,(.42,.32,.05), .18, limit=220, collide=False, group="copier")
+    heap(-10.75, 2.9, .77, .32, .27, .21, "copier", 0)
+    heap(-11.95, 3.0, .77, .3, .27, .16, "copier", 0)
     loose_paper(-11.2, 2.6, .775, 3, .14)
     block("Desk blotter", (-11.2,2.68,.773), (.5,.35,.006), rubber, "furniture")
+    prop("Guard's message pad", pads["office_notepads_yellow_pad"], -11.12, 2.49, .774,
+         (.13, .19, .012), -.22, collide=False, group="copier")
     # Queue rail for the enquiry line, a standing notice and more waiting paper.
     rail = [((0, 0, z), (1.9, .035, .035), 0, 0) for z in (.5, .98)]
     rail += [((u, 0, .5), (.04, .04, 1), 0, 0) for u in (-.93, 0, .93)] + [((u, 0, .01), (.2, .2, .02), 1, 0) for u in (-.93, 0, .93)]
@@ -1020,7 +1067,7 @@ def build():
     water_cooler(-9.53, -3.3, "W")
     bin_at(-9.4, -4.15)
     for x, y, z in ((-12.35, 1.72, 0), (-12.3, 1.7, .3), (-11.8, 1.76, 0)):
-        prop("Unopened stationery", box_asset, x, y, z, (.5,.42,.3), rng.uniform(-.15, .15), limit=340, collide=False)
+        prop("Unopened stationery", box_asset, x, y, z, (.5,.42,.3), rng.uniform(-.15, .15), limit=340, collide=False, group="copier")
     obstacles.append((-12.08, 1.73, 1.1, .5))
     bench_at(-14.55, -3.4, "E")
     bench_at(-14.55, -8.0, "E")
@@ -1037,7 +1084,7 @@ def build():
     obstacles.append((-9.5, -10.4, .6, .6))
 
     # ---------- corridor: furniture hugs the walls, 2.7 m stays open ----------
-    almirah(-5.82, 1.62, "S", 0)
+    almirah(-5.82, 1.62, "S", 0, group="copier")
     almirah(-4.88, 1.62, "S", 1)
     bench_at(-1.88, 1.61, "S", 1.4)
     almirah(1.35, 1.62, "S", 2)
@@ -1056,6 +1103,10 @@ def build():
     floor_stack(10.95, -1.63, 2, "N", .7)
     bin_at(14.55, -1.6)
     floor_stack(14.62, 1.45, 1, "S", .9)
+    for x, height in ((-6.27, .37), (-4.43, .31), (.67, .29)):
+        panel("Scuffed jamb kick plate", x, 1.85, height/2+.06, .058, height, "S", chrome, .002, "copier")
+        for z in (.075, height+.043):
+            panel("Kick plate pin", x, 1.848, z, .006, .006, "S", rubber, .001, "copier")
 
     # ---------- forms branch ----------
     office_desk(-5.35, 5.05)
@@ -1077,12 +1128,13 @@ def build():
         loose_paper(x, y, count=3, spread=.4)
 
     # ---------- controller ----------
-    office_desk(2, 6.25, 3, wood_chair)
+    office_desk(2, 6.25, 3, wood_chair, group="copier")
     prop("Controller exam paper file", folder, 2.15,5.99,.79,(.33,.25,.03), .1, limit=220, collide=False)
     block("Exam paper face sheet", (2.16,5.97,.831), (.21,.285,.003), paper, "furniture")
     for row in range(7):
         block("Printed exam line", (2.145,6.05-row*.022,.833), (.13-(row % 3)*.023,.002,.001), rubber, "furniture")
-    prop("Desk lamp", lamp, 2.72, 6.42, .785, .46, 2.4, limit=800, collide=False)
+    block("Desk lamp mounting plate", (2.711, 6.424, .782), (.071, .062, .012), rubber, "copier", .004)
+    prop("Desk lamp", lamp, 2.72, 6.42, .785, .46, 2.4, limit=2200, collide=False, group="copier")
     add_light("Desk lamp pool", "SPOT", (2.55, 6.3, 1.22), 26, (1, .62, .3), aim=(2.2, 6.0, .78), spot_size=1.9,
               spot_blend=.6, shadow_soft_size=.03)
     prop("Controller cupboard", wardrobe, -1.2, 9.58, 0, (1.05,.54,1.95))
@@ -1093,7 +1145,7 @@ def build():
     rack(-1.66, 5.1, "E", .42)
     rack(5.66, 7.2, "W", .42)
     for x, y in ((.9, 4.85), (3.05, 4.95)):
-        prop("Visitor chair", chair, x, y, 0, (.5,.54,.85), rng.uniform(-.3, .3), limit=400, collide=False)
+        prop("Visitor chair", chair, x, y, 0, (.5,.54,.85), rng.uniform(-.3, .3), limit=950, collide=False, group="copier")
         obstacles.append((x, y, .54, .56))
     floor_stack(3.3, 9.62, 2, "S", .6)
     bin_at(3.25, 6.75)
@@ -1116,14 +1168,16 @@ def build():
     heap(9.25, 9.6, .5, .34, .3, .22, "records", 0)
     obstacles.append((9.25, 9.6, .42, .44))
     notice("records", 8.7, 9.876, 2.42, 1.4, "S")
-    prop("Records desk", steel_desk, 11.05,9.38,0,(1.45,.75,.77), limit=1300, collide=False)
+    prop("Records desk", steel_desk, 11.05,9.38,0,(1.45,.75,.77), limit=1300, collide=False, group="copier")
     # Only the legs collide. The center under the desk remains reachable as a hide.
     for dx in (-.62,.62):
         for dy in (-.29,.29):
             obstacles.append((11.05+dx,9.38+dy,.095,.095))
-    heap(10.6, 9.5, .77, .33, .27, .42, "furniture", .3)
-    heap(11.55, 9.52, .77, .36, .3, .3, "furniture", .3)
+    heap(10.6, 9.5, .77, .34, .28, .23, "copier", .3)
+    heap(11.55, 9.52, .77, .36, .3, .15, "copier", .3)
     prop("Records register", folder, 11.05,9.3,.77,(.4,.3,.05), .1, limit=220, collide=False)
+    prop("Markers for recopying", pads["office_notepads_sticky_stack"], 11.3, 9.05, .774,
+         (.074, .074, .013), -.13, collide=False, group="copier")
     loose_paper(11.2, 9.25, .775, 3, .15)
     prop("Records stool", stool, 12.25,9.5,0,(.42,.42,.61), limit=800)
     for x, y, z, w in ((14.5, 9.5, 0, .55), (13.9, 9.55, 0, .5), (14.48, 9.5, .3, .48)):

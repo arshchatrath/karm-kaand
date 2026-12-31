@@ -1,13 +1,33 @@
-import { ridesFrom } from './place'
+import { isOpen, leadsTo, missionDone, places, ridesFrom } from './place.js'
+
+const nearby = [
+  { to: 'classroom', label: 'Classroom', note: 'Inside the coaching centre' },
+  { to: 'rooftop', label: 'Rooftop', note: 'Above the coaching centre' },
+  { to: 'basti', label: 'Basti lane', note: 'Past the main road' }
+]
+
+/** Street autos also serve places reachable on foot from the street. */
+export function rideDestinations(allowed = null, registry = places, done = missionDone, morning = false) {
+  const destinations = ridesFrom(allowed, registry, done)
+  for (const { to, label, note } of nearby) {
+    const exit = registry.street?.exits?.find(exit => exit.to === to)
+    if (!exit || !isOpen(registry[to], done)) continue
+    const destination = leadsTo(exit, done, registry, morning)
+    if (allowed && !allowed.includes(destination)) continue
+    if (destinations.some(ride => ride.to === destination)) continue
+    destinations.push({ to: destination, label, note })
+  }
+  return destinations
+}
 
 let allowed = null
 
 /** A mission may limit where the auto goes: limitRides(['office']). null opens every place again. */
 export const limitRides = names => { allowed = names }
-export const rides = () => ridesFrom(allowed)
+export const rides = morning => rideDestinations(allowed, places, missionDone, morning)
 
 /** The auto's list of places, in the style of the pause menu. Returns { open, isOpen }. */
-export function mountRides(go) {
+export function mountRides(go, available = rides) {
   document.body.insertAdjacentHTML('beforeend', `
     <dialog id="ride-menu" aria-labelledby="ride-title">
       <h2 id="ride-title">Auto</h2>
@@ -35,7 +55,8 @@ export function mountRides(go) {
   return {
     open() {
       if (document.querySelector('dialog[open]')) return
-      list.replaceChildren(...rides().map(({ to, label, note }) => {
+      const nextPlace = document.body.dataset.nextPlace
+      list.replaceChildren(...available().map(({ to, label, note }) => {
         const button = document.createElement('button')
         button.type = 'button'
         button.dataset.to = to
@@ -44,6 +65,12 @@ export function mountRides(go) {
         small.textContent = note
         name.append(small)
         button.append(name)
+        if (to === nextPlace) {
+          const story = document.createElement('em')
+          story.className = 'ride-story'
+          story.textContent = 'Story'
+          button.append(story)
+        }
         return button
       }))
       menu.showModal()

@@ -1,32 +1,66 @@
-# Project Margin
+# Karm Kaand (Project Margin)
 
-Private test of one coaching classroom. The working title is provisional. No further scene production until the user approves this room.
+An offline, third-person satirical story game about a coaching-town backbencher. Built with Babylon.js, Vite and Electron. Play it at https://kaand.live. It needs a computer with a keyboard.
 
-## Play locally
+## Run it
 
-Use Node 22 and npm. On Windows PowerShell run `npm.cmd ci` on a fresh checkout, then `npm.cmd run dev` and open the printed loopback URL. For the production bundle run `npm.cmd run build` and `npm.cmd exec -- vite preview --host 127.0.0.1`. Serve dist over HTTP. Double-clicking HTML bypasses the module loader's required origin.
+Node 22. In PowerShell:
 
-On Windows run `npm.cmd run desktop` after build. For a portable copy run `node tools/package.cjs`, extract the resulting ZIP in release and launch Project-Margin.exe with its sibling files intact. The packaging folder is generated output. Keep personal files elsewhere.
+```powershell
+npm.cmd ci          # first time only
+npm.cmd run dev     # play while developing, open the printed address
+npm.cmd run build   # make dist/
+npm.cmd run desktop # Windows app, after a build
+```
 
-**WASD** moves the scouting camera. **Drag** to look. **P** opens Manu's message. Pick either answer and reopen after reload to test persistence. Replay resets the local answer. Only this choice persists, separately per browser origin and Windows app. Blocked storage limits progress to the session. F11 toggles Windows fullscreen.
+Add `?levels=1` to the address, then **Esc → Play any level** opens any of the 15 levels. `node tools/package.cjs` makes the shareable copies in `release/`.
 
-## Working together
+**Controls:** WASD move · drag or arrows look · Space jump and climb · hold C crouch · E interact · P phone · M city guide · G graphics · Esc menu.
 
-Work on a branch and open a pull request into `main`. One owner per file at a time. Give your AI [this prompt](docs/TEAMMATE_PROMPT.md); it covers the quality bar, file ownership and asset rules. Raw models stay outside git in `C:/dev/karm-assets`. Keep this repository private.
+## Publish
 
-## Verify
+Push to `main`. Vercel then rebuilds https://kaand.live by itself: `website/` becomes the front page and the game goes to `/play/`. Any other branch gets its own preview link. To see the whole site on this computer first:
 
-- `npm.cmd test` checks both replies and checkpoint edge cases.
-- `python -m pytest -q` checks the texture registry.
-- After building, `python tools/smoke.py` runs installed Edge on loopback with external requests blocked. Requires Python 3.11+, Playwright, Pillow and pytest for QA. See qa for screenshots and measurements.
-- `npm.cmd run desktop -- --smoke-test` checks the Windows shell. Repeat with the packaged executable.
+```powershell
+npm.cmd run site          # makes site-dist/
+npm.cmd run site:preview  # open the printed address
+```
 
-[Progress](docs/PROGRESS.md) · [Next checks](docs/TASKS.md) · [Measurements](docs/PERFORMANCE.md) · [Engine decision](docs/DECISIONS.md) · [Architecture](docs/ARCHITECTURE.md) · [Source brief](docs/BRIEF.md)
+## Where things are
 
-## Graphics test
+| Folder | What is in it |
+| --- | --- |
+| `src/` | The game code. `main.js` starts it; one file per system or scene. |
+| `public/` | Everything the game loads: places, people, sounds. Built by `tools/`, never edited by hand. |
+| `tools/` | Scripts that build places, people and vehicles from raw models. `tools/places/` has one file per place. `smoke*.py` play the built game. |
+| `tests/` | Automatic checks. |
+| `website/` | The promo site. |
+| `docs/` | Plans, story and lists (below). Old versions are in `docs/archive/`. |
+| `audio/` | Local voice takes. Not in git; the chosen ones are in `public/dialogue/`. |
+| `qa/` | Local pictures, logs and reports. Not in git. Old loose files are in `qa/archive/`. |
+| `C:/dev/karm-assets` | Raw downloads, outside the repo. |
 
-Cinema is the default. Press G to switch between Base and Cinema. Each switch reloads the room. Close the phone first. Arrow keys also turn the camera. Run python tools/compare.py after building to check both presets. The portable executable requests the discrete GPU. Use it for the most consistent comparison. If the hosting terminal sets ELECTRON_RUN_AS_NODE, launch through Explorer or clear that variable in just the launch shell.
+## Which document to read
 
-Press T for solid panels or glass. This preference is local. The game defaults to glass even if the OS reduces transparency. High contrast still forces solid panels. The phone hides the objective while open. The local archives are private tests. Extract the Windows archive fully before launching. The web archive must be served over HTTP.
+| Question | File |
+| --- | --- |
+| What do we have, and is it in the game? | [INVENTORY](docs/INVENTORY.md) |
+| Where is a downloaded model, texture or move? | [LOCAL_LIBRARY](docs/LOCAL_LIBRARY.md), searchable [asset-index.csv](docs/asset-index.csv) |
+| What is left to do? | [STORY_TODO](docs/STORY_TODO.md) by chapter, [TODO](docs/TODO.md) for the rest |
+| What is the story? | [SCRIPT](docs/story/SCRIPT.md), the final script. Chapter 1 camera plan: [CHAPTER-1-SHOTS](docs/story/CHAPTER-1-SHOTS.md) |
+| How do the places connect? | [CITY_PLAN](docs/CITY_PLAN.md), [map](docs/city-map.html) |
+| Rules of the game and quality gates | [GAME_DESIGN](docs/GAME_DESIGN.md), [VISUAL_BIBLE](docs/VISUAL_BIBLE.md) |
+| Licences and sources of shipped files | [assets.json](docs/assets.json), [SOURCING](docs/SOURCING.md) |
+| Saves, sign-in and publishing | [PLAYER_SAVES](docs/PLAYER_SAVES.md), [DEPLOYMENT](docs/DEPLOYMENT.md) |
+| What happened so far | [PROGRESS](docs/PROGRESS.md), [PERFORMANCE](docs/PERFORMANCE.md) |
+| Working on it with an AI | [AGENTS](AGENTS.md), [TEAMMATE_PROMPT](docs/TEAMMATE_PROMPT.md), [FRIEND_CHARACTERS](docs/FRIEND_CHARACTERS.md) |
 
-Escape pauses the room. The glass menu has Resume, Graphics, Transparency, Controls and Open phone. While the handset is open Escape belongs to the handset. The messaging interface runs entirely locally. No accounts, payments or real messages are involved.
+## Check it
+
+```powershell
+npm.cmd test
+python -m pytest -q tests
+python tools/smoke.py    # plays the built game in Edge
+```
+
+Work on a branch, one owner per file. Some files here came from Mixamo, Fab and a model maker for this game only. `docs/assets.json` marks them `"redistribution": false`: do not take them out for other projects.

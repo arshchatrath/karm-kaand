@@ -1,0 +1,22 @@
+#minimap:not([hidden]) {
+  position:fixed; z-index:1; left:2.5vw; bottom:3vh; width:184px; pointer-events:none;
+  display:grid; justify-items:center;
+}
+#minimap::before { /* the lens under the drawing */
+  content:''; position:absolute; top:8px; left:8px; width:calc(100% - 16px); aspect-ratio:1; border-radius:50%;
+  -webkit-backdrop-filter:blur(5px) saturate(170%); backdrop-filter:blur(5px) saturate(170%);
+}
+#minimap canvas { position:relative; display:block; width:184px; height:184px }
+#minimap b {
+  position:relative;  margin-top:-7px; padding:2px 12px 1px; border:1.5px solid #e8b04a; border-radius:3px;
+  color:#fff0cf; background:#7c1f2d; font:600 13px/1.4 'Hind',sans-serif; white-space:nowrap;
+}
+/* The prompt and the keys move over to make room. */
+body:has(#minimap:not([hidden]))>footer { left:calc(2.5vw + 184px); width:auto; padding-left:20px; background:none }
+body:has(dialog[open]) #minimap { visibility:hidden }
+@media (max-width:640px), (max-height:520px) {
+  #minimap:not([hidden]) { width:120px; bottom:12px; left:12px }
+  #minimap canvas { width:120px; height:120px }
+  #minimap b { font-size:11px }
+  body:has(#minimap:not([hidden]))>footer { left:132px; padding-left:12px }
+}

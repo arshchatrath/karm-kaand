@@ -32,7 +32,7 @@ Bounced light is path traced in Blender Cycles and shipped as a lightmap (`publi
 - `tools/frame_time.py`, 1080p on the RTX 3050 laptop: street draws in 2.1 ms (median), classroom in 5.6 ms. `tools/smoke_street.py dist` checks walking, the door both ways and missing files.
 - Street weak spots: no people, dark empty shops, plain sky.
 - New places: add an entry to `places` in `src/place.js` and ship `<prefix>.json`, `.bin` and `-*.webp` in the street's format.
-- Face study: `face.html` with `npm run dev`. Skin is promising; beard and closed eyes come from the stand-in head. Not in the game.
+- Face study: removed on 28 December. It never entered the game; the last version is in commit 10c9a28.
 - Story and place order: [story draft](STORY_DRAFT.md), [city plan](CITY_PLAN.md).
 - Working with a teammate: [prompt for their AI](TEAMMATE_PROMPT.md).
 
@@ -65,3 +65,74 @@ Nothing here is committed.
 - The rooftop has a registry entry and a bake on disk. An in-game smoke check is pending.
 - The exam office has its final bake. `node --test tests/missions.test.js` passed all 12 checks, including the junkyard handcart route.
 - The unfinished building and junkyard remain playable. Their visual polish is pending. With about 1 GB of RAM free during worker startup, no other workers were started in this batch. All places still await user review.
+
+The refreshed Basti day and chapter 07 night test bakes both passed their route and asset budget checks. The night test leaves the almirah and far lane hard to see. A lighting pass is underway before the final bake, the chapter 07 connection and in-game verification.
+
+## Afternoon of 28 December 2026, 1:15 PM
+
+The user asked for Opus agents, two or three at a time. Running: Ira's house, exam hall, and integration (title, effects, people and missions checked in the game). Next, one by one: Ira, Ira's father, slum lane at night, street round, junkyard and unfinished building round.
+
+- Coaching rooftop: accepted by the orchestrator from the 8:08 pictures; final bake running (`qa/bakes/rooftop-full.log`), slum lane final bake after it.
+- Exam hall: sent back for Indian chairs, brighter morning light, floor and wall detail.
+- Ira's house: sent back for lived-in detail, a lighter wooden sofa, afternoon sun and a real city view.
+- Tests at 1:12 PM: 134 Python and 45 JavaScript pass. The user has not reviewed any place yet.
+- 2:25 PM: slum lane final bake done (108,298 triangles, 11.7 MB). Its night version for chapter 07 is accepted by the orchestrator from previews (`qa/places/basti-night-*.jpg`), not baked or in the game yet.
+- 2:25 PM: rooftop final bake failed at 1:41 PM on a graphics driver error and is queued again; the game has the 8:13 AM test bake.
+- Up to three GPT agents at once on the API key (limit 1 million tokens a minute): Ira, Ira's father, junkyard and unfinished building. Next: coaching street.
+- Page check: finish checks of several agents rebuild the shared `dist` folder and can break each other's page test. Test a private build (`npx vite build --base=./ --outDir <folder>`).
+- 4:15 PM: final bakes done for rooftop (9.7 MB), slum lane by day (11.7 MB) and night (7.1 MB), exam hall (87,640 triangles, 9.5 MB). Ira's house has a second test bake; its agent starts the final one after an in-game check.
+- Missions 1, 2 and 3 play from start to finish in the browser. Mission 1 was played on the house test bake and must be replayed on the final one before the house opens. Repeat with `tools/smoke_house.py` and `tools/smoke_missions.py`.
+- The slum lane at night opens after the office mission. The hall is being opened after it, with an invigilator and students.
+- Ira and her father are in `public/people`. Both are accepted for normal distance, not for dialogue close-ups; the user is asked whether to make their faces in MetaHuman Creator.
+- Office: 5.2 to 7.8 ms a frame against a 5 ms target; left for later.
+- Tests at 4:12 PM: 179 Python and 51 JavaScript pass. The user has not reviewed any place yet.
+- 4:52 PM: Blender is baking Ira's house at 4096 px and 48 samples. The public test package passed all eight texture checks and four mission tests. Keep the house gated until the new package is verified and Mission 1 is replayed. See `qa/house-readiness.md`.
+- The website and game now have loading cards. All 56 JavaScript tests passed. Edge dismissed the built game card on a simulated ready signal. The live gameplay check is still pending.
+- 5:02 PM: All ten locations now have distinct loading backgrounds and 56 JavaScript tests passed again. The office comparison is queued through the Blender and browser locks using the earlier isolated build. Check `qa/office-probe.log` and `qa/office-probe.err` before changing reflections. No runtime quality change yet.
+- House final export at 5:02 PM supersedes the test bake in `qa/house-readiness.md`. Eight 4096 px atlases, 48 samples, 89,205 triangles, 8 parts and 8,973,759 bytes. All ten files match the isolated build. Mission 1 passed including detection, retry, hiding and return. Opened the house and verified travel across ten places and the night fallback. User review pending.
+- 5:17 PM: The phone now leads from either Manu reply to Ira's Hinge match, first date on the street and rooftop conversation, then Mission 1. The first date and rooftop are subtitled. Both paths reached the house in Edge. See `tools/smoke_date.py`. 60 JS tests and six place tests passed.
+- Ira and her father use updated face and eye colour maps plus gaze and lid animation. Four maps save 45,190 bytes combined. See `qa/skin-study/credits.json`. The game still needs a character timing pass on an idle GPU. Three Gnani voice tests for Manu are in `qa/gnani/index.html` only. Do not distribute without confirming rights.
+- 5:19 PM: Mission replays passed at the house, junkyard and office. The new date test passed on the final private build with the truth branch, including Back and both stage saves. The lie branch reached Mission 1 in the preceding Cinema build.
+- 5:28 PM: Coaching street 4096/48 export has 132,801 triangles, 8 parts and 11,912,303 bytes. Added credits for the rooftop tank and Blue Brick Building. Recorded the internal face masks under derivedFrom with their existing licences. All 179 Python and 60 JavaScript tests passed.
+- Office at 1080p on the RTX 3050, three run medians from `qa/office-probe.log`. Stock 4.3/4.5/5.1 ms, smaller live mirror 4.6/4.7/4.6 ms, frozen diagnostic 3.7/3.9/4.3 ms. Kept the live full-size reflection. Reducing resolution gave no consistent improvement. One stock run exceeded the 5 ms target.
+
+## 28 December 2026, connected city and website
+
+- The [promotional website](https://karm-kaand.vercel.app/) is live on Vercel. The agent checked all 23 public files. The downloaded homepage also matched the local SHA-256 independently. Game downloads remain private. Website credits and game loading stills have separate inventories in the asset manifest.
+- M opens the city guide. The phone and both Manu replies lead to the Hinge match, first chai date, rooftop reveal and Ira's house. After the house, Ira's message leads to the guard. His two conversations link the junkyard to the office. The office opens the night lane and exam hall. F talks to the guard, N advances the last two scenes. Chapter 8 still awaits the user's ending.
+- All ten destinations passed street travel in Edge. Day and night routes, returns, and the missing night lane fallback worked. Both first date branches passed in Cinema mode. The city story test used mission completion fixtures and exercised guide controls and the guard and exam scenes. See `qa/city-story/`. The separate house replay passed capture, checkpoint recovery, hiding, street return and free revisit.
+- 80 Node and 192 Python tests passed. The isolated release build and packaged Windows app passed local checks. Electron now permits scene changes within its local entry page. Both ZIPs match all 342 game files. See `qa/hosting-preflight.md`. Older packages were deleted on 28 December; the newest is `qa/release-Jovfpk/`. Clean-machine testing and browser offline restart are pending.
+
+## 28 December 2026, player saves and Cinema characters
+
+- [Checkpoints and Google account setup](PLAYER_SAVES.md). The pause menu keeps 48 automatic and eight manual checkpoints. The desktop smoke test uses an isolated profile. It creates a manual save, moves to the street, selects the earlier classroom save through the menu and checks the restored ID. Google authorization was deferred by the user. Public sign-in, Firestore rules and the website update are pending.
+- Kabir, Ira, Manu and the guard now mix everyday Hindi and English with light slang. The first date and rooftop reveal retain their timing. This change covers game and website scripts. No new voice audio was synthesized.
+- Both junkyard and site have updated 4096/48 exports. See `qa/places/site-junkyard-report.md`. Earlier replays completed all three missions and confirmed free revisits. They preceded these revised bakes.
+- Character sourcing began in `C:/dev/karm-assets/people`, including the MPFB base meshes, bodyparts06 and faceunits01. Reviewed [MPFB licensing](https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.md), [Fab character options](https://www.fab.com/listings/aabd121a-9560-4d28-a3c7-e32f1a0b03cc), Sketchfab and [Mixamo](https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html). External characters would require retargeting our expressions, wardrobe and animation clips. Kept the six credited rigs. Geometry is refined at runtime in Cinema mode, so source hashes and Base geometry are unchanged.
+- The Cinema pass curves skin and garment edges and interpolates the existing joint weights, texture coordinates and face shapes. Triangle counts from the shipped rigs are 119,528 for Ira, 111,363 for her father, 50,650 for the guard, 45,523 for the shopkeeper and 39,665 / 47,164 for the two students. Headless mesh checks passed. Close-up visual review and frame-time comparison remain pending.
+- 90 Node tests and 192 Python tests passed. The browser SDK paths were checked against the hosted files. Google sign-in and cloud save behavior have only been tested with a mock account.
+
+## 28 December 2026, movement and city integration
+
+- The shared chapter checks cover the guide, autos, doors and direct scene requests. The city guide tracks seven chapters across thirteen stops. Station Road connects Coaching Street to the house, site, junkyard, office, hall, station and news studio. After the exam, the last two locations are available for exploration. The ending and the person in the bag remain undecided.
+- WASD moves, drag or arrows steer, Shift sneaks, Space jumps or vaults, V switches views and E interacts. F starts the guard conversation in reach. N advances the night and exam sequences at the desk and seat 15. The guide and the world arrow direct the player to the next task. Manual saves retain the road entrance and unfinished walk to meet Ira.
+- Kabir currently uses a recoloured student with a backpack until the teammate's original rig arrives. The player layers assisted vaults, small climbs, landing, crouch and hand movement on the shipped skeleton. The six rooftop garment groups and clips move along the line. Baked shadows stay fixed. The close camera now checks the actual moving mesh.
+- Sourcing began in the local library at C:/dev/karm-assets and the user's Desktop resources. The Quaternius locomotion clips and [Mixamo](https://helpx.adobe.com/creative-cloud/help/animate-characters-mixamo.html) use different rigs. [Fab traversal](https://www.fab.com/listings/1b38ac26-45ed-428d-8b5f-bbe2c3f8117d) also lacked the exact runtime contacts. The [rooftop reuse review](../qa/rooftop-reuse.md) compares local assets and Sketchfab alternatives. We kept the original garment geometry and animated its existing vertices. The [road](../qa/road/README.md) and [studio](../qa/studio/README.md) reports cover source searches and model edits. The credits and hashes for the auto, footsteps, fabric, impacts, city recordings and new guide and loading art are in assets.json.
+- [Playtest route and controls](PLAYTEST.md). 138 JavaScript and 250 Python tests passed on the integration snapshot. CPU checks replayed all three stealth missions with the new motor. Following the directions from spawn reached the five story prompts and each of the eight road gates from the crossing.
+- Hidden Electron runs exercised classroom movement, jumps, the guide, both approaches to Ira, both laundry lines, a site vault, the guard prompt, study night and the exam. The door test placed the player at each entrance, used E in both directions and verified the road coordinates on return. See `qa/station-door-results.log`. Setting the SVG lens URL before attaching the image resolved the Electron error. The desktop launcher now applies a script policy for the packaged page. These checks used software rendering, with intermediate exports for Station Road and the platform. Final exports, the revised shirt and package verification remain pending. No sign-in, deployment or purchase.
+
+## Evening of 28 December
+
+- Ten Mixamo characters fitted to roles (`tools/mixamo_cast.py`, `src/characters.js`). Not placed in scenes yet; the user approves that. Raw files are in `C:/dev/karm-assets/people/mixamo-characters`.
+- Characters screen added to the pause menu (`src/cast-menu.js`).
+- Website is a scroll walkthrough: street, coaching doors, classroom, exam office. Rebuild frames with `tools/walkthrough.py` then `tools/walkthrough_pack.py`. Published to karm-kaand.vercel.app on 28 December with the user's approval.
+- Google sign-in is coded and waits for a Firebase project (`docs/PLAYER_SAVES.md`).
+- `docs/story/` holds the writer pack, one file per chapter, zipped as `docs/story/pack-sent-to-writer.zip`. Chapter 8 is open.
+- Old builds and the unused face study were deleted.
+
+## Joined places · 29 December 2026
+
+- Coaching Street and Kabir's lane are one walkable place, with no loading. So are Station Road and the railway platform.
+- The junkyard has a gap in its east fence with stairs. After the junkyard mission they lead to the third floor of the unfinished building and back: a short dark cut with footsteps instead of a loading card.
+- Walked with real keys in both directions. The user still has to review each one.
+- Waiting for the Codex limit: bazaar rebuild, facade kit, effects in every place. Briefs are in `qa/bazaar`, `qa/facades` and `qa/graphics`. Ira from the Amber model is also queued (`qa/ira-amber`): the user has the maker's direct permission; file the written copy before a public release.

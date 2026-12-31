@@ -1,6 +1,6 @@
 ﻿"""Build, inspect and bake places through a shared Blender process lock."""
 import argparse
-from contextlib import contextmanager, suppress
+from contextlib import contextmanager, nullcontext, suppress
 import errno
 import hashlib
 import json
@@ -72,6 +72,20 @@ def waiting(ticket):
     return False
 
 
+def graphics_room(limit=3200, patience=900):
+    """Wait until the other lane leaves room on the 6 GB card: Windows crashed when it filled up."""
+    end = time.time() + patience
+    while time.time() < end:
+        try:
+            used = subprocess.run(["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"], capture_output=True, text=True, timeout=20)
+            if used.returncode or int(used.stdout.split()[0]) < limit:
+                return
+        except (OSError, ValueError, IndexError, subprocess.TimeoutExpired):
+            return  # no such card here
+        time.sleep(3)
+    raise RuntimeError(f"The graphics card stayed above {limit} MB for {patience} s")
+
+
 @contextmanager
 def fair_lock(name):
     """file_lock, first come first served; older code still meets us at the main lock."""
@@ -96,6 +110,8 @@ def fair_lock(name):
             time.sleep(.25)
         with file_lock(name):
             leave()
+            if name in ("blender", "build", "bake"):
+                graphics_room()
             yield
     finally:
         leave()
@@ -106,8 +122,40 @@ def blender(script, *args, blend=None):
     if blend is not None:
         command.append(str(blend))
     command.extend(("--python", str(script), "--", *map(str, args)))
-    with fair_lock("blender"):
+    # Three lanes: one long bake, one build, and "blender" for pictures and game checks started by other scripts.
+    with fair_lock("bake" if Path(script).name == "coaching_export.py" else "build"):
         subprocess.run(command, check=True, cwd=ROOT)
+
+
+def publish_bake(targets):
+    """Stage every file on the target drive. Restore prior files on a failed replacement."""
+    with tempfile.TemporaryDirectory(dir=ROOT, prefix=".bake-") as folder:
+        base = Path(folder)
+        staged, backups = {}, {}
+        for i, (path, data) in enumerate(targets.items()):
+            if path.exists():
+                backup = base / f"{i}.before"
+                backup.write_bytes(path.read_bytes())
+                backups[path] = backup
+            if data is not None:
+                draft = base / f"{i}.after"
+                draft.write_bytes(data)
+                staged[path] = draft
+        changed = []
+        try:
+            for path in targets:
+                if path in staged:
+                    staged[path].replace(path)
+                else:
+                    path.unlink(missing_ok=True)
+                changed.append(path)
+        except OSError:
+            for path in reversed(changed):
+                if path in backups:
+                    backups[path].replace(path)
+                else:
+                    path.unlink(missing_ok=True)
+            raise
 
 
 def ship(prefix, size, samples, *, blend=None, source=None, chapter=""):
@@ -116,8 +164,14 @@ def ship(prefix, size, samples, *, blend=None, source=None, chapter=""):
 
     blend = blend or SRC / "places" / f"{prefix}.blend"
     source = source or f"tools/places/{prefix}.py"
-    with tempfile.TemporaryDirectory() as folder:
+    persistent = os.environ.get("KARM_BAKE_STAGE")
+    parent = Path(persistent) if persistent else None
+    if parent:
+        parent.mkdir(parents=True, exist_ok=True)
+    stage = nullcontext(parent / prefix) if parent else tempfile.TemporaryDirectory()
+    with stage as folder:
         tmp = Path(folder)
+        tmp.mkdir(parents=True, exist_ok=True)
         blender(ROOT / "tools" / "coaching_export.py", tmp, size, samples, prefix, blend=blend)
         info = json.loads((tmp / f"{prefix}.json").read_text(encoding="utf-8"))
         sources_file = tmp / "sources.json"
@@ -127,17 +181,18 @@ def ship(prefix, size, samples, *, blend=None, source=None, chapter=""):
         licenses = ", ".join(sorted({item["license"] for item in sources}))
         shipped_names = [f"{prefix}.bin", *(entry["texture"] for entry in info["parts"]), f"{prefix}.json"]
         widths = {}
-        for quality in (90, 86, 82):  # a bake is too slow to throw away over a few hundred kilobytes
+        budget = 23_000_000 if prefix.removesuffix("-night") == "junkyard" else 12_600_000
+        for quality in (90, 86, 82, 78, 74):  # a bake is too slow to throw away over a few hundred kilobytes
             for entry in info["parts"]:
                 with Image.open(tmp / f"{entry['name']}.png") as image:
                     widths[entry["name"]] = image.width
                     image.convert("RGB").save(tmp / entry["texture"], quality=quality, method=5)
             size_bytes = sum((tmp / name).stat().st_size for name in shipped_names)
             print("QUALITY", quality, f"{size_bytes:,} bytes", flush=True)
-            if prefix == "exterior" or size_bytes <= 12_000_000:
+            if prefix.removesuffix("-night") == "exterior" or size_bytes <= budget:
                 break
         else:
-            raise ValueError(f"{prefix}: bake exceeds 12 MB ({size_bytes:,} bytes)")
+            raise ValueError(f"{prefix}: bake exceeds {budget:,} bytes ({size_bytes:,} bytes)")
         rows = []
         for entry in info["parts"]:
             name, texture = entry["name"], entry["texture"]
@@ -159,20 +214,14 @@ def ship(prefix, size, samples, *, blend=None, source=None, chapter=""):
             old = [asset for asset in doc["assets"] if asset["channel"] == "baked light"
                    and (asset.get("place") == prefix or
                         asset.get("place") is None and prefix == "exterior" and asset["source"] == "tools/coaching.py")]
-            for name in shipped_names:
-                (ROOT / "public" / name).write_bytes((tmp / name).read_bytes())
+            doc["assets"] = [asset for asset in doc["assets"] if asset not in old] + rows
+            targets = {ROOT / "public" / name: (tmp / name).read_bytes() for name in shipped_names}
+            targets[manifest] = (json.dumps(doc, indent=2) + "\n").replace("\n", os.linesep).encode("utf-8")
             new_paths = {row["path"] for row in rows}
             for asset in old:
                 if asset["path"] not in new_paths:
-                    (ROOT / asset["path"]).unlink(missing_ok=True)
-            doc["assets"] = [asset for asset in doc["assets"] if asset not in old] + rows
-            with tempfile.NamedTemporaryFile(dir=manifest.parent, delete=False, mode="w", encoding="utf-8") as draft:
-                json.dump(doc, draft, indent=2)
-            draft_path = Path(draft.name)
-            try:
-                draft_path.replace(manifest)
-            finally:
-                draft_path.unlink(missing_ok=True)
+                    targets[ROOT / asset["path"]] = None
+            publish_bake(targets)
 
 
 def render_views(prefix, views):

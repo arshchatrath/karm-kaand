@@ -1,27 +1,32 @@
 # City plan
 
-The city is a set of small, detailed places joined by doors, autos and chapter cuts. It is not an open world: that would spread the detail too thin and run badly in a browser. Places come from the chapters in `STORY.md`.
+The [approved city map](reference/karm-kaand-city-map.png) sets the layout as of 30 December 2026. The [connected city plan](CONNECTED_CITY_PLAN.md) covers the walking links, entrances and gameplay reviews. The city uses small, detailed places linked by walking routes, doors, autos and chapter cuts.
 
 Status words: idea, assets found, built, in game, approved.
 
 ## Places
 
-Chapters follow `STORY_DRAFT.md`, which the user is still changing.
+Chapters follow [STORY_DRAFT.md](STORY_DRAFT.md). The approved layout puts the Junkyard west of the Unfinished Building on Kabadi Road. The later story draft uses the Junkyard for the guard meetings and the Unfinished Building for the goons' den. Rows 6–8 below record the current build's earlier mission setup.
+
+The city guide (M) lists thirteen destinations, counting the day and night versions of Kabir's lane separately. It shows progress through seven chapters and remains closed during active missions. The guide, autos, walking exits and direct links all check chapter progress. Finishing the office opens study night. Studying unlocks the exam hall. Finishing the exam scene opens the station and studio for exploration.
 
 | # | Place | Chapter | Mood | Main models | Status |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Classroom | 01 | hard morning sun | done | in game |
-| 2 | Coaching street, chai, masala and pot stalls | 01, 08 | morning sun | shops, street stalls, vehicles and background people | in game, polish underway |
-| 3 | Kabir's PG room and basti lane | 01, 07 | small, one bulb; crowded lane outside | [Slum Alley](https://www.fab.com/listings/56c35579-348b-41f1-bfe5-a8e738a4e25c) (free, GLB), cooler | in game with test bake, polish underway |
-| 4 | Coaching rooftop | 02 | golden hour | water tank, clothesline, dish | registered and baked, smoke check pending |
-| 5 | Ira's house: living room and father's study (mission 1) | 02 | clean, rich, quiet | apartment exterior, living and dining rooms, study | built, public bake pending |
-| 6 | Unfinished building (guard's meetings) | 03, 05 | night, torchlight | [Unfinished Building](https://www.fab.com/listings/25f2e7e5-5cca-48a5-99a3-35c38b8240ac) (free, FBX) | downloaded |
-| 7 | Junkyard (way into the goons' den) | 04 | dusk, dust | [Junkyard](https://www.fab.com/listings/a984aac1-d20f-4232-8ce8-212e1695aaf6) (free, FBX) | downloaded |
-| 8 | Derelict building, goons' den (mission 2) | 04 | green peeling walls | corridor model, repainted. [Derelict Corridor](https://www.fab.com/listings/d825ff9c-77da-45a4-9619-c989e6dfdda6) is Unreal-only: picture reference | downloaded |
+| 2 | Coaching street, chai, masala and pot stalls | 01, 08 | morning sun | shops, street stalls, vehicles and background people | 4096 bake in game, awaiting user review |
+| 3 | Kabir's PG room and basti lane | 01, 07 | small, one bulb, crowded lane outside | [Slum Alley](https://www.fab.com/listings/56c35579-348b-41f1-bfe5-a8e738a4e25c) (free, GLB), cooler | 4096 day and night bakes in game, review pending |
+| 4 | Coaching rooftop | 02 | golden hour | water tank, clothesline, dish | in game, date and exit to Ira's house tested |
+| 5 | Ira's house: living room and father's study (mission 1) | 02 | clean, rich, quiet | apartment exterior, living and dining rooms, study | 4096 bake and mission replay passed, open for user review |
+| 6 | Unfinished building (guard's meetings) | 03, 05 | night, torchlight | [Unfinished Building](https://www.fab.com/listings/25f2e7e5-5cca-48a5-99a3-35c38b8240ac) (free, FBX) | in game, both guard conversations connected |
+| 7 | Junkyard (way into the goons' den) | 04 | dusk, dust | [Junkyard](https://www.fab.com/listings/a984aac1-d20f-4232-8ce8-212e1695aaf6) (free, FBX) | in game with Mission 2 |
+| 8 | Goons' den (mission 2) | 04 | dim work light | back rooms inside the junkyard | accessible on foot in Mission 2 |
 | 9 | Exam office and record storehouse (mission 3) | 06 | tube lights, dark cabins | corridor, files, photocopier, [Warehouse](https://www.fab.com/listings/a3149fab-3906-4043-b6ee-3937b752a06c) (free, FBX) | in game with final bake |
-| 10 | Exam hall | 07 | flat white morning | classroom shell, desks | built, public bake pending |
+| 10 | Exam hall | 07 | flat white morning | classroom shell, desks | built, final bake in the game folder, user review pending |
+| 11 | Station Road | 01 onward | market junction | bilingual storefronts, patched asphalt, drains, moving auto | linked to eight locations, review pending |
+| 12 | Chandreep Road railway platform | After 07 | departure board, roof and benches | train and platform | in game, review pending |
+| 13 | Darpan Samachar | After 07 | live newsroom | broadcast set, cameras, newsroom and corridor | 4096 bake in game, review pending |
 
-Waiting for the ending (chapter 08): news studio, railway platform. No longer needed by the story: highway dhaba, rich office. Their models are kept.
+The ending still awaits a story decision. The highway dhaba and rich office are outside the current story.
 
 ## Shared kits (made once, used everywhere)
 
@@ -42,6 +47,7 @@ Top to bottom, after the user has approved the story. One place at a time goes t
 ## Limits for each place
 
 - At most 120,000 triangles and 8 draw pieces for the fixed set, 12 MB shipped.
+- The coaching street has a separate allowance in `qa/briefs/15-better-road-and-buildings-on-the-coaching-street.md` of 150,000 visible triangles, 8 parts and 15 MB.
 - At 1080p on the RTX 3050 laptop: median draw at most 5 ms, leaving room for characters.
 - Baked light only. People and moving things are lit live.
 - Search for assets first. Licence rules are in `AGENTS.md`. No real brands, number plates, exams, institutions or police forces.

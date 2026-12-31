@@ -1,0 +1,6 @@
+#ride-menu .ride-story {
+  padding: 2px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12px;
+}

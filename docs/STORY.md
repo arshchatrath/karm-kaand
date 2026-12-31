@@ -4,6 +4,14 @@ All people, institutions, exams and security systems are fictional. All characte
 
 **Setting:** Margin Coaching Centre, a coaching institute preparing students for the fictional Sanjeevani Entrance Test. Mock papers are scored out of 180.
 
+## First meeting, 28 December revision
+
+Kabir and Ira are both 20. After either reply to Manu, Kabir opens his Hinge match. Ira wants chai and a date without comparing marks. They agree to meet by a tea shop at five. Neither knows the other studies at Margin.
+
+Their first date is on the street. A note on Kabir's hand about a rattling fan gives their classroom away. He attends the morning batch, she attends in the evening. They have been answering each other's scribbles on the last bench by the window for months.
+
+The next day Ira invites him up to the coaching rooftop. She wants a study partner who will talk about mistakes instead of ranks. They agree to exchange mock papers at her house on Sunday. Only then does Kabir learn that her father works at the exam office. She notices his sudden interest. The Sunday visit leads into Mission 1. How Ira discovers his betrayal is still open.
+
 ## Cast
 
 | Name | Age | Who | Wants | Flaw |
@@ -34,13 +42,13 @@ Neither is the "good ending": the truth costs pride now, the lie buys time. Live
 
 | Ch | Title | Beat | Decision that carries |
 |---|---|---|---|
-| 01 | The Backbencher | result, friends, family; Manu says Ira has noticed Kabir | confide or lie |
-| 02 | Love, Lies & Attendance | Kabir and Ira get close; she knows something is off | honest about his motives, or not |
+| 01 | The Backbencher | result, friends, family; a Hinge match with Ira leads to chai and a shared coaching-centre discovery | confide or lie |
+| 02 | Love, Lies & Attendance | On the roof Ira proposes swapping mock papers. Kabir learns where her father works and starts looking for an advantage. | honest about his motives, or not |
 | 03 | Everybody Has a Price | a guard at a dhaba sells information Kabir cannot afford | who he tells |
 | 04 | Dirty Money | a blackmail subplot in a richer world, scripted confrontations only | what he is willing to break |
 | 05 | The Deal | guard cooperates, refuses or betrays, based on 01–04 | go ahead or walk away |
 | 06 | Operation AIR 1 | stylised night stealth in a fictional office; capture branches | what he takes, what he leaves |
-| 07 | The Morning After | exam hall; messages arrive; the document is not what it seemed | use it, or not |
+| 07 | The Morning After | Kabir studies through the night. At the exam, the questions match the leaked paper. | the fallout remains open |
 | 08 | The Butterfly Effect | the scandal goes public | confess, deflect, protect |
 
 Declining the scheme stays possible at 05 and leads to its own route through 06–08.

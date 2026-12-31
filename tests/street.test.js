@@ -1,8 +1,58 @@
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { arrivalSpawn, canWalk, decodeExterior, nearestExit, places, ridesFrom, sceneName } from '../src/place.js'
+import { arrivalSpawn, canWalk, decodeExterior, leadsTo, isOpen, nearestExit, places, ridesFrom, sceneName } from '../src/place.js'
+import { along, casts } from '../src/cast.js'
 import { readGlb } from '../src/props.js'
+import { createTerrain } from '../src/terrain.js'
+import { coachingBounds } from '../src/coaching-interior.js'
+import { eastBendExit, extendEastBend, openEastBend } from '../src/east-bend.js'
+
+// Station Road with its east bend, which src/street.js draws and opens at run time.
+function bentRoad() {
+  const read = file => readFileSync(new URL('../public/' + file, import.meta.url))
+  const data = decodeExterior(JSON.parse(read('road.json')), new Uint8Array(read('road.bin')).buffer)
+  extendEastBend(data)
+  openEastBend(data)
+  return data
+}
+const roadDoors = places.road.exits.map(exit => exit.to === 'street' ? { ...exit, ...eastBendExit } : exit)
+
+test('each Station Road doorway returns to the correct side of the crossing', () => {
+  const road = bentRoad()
+  assert.equal(places.road.exits.length,8)
+  for (const gate of roadDoors) {
+    const exits = places[gate.to].exits
+    const index = exits.findIndex(exit=>exit.to==='road' || (gate.to!=='street' && exit.to==='street'))
+    assert.ok(index>=0, gate.to)
+    const params = new URLSearchParams({via:gate.to+':'+index})
+    const arrival = arrivalSpawn(params,'road')
+    assert.deepEqual(arrival,gate.arrival,gate.to)
+    const [x,z,yaw] = arrival
+    assert.ok(canWalk(x,z,road.walk,road.obstacles),gate.to)
+    assert.equal(nearestExit(roadDoors,x,z),null)
+    const facing = (x-gate.at[0])*Math.sin(yaw)+(z-gate.at[1])*Math.cos(yaw)
+    assert.ok(facing>0,gate.to)
+  }
+})
+
+test('Station Road, the newsroom and platform keep pedestrian paths away from walls and doors', () => {
+  for (const name of ['road', 'platform', 'studio']) {
+    const place = JSON.parse(readFileSync(new URL('../public/' + name + '.json', import.meta.url)))
+    for (const {person, at, walk} of casts[name]) {
+      const length = walk?.reduce((sum, [x,z], i) => {
+        const [u,v] = walk[(i + 1) % walk.length]
+        return sum + Math.hypot(x-u, z-v)
+      }, 0) ?? 0
+      for (let d = 0; d <= length; d += .05) {
+        const [x,z] = at ?? along(walk, d)
+        const message = name + ' ' + person + ' at ' + [x,z]
+        assert.ok(canWalk(x,z,place.walk,place.obstacles), message)
+        assert.ok(places[name].exits.every(({at:[u,v]}) => Math.hypot(x-u,z-v) >= 1.3), message)
+      }
+    }
+  }
+})
 
 function fixture() {
   const buffer = new ArrayBuffer(72)
@@ -79,8 +129,29 @@ const file = path => readFileSync(new URL('../' + path, import.meta.url))
 const baked = Object.entries(places).filter(([, place]) => place.prefix && !place.soon)
   .map(([name, place]) => [name, place, JSON.parse(file(`public/${place.prefix}.json`))])
 
+test('the open route crosses Coaching Street and reaches the opposite storefronts', () => {
+  const [, , street] = baked.find(([name]) => name === 'street')
+  const ground = createTerrain('street', street)
+  // Cross by Sharma Medical, then follow the pavement to the neighbouring shops.
+  for (let z = -24.5; z >= -32.3; z -= .1) assert.ok(canWalk(13.4, z, street.walk, street.obstacles), z)
+  for (let x = -21; x <= 21; x += .1) assert.ok(canWalk(x, -31.5, street.walk, street.obstacles), x)
+  assert.ok(!canWalk(13.4, -32.5, street.walk, street.obstacles))
+  assert.ok(!canWalk(-13.51, -29.18, street.walk, street.obstacles), 'the covered auto blocks travel')
+  assert.ok(!canWalk(9.48, -29.4, street.walk, street.obstacles), 'the parked motorcycle blocks travel')
+  const up = ground.actionAt(13.4, -29.85, 0, -1)
+  assert.equal(up?.kind, 'climb')
+  assert.equal(ground.heightAt(up.x, up.z), .15)
+  const down = ground.actionAt(up.x, up.z, 0, 1)
+  assert.equal(down?.kind, 'hop')
+  assert.equal(ground.heightAt(down.x, down.z), 0)
+})
+
 test('a player can walk from every way in to every way out', () => {
-  for (const [name, { exits }, { spawn, walk, obstacles }] of baked) {
+  for (const [name, registered, metadata] of baked) {
+    const exits = name === 'road' ? roadDoors : registered.exits
+    const place = name === 'road' ? bentRoad() : { ...metadata }
+    if (name === 'street') coachingBounds(place)
+    const { spawn, walk, obstacles } = place
     const arrivals = Object.values(places).flatMap(place => place.exits).filter(exit => exit.to === name && exit.spawn)
     const starts = [[spawn[0], spawn[2]], ...arrivals.map(exit => exit.spawn)]
     for (const [x, z] of starts) assert.ok(canWalk(x, z, walk, obstacles), `${name}: stuck at ${x}, ${z}`)
@@ -103,12 +174,51 @@ test('every place can be reached, and shows its own chapter from the story while
   const story = file('docs/STORY_DRAFT.md').toString()
   for (const [number, title] of Object.entries(chapters)) assert.ok(story.includes(`| 0${number} ${title} |`), title)
   for (const [name, place] of Object.entries(places)) {
-    const doors = Object.values(places).some(({ exits }) => exits.some(exit => exit.to === name))
+    const doors = Object.values(places).some(({ exits }) => exits.some(exit => [exit.to, ...Object.values(exit.after ?? {})].includes(name)))
     assert.ok(doors || place.ride || place.soon, name)
     for (const exit of place.exits) assert.ok(exit.rides || Object.hasOwn(places, exit.to), exit.label)
     const [word, chapter, line, later = {}] = scenes[name]
     assert.ok(word && line && chapters[chapter], name)
     for (const [mission, next] of Object.entries(later)) assert.ok(places[mission] && chapters[next], name)
+  }
+})
+
+test('a door leads to the later place only after the mission, and only when that place is baked', () => {
+  const door = { to: 'day', after: { job: 'night' } }
+  assert.equal(leadsTo(door, () => false, { night: {} }), 'day')
+  assert.equal(leadsTo(door, name => name === 'job', { night: {} }), 'night')
+  assert.equal(leadsTo(door, () => true, { night: { soon: true } }), 'day')
+  assert.equal(leadsTo({ to: 'day' }, () => true, {}), 'day')
+  for (const [name, { instead, exits }] of Object.entries(places)) {
+    if (instead) assert.ok(places[instead].prefix && !places[instead].soon && !places[instead].instead, name)
+    for (const { after = {} } of exits) for (const [job, next] of Object.entries(after)) assert.ok(places[job] && places[next], name)
+  }
+})
+
+test('the exam hall opens only after the office mission', () => {
+  const after = name => name === 'office', before = () => false
+  for (const [done, open] of [[before, false], [after, true]]) {
+    assert.equal(isOpen(places.hall, done), open)
+    assert.equal(ridesFrom(null, places, done).some(ride => ride.to === 'hall'), open)
+  }
+  assert.ok(places['basti-night'].exits.some(exit => exit.to === 'hall'))
+  for (const [name, { needs }] of Object.entries(places)) assert.ok(!needs || places[needs], name)
+})
+
+test('nobody in the exam hall stands in a desk, by a door or on the way to seat 15', () => {
+  const [, , { walk, obstacles, spawn }] = baked.find(([name]) => name === 'hall')
+  const way = [[spawn[0], spawn[2]], [0, spawn[2]], [0, 1.8], [-.42, 1.8]]
+  for (const { at, walk: round } of casts.hall) {
+    const length = round?.reduce((sum, [x, z], i) => sum + Math.hypot(x - round.at(i - 1)[0], z - round.at(i - 1)[1]), 0) ?? 0
+    for (let gone = 0; gone <= length; gone += .1) {
+      const [x, z] = at ?? along(round, gone)
+      assert.ok(canWalk(x, z, walk, obstacles), `in the furniture at ${x}, ${z}`)
+      for (const door of [[0, -10.11], ...places.hall.exits.map(exit => exit.at)]) assert.ok(Math.hypot(x - door[0], z - door[1]) > 1, `by the door at ${x}, ${z}`)
+      for (let step = 0; step < 15.5; step += .1) {
+        const [u, v] = along(way, step)
+        assert.ok(Math.hypot(x - u, z - v) > 1, `in the way at ${x}, ${z}`)
+      }
+    }
   }
 })
 

@@ -5,7 +5,7 @@ import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial.js'
 import { canWalk } from './place.js'
 import {
   angleDelta, bearing, createStealth, nearbyAction, normalizeLevel,
-  readProgress, stepStealth, writeProgress
+  readProgress, stepStealth, waitingInCover, writeProgress
 } from './stealth.js'
 
 const hudStyle = `
@@ -18,11 +18,21 @@ const hudStyle = `
   color:#ffe3a9;background:#12100e;border:1px solid #72634e;border-radius:12px;padding:.5rem .75rem }
 .mission-eye svg { width:20px;height:15px;flex:none }
 .mission-eye meter { accent-color:#b3261e;width:4rem;height:.75rem }
+.mission-status[data-camera="green"] { color:#a8f1b2 }
+.mission-status[data-camera="red"] { color:#ffaba1 }
 .mission-eye meter::-webkit-meter-bar { background:#544638;border:0 }
 .mission-eye meter::-webkit-meter-optimum-value,
 .mission-eye meter::-webkit-meter-suboptimum-value { background:#ffc985 }
 .mission-eye meter::-webkit-meter-even-less-good-value { background:#e65747 }
 .mission-direction { display:inline-block;font-size:1.45rem;line-height:1 }
+.mission-line { position:fixed;bottom:14vh;left:50%;transform:translateX(-50%);z-index:6;
+  max-width:85vw;padding:.45rem .8rem;background:#12100e;text-align:center }
+.mission-rat-shadow { position:fixed;top:64vh;left:45vw;width:1.6rem;height:.65rem;border-radius:60%;
+  background:#0d0909bd;filter:blur(2px);animation:mission-rat 1.4s ease-in-out infinite alternate }
+.mission-rat-shadow::after { content:"";position:absolute;right:90%;top:40%;width:1.2rem;height:.3rem;
+  border-radius:80%;border-top:2px solid #0d0909bd }
+@keyframes mission-rat { 70%,100% { transform:translate(12vw, 2vh) rotate(-4deg) } }
+@media(prefers-reduced-motion:reduce) { .mission-rat-shadow { animation:none } }
 .mission-ring { display:grid;place-items:center;width:38px;height:38px;border-radius:50%;flex:none;
   color:#fff6e2;background:radial-gradient(circle,#12100e 53%,transparent 56%),
   conic-gradient(#ffc985 var(--hold,0%),#544638 0);font:700 16px monospace }
@@ -45,6 +55,8 @@ function mountHud(idlePrompt = () => '') {
   root.innerHTML = `
     <style>${hudStyle}</style>
     <div class="mission-vignette" hidden></div>
+    <div class="mission-line" lang="hi-Latn" aria-live="polite" hidden></div>
+    <div class="mission-rat-shadow" aria-hidden="true" hidden></div>
     <div class="mission-eye">
       <svg viewBox="0 0 24 18" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
         <path d="M1 9s4-7 11-7 11 7 11 7-4 7-11 7S1 9 1 9Z"/><circle cx="12" cy="9" r="3"/>
@@ -68,6 +80,8 @@ function mountHud(idlePrompt = () => '') {
   const meter = root.querySelector('meter')
   const arrow = root.querySelector('.mission-direction')
   const status = root.querySelector('.mission-status')
+  const line = root.querySelector('.mission-line')
+  const shadow = root.querySelector('.mission-rat-shadow')
   const vignette = root.querySelector('.mission-vignette')
   const fail = root.querySelector('.mission-fail')
   const ring = card.querySelector('.mission-ring')
@@ -77,16 +91,17 @@ function mountHud(idlePrompt = () => '') {
   return {
     render(level, state, at, yaw, fade, stamp) {
       const next = level.objectives[state.progress]
-      const objective = next?.label ?? 'Mission complete'
+      const objective = next ? state.task || next.label : 'Mission complete'
       if (objectiveText.textContent !== objective) objectiveText.textContent = objective
       const action = nearbyAction(level, state, at)
-      const label = action
+      const fallback = idlePrompt()
+      const label = fallback === 'Space  Climb' ? fallback : action
         ? (action.objective?.seconds > 0 ? 'Hold E  ' : 'E  ') + action.label
-        : state.caught ? '' : idlePrompt()
+        : state.caught ? '' : fallback
       const active = Boolean(next || !level.objectives.length)
       if (prompt && (active || ownsPrompt) && prompt.textContent !== label) prompt.textContent = label
       ownsPrompt = active
-      const waiting = next?.hide && state.hidden?.name === next.hide
+      const waiting = waitingInCover(level, state)
       ring.hidden = !waiting && !(action?.objective?.seconds > 0)
       const ringText = waiting ? String(Math.max(1, Math.ceil(next.seconds - state.hold))) : 'E'
       if (ring.textContent !== ringText) ring.textContent = ringText
@@ -95,14 +110,22 @@ function mountHud(idlePrompt = () => '') {
       for (const candidate of state.guards) {
         if (candidate.suspicion > (guard?.suspicion ?? 0)) guard = candidate
       }
-      meter.value = guard?.suspicion ?? 0
-      arrow.hidden = !guard
-      if (guard) arrow.style.transform = `rotate(${angleDelta(yaw, bearing(at, guard.at))}rad)`
-      const awareness = guard ? 'Noticed' : state.hidden ? 'Hidden' : 'Clear'
+      meter.value = state.meter ?? guard?.suspicion ?? 0
+      meter.setAttribute?.('aria-label', state.meterLabel ?? 'Guard suspicion')
+      const watch = state.watch ?? guard?.at
+      arrow.hidden = !watch
+      if (watch) arrow.style.transform = `rotate(${angleDelta(yaw, bearing(at, watch))}rad)`
+      const awareness = state.signal || (guard ? 'Noticed' : state.hidden ? 'Hidden' : 'Clear')
       if (status.textContent !== awareness) status.textContent = awareness
+      status.setAttribute?.('data-camera', state.cameraLight ?? '')
+      line.hidden = !state.line
+      shadow.hidden = !state.shadow
+      if (line.textContent !== (state.line ?? '')) line.textContent = state.line ?? ''
       vignette.hidden = !state.hidden
       fail.hidden = !stamp
-      if (canvas) canvas.style.filter = fade ? `grayscale(${fade})` : originalFilter
+      if (canvas) canvas.style.filter = fade ? `grayscale(${fade})` :
+        state.tone === 'night' ? 'brightness(.55) saturate(.72)' :
+          state.tone === 'dim' ? 'brightness(.68)' : originalFilter
     },
     dispose() {
       if (prompt && ownsPrompt) prompt.textContent = ''
@@ -142,17 +165,18 @@ export const walkSpeed = slow => slow ? 1.15 : 2.6
 // mission scene. Supply guard actors in route order, each with a root node.
 // Pass a stable, unique saveKey for level data without an id.
 export function installMission(scene, camera, data, options = {}) {
-  const level = normalizeLevel(data)
+  const terrain = options.motor?.terrain
+  const level = normalizeLevel(terrain?.levels ? {...data,floors:terrain.levels.floors} : data)
   const saveKey = options.saveKey ?? (data.id ? 'margin.mission.' + data.id : null)
   let storage
   try { storage = options.storage === undefined ? globalThis.localStorage : options.storage } catch {}
-  let state = createStealth(level, saveKey ? readProgress(storage, saveKey, level) : undefined)
+  let state = createStealth(level, options.saved ?? (saveKey ? readProgress(storage, saveKey, level) : undefined))
   const hud = mountHud(options.idlePrompt)
   const reduced = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)')
   const events = new AbortController()
   const pressed = new Set()
   const animationTimeScale = scene.animationTimeScale
-  let interact = false
+  let interact = false, alternate = false
   let failTime = 0
   let failPitch = 0
   let reportedComplete = level.objectives.length > 0 && state.progress === level.objectives.length
@@ -160,22 +184,25 @@ export function installMission(scene, camera, data, options = {}) {
 
   const standing = options.eyeHeight ?? (data.spawn.length === 4 ? data.spawn[1] : 1.6)
   function resetCamera() {
-    const [x, z, yaw = 0] = level.checkpoints[state.checkpoint] ?? level.spawn
-    camera.position.set(x, standing, z)
+    const [x, z, yaw = 0, floor = 0] = level.checkpoints[state.checkpoint] ?? level.spawn
+    camera.position.set(x, standing + (level.floors?.[floor]?.y ?? 0), z)
+    state.floor = floor
     camera.rotation.set(0, yaw, 0)
     camera.cameraRotation?.set(0, 0)
+    options.motor?.reset(camera.position, floor)
   }
-  resetCamera()
+  if (!options.preserveEntry) resetCamera()
 
   function release() {
     pressed.clear()
-    interact = false
+    interact = alternate = false
   }
   const listener = { signal: events.signal }
   addEventListener('keydown', e => {
     if (e.ctrlKey || e.altKey || e.metaKey || options.paused?.()) return
     if (e.code.startsWith('Arrow')) e.preventDefault()
     if (e.code === 'KeyE' && !e.repeat && !pressed.has(e.code)) interact = true
+    if (e.code === 'KeyQ' && !e.repeat && !pressed.has(e.code)) alternate = true
     if (!e.repeat || pressed.has(e.code)) pressed.add(e.code)
   }, listener)
   addEventListener('keyup', e => pressed.delete(e.code), listener)
@@ -192,18 +219,39 @@ export function installMission(scene, camera, data, options = {}) {
     const pos = camera.position
     state.guards.forEach((guard, i) => {
       const actor = options.guards?.[i]
-      if (!actor) return
+      if (!actor || actor.isFalling?.()) return
+      actor.root.setEnabled?.(!guard.away)
+      if (guard.away) return
       actor.root.position.x = guard.at[0]
       actor.root.position.z = guard.at[1]
       // The supplied characters face -Z in their neutral pose.
       actor.root.rotation.y = guard.yaw + (actor.play ? Math.PI : 0)
-      if (actor.play) actor.play(previousGuards && previousGuards[i].at !== guard.at ? 'walk' : 'idle')
+      if (!actor.play) return
+      const before = previousGuards?.[i].at ?? guard.at, walking = before !== guard.at
+      // A long stop is long enough for their own habit.
+      const settled = guard.mode === 'patrol' && guard.pause > 0 && guard.stay >= 3
+      const low = guard.cover?.hold > 0 && actor.skeleton?.getAnimationRange('cover')
+      if (low) actor.root.rotation.y = guard.cover.yaw + Math.PI * 1.5
+      actor.play(low ? 'cover' : walking ? 'walk' : settled ? 'habit' : 'idle')
+      // The clip was made for one speed. Played at the speed of the patrol, the feet do not slide.
+      const clip = actor.skeleton && scene.getAnimatableByTarget(actor.skeleton)
+      if (!clip) return
+      const seconds = Math.min(.05, scene.getEngine().getDeltaTime() / 1000)
+      const speed = Math.hypot(guard.at[0] - before[0], guard.at[1] - before[1]) / (seconds || 1)
+      clip.speedRatio = walking ? Math.max(.6, Math.min(2, speed / (actor.skeleton.metadata?.walkSpeed ?? 1.25))) : 1
     })
     options.onFrame?.(state, pos, camera.rotation.y, reset)
     const fade = state.caught ? (reduced?.matches ? 1 : Math.min(1, failTime / .7)) : 0
     const stamp = state.caught && (reduced?.matches || failTime >= .42)
     hud.render(level, state, [pos.x, pos.z], camera.rotation.y, fade, stamp)
   }
+  const coverAt = terrain?.levels && ((guard, index) => {
+    if (!options.guards?.[index]?.skeleton?.getAnimationRange('cover')) return null
+    const floor = guard.floor ?? 0
+    const [x,z] = guard.at
+    const spot = terrain.coverAt(x,z,floor,2.4)
+    return spot && options.motor.clear(...spot.at,floor) ? spot : null
+  })
   render(null, true)
 
   const axis = (positive, negative) => Number(pressed.has(positive)) - Number(pressed.has(negative))
@@ -232,13 +280,16 @@ export function installMission(scene, camera, data, options = {}) {
       camera.rotation.y += axis('ArrowRight', 'ArrowLeft') * dt * 1.6
       camera.rotation.x = Math.max(-1.3, Math.min(1.3,
         camera.rotation.x + axis('ArrowDown', 'ArrowUp') * dt * 1.6))
-      const slow = pressed.has('ShiftLeft') || pressed.has('ShiftRight')
+      const crouch = pressed.has('KeyC')
+      const slow = crouch || pressed.has('ShiftLeft') || pressed.has('ShiftRight')
       const xAxis = axis('KeyD', 'KeyA')
       const zAxis = axis('KeyW', 'KeyS')
-      const speed = dt * walkSpeed(slow) / (Math.hypot(xAxis, zAxis) || 1)
+      const speed = dt * (crouch ? .82 : walkSpeed(slow)) / (Math.hypot(xAxis, zAxis) || 1)
       const yaw = camera.rotation.y
       const previous = [pos.x, pos.z]
-      if (!state.hidden) {
+      if (options.motor) {
+        options.motor.update(pos, dt, {forward:zAxis, right:xAxis, yaw, crouch, slow, mission:true, hidden:!!state.hidden})
+      } else if (!state.hidden) {
         const dx = speed * (xAxis * Math.cos(yaw) + zAxis * Math.sin(yaw))
         const dz = speed * (zAxis * Math.cos(yaw) - xAxis * Math.sin(yaw))
         const [x, z] = movePlayer(level, pos.x, pos.z, dx, dz)
@@ -248,23 +299,34 @@ export function installMission(scene, camera, data, options = {}) {
       const { progress, checkpoint } = state
       previousGuards = state.guards
       state = stepStealth(level, state, {
-        at: [pos.x, pos.z], moving: previous[0] !== pos.x || previous[1] !== pos.z,
-        slow, interact, holding: pressed.has('KeyE')
+        noCatch: options.noCatch,
+        at: [pos.x, pos.z], floor:options.motor?.state.floor, coverAt,
+        airborne: index => options.guards?.[index]?.isFalling?.(),
+        moving: previous[0] !== pos.x || previous[1] !== pos.z,
+        slow, crouch, yaw, pitch: camera.rotation.x, alternate: alternate && !options.motor?.busy,
+        interact: interact && !options.motor?.busy, holding: pressed.has('KeyE') && !options.motor?.busy
       }, dt)
-      interact = false
+      if (state.cue) options.playCue?.(state.cue)
+      if (state.progress > progress) options.onProgress?.(level.objectives[progress].id)
+      interact = alternate = false
       // Down behind cover, and up again. A hiding spot may give its own eye height.
-      pos.y += ((state.hidden ? state.hidden.eye ?? 1.05 : standing) - pos.y) * (reduced?.matches ? 1 : Math.min(1, dt * 7))
+      const eye = state.hidden ? state.hidden.eye ?? 1.05 : standing - (crouch ? .32 : 0)
+      const slab = options.preserveEntry ? 0 : options.motor?.state.height ?? 0, rise = options.motor?.state.rise ?? 0
+      pos.y += (slab + rise + eye - pos.y) * (reduced?.matches ? 1 : Math.min(1, dt * 7))
       if (state.caught) {
+        options.motor?.stop()
         release()
         failPitch = camera.rotation.x
         if (!reduced?.matches) scene.animationTimeScale = animationTimeScale * .2
       }
-      if (saveKey && (progress !== state.progress || checkpoint !== state.checkpoint)) {
-        writeProgress(storage, saveKey, state, state.progress === level.objectives.length)
+      const done = state.progress === level.objectives.length
+      if (saveKey && (!done || options.saveOnComplete !== false) &&
+          (progress !== state.progress || checkpoint !== state.checkpoint)) {
+        writeProgress(storage, saveKey, state, done)
       }
-      if (!reportedComplete && state.progress > progress && state.progress === level.objectives.length) {
+      if (!reportedComplete && state.progress > progress && done) {
         reportedComplete = true
-        options.onComplete?.()
+        options.onComplete?.(state)
       }
     }
     render(previousGuards, reset)
@@ -284,6 +346,22 @@ export function installMission(scene, camera, data, options = {}) {
   return {
     dispose, syncPause,
     get complete() { return reportedComplete },
+    get objective() {
+      if (reportedComplete || state.caught) return null
+      const step = level.objectives[state.progress]
+      return step?.at ? { at: step.at, floor: step.floor ?? 0, label: state.task || step.label } : null
+    },
+    /** What the player's body is busy with, for the character: a clip, or pushing the cart while walking. */
+    get act() {
+      if (reportedComplete || state.hidden) return null
+      if (state.caught) return { clip: 'hit', loop: false }
+      const goal = level.objectives[state.progress], at = [camera.position.x, camera.position.z]
+      if (state.hold > 0 && goal?.seconds) return { clip: goal.act ?? 'interact' }
+      if (goal?.seat && Math.hypot(at[0] - goal.at[0], at[1] - goal.at[1]) < goal.radius) return { clip: state.line ? 'sittalk' : 'sit', ...goal.seat }
+      const cart = state.den?.loaded && state.den.cartAt
+      return cart && !state.floor && Math.hypot(at[0] - cart[0], at[1] - cart[1]) < 2.2 ? { push: true } : null
+    },
+    get grounded() { return !state.caught && !state.hidden },
     /** E belongs to the mission right now, not to a door. */
     get busy() {
       return !reportedComplete && Boolean(state.caught || nearbyAction(level, state, [camera.position.x, camera.position.z]))

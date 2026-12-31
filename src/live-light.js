@@ -13,7 +13,7 @@ export function floorLight(parts, pictures, [minX, maxX, minZ, maxZ]) {
   const columns = Math.ceil((maxX - minX) / CELL) + 1, rows = Math.ceil((maxZ - minZ) / CELL) + 1
   const sum = new Float32Array(columns * rows * 3), hits = new Float32Array(columns * rows)
   const floor = new Float32Array(columns * rows).fill(-Infinity)
-  for (const { positions: p, uvs, indices, texture, scale } of parts) {
+  for (const { positions: p, uvs, indices, texture, scale, floorY = 0 } of parts) {
     const picture = pictures.get(texture)
     if (!picture) continue
     for (let i = 0; i < indices.length; i += 3) {
@@ -23,7 +23,7 @@ export function floorLight(parts, pictures, [minX, maxX, minZ, maxZ]) {
       const uy = p[b * 3 + 1] - ay, vy = p[c * 3 + 1] - ay
       const area = ux * vz - uz * vx
       // Only big, level triangles at floor height count, so props standing on the floor do not.
-      if (Math.abs(area) < .04 || ay < -.35 || ay > .35 || Math.abs(uy) > .1 || Math.abs(vy) > .1) continue
+      if (Math.abs(area) < .04 || Math.abs(ay - floorY) > .35 || Math.abs(uy) > .1 || Math.abs(vy) > .1) continue
       const loX = Math.max(0, Math.ceil((Math.min(ax, ax + ux, ax + vx) - minX) / CELL)), hiX = Math.min(columns - 1, Math.floor((Math.max(ax, ax + ux, ax + vx) - minX) / CELL))
       const loZ = Math.max(0, Math.ceil((Math.min(az, az + uz, az + vz) - minZ) / CELL)), hiZ = Math.min(rows - 1, Math.floor((Math.max(az, az + uz, az + vz) - minZ) / CELL))
       for (let row = loZ; row <= hiZ; row++) for (let column = loX; column <= hiX; column++) {
@@ -79,8 +79,10 @@ export function openEyes(scene, camera, lightAt, most) {
   })
 }
 
-/** Makes node take the place's light, with a soft contact shadow under it. Returns a stop function. */
-export function liveLight(scene, lightAt, brightness = 1) {
+/** Makes node take the place's light, with a soft contact shadow under it. Returns a stop function.
+ * fill: { least, colour }: ambient colour and a minimum level of light for people.
+ * joinedEffects selects the guest's brightness and minimum when the actor crosses the join. */
+export function liveLight(scene, lightAt, brightness = 1, fill = null, joinedEffects = null) {
   let blob
   const shadowMaterial = () => {
     if (blob) return blob
@@ -107,14 +109,22 @@ export function liveLight(scene, lightAt, brightness = 1) {
       ground.material = shadowMaterial()
       ground.isPickable = false
     }
+    if (fill) for (const light of scene.lights) {
+      if (light.name !== 'people sky') continue
+      light.diffuse = Color3.FromArray(fill.colour)
+      light.groundColor = light.diffuse.scale(.7)
+    }
     let level
     const tick = scene.onBeforeRenderObservable.add(() => {
       const { x, z } = node.getAbsolutePosition(), here = lightAt(x, z)
       const step = Math.min(1, scene.getEngine().getDeltaTime() / 180)
-      level = level === undefined ? here.level : level + (here.level - level) * step
+      const guest = joinedEffects?.(x, z)
+      const least = (guest ? guest.fill : fill)?.least ?? 0
+      const target = (least + (1 - least) * here.level) * (guest ? guest.people ?? 1 : brightness)
+      level = level === undefined ? target : level + (target - level) * step
       for (const [m, [direct, around]] of materials) {
-        m.directIntensity = direct * level * brightness
-        m.environmentIntensity = around * level * brightness
+        m.directIntensity = direct * level
+        m.environmentIntensity = around * level
       }
       if (ground) {
         ground.position.set(x, here.height + .008, z)
@@ -126,6 +136,33 @@ export function liveLight(scene, lightAt, brightness = 1) {
       scene.onBeforeRenderObservable.remove(tick)
       ground?.dispose()
       for (const [m, [direct, around]] of materials) Object.assign(m, { directIntensity: direct, environmentIntensity: around })
+    }
+  }
+}
+
+/** Apply switches at the baked shader's existing glow and local dimming uniforms.
+ * Match in world metres so joined places can each keep their own lamp list. */
+export function controlBakedLamps(scene, controls) {
+  if (!controls.length) return
+  for (const material of scene.materials) {
+    if (!material.options?.uniforms?.includes('lampAt')) continue
+    const setArray4 = material.setArray4, setFloats = material.setFloats
+    let circuits
+    material.setArray4 = function (name, values) {
+      if (name !== 'lampAt') return setArray4.call(this, name, values)
+      circuits ??= Array.from({ length: values.length / 4 }, (_, i) => controls.find(({ at }) =>
+        at.every((n, k) => Math.abs(n - values[4 * i + k]) < .001)))
+      if (circuits.some(circuit => circuit && !circuit.isOn())) {
+        values = values.slice()
+        circuits.forEach((circuit, i) => { if (circuit && !circuit.isOn()) values[4 * i + 3] = 0 })
+      }
+      return setArray4.call(this, name, values)
+    }
+    material.setFloats = function (name, values) {
+      if (name === 'lampDim' && circuits?.some(circuit => circuit && !circuit.isOn())) {
+        values = values.map((dim, i) => circuits[i] && !circuits[i].isOn() ? .56 : dim)
+      }
+      return setFloats.call(this, name, values)
     }
   }
 }

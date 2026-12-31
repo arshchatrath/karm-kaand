@@ -1,6 +1,29 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { CHOICES, STORAGE_KEY, loadChoice, saveChoice } from '../src/story.js'
+import { CHOICES, STORAGE_KEY, loadChoice, saveChoice, iraDestination, rememberMeeting, canLeaveForIra } from '../src/story.js'
+
+test('a first date leads to the rooftop, then the house, independently of Manu', () => {
+  const data = new Map()
+  const s = { getItem: k => data.get(k), setItem: (k, v) => data.set(k, v) }
+  saveChoice(s, 'truth')
+  assert.equal(iraDestination(s).scene, 'street')
+  rememberMeeting(s, 'street')
+  assert.equal(iraDestination(s).scene, 'rooftop')
+  rememberMeeting(s, 'rooftop')
+  rememberMeeting(s, 'street')
+  assert.equal(iraDestination(s).scene, 'house')
+  assert.equal(loadChoice(s), 'truth')
+  for (const scene of ['house', 'office', 'junkyard']) {
+    assert.equal(canLeaveForIra(new URL('https://game.invalid/?scene=' + scene)), false)
+  }
+})
+
+test('unavailable or obsolete meeting saves allow a fresh start', () => {
+  for (const s of [null, { getItem: () => '{' }, { getItem: () => '{"v":0,"stage":"roof"}' }]) {
+    assert.equal(iraDestination(s).scene, 'street')
+    assert.equal(rememberMeeting(s, 'street'), false)
+  }
+})
 
 const store = (value = null) => ({ getItem: () => value, setItem (k, v) { assert.equal(k, STORAGE_KEY); value = v } })
 

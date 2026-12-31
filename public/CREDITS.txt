@@ -1,5 +1,17 @@
 3D models used in this game
 
+"Indian Express Train | Passenger Compartment" by Prabhu Ram (virtualmakes), https://sketchfab.com/3d-models/1e5e4bd92b3b4da092af1ee3c802d3d8
+Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes: rescaled, simplified and duplicated with fictional livery and baked lighting.
+
+"Modular News Desk (WPU Branding)" by cmmatiukas, https://sketchfab.com/3d-models/d3c4bf77bfaf49459e64d07299e0d292
+Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes: removed WPU graphics, rescaled and baked into the studio.
+
+"Studio Camera" by GeniusPilot2016, https://sketchfab.com/3d-models/5f1bcd2fdb3c41668a868357054f7203
+Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes: rescaled, duplicated and baked into the studio.
+
 "Old Locker" by mihittak55, https://sketchfab.com/3d-models/f4ade4a68b32449ba07c9dd9fcd9338b
 Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
 Changes: simplified, resized and recoloured for this game.
@@ -30,7 +42,7 @@ Changes: simplified, repainted and dressed as a coaching centre.
 
 "Autorikshaw - Indian Tuk Tuk" by bhagathartworks, https://sketchfab.com/3d-models/5775d012693741008acff9dad410e92d
 Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
-Changes: simplified, resized and repainted for this game.
+Changes: welded panel seams, rebuilt wheel tread and hubs, added lamps, mirrors and fictional trim, weathered, and simplified for the station placement.
 
 "Red motorcycle" by Chenzoss, https://sketchfab.com/3d-models/94cbc0051ad6490b94a99ad4e047a9eb
 Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
@@ -38,11 +50,11 @@ Changes: simplified, resized and repainted for this game.
 
 "Indian Scooter 3d model low poly" by Shiveloper, https://sketchfab.com/3d-models/0162842f5bda4ef3b30972fd634c10bb
 Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
-Changes: simplified, resized and repainted for this game.
+Changes: repacked and tinted the original maps, added front hub and brake mounts, and simplified for street placements.
 
 "Old Bicycle" by tidominer, https://sketchfab.com/3d-models/17ab00cb733443a2b552a2b620a68087
 Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
-Changes: simplified, resized and repainted for this game.
+Changes: removed dense tread and chain geometry, added weathered enamel and rubber maps, and reduced the Coaching Street mesh.
 
 "Air Cooler" by Pradeep.Kumar2, https://sketchfab.com/3d-models/6efe3aed95494d1eacd8ba662818ab17
 Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
@@ -65,8 +77,18 @@ Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
 Changes: simplified, resized and repainted for this game.
 
 "Super Low-poly Background Buildings" by jungle_jim, https://sketchfab.com/3d-models/6525f2a9d4a84ab6817e78e50b7b21e5
+Jungle Jim (models and textures), Julio Siletto (textures)
+https://sketchfab.com/3d-models/super-low-poly-background-buildings-6525f2a9d4a84ab6817e78e50b7b21e5
 Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
-Changes: simplified, resized and repainted for this game.
+Changes: simplified, resized, repainted and baked into the city and station skyline.
+
+"Overhead Water Tank" by Nodeaxis Interactive (ar.jethin, credited as Pixel_Monster in the export), https://sketchfab.com/3d-models/1745c92e50b441c6bf6588e11cdba538
+Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes: resized to the roof support, refinished in unbranded black plastic and baked into the coaching street.
+
+"Blue Brick Building | Lowpoly" by Fridqeir, https://sketchfab.com/3d-models/6966b028f6424708b91394f594fcf37c
+Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes: resized, simplified, repainted, replaced graffiti with plaster and shopfronts, and baked into the coaching street.
 
 Background people (guard, shopkeeper, two students), prepared by tools/people.py
 
@@ -157,3 +179,89 @@ Changes: simplified, refitted, recoloured and baked together for this game.
 "Rusty House Satellite Dish" by TomasKiniulis, https://sketchfab.com/3d-models/929f056abe02416da19d7b1aa805d235
 Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 Changes: resized, simplified, retinted and baked into light textures.
+
+"Autorikshaw - Indian Tuk Tuk" by bhagathartworks, https://sketchfab.com/3d-models/5775d012693741008acff9dad410e92d
+Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes: resized, aligned, converted for Babylon.js and re-encoded the paint texture for Station Road.
+
+Movement audio (CC0)
+Kenney, Impact Sounds, https://kenney.nl/assets/impact-sounds
+Colonnades, gravel, https://freesound.org/people/Colonnades/sounds/856190/
+OwlStorm, fabric, https://freesound.org/people/OwlStorm/sounds/320143/
+
+City ambience (CC0)
+seventhsamurai, Ext Mumbai City Traffic Ambience, https://freesound.org/people/seventhsamurai/sounds/585731/
+Wakerone, Engine Train Idle, https://freesound.org/people/Wakerone/sounds/417553/
+
+Station Road materials, props and sign lettering
+
+Asphalt 01 by Dario Barresi, Charlotte Baglioni (CC0-1.0) https://polyhaven.com/a/asphalt_01
+Dirt Floor by eye-candy.xyz (CC0-1.0) https://polyhaven.com/a/dirt_floor
+Concrete Pavement by Charlotte Baglioni (CC0-1.0) https://polyhaven.com/a/concrete_pavement
+Dirty Concrete by Rob Tuytel (CC0-1.0) https://polyhaven.com/a/dirty_concrete
+Red Brick 03 by Rob Tuytel (CC0-1.0) https://polyhaven.com/a/red_brick_03
+Rusty Corrugated Iron by Charlotte Baglioni (CC0-1.0) https://polyhaven.com/a/rusty_corrugated_iron
+Road Damaged 2 by Dimitrios Savva (CC0-1.0) https://polyhaven.com/a/road_damaged_2
+Worn Plaster Wall by Dimitrios Savva (CC0-1.0) https://polyhaven.com/a/worn_plaster_wall
+Rollershutter Door by MP (CC0-1.0) https://polyhaven.com/a/rollershutter_door
+Slum Alley by AtlasKits (Fab Standard License) https://www.fab.com/listings/56c35579-348b-41f1-bfe5-a8e738a4e25c
+Exterior Aircon Unit by Monsta3D (CC0-1.0) https://polyhaven.com/a/exterior_aircon_unit
+Plastic Crate 02 by Fabi_G (CC0-1.0) https://polyhaven.com/a/plastic_crate_02
+Modular Electricity Poles by James Ray Cock (CC0-1.0) https://polyhaven.com/a/modular_electricity_poles
+Painted Plaster Wall by Amal Kumar (CC0-1.0) https://polyhaven.com/a/painted_plaster_wall
+Covered Car by MP (CC0-1.0) https://polyhaven.com/a/covered_car
+Changes: gathered the cover, exposed the tyres, added stitched binding and tied drawcords, and reduced the mesh.
+Junkyard handcart by Project Margin (project-original). Changes: plank grain, steel deck clamps and rivets.
+Old Tyre by MP (CC0-1.0) https://polyhaven.com/a/old_tyre
+Hind by Indian Type Foundry (OFL-1.1) https://github.com/itfoundry/hind
+
+Kabir wears TBM Glasses Frames 01 by spamrakuen (CC0).
+https://static.makehumancommunity.org/assets/assetpacks/glasses01.html
+Original character studies for skin detail created with OpenAI GPT Image 2.
+Facial sculpt references adapted from Blender Studio and community contributors,
+Human Base Meshes v1.4.1 (CC0-1.0) https://www.blender.org/download/demo-files/
+
+Characters and animation from Adobe Mixamo, adapted for this game.
+https://www.mixamo.com
+
+
+Carried props
+Lee Enfield MKIII by Giuliano.Sgroi (CC BY 4.0). Mesh simplified, surface maps repacked.
+https://sketchfab.com/3d-models/lee-enfield-mkiii-f6a2160daf134071a84e3cae5f831875
+https://creativecommons.org/licenses/by/4.0/
+M1911 ~2K Polys by blackhart2012 (CC BY 3.0). Mesh simplified and materials replaced.
+https://blendswap.com/blend/11816
+https://creativecommons.org/licenses/by/3.0/
+
+Ira uses Amber with direct permission from the model maker for this game.
+Changes include the skin and eye maps, brown groom, game rig and wardrobe fitting.
+
+"3D Kurta" by UmarSajjad1208, https://sketchfab.com/3d-models/3d-kurta-1746898247374f39a193dce82d9a00fb
+Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes include Olive and maroon colour, normal and roughness transferred to the fitted CLO cut and pleated dupatta. Dupatta fitted over the shoulder and chest, with hem weights and a lap correction for the seated pose.
+
+"Kurta and palazzo" by virtualpandora, https://sketchfab.com/3d-models/kurta-and-palazzo-8f0e0e368fa9401ba93e5ae2f7703335
+Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes include CLO garment and palazzo fitted to Amber in metres and skinned. Mint colour, teal pants, block print and cotton weave. Source collar label removed. Kurta hem weights and lap clearance refined for the seated pose. Also used as the adaptable formal cut.
+
+Manu, prepared by tools/studio_cast.py
+
+"Aksel skin (normal map)" by Mindfront, https://static.makehumancommunity.org/assets/assetpacks/skins02.html
+Licence: CC0 1.0
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"Basic tucked T-shirt" by MargaretToigo, https://static.makehumancommunity.org/assets/assetpacks/shirts01.html
+Licence: CC0 1.0
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"Jeans straight leg" by Elvaerwyn, https://static.makehumancommunity.org/assets/assetpacks/pants02.html
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"Running shoes 01" by punkduck, https://static.makehumancommunity.org/assets/assetpacks/shoes02.html
+Licence: CC BY 3.0, http://creativecommons.org/licenses/by/3.0/
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"TBM glasses frames 01" by spamrakuen, https://static.makehumancommunity.org/assets/assetpacks/glasses01.html
+Licence: CC0 1.0
+Changes: simplified, refitted, recoloured and baked together for this game.

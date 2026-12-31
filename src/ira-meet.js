@@ -1,0 +1,259 @@
+import { Vector3 } from '@babylonjs/core/Maths/math.vector.js'
+import { loadPerson } from './people.js'
+import { rememberMeeting } from './story.js'
+import './ira-meet.css'
+import { createDateStage, TABLE } from './date-stage.js'
+
+import { LANDING } from './rooftop-landing.js'
+import { line, playVoice, stopVoice } from './dialogue.js'
+
+const voiced = (id, expression) => {
+  const { speaker, text } = line(id)
+  return [speaker, text, expression, null, id]
+}
+const reply = (ask, answer, advances = false) => ({
+  label: line(ask).text, advances, beats: [voiced(ask), voiced(answer)]
+})
+const choices = replies => ['Kabir', '', null, replies]
+const date = [
+  voiced('C010'), voiced('C020'), voiced('C030'), voiced('C040'), voiced('C050', 'half-smile'),
+  choices([reply('C061', 'C062', true), reply('C063', 'C064'), reply('C065', 'C066')]),
+  choices([reply('C071', 'C072'), reply('C073', 'C074', true), reply('C075', 'C076')]),
+  ['Phone', 'Mummy calling', null, [
+    { label: 'Call uthao', advances: true, beats: ['C080', 'C081', 'C082', 'C083'].map(id => voiced(id)) },
+    { label: 'Call rehne do', advances: true, beats: [['Mummy ? SMS', line('C080').text]] }
+  ]],
+  choices([reply('C091', 'C092'), reply('C093', 'C094', true), reply('C095', 'C096')]),
+  ['Margin | All Batches', 'Kal mock discussion apne batch mein hoga. Original paper le aana.'],
+  ...['C100', 'C110', 'C120', 'C130', 'C140', 'C150', 'C160'].map(id => voiced(id)),
+]
+const roof = ['RF010', 'RF020', 'RF030', 'RF040', 'RF050', 'RF060', 'RF070', 'RF080', 'RF090', 'RF100', 'RF110', 'RF120']
+  .map(id => voiced(id))
+
+export async function prepareMeet(scene, camera, place, name, params, storage) {
+  const roofDay = name === 'rooftop'
+  if (params.get('meet') !== 'ira' || (!roofDay && name !== 'street')) return null
+  const script = roofDay ? roof : date
+  let [x,z] = roofDay ? [-6.6,-4.5] : TABLE
+  let eye = new Vector3(-4.9,1.58,-4.28)
+  const floor = await place.live()
+  let position = new Vector3(x,floor.at(x,z).height,z)
+  // The date is filmed: its stage owns both actors and the camera. The rooftop keeps one fixed eye.
+  const stage = roofDay ? null : await createDateStage(scene, scene.activeCamera, place, floor)
+  const actor = stage?.ira ?? await loadPerson(scene,'ira',{
+    iraOutfit: 'casual',
+    brightness: 1.65,
+    position, yaw: Math.atan2(x-eye.x,z-eye.z),
+    assetRoot: import.meta.env.BASE_URL + 'people/',
+    sunDirection: Vector3.FromArray(place.effects.sun.to)
+  })
+  if (roofDay) floor.follow(actor.root,{shadow:false})
+  place.obstacles.push(roofDay ? [x,z,.4,.4] : [x,z,2.5,.8])
+  const dialog = document.createElement('dialog')
+  dialog.id = 'ira-meet'
+  dialog.setAttribute('aria-label', roofDay ? 'On the coaching rooftop' : 'First date with Ira')
+  dialog.innerHTML = '<small></small><div class="date-shak" hidden><label>Shak <meter min="0" max="3" value="0"></meter></label></div><section><div aria-live="polite" aria-atomic="true"><b></b><p></p></div><nav><button type="button">Back</button><button type="button" autofocus>Next</button></nav><div class="date-replies" hidden></div></section><button class="leave-date" type="button">Leave</button><div class="date-fail" role="alert" hidden><strong>KAAND HO GAYA</strong><button type="button">Phir se try karo</button></div>'
+  dialog.classList.toggle('film', Boolean(stage))
+  document.body.append(dialog)
+  const [back,next,leave] = dialog.querySelectorAll('button')
+  const replies = dialog.querySelector('.date-replies')
+  const lines = dialog.querySelector('section'), card = dialog.querySelector('.date-fail')
+  const shakMeter = dialog.querySelector('.date-shak')
+  let shak = 0
+  let answer, beat = 0
+  const heading = dialog.querySelector('small')
+  heading.textContent = roofDay ? 'THE NEXT DAY  /  BETWEEN BATCHES' : '5 PM  /  CHAI POINT'
+  // Let an expression settle between lines instead of snapping to the new pose.
+  let i = 0, expression, amount = 0
+  const motion = scene.onBeforeRenderObservable.add(() => {
+    const target = shak === 3 || answer && !answer.advances ? 'suspicious' : script[i][2]
+    const dt = Math.min(.05, scene.getEngine().getDeltaTime()/1000)
+    if (amount < .015) expression = target
+    const goal = !target || expression !== target ? 0 : target === 'half-smile' ? .52 : .32
+    if (amount === goal) return
+    amount += (goal - amount) * (1 - Math.exp(-dt * 12))
+    if (Math.abs(goal - amount) < .005) amount = goal
+    actor.express(expression, amount)
+  })
+  // A line lasts as long as its voice. Without one it lasts as long as it takes to read.
+  let timer, skip, closing = false, lost = false
+  const autoplay = (clip, words) => {
+    clearTimeout(timer)
+    const after = ms => { clearTimeout(timer); timer = setTimeout(() => dialog.open && !next.hidden && next.click(), ms) }
+    after(1500 + words.length * 62)
+    clip?.addEventListener('playing', () => after((clip.duration || 6) * 1000 + 1500), { once: true })
+    clip?.addEventListener('ended', () => after(420), { once: true })
+  }
+  const hold = seconds => new Promise(done => {
+    const end = () => { clearTimeout(timer); skip = undefined; done() }
+    clearTimeout(timer)
+    timer = setTimeout(end, seconds * 1000)
+    skip = end
+  })
+  const roll = async fresh => {
+    lines.hidden = true
+    card.hidden = true
+    await stage.open(fresh)
+    if (fresh) {
+      if (dialog.open) await hold(3.4)
+      if (dialog.open) { stage.enter(); await hold(2.1) }
+      if (dialog.open) { stage.sitDown(); await hold(.9) }
+    }
+    if (!dialog.open) return
+    lines.hidden = false
+    draw()
+    if (!next.hidden) next.focus()
+  }
+  const url = new URL(location.href)
+  url.searchParams.delete('meet')
+  url.searchParams.delete('via')
+  const draw = () => {
+    const choices = script[i][3]
+    const failed = shak === 3
+    const choosing = Boolean(choices && !answer)
+    const [who, words, , , cue] = failed ? voiced('C097') : answer?.beats[beat] ?? script[i]
+    dialog.querySelector('b').textContent = who
+    dialog.querySelector('p').textContent = words
+    const clip = playVoice(choosing ? undefined : cue)
+    if (stage) {
+      const started = i > 5 || Boolean(answer?.advances)
+      heading.textContent = started ? 'Baatein nikalwao' : 'Date enjoy karo'
+      stage.show({ cue, who, words, choosing, step: i }, clip)
+      if (!choosing) autoplay(clip, words)
+    } else actor.lookAt(eye)
+    back.hidden = !roofDay
+    back.disabled = i === 0
+    next.hidden = choosing
+    replies.hidden = !choosing
+    shakMeter.hidden = roofDay || i < 6
+    shakMeter.querySelector('meter').value = shak
+    replies.replaceChildren()
+    if (choosing) {
+      for (const reply of choices) {
+        const button = document.createElement('button')
+        button.type = 'button'
+        button.textContent = reply.label
+        button.onclick = () => {
+          answer = reply
+          beat = 0
+          draw()
+          next.focus()
+        }
+        replies.append(button)
+      }
+      replies.firstElementChild.focus()
+    }
+    next.textContent = stage || failed ? 'Next' : i < script.length-1 ? 'Next' :
+      'Sunday ? Visit Ira'
+  }
+  let completed = false, rooftopFloor = 0
+  const finish = async () => {
+    if (stage) {
+      lines.hidden = true
+      stopVoice()
+      stage.leave()
+      await hold(3.8)
+      if (!dialog.open) return
+    }
+    try { rememberMeeting(storage ?? window.localStorage, name) } catch { /* Storage itself may be blocked. */ }
+    if (params.get('world') !== '0') {
+      completed = true
+      return dialog.close()
+    }
+    url.searchParams.set('scene',roofDay ? 'house' : 'rooftop')
+    if (!roofDay) url.searchParams.set('meet','ira')
+    location.replace(url.href)
+  }
+  next.onclick = () => {
+    if (next.hidden) return
+    if (shak === 3) {
+      if (!stage) return dialog.close()
+      clearTimeout(timer)
+      lost = lines.hidden = true
+      card.hidden = false
+      stage.fail()
+      return card.querySelector('button').focus()
+    }
+    if (answer && beat < answer.beats.length - 1) {
+      beat++
+      if (!answer.advances && beat === answer.beats.length - 1) shak++
+      return draw()
+    }
+    if (i === script.length - 1) return finish()
+    if (roofDay && params.get('world') !== '0' && i === 2) {
+      i++
+      rooftopFloor = 1
+      ;[x, z] = LANDING.stand.ira
+      position = new Vector3(x, LANDING.y, z)
+      actor.root.position.copyFrom(position)
+      eye = new Vector3(LANDING.stand.kabir[0], LANDING.y + 1.55, LANDING.stand.kabir[1])
+      actor.lookAt(eye)
+      return dialog.close()
+    }
+    if (!answer || answer.advances) i++
+    answer = undefined
+    draw()
+  }
+  back.onclick = () => { if (i) { i--; draw(); if (!i) next.focus() } }
+  leave.onclick = () => dialog.close()
+  card.querySelector('button').onclick = () => {
+    i = shak = 0
+    answer = undefined
+    lost = false
+    roll(false)
+  }
+  let saved
+  dialog.onclose = async () => {
+    stopVoice()
+    clearTimeout(timer)
+    skip?.()
+    if (stage) {
+      closing = true
+      await stage.close()
+      closing = false
+    } else if (completed) actor.root.setEnabled(false)
+    if (shak === 3) {
+      i = shak = 0
+      answer = undefined
+      lost = false
+    }
+    camera.position.copyFrom(saved[0])
+    camera.rotation.copyFrom(saved[1])
+    camera.fov = saved[2]
+    camera.attachControl(document.querySelector('canvas'),true)
+    document.body.classList.remove('on-date')
+  }
+  dialog.onkeydown = e => {
+    if (e.code === 'Escape' || e.code === 'Tab') return
+    e.stopPropagation()
+    if (['KeyE','ArrowRight','ArrowLeft'].includes(e.code)) {
+      e.preventDefault()
+      if (e.repeat) return
+      if (skip) return skip()
+      if (!lines.hidden && !lost) (e.code === 'ArrowLeft' ? back : next).click()
+    }
+  }
+  return {
+    get at() { return [x,z] },
+    get floor() { return rooftopFloor },
+    label: stage && 'Table par baitho',
+    open: () => dialog.open || closing,
+    get available() { return !completed },
+    start() {
+      if (dialog.open || closing || completed) return
+      saved = [camera.position.clone(),camera.rotation.clone(),camera.fov]
+      camera.detachControl()
+      if (stage) {
+        document.body.classList.add('on-date')
+        dialog.showModal()
+        return roll(!i)
+      }
+      camera.position.copyFrom(eye)
+      camera.fov = .47
+      camera.setTarget(new Vector3(x,position.y+1.36,z))
+      document.body.classList.add('on-date')
+      dialog.showModal()
+      draw()
+    }
+  }
+}

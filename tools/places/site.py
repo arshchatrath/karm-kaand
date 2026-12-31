@@ -1,5 +1,6 @@
-"""One unfinished apartment floor for Kabir's meetings with the guard."""
+"""Three storeys of an unfinished apartment block used as the goons' den."""
 from functools import lru_cache
+import hashlib
 import math
 from math import pi
 import os
@@ -38,26 +39,41 @@ if sys.argv[1:] == ["--signs"]:
 import bpy
 from mathutils import Matrix, Vector, noise
 
-from place_kit import SRC, blend, box, calc, dome, finish, load, marked_floor, mesh, model, part, put, surface, thick, wires
+from place_kit import SRC, USED, blend, box, calc, dome, finish, load, marked_floor, mesh, model, part, put, surface, thick, wires
+from facades import night_skyline
+from interior_detail import marked, painted_surface, separate_height
 
 VIEWS = (
     ("arrival", (5.8, -7.3, 1.65), (1.15, 2.4, 1.55), 23),
+    ("exit", (4.7, -5.85, 1.65), (6.1, -17, .82), 24),
     ("meeting", (1.1, -.8, 1.6), (-1.5, 3.6, 1.12), 30),
     ("tea", (.45, 2.3, 1.6), (-1.6, 4.95, .7), 27),
     ("mixer", (-1.75, -3.6, 1.6), (-6.8, .1, 1.1), 21),
     ("cement", (5.4, -5.6, 1.6), (8.7, -1.2, 1.2), 21),
     ("stair", (-3.9, 3.3, 1.6), (-7.7, 6.2, 1.0), 23),
+    ("den-ground", (5.04, -7.22, 1.67), (6.74, -3.72, .92), 24),
+    ("den-middle", (2.55, .20, 5.30), (-3.10, 4.62, 4.47), 24),
+    ("den-top", (4.10, -.18, 8.37), (-3.55, 5.00, 6.88), 23),
+    ("den-bag", (5.12, 5.98, 7.80), (-.8, 5.02, 6.68), 27),
+    ("den-first-climb", (3.40, 3.05, 1.80), (1.24, .53, 2.40), 21),
 )
+
+MIDDLE, TOP = 3.62, 6.42
+# Rectangles in Blender plan coordinates, also the game's [x, z].
+MIDDLE_OPENING = (.30, 2.75, .55, 4.55)
+TOP_OPENING = (4.32, 6.74, 1.70, 4.0)
 
 rng = Random(908)
 scene = bpy.context.scene
 concrete = surface("Board-marked concrete", "dirty_concrete", (.76, .77, .75), 2.4, dirt=.59, gain=1.2)
 floor = surface("Dusty concrete screed", "dirty_concrete", (.80, .74, .65), 3.1, dirt=.47)
 brick = surface("Exposed infill", "red_brick_03", (1.03, .84, .72), 1, dirt=.47)
-rust = surface("Oxidised reinforcement", tint=(.22, .076, .034), rough=.88, dirt=.7, metal=.3)
+rust = surface("Oxidised reinforcement", "rusty_metal_02", (.63, .42, .30), .28, rough=.88, dirt=.7, metal=.3)
 wood = surface("Mud-stained shuttering", "plywood", (.40, .285, .19), .9, dirt=.7)
 sack = surface("Grey cement sack", tint=(.38, .35, .28), dirt=.53)
 white = surface("Work filament", dirt=0)
+for scanned in (concrete, floor, brick, rust, wood):
+    separate_height(scanned)
 
 
 def emission(material, color, strength):
@@ -86,9 +102,25 @@ def prism(name, outline, bottom, top, material):
     return part(mesh(name, vertices, faces, material), "structure")
 
 
+def deck(name, top, opening):
+    """A suspended slab with a true opening and four exposed cut faces."""
+    x0, x1, z0, z1 = opening
+    outer = [(-10, -8), (10, -8), (10, 7.9), (-10, 7.9)]
+    inner = [(x0, z0), (x1, z0), (x1, z1), (x0, z1)]
+    bottom = top - .31
+    vertices = [(x, z, h) for h in (bottom, top) for x, z in outer + inner]
+    structure, screed = [], []
+    for i in range(4):
+        j = (i + 1) % 4
+        structure.extend(((i, j, j + 8, i + 8), (j + 4, i + 4, i + 12, j + 12), (j, i, i + 4, j + 4)))
+        screed.append((i + 8, j + 8, j + 12, i + 12))
+    part(mesh(name, vertices, structure, concrete), "structure")
+    part(mesh(f"{name} dusty trowelled face", vertices, screed, floor), "structure")
+
+
 @lru_cache
-def asset(name):
-    return max(load(name).values(), key=lambda item: item[1].prod())
+def asset(name, maps=None):
+    return max(load(name, maps=maps).values(), key=lambda item: item[1].prod())
 
 
 def prop(name, at, angle=0, size=1, budget=1000, group="stock"):
@@ -154,10 +186,28 @@ weathered(brick, (.055, .034, .026), (1.1, 1.1, 1.6), .50, .68, .6)
 weathered(brick, (.30, .28, .25), (3.4, 3.4, 9), .55, .72, .6)
 weathered(brick, (.36, .34, .31), (13, 13, 17), .62, .70, .5)
 weathered(brick, (.27, .24, .20), (2.5, 2.5, 3), .3, .7, .85, below=.55)
+weathered(concrete, (.14, .116, .089), (1.7, 1.7, 2.2), .46, .67, .46)
+weathered(concrete, (.073, .061, .048), (12, 12, .72), .54, .70, .72)
+weathered(concrete, (.38, .36, .31), (3.4, 3.4, 24), .54, .72, .63)
+weathered(concrete, (.21, .172, .131), (6, 6, 3), .35, .69, .74, below=.72)
 socket = surface("Inside a brick socket", "dirty_concrete", (.30, .25, .21), 1.2, dirt=.9)
+separate_height(socket)
+
+# Existing cast faces carry the struck panel lines and rust rain streaks in their shader.
+prepared_columns = ((-3.25, -.25), (3.25, -.25), (-3.25, 7.65), (3.25, 7.65), (9.65, -.25))
+cast = concrete.copy()
+cast.name = "Streaked cast columns"
+column_wear = []
+for index, (x, y) in enumerate(prepared_columns):
+    face = y - .24
+    for z, shade in ((.49, .017), (1.52, .008), (2.46, .014)):
+        column_wear.append(((x + (.043 if index % 2 else -.018), face, z+index*.023), (.205, .012, shade)))
+    column_wear += [((x+.052, face, .27+index*.18), (.13, .023, .24)),
+                    ((x-.070, face, 1.78-index*.087), (.030, .012, .38))]
+marked(cast, column_wear, (.30, .20, .145), .9)
 
 
-def brickwork(axis, start, stop, near, far, height, holes=.013, proud=.05):
+def brickwork(axis, start, stop, near, far, height, holes=.013, proud=.05, elevation=0):
     """A real half-laid wall: whole courses, with bricks missing, standing proud, and toothed open ends."""
     verts, faces, slots = [], [], []
 
@@ -206,6 +256,7 @@ def brickwork(axis, start, stop, near, far, height, holes=.013, proud=.05):
                 quad([at(s, near, z1), at(nxt, near, z1), at(nxt, far, z1), at(s, far, z1)], (0, 0, 1 if (nxt - s) * face < 0 else -1))
     quad([at(start, near, height), at(stop, near, height), at(stop, far, height), at(start, far, height)], (0, 0, 1))
     obj = mesh("Half-laid brick infill", verts, faces, brick)
+    obj.location.z = elevation
     obj.data.materials.append(socket)
     obj.data.polygons.foreach_set("material_index", slots)
     part(obj, "infill")
@@ -214,17 +265,20 @@ def brickwork(axis, start, stop, near, far, height, holes=.013, proud=.05):
         size, s = laid.uniform(.015, .05), laid.uniform(start + .1, stop - .1)
         t = near - laid.uniform(.01, .16) if laid.random() < .6 else far + laid.uniform(.01, .16)
         x, y, _ = at(s, t, 0)
-        part(box("Mortar dropping", (x - size, y - size * .8, -.004), (x + size, y + size * .7, size * .45), concrete), "infill")
+        part(box("Mortar dropping", (x - size, y - size * .8, elevation - .004),
+                 (x + size, y + size * .7, elevation + size * .45), concrete), "infill")
+    return obj
 
 
 def infill(x0, x1, y, height, tooth):
-    brickwork("x", x0, x1, y, y + .23, height)
+    wall = brickwork("x", x0, x1, y, y + .23, height)
     for i in range(int((x1 - x0) / .25)):
         if (i + tooth) % 7 in (4, 5):
             continue
         x = x0 + i * .25 + .006
         solid("Loose top course", (x, y - rng.uniform(0, .011), height),
               (x + .232, y + .225, height + .08 + rng.uniform(-.006, .012)), brick, "infill", .006)
+    return wall
 
 
 # The playable concrete is flat. The surrounding slab and its broken edges have depth.
@@ -232,23 +286,24 @@ prism("Suspended floor slab", [(-10, -8), (10, -8), (10, 8), (8.7, 8.05), (5.4, 
                               (2.25, 8.06), (-2, 8), (-5.6, 8.02), (-10, 8)], -.35, -.004, concrete)
 part(mesh("Trowelled floor", [(-10, -8, 0), (10, -8, 0), (10, 8, 0), (-10, 8, 0)],
           [(0, 1, 2, 3)], floor), "ground")
-prism("Exposed ceiling slab", [(-10, -8), (10, -8), (10, 7.85), (8.8, 7.9), (6.7, 7.79),
-                               (5.6, 7.88), (1.7, 7.82), (-1.5, 7.9), (-5.2, 7.83), (-10, 7.9)],
-      3.31, 3.62, concrete)
+deck("Middle concrete slab", MIDDLE, MIDDLE_OPENING)
+deck("Roof concrete slab", TOP, TOP_OPENING)
 for x in (-9.7, -3.25, 3.25, 9.7):
     solid("Longitudinal drop beam", (x - .19, -8, 2.95), (x + .19, 8, 3.34), concrete, bevel=.015)
 for y in (-7.7, -.25, 7.7):
     solid("Cross beam", (-10, y - .2, 2.97), (10, y + .2, 3.34), concrete, bevel=.02)
 for x in (-9.65, -3.25, 3.25, 9.65):
     for y in (-7.65, -.25, 7.65):
-        solid("Square cast column", (x - .23, y - .24, 0), (x + .23, y + .24, 3.34), concrete, bevel=.027)
+        material = cast if (x, y) in prepared_columns else concrete
+        atlas = "fittings" if (x, y) in ((-3.25, -.25), (3.25, -.25)) else "structure"
+        solid("Square cast column", (x - .23, y - .24, 0), (x + .23, y + .24, 3.34), material, atlas, bevel=.027)
 for x in (-8.3, -7.95, -7.6, -3.25, -2.97, 3.11, 3.38, 8.1, 8.42, 8.68):
     rod("Starter bar at slab edge", (x, 7.74, 3.22), (x + rng.uniform(-.13, .13), 8.34, 3.31 + rng.random() * .12), .012)
 for x in (-7.6, -7.28, -6.96, -6.64, -6.32, -6):
     rod("Exposed lintel reinforcement", (x, 2.55, 2.07), (x + .055, 2.44, 2.6 + rng.random() * .17), .012)
 
 infill(-9.8, -3.45, 2.55, 2.09, 1)
-infill(-3.04, .25, 5.22, 1.88, 4)
+meeting_infill = infill(-3.04, .25, 5.22, 1.88, 4)
 infill(-9.8, -3.5, 7.5, 1.54, 2)
 infill(-3.0, 3.0, 7.5, .88, 0)
 infill(3.49, 9.8, 7.5, .94, 3)
@@ -261,9 +316,11 @@ brickwork("y", -7.75, 7.54, -9.94, -9.68, 2.67)
 # ---------- half-finished work, grouped so the path from the doorway to the lamp stays open ----------
 bamboo = surface("Weathered bamboo", tint=(.31, .22, .115), dirt=.65)
 ply = surface("Cement-stained plywood", "plywood", (.46, .38, .30), 1.8, dirt=.85)
+separate_height(ply)
 sand = surface("River sand", "damp_sand", (.95, .86, .72), 1.3, dirt=.12)
 gravel = surface("Crushed stone", "gravel_floor", (.62, .62, .64), .8, dirt=.2)
 yellow = surface("Chipped yellow machine paint", "rusty_metal_02", (.60, .33, .06), 1.1, dirt=.8)
+separate_height(yellow)
 white_paper = surface("Cigarette paper", tint=(.55, .5, .42), dirt=.2)
 iron = surface("Black worked iron", tint=(.055, .05, .046), rough=.55, dirt=.6, metal=.5)
 rubber = surface("Site rubber", tint=(.03, .029, .027), dirt=.6)
@@ -277,7 +334,37 @@ both.inputs[0].default_value = .55
 plastic.links.new(solid_side.outputs[0], both.inputs[1])
 plastic.links.new(through.outputs[0], both.inputs[2])
 plastic.links.new(both.outputs[0], next(n for n in plastic.nodes if n.type == "OUTPUT_MATERIAL").inputs["Surface"])
-blue_sheet = surface("Blue tarpaulin", tint=(.05, .15, .34), rough=.5, dirt=.45)
+blue_sheet = painted_surface("Blue woven tarpaulin", "cotton_jersey", (.11, .25, .49), .28, rough=.57, dirt=.35)
+weathered(blue_sheet, (.22, .19, .15), (3.2, 3.2, 3), .48, .65, .65)
+rope = painted_surface("Dirt-soaked delivery twine", "cotton_jersey", (.36, .26, .16), .12, rough=.86)
+hem = painted_surface("Darkened doubled tarp hem", "cotton_jersey", (.073, .147, .29), .18, rough=.65)
+bare_metal = painted_surface("Worn zinc edges on mixer panels", "rusty_metal_02", (.63, .58, .44), .20, rough=.61)
+
+for index, (x, y) in enumerate(prepared_columns):
+    face = y - .2415
+    for row, z in enumerate((.58, 1.46, 2.38)):
+        px = x + (-.085 if (row + index) % 2 else .074)
+        radius = .018 + .003 * ((index + row) % 3)
+        profile = [(px + radius*math.cos(i*math.tau/12), face, z+radius*math.sin(i*math.tau/12)) for i in range(12)]
+        material = socket if (row + index) % 3 else cast
+        part(mesh("Form tie pocket", profile, [tuple(range(12))], material), "fittings")
+
+for x, y, flip in ((-3.25, -.25, 1), (3.25, -.25, -1)):
+    face = x + flip*.2315
+    for row, z in enumerate((.44, 1.06, 1.81, 2.64)):
+        cy = y + (-.09 if row % 2 else .075)
+        radius = .025 + (.004 if row % 2 else 0)
+        verts = [(face, cy + radius*math.cos(i*math.tau/14), z + radius*math.sin(i*math.tau/14)) for i in range(14)]
+        faces = tuple(range(14)) if flip == 1 else tuple(reversed(range(14)))
+        part(mesh("Exposed tie pocket on pier return", verts, [faces], socket), "fittings")
+
+solid("Temporary socket box on cast column", (3.14, -.543, 1.15), (3.264, -.487, 1.293), iron, "fittings", .009)
+solid("Dusty socket face", (3.153, -.55, 1.169), (3.25, -.538, 1.278), ply, "fittings", .009)
+for x, z in ((3.182, 1.202), (3.217, 1.202), (3.199, 1.241)):
+    solid("Recess in socket", (x-.005, -.552, z-.007), (x+.005, -.546, z+.007), rubber, "fittings", .001)
+for z in (1.42, 2.12, 2.66):
+    solid("Surface conduit strap", (3.18, -.512, z-.012), (3.230, -.485, z+.012), rust, "fittings", .003)
+rod("Temporary socket supply", (3.201, -.505, 1.286), (3.201, -.505, 2.997), .011, rubber, sides=12)
 
 
 def block(x, y, w, d):
@@ -341,7 +428,7 @@ def bricks(x, y, angle, long, deep, high):
     turned(made, x, y, 0, angle, group="stock")
 
 
-def cloth(name, corners, material, folds, seed, sag=0.):
+def cloth(name, corners, material, folds, seed, sag=0., tears=()):
     """A hanging or draped sheet between four corners: (top left, top right, bottom right, bottom left)."""
     a, b, c, d = (Vector(p) for p in corners)
     out = (b - a).cross(d - a).normalized()
@@ -355,7 +442,8 @@ def cloth(name, corners, material, folds, seed, sag=0.):
                         + .12 * noise.noise(Vector((u * 2.2, v * 2.2, seed + 9))))
             p.z -= sag * math.sin(math.pi * u) * (1 - v) + .10 * max(0, noise.noise(Vector((u * 5, 0, seed)))) * v
             verts.append(tuple(p))
-    faces = [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i) for j in range(ny) for i in range(nx)]
+    faces = [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i)
+             for j in range(ny) for i in range(nx) if (i, j) not in tears]
     sheet = thick(part(mesh(name, verts, faces, material), "stock"))
     sheet.data.polygons.foreach_set("use_smooth", [True] * len(faces))
 
@@ -379,6 +467,11 @@ def drape(name, x0, x1, y0, y1, top, reach, material, seed):
     faces = [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i) for j in range(ny) for i in range(nx)]
     sheet = part(mesh(name, verts, faces, material), "stock")
     sheet.data.polygons.foreach_set("use_smooth", [True] * len(faces))
+    sheet.data.materials.append(hem)
+    for face in sheet.data.polygons:
+        row, col = divmod(face.index, nx)
+        if row in (0, ny-1) or col in (0, nx-1):
+            face.material_index = 1
 
 
 def stair(x0=-8.15, x1=-6.45, y0=3.98, steps=11, rise=.166, tread=.275):
@@ -517,9 +610,11 @@ def revolve(name, profile, material, sides=18):
     return thick(obj)
 
 
-drum = [revolve("Mixer drum", ((-.42, .02), (-.41, .27), (-.3, .39), (.05, .45), (.12, .45), (.52, .25), (.55, .27)), yellow, 30),
+drum = [revolve("Mixer drum", ((-.42, .02), (-.41, .27), (-.3, .39), (.05, .45), (.12, .45), (.52, .25)), yellow, 48),
         revolve("Mixer ring gear", ((.03, .455), (.03, .495), (.09, .495), (.09, .455)), iron, 84),
-        rod("Mixer paddle", (-.3, 0, -.2), (.2, .05, .25), .02, iron)]
+        rod("Mixer paddle", (-.3, 0, -.2), (.2, .05, .25), .02, iron),
+        revolve("Cement polish on the rolled mixer lip", ((.52, .25), (.535, .263), (.55, .269),
+                (.559, .263), (.556, .249), (.538, .238), (.497, .24)), bare_metal, 48)]
 for v in drum[1].data.vertices:
     if v.index % 4 < 2:
         v.co.x, v.co.y = v.co.x * .94, v.co.y * .94
@@ -529,9 +624,12 @@ frame = [rod("Mixer frame", a, b, .03, yellow) for a, b in (
     ((-.55, -.05, .3), (-.52, 0, 1.12)), ((.55, -.05, .3), (.52, 0, 1.12)), ((-.55, .5, .3), (-.52, 0, 1.12)), ((.55, .5, .3), (.52, 0, 1.12)),
     ((-.5, .55, .3), (-.5, .6, 0)), ((.5, .55, .3), (.5, .6, 0)), ((0, -.5, .32), (0, -1.15, .42)))]
 for x in (-.62, .62):
-    frame += [rod("Mixer wheel", (x - .05, -.42, .27), (x + .05, -.42, .27), .27, rubber, 18), rod("Mixer hub", (x - .06, -.42, .27), (x + .06, -.42, .27), .12, yellow, 12)]
+    frame += [rod("Mixer wheel", (x - .05, -.42, .27), (x + .05, -.42, .27), .27, rubber, 32), rod("Mixer hub", (x - .06, -.42, .27), (x + .06, -.42, .27), .12, yellow, 20)]
 frame += [box("Mixer engine cover", (.6, -.2, .42), (.95, .3, .95), yellow), box("Engine vent", (.95, -.1, .5), (.957, .2, .8), iron),
           rod("Tipping wheel", (-.68, 0, 1.12), (-.65, 0, 1.12), .28, iron, 16)]
+for z in (.53, .573, .624, .675, .727, .765):
+    frame.append(solid("Mixer cooling louvre", (.956, -.084, z), (.973, .185, z+.017), bare_metal, "fittings", .004))
+frame.append(solid("Mixer cover latch", (.953, .212, .814), (.979, .257, .882), iron, "fittings", .005))
 turned(frame, -5.2, -1.2, 0, .7)
 block(-5.2, -1.2, 1.75, 1.6)
 
@@ -546,17 +644,42 @@ heaped = mesh("Sand in the barrow", [(-.4, -.27, .56), (.4, -.24, .53), (.4, .24
 turned([heaped], 2.2, 5.6, 0, 2.6)
 
 # Cement, bricks and blocks near the east wall.
+def dusty_sack(asset, name, color, dust):
+    data, dimensions = asset
+    data = data.copy()
+    for index, original in enumerate(data.materials):
+        material = original.copy()
+        material.name = name
+        tree = material.node_tree
+        shader = next(node for node in tree.nodes if node.type == "BSDF_PRINCIPLED")
+        base = shader.inputs["Base Color"].links[0].from_socket
+        tree.links.new(blend(tree, dust, base, color), shader.inputs["Base Color"])
+        data.materials[index] = material
+    return data, dimensions
+
+
 bag = asset("cement_bag")
+bag_variants = (dusty_sack(bag, "Faded cement sack print", (.36, .30, .235), .44),
+                dusty_sack(bag, "Cement powder on the lower sacks", (.35, .32, .27), .68),
+                dusty_sack(bag, "Unbleached sack with worn print", (.40, .36, .285), .83))
+sack_rng = Random(418)  # Leave subsequent authored prop placement deterministic.
 prop("vh1jegi", (8.55, -4.45, .0), pi / 2, 1.1, 700)
 prop("vh1jegi", (8.55, -3.5, .0), pi / 2 + .05, 1.1, 700)
 for z in range(6):
     for i in range(4 if z < 4 else 3 if z == 4 else 2):
         x, y = 8.27 + .56 * (i % 2) + rng.uniform(-.03, .03), -4.35 + .78 * (i // 2) + rng.uniform(-.03, .03)
-        part(put(bag, (x, y, .14 + z * .125), rng.uniform(-.07, .07) + (pi if rng.random() < .5 else 0), (1.1, 1.08, .9), 300), "stock")
+        bag_variant = bag_variants[(2*z+i) % len(bag_variants)]
+        tilt = rng.uniform(-.07, .07) + (pi if rng.random() < .5 else 0)
+        size = (sack_rng.uniform(1.03, 1.13), sack_rng.uniform(1.04, 1.1), sack_rng.uniform(.85, .93))
+        part(put(bag_variant, (x, y, .14 + z * .125), tilt, size, 620), "stock")
 for x, y, a in ((7.55, -4.7, .9), (7.4, -3.6, 2.2)):
-    part(put(bag, (x, y, 0), a, 1, 500), "stock")
+    part(put(bag_variants[1], (x, y, 0), a, 1, 620), "stock")
 block(8.45, -3.95, 1.6, 2.0)
 drape("Cement cover", 8.42, 9.3, -4.98, -2.98, .95, .52, blue_sheet, 5)
+for x, top, low in ((8.25, .919, .143), (8.84, .919, .141)):
+    cable = [(x-.012, -4.43, top+.008), (x, -4.676, top-.026),
+             (x+.01, -4.735, top-.093), (x+.022, -4.738, .37), (x+.004, -4.716, low)]
+    part(wires([(a, b, .008) for a, b in zip(cable, cable[1:])], .008, rope), "fittings").name = "Cement pallet binding rope"
 bricks(7.25, 2.0, .06, 7, 6, 11)
 bricks(-2.9, 4.62, .03, 3, 4, 6)
 block(-2.55, 4.85, .85, .55)
@@ -567,6 +690,16 @@ for i in range(26):
     x, y = rng.choice(((6.4, 2.3), (6.1, 4.2), (-2.6, 4.55), (-8.4, 1.9), (3.9, 6.3)))
     obj = worn(box("Fallen brick", (-.115, -.055, 0), (.115, .055, .072), rng.choice(clay)))
     turned([obj], x + rng.gauss(0, .33), y + rng.gauss(0, .3), 0, rng.uniform(0, pi), group="stock")
+
+# Short hooked offcuts sit on the existing stack footprint.
+for i in range(14):
+    x, z = -8.64 + i * .065, .442 + i % 3 * .014
+    a = (x, .33, z)
+    b = (x + .14, 1.69 + i % 4 * .07, z + .013)
+    c = (x + .19, b[1] + .13, z + .023)
+    d = (x + .32, c[1] + .09, z + .032)
+    for start, end in ((a, b), (b, c), (c, d)):
+        rod("Bent shuttering tie", start, end, .009, sides=5)
 for i in range(11):
     prop("vk2sdis", (7.5 + .42 * (i % 4), 6.52 + .21 * (i // 4 % 2), .0 + .2 * (i // 8)), .04 * (i % 3), .98, 300)
 block(8.15, 6.62, 2.0, .62)
@@ -598,7 +731,7 @@ placed("Bucket_White_Lidded", 1.45, 6.6, 0, 2, 500)
 placed("Bags_Cement_Stack", -3.9, -2.9, 0, .3, 900)
 block(-4.0, -2.75, .9, .7)
 placed("Sandals_Pair", -2.75, 5.0, 0, .7, 260)
-placed("Mug_Enamel", -1.34, 3.58, .884, 1, 400)
+placed("Mug_Enamel", -1.34, 3.58, .825, 1, 400)
 prop("teraccgda", (-4.35, .35, 0), 1, 1, 700)
 block(-4.35, .35, .6, .6)
 revolved = [revolve("Iron pan", ((.012, .02), (.012, .13), (.06, .2), (.1, .235)), iron, 14)]
@@ -612,9 +745,11 @@ trestle = [box("Trestle top", (-.85, -.3 + i * .205, .74), (.85, -.11 + i * .205
 for x in (-.62, .62):
     trestle += [rod("Trestle leg", (x, side * .12, .74), (x + .05, side * .36, 0), .026, wood) for side in (-1, 1)]
     trestle.append(rod("Trestle brace", (x + .03, -.25, .34), (x + .03, .25, .34), .018, wood))
-trestle += [box("Bow saw blade", (-.3, -.02, .787), (.32, .015, .789), iron), rod("Bow saw frame", (-.3, .13, .8), (.32, .13, .8), .012, yellow),
-            box("Offcut", (.4, -.15, .785), (.7, -.06, .83), wood)]
+trestle.append(box("Offcut", (.4, -.15, .785), (.7, -.06, .83), wood))
 turned(trestle, -1.15, -.75, 0, .35, group="stock")
+prop("trowel_01", (-1.27, -.75, .786), -.22, .93, 360)
+prop("garden_gloves_01", (-1.58, -.85, .786), -.45, .87, 640, "fittings").name = "Worker gloves on trestle"
+prop("measuring_tape_01", (-.51, -.57, .786), .69, 1, 420, "fittings").name = "Trestle tape measure"
 block(-1.15, -.75, 1.8, 1.15)
 for x, y, a, w, d, mat in ((1.5, 3.3, .3, 1.22, 1.9, ply), (4.3, -2.6, 1.3, .9, 1.5, ply), (-3.6, 3.7, .1, .7, 1.1, ply)):
     turned([box("Plywood sheet on the floor", (-w / 2, -d / 2, .004), (w / 2, d / 2, .018), mat)], x, y, 0, a, group="stock")
@@ -640,14 +775,15 @@ cloth("Torn plastic", ((-9.45, 1.0, 2.95), (-9.45, -1.9, 2.95), (-9.3, -1.6, 1.0
 notes = SRC / "places" / "site-signs"
 
 
-def chalk(name, base, centre, width, height, facing, color=(.72, .70, .64)):
+def chalk(name, base, centre, width, height, facing, color=(.72, .70, .64), wall=None):
     """Lettering only: the wall's own material shows wherever the picture is dark."""
     material = base.copy()
     material.name = name
     tree = material.node_tree
     shader = next(n for n in tree.nodes if n.type == "BSDF_PRINCIPLED")
     writing = tree.nodes.new("ShaderNodeTexImage")
-    writing.image, writing.extension = bpy.data.images.load(str(notes / f"{name}.png")), "EXTEND"
+    writing.image = bpy.data.images.load(str(notes / f"{name}.png"))
+    writing.extension = "CLIP"
     writing.image.colorspace_settings.name = "Non-Color"
     grain = tree.nodes.new("ShaderNodeTexNoise")
     grain.inputs["Scale"].default_value = 60
@@ -656,6 +792,23 @@ def chalk(name, base, centre, width, height, facing, color=(.72, .70, .64)):
     tree.links.new(blend(tree, amount, shader.inputs["Base Color"].links[0].from_socket, color), shader.inputs["Base Color"])
     out = Vector(facing)
     right = Vector((0, 0, 1)).cross(out)
+    if wall is not None:
+        origin = Vector(centre) - right * width / 2 - Vector((0, 0, height / 2))
+        data = wall.data
+        data.update(calc_edges=True)
+        layer = data.uv_layers.new(name="UVMap")
+        layer.active_render = True
+        slot = len(data.materials)
+        data.materials.append(material)
+        for face in data.polygons:
+            if face.material_index != 0 or face.normal.dot(out) < .99:
+                continue
+            face.material_index = slot
+            for index in face.loop_indices:
+                local = data.vertices[data.loops[index].vertex_index].co - origin
+                layer.uv[index].vector = local.dot(right) / width, local.z / height
+        part(wall, "fittings")
+        return
     c, up = Vector(centre) + out * .004, Vector((0, 0, height / 2))
     corners = [c - right * width / 2 - up, c + right * width / 2 - up, c + right * width / 2 + up, c - right * width / 2 + up]
     part(mesh(name, [tuple(p) for p in corners], [(0, 1, 2, 3)], material, [(0, 0), (1, 0), (1, 1), (0, 1)]), "signs")
@@ -663,14 +816,42 @@ def chalk(name, base, centre, width, height, facing, color=(.72, .70, .64)):
 
 chalk("column", concrete, (3.25, -.49, 1.72), .40, .56, (0, -1, 0))
 chalk("level", concrete, (-3.02, -.25, 1.35), .42, .42, (1, 0, 0), (.45, .06, .035))
-chalk("count", brick, (-.35, 5.22, 1.25), .86, .62, (0, -1, 0))
+chalk("count", brick, (-.36, 5.22, 1.23), .90, .65, (0, -1, 0), (.78, .73, .65), wall=meeting_infill)
 chalk("cast", concrete, (9.42, -.25, 1.62), .42, .6, (-1, 0, 0))
 chalk("edge", brick, (1.6, 7.5, .5), 2.1, .5, (0, -1, 0))
 
 # The lamp, table and two seats are the focal point in both chapters.
 prop("uizhacnga", (-1.22, 3.69, .018), -.37, .96, 1900, "fittings")
-prop("vifpcdyaw", (-2.19, 3.77, .02), .3, 1.28, 1600, "fittings")
+chair = asset("plastic_monobloc_chair_01")
+part(put(chair, (-2.19, 3.77, .02), 1.62, .83 / chair[1][2], 900), "fittings")
 prop("vifpceyaw", (-.37, 4.04, .02), -2.53, 1.28, 1600, "fittings")
+mat = surface("Dust in the reed mat", tint=(.27, .177, .09), rough=.93, dirt=.48)
+tree = mat.node_tree
+shader = next(n for n in tree.nodes if n.type == "BSDF_PRINCIPLED")
+weave = tree.nodes.new("ShaderNodeTexWave")
+weave.bands_direction = "X"
+weave.inputs["Scale"].default_value = 20
+weave.inputs["Distortion"].default_value = .71
+tree.links.new(tree.nodes.new("ShaderNodeTexCoord").outputs["Generated"], weave.inputs["Vector"])
+base = shader.inputs["Base Color"].links[0].from_socket
+tree.links.new(blend(tree, weave.outputs[0], base, (.14, .093, .048)), shader.inputs["Base Color"])
+weathered(mat, (.24, .185, .116), (4.2, 4.2, 5), .37, .63, .7)
+mat_points = []
+for y in (-.59, -.37, .16, .59):
+    for i in range(13):
+        x = -1.17 + i * 2.3 / 12
+        edge = math.sin(i * 5 + y * 19)
+        curl = .025 * max(0, (i - 9) / 3) ** 2 if y < -.5 else 0
+        mat_points.append((x, y + .017 * edge, .013 + curl))
+mat_faces = [(j * 13 + i, j * 13 + i + 1, (j + 1) * 13 + i + 1, (j + 1) * 13 + i)
+             for j in range(3) for i in range(12)]
+turned([mesh("Worn reed meeting mat", mat_points, mat_faces, mat)], -1.27, 3.75, 0, -.09, group="stock")
+prop("modified_thermos", (-1.45, 3.79, .825), .7, .86, 520, "fittings")
+turned([revolve("Steel saucer", ((.001, .005), (.001, .083), (.012, .104), (.016, .105)), iron, 16)],
+       -1.11, 3.61, .847, 0, group="fittings")
+for x, y, drop in ((-3.25, -.25, .41), (3.25, -.25, .53), (-5.5, 2.68, .36)):
+    part(wires([((x + .25, y, 3.19), (x + .42, y + .07, 3.18 - drop), .07),
+                ((x + .42, y + .07, 3.18 - drop), (x + .54, y + .11, 3.21 - drop), .035)], .006), "fittings")
 prop("vgyide1aw", (-1.2, 3.68, 2.59), pi / 7, .51, 1100, "fittings")
 part(wires([((-3.25, -.25, 3.06), (-1.2, 3.68, 3.21), .14),
             ((-1.2, 3.68, 3.21), (-1.2, 3.68, 2.74), 0)], .009), "fittings")
@@ -757,80 +938,29 @@ def far_material(name, haze, wide, storey, lit, seed=0, tint=(1, 1, 1), windows=
 far_rng = Random(77)
 
 
-def boxed(name, lo, hi, material):
-    return part(box(name, lo, hi, material), "skyline")
-
-
-def flats(x, y, w, d, top, detail=True):
-    """One lived-in block: stepped volumes, a stair shaft, balconies, tanks on stands and unfinished bars."""
-    seed = far_rng.randrange(1000)
-    storey, haze = far_rng.uniform(1.35, 1.7), .03 + max(0, y - 19) * .0165
-    skin = far_material(f"Flats {seed} at {x}", haze, far_rng.uniform(.95, 1.5), storey, far_rng.uniform(.17, .36), seed,
-                        far_rng.choice(((1, 1, 1), (1.35, 1.1, .9), (.9, 1.05, 1.2), (1.3, 1.25, 1.05))))
-    plain = far_material(f"Bare walls {seed} at {x}", haze, 1, storey, 0, seed, (1.15, 1.1, 1.05), windows=False)
-    boxed("Main block", (x, y, -14), (x + w, y + d, top), skin)
-    side = far_rng.choice((-1, 1))
-    step = far_rng.uniform(.32, .5) * w
-    up = far_rng.uniform(1.2, 3.6) * far_rng.choice((1, 1, -1))
-    a = x if side < 0 else x + w - step
-    boxed("Second volume", (a - .35 * (side < 0), y - far_rng.uniform(.7, 1.6), -14), (a + step + .35 * (side > 0), y + d * .7, top + up), skin)
-    roofs = [(x + w * .5, y + d * .4, top), (a + step / 2, y + d * .3, top + up)]
-    shaft = x + w * (.62 if side < 0 else .26)
-    boxed("Stair shaft", (shaft, y - .45, -14), (shaft + .95, y + 1, top + 1.5), plain)
-    for px, py, z in roofs:
-        if far_rng.random() < .8:
-            for i in range(far_rng.randint(1, 2)):
-                tx = px + i * 1.05 - .5
-                for leg in (-.28, .28):
-                    boxed("Tank stand", (tx + leg - .03, py - .3, z), (tx + leg + .03, py + .3, z + .55), plain)
-                rod("Roof tank", (tx, py, z + .55), (tx, py, z + 1.45), .43, plain, sides=9, group="skyline")
-                rod("Tank lid", (tx, py, z + 1.45), (tx, py, z + 1.55), .16, plain, sides=7, group="skyline")
-    for px, py, z in roofs[:1]:
-        boxed("Parapet", (x - .06, y - .07, z), (x + w + .06, y + .06, z + .42), plain)
-    if not detail:
-        return
-    count = int((top + 8) / storey)
-    grid = math.floor((top + 40) / storey) * storey - 40
-    for level in range(count):
-        z = grid - level * storey
-        for b in (.06, .72) if side > 0 else (.04, .74):
-            if far_rng.random() < .3:
-                continue
-            bx, bw, out = x + w * b, w * .22, far_rng.uniform(.55, .8)
-            boxed("Balcony slab", (bx, y - out, z - .07), (bx + bw, y, z + .03), plain)
-            if far_rng.random() < .55:
-                boxed("Balcony wall", (bx, y - out, z + .03), (bx + bw, y - out + .07, z + .5), plain)
-            else:
-                boxed("Balcony rail", (bx, y - out, z + .46), (bx + bw, y - out + .04, z + .5), plain)
-                for i in range(6):
-                    boxed("Railing", (bx + i * bw / 5.2, y - out, z), (bx + i * bw / 5.2 + .025, y - out + .03, z + .48), plain)
-            if far_rng.random() < .3:
-                cloth_x = bx + far_rng.uniform(.1, .5) * bw
-                boxed("Washing", (cloth_x, y - out - .03, z - .1), (cloth_x + far_rng.uniform(.25, .5), y - out - .015, z + .46), skin if far_rng.random() < .3 else plain)
-        if far_rng.random() < .55:
-            ax = x + w * far_rng.uniform(.32, .66)
-            boxed("Air conditioner", (ax, y - .28, z + .25), (ax + .42, y, z + .52), plain)
-        boxed("Floor band", (x - .05, y - .09, z - .05), (x + w + .05, y, z + .03), plain)
-    for i in range(5):
-        px = roofs[1][0] - .7 + i * .3
-        rod("Bars on the roof", (px, roofs[1][1], roofs[1][2]), (px + far_rng.uniform(-.08, .08), roofs[1][1], roofs[1][2] + far_rng.uniform(.5, 1.1)), .02, plain, sides=4, group="skyline")
-
-
 for x, y, w, d, top in ((-33, 25, 6.8, 6, 3.4), (-24.8, 21.5, 5.2, 5, -.6), (-18.6, 27, 6.4, 6, 6.6), (-11.2, 20, 4.6, 5, .9), (-5.6, 25.5, 5.2, 5, 4.1),
                         (.7, 19.5, 4.4, 5, -1.3), (5.6, 24, 5.4, 6, 2.5), (11.6, 28, 6.2, 5, 8.3), (17.2, 21, 5.6, 5, .5), (24.4, 26, 6.6, 6, 5.1), (32, 22, 6, 5, 1.7)):
-    flats(x, y, w, d, top)
+    night_skyline(x, y, w, d, top, detail=top >= 4.0)
 for i in range(15):
-    flats(-47 + i * 6.7 + far_rng.uniform(-1.5, 1.5), far_rng.uniform(33, 43), far_rng.uniform(4, 7.5), 5, far_rng.uniform(-1, 9.5), False)
+    x = -47 + i * 6.7 + far_rng.uniform(-1.5, 1.5)
+    y = far_rng.uniform(33, 43)
+    width, top = far_rng.uniform(4, 7.5), far_rng.uniform(-1, 9.5)
+    night_skyline(x, y, width, 5, top, detail=False)
+for x, y, w, d, top in ((-19, 27, 5.8, 6, .7), (-12.4, 23, 5.1, 5, 4.4),
+                        (-6.1, 20, 5.1, 6, .6), (.5, 23, 6.1, 6, 3.2),
+                        (8.1, 26, 6.9, 6, 6.7), (16.8, 20, 6.7, 5, 1.4)):
+    night_skyline(-x - w, -y - d, w, d, top, detail=False)
 near = far_material("Crane steel", .3, 1, 1, 0, 0, (1, 1, 1), windows=False)
 
 city, size = model("skyline")
-for distance, tall, haze, shift, turn, lit in ((55, 24, .60, -6, 0, .26), (74, 30, .80, 9, pi, .26)):
+for distance, tall, haze, shift, turn, lit in ((55, 24, .60, -6, 0, .26), (74, 30, .80, 9, pi, .26),
+                                               (-50, 21, .62, 5, pi, .26), (-67, 25, .78, -8, 0, .26)):
     copy = city.copy()
     copy.materials.clear()
-    copy.materials.append(far_material(f"Towers at {distance} m", haze, 1.05 if distance < 60 else 1.3, 1.1 if distance < 60 else 1.35, lit, distance))
+    copy.materials.append(far_material(f"Towers at {distance} m", haze, 1.05 if abs(distance) < 60 else 1.3, 1.1 if abs(distance) < 60 else 1.35, lit, distance))
     for face in copy.polygons:
         face.material_index = 0
-    part(put((copy, size), (shift, distance, -10), turn, (tall / size[2] * 1.15, tall / size[2] * .6, tall / size[2])), "skyline")
+    part(put((copy, size), (shift, distance, -10), turn, (tall / size[2] * 1.15, tall / size[2] * .6, tall / size[2]), limit=1300), "skyline")
 # A tower crane, because every such view has one.
 rod("Crane mast", (-9.6, 39, -12), (-9.6, 39, 12.5), .16, near, group="skyline", sides=4)
 rod("Crane jib", (-13.5, 39, 11.6), (-1.2, 39, 11.9), .11, near, group="skyline", sides=4)
@@ -863,7 +993,7 @@ color = blend(tree, calc(tree, "MULTIPLY", bank, .5), color, blend(tree, rise, (
 glow = tree.nodes.new("ShaderNodeEmission")
 tree.links.new(color, glow.inputs["Color"])
 tree.links.new(glow.outputs[0], next(n for n in tree.nodes if n.type == "OUTPUT_MATERIAL").inputs["Surface"])
-dome(night, 95, -14)
+dome(night, 95, -47)
 for obj in scene.objects:
     if obj.get("place_part") == "skyline":
         obj.visible_diffuse = obj.visible_glossy = obj.visible_shadow = False
@@ -882,5 +1012,337 @@ obstacles += [
     (-6.63, 2.67, 6.35, .3), (-1.4, 5.34, 3.3, .32),
     (-1.22, 3.69, .65, .65), (-2.19, 3.77, .57, .57), (-.37, 4.04, .57, .57),
 ]
+middle_blocks, roof_blocks = [], []
+boards = []
+
+
+def scan(name, x, z, y, dims, limit, yaw=0, group="stock"):
+    """Place a Bazaar scan at a measured size using its albedo, normal and roughness."""
+    item = asset(name, maps=2)
+    if "sourceSha256" not in USED[name]:
+        source = SRC / "bazaar" / name / f"{name}.fbx"
+        USED[name]["sourceSha256"] = hashlib.sha256(source.read_bytes()).hexdigest()
+    return part(put(item, (x, z, y), yaw, tuple(dims / item[1]), limit), group)
+
+
+def reused_movable(name, at, yaw):
+    """Use the project's existing authored prop as a baked stand-in for the story worker."""
+    path = Path(__file__).resolve().parents[2] / "public" / f"junkyard-{name}.glb"
+    USED[f"site-{name}"] = dict(name=f"Project Margin {name}", author="Project Margin",
+                                license="project-original", url=f"public/{path.name}",
+                                modifications="Repositioned and baked into the construction site",
+                                sourceSha256=hashlib.sha256(path.read_bytes()).hexdigest())
+    before = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=str(path))
+    imported = set(bpy.data.objects) - before
+    placement = Matrix.Translation(at) @ Matrix.Rotation(yaw, 4, "Z")
+    for obj in imported:
+        if obj.type == "MESH":
+            baked = bpy.data.objects.new(f"Den {name}", obj.data)
+            scene.collection.objects.link(baked)
+            baked.matrix_world = placement @ obj.matrix_world
+            part(baked, "stock")
+    for obj in imported:
+        bpy.data.objects.remove(obj)
+
+
+def shelf(name, x, z, y, w, d, blocks=None):
+    for a in (x - w/2 + .035, x + w/2 - .035):
+        for b in (z - d/2 + .035, z + d/2 - .035):
+            solid(f"{name} leg", (a-.03, b-.03, y), (a+.03, b+.03, y+.87), wood, "stock", .008)
+    for h in (.19, .51, .88):
+        for j in range(3):
+            b = z - d/2 + j*d/3
+            solid(name, (x-w/2, b, y+h-.055), (x+w/2, b+d/3-.008, y+h), ply, "stock", .008)
+    if blocks is not None:
+        blocks.append((x, z, w, d))
+
+
+def rail_run(a, b, y, blocks):
+    """Set the rail and its blocking strip from the same two endpoints."""
+    x0, z0 = a
+    x1, z1 = b
+    distance = math.dist(a, b)
+    count = max(1, math.ceil(distance/2.3))
+    for i in range(count + 1):
+        x, z = (x0 + (x1-x0)*i/count, z0 + (z1-z0)*i/count)
+        rod("Scaffold rail post", (x, z, y), (x+.015, z, y+1.08), .032, bamboo, 8)
+        for h in (.46, .94):
+            rod("Lashing around rail joint", (x, z, y+h-.025), (x, z, y+h+.025), .046, rope, 8)
+    for h in (.46, .94):
+        rod("Bamboo perimeter rail", (x0, z0, y+h), (x1, z1, y+h+.008), .029, bamboo, 8)
+    blocks.append(((x0+x1)/2, (z0+z1)/2, abs(x1-x0)+.075, abs(z1-z0)+.075))
+
+
+def strap_light(x, z, height, support, energy):
+    part(wires([((x, z, support), (x, z, height+.045), .04)], .008, iron), "fittings")
+    rod("Pendant bulb holder", (x, z, height+.05), (x, z, height+.13), .039, iron, 12)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=.048, location=(x, z, height+.028))
+    bulb = bpy.context.object
+    bulb.name = "Bare incandescent bulb"
+    bulb.data.materials.append(white)
+    part(bulb, "fittings")
+    light("Amber work light", "POINT", (x, z, height-.062), (1, .58, .28), energy, size=.065)
+
+
+def landing_boards(name, x0, x1, z0, z1, y):
+    """Publish the exact elevated walking surface as a site board."""
+    solid(name, (x0, z0, y-.07), (x1, z1, y), ply, "fittings", .008)
+    boards.append(((x0+x1)/2, (z0+z1)/2, x1-x0, z1-z0, 0, y))
+
+
+def work_stair(name, x0, x1, z0, z1, height, count, axis):
+    """Low-rise scaffold access, with one height record per physical tread."""
+    if axis == "x":
+        start, run = x1, (x1-x0)/count
+        for step in range(count):
+            end = start - run
+            landing_boards(name, end, start, z0, z1, height*(step+1)/count)
+            start = end
+        supports = [((x0, z, height-.072), (x1, z, height/count-.072)) for z in (z0+.07, z1-.07)]
+    else:
+        start, run = z1, (z1-z0)/count
+        for step in range(count):
+            end = start - run
+            landing_boards(name, x0, x1, end, start, height*(step+1)/count)
+            start = end
+        supports = [((x, z0, height-.072), (x, z1, height/count-.072)) for x in (x0+.07, x1-.07)]
+    for a, b in supports:
+        rod("Stair stringer", a, b, .043, wood, 8)
+        rod("Stair bearer post", (a[0], a[1], 0), a, .035, bamboo, 8)
+
+
+for y, blocks in ((MIDDLE, middle_blocks), (TOP, roof_blocks)):
+    for start, end in (((-9.48,-7.32), (9.48,-7.32)), ((9.48,-7.32), (9.48,7.30)),
+                       ((9.48,7.30), (-9.48,7.30)), ((-9.48,7.30), (-9.48,-7.32))):
+        rail_run(start, end, y, blocks)
+    for x in (-9.65, -3.25, 3.25, 9.65):
+        for z in (-7.65, -.25, 7.65):
+            height = TOP-MIDDLE-.31 if y == MIDDLE else (1.22 if x in (-3.25, 3.25) else .64)
+            solid("Upper cast column", (x-.23, z-.23, y), (x+.23, z+.23, y+height), concrete, bevel=.023)
+            if -9 < x < 9 and -7 < z < 7:
+                blocks.append((x, z, .46, .46))
+            if y == TOP:
+                for dx, dz in ((-.15,-.15), (-.15,.15), (.15,-.15), (.15,.15)):
+                    rod("Column starter bar", (x+dx, z+dz, y+height-.035),
+                        (x+dx+.025, z+dz-.018, y+height+.50+abs(dx+dz)*.37), .012)
+    for x in (-8.6, -7.2, -5.45, -2.96, -1.4, 1.9, 3.5, 5.15, 6.85, 8.6):
+        rod("Bare reinforcement at slab edge", (x, 7.69, y-.19), (x+.035, 8.34, y-.14), .010)
+
+for x in (-9.65,-3.25,3.25,9.65):
+    solid("Roof longitudinal bearer beam", (x-.18,-8,TOP-.51), (x+.18,7.89,TOP-.31), concrete, bevel=.012)
+for x in (-8.55, -5.25):
+    rod("Laced upper scaffold upright", (x, 7.98, MIDDLE-.42), (x-.08, 7.94, TOP+1.62), .044, bamboo, 10)
+for y in (MIDDLE+.33, MIDDLE+1.77, TOP+.42, TOP+1.45):
+    rod("Upper scaffold ledger", (-8.65, 8.00, y), (-5.15, 8.00, y+.024), .042, bamboo, 10)
+    for x in (-8.56,-5.28):
+        rod("Scaffold ledger lashing", (x, 7.98, y-.05), (x, 7.98, y+.055), .058, rope, 9)
+rod("Scaffold diagonal", (-8.53,7.92,MIDDLE+.12), (-5.34,7.92,TOP+1.43), .037, bamboo, 8)
+
+# Ground staging beneath the first opening. The two decks share the same shaft.
+work_stair("Climb approach tread", 1.92, 3.63, .70, 1.61, 1.12, 7, "x")
+landing_boards("Lower climb deck", .66, 1.92, .64, 1.61, 1.12)
+for x in (.72, 1.85):
+    for z in (.73, 1.54):
+        rod("Climb deck support", (x,z,0), (x,z,1.06), .048, wood, 8)
+work_stair("Return staircase tread", .41, 1.47, 3.90, 6.78, 2.12, 12, "z")
+landing_boards("Short drop landing", .41, 1.47, 2.99, 3.90, 2.12)
+for x in (.47, 1.40):
+    rod("Short drop landing support", (x,3.07,0), (x,3.07,2.05), .05, wood, 8)
+    rod("Short landing diagonal brace", (x,3.12,.36), (x,3.84,2.065), .033, wood)
+
+rail_run((.30,.55), (.30,4.55), MIDDLE, middle_blocks)
+rail_run((2.75,.55), (2.75,4.55), MIDDLE, middle_blocks)
+rail_run((.30,.55), (.90,.55), MIDDLE, middle_blocks)
+rail_run((1.78,.55), (2.75,.55), MIDDLE, middle_blocks)
+rail_run((1.58,4.55), (2.75,4.55), MIDDLE, middle_blocks)
+rail_run((4.32,1.70), (4.32,4.00), TOP, roof_blocks)
+rail_run((6.74,1.70), (6.74,4.00), TOP, roof_blocks)
+rail_run((4.32,1.70), (4.95,1.70), TOP, roof_blocks)
+rail_run((6.08,1.70), (6.74,1.70), TOP, roof_blocks)
+rail_run((4.32,4.00), (5.03,4.00), TOP, roof_blocks)
+rail_run((6.02,4.00), (6.74,4.00), TOP, roof_blocks)
+
+for x, z, y, direction in ((1.34,.55,MIDDLE,-1), (5.52,4.00,TOP,1)):
+    for dx in (-.21,.21):
+        face = z + .009*-direction
+        rod("Chalk chevron", (x+dx,face,y-.225), (x,face,y-.085), .012, white_paper, 6)
+    rope_x = x + .44
+    hook = [(rope_x,z+direction*.32,y+.015), (rope_x,z,y+.023),
+            (rope_x,z-direction*.065,y-.045), (rope_x+.08,z-direction*.09,y-.64),
+            (rope_x+.04,z-direction*.10,y-1.12)]
+    part(wires([(a,b,.025) for a,b in zip(hook, hook[1:])], .017, rope), "fittings")
+strap_light(2.78,.12,2.68,3.30,290)
+strap_light(6.34,4.31,5.32,TOP-.31,330)
+
+# Sentry and scrap along the entry bay, with a clear lane through the old doorway.
+reused_movable("handcart", (5.99,-3.27,.006), -pi/2)
+part(put(chair, (7.43,-6.28,.005), -.77, .80/chair[1][2], 900), "stock")
+shelf("Sentry scrap shelf", 8.36,-6.63,0,1.19,.64)
+scan("xdhlccu", 8.99,-6.20,0,(.42,.39,.83),650,.52)
+scan("xelvejo", 8.32,-6.64,.883,(.42,.35,.14),480,.10)
+for i in range(5):
+    solid("Discarded steel strip", (8.03+i*.105,-6.86,.886), (8.11+i*.105,-6.40,.898+i*.006), rust, "stock", .003)
+strap_light(7.19,-5.65,2.58,3.31,205)
+
+# The middle floor: three seats around a worn carrom board and a patched tarp wall.
+brickwork("x", -9.42, -2.1, 6.92, 7.14, .98, elevation=MIDDLE)
+brickwork("y", .85, 6.70, -8.26, -8.04, 1.52, elevation=MIDDLE)
+middle_blocks.extend(((-5.76,7.03,7.32,.25), (-8.15,3.77,.28,5.85)))
+cloth("Punctured den tarp", ((-7.96,5.94,5.91),(-1.37,5.94,5.91),
+      (-1.45,5.82,3.83),(-7.94,5.86,3.68)), blue_sheet, 8, 31, .22,
+      tears={(3,7),(4,7),(4,8),(18,5),(19,5),(19,6),(26,8)})
+rail_run((-7.98,5.96), (-1.40,5.96), MIDDLE, middle_blocks)
+rod("Den tarp top line", (-8.0,5.94,5.94), (-1.34,5.94,5.94), .018, rope, 10)
+part(put(model("charpai", height=.48, limit=2300), (-5.30,4.58,MIDDLE+.006), pi/2), "stock")
+scan("xj1iehq", -5.29,4.93,MIDDLE+.455,(.60,.68,.12),630,-.21)
+part(put(model("cooler", height=.93, limit=1500), (-5.95,5.40,MIDDLE+.006), pi), "stock")
+for x,z,angle in ((-2.75,3.22,-.62), (-4.35,5.21,pi)):
+    part(put(chair, (x,z,MIDDLE+.006), angle, .80/chair[1][2], 650), "stock")
+middle_blocks.extend(((-5.30,4.58,1.31,2.02), (-5.95,5.40,.70,.55),
+                      (-2.75,3.22,.59,.59), (-4.35,5.21,.59,.59), (-3.98,3.93,.96,.94)))
+scan("xdhhdfp", -3.96,3.94,MIDDLE,(.97,.94,.57),1400,.02)
+board_y = MIDDLE+.57
+solid("Carrom playing bed", (-4.39,3.52,board_y), (-3.54,4.36,board_y+.048), ply, "stock", .012)
+for x in (-4.40,-3.60):
+    solid("Carrom side rail", (x,3.51,board_y+.034), (x+.067,4.37,board_y+.083), wood, "stock", .008)
+for z in (3.51,4.30):
+    solid("Carrom end rail", (-4.333,z,board_y+.034), (-3.60,z+.067,board_y+.083), wood, "stock", .008)
+for x,z in ((-4.30,3.61),(-3.65,3.61),(-4.30,4.27),(-3.65,4.27)):
+    rod("Carrom corner pocket", (x,z,board_y+.048), (x,z,board_y+.051), .036, iron, 16, "stock")
+for i in range(11):
+    x,z = -3.97+.16*math.cos(i*2.39), 3.94+.17*math.sin(i*2.39)
+    rod("Carrom counter", (x,z,board_y+.049), (x,z,board_y+.061), .016, (clay[0],iron,white_paper)[i%3], 12, "stock")
+for x in (-4.245,-3.697):
+    rod("Carrom baseline", (x,3.67,board_y+.050), (x,4.20,board_y+.050), .003, iron, 5, "stock")
+for z in (3.67,4.20):
+    rod("Carrom baseline", (-4.245,z,board_y+.050), (-3.697,z,board_y+.050), .003, iron, 5, "stock")
+
+def chai(x,z,y):
+    for dx,dz in ((-.12,.06),(.02,-.035),(.15,.075)):
+        cup = revolve("Fluted chai glass", ((0,.024),(.018,.025),(.081,.035),(.09,.035),(.089,.031),(.069,.029)), tea_glass, 14)
+        turned([cup], x+dx,z+dz,y,0,group="stock")
+        rod("Tea in the glass", (x+dx,z+dz,y+.070), (x+dx,z+dz,y+.073), .029, sand, 14, "stock")
+
+
+shelf("Salvaged TV stand", -2.18,5.39,MIDDLE,1.16,.60,middle_blocks)
+tv_y = MIDDLE+.88
+tv = part(put(asset("Television_01"), (-2.18,5.39,tv_y), 0, 1.23), "fittings")
+tv.name = "Salvaged CRT with weak signal"
+screen = tv.data.materials[0].copy()
+tv.data.materials[0] = screen
+tree = screen.node_tree
+shader = next(node for node in tree.nodes if node.type == "BSDF_PRINCIPLED")
+snow = tree.nodes.new("ShaderNodeTexNoise")
+snow.inputs["Scale"].default_value, snow.inputs["Detail"].default_value = 148, 2
+position = tree.nodes.new("ShaderNodeNewGeometry").outputs["Position"]
+tree.links.new(position, snow.inputs["Vector"])
+components = tree.nodes.new("ShaderNodeSeparateXYZ")
+tree.links.new(position, components.inputs[0])
+x,z,y = components.outputs
+sync_bar = tree.nodes.new("ShaderNodeTexWave")
+sync_bar.bands_direction = "Z"
+sync_bar.inputs["Scale"].default_value = 2.8
+tree.links.new(position, sync_bar.inputs["Vector"])
+signal = calc(tree,"MULTIPLY",snow.outputs[0],calc(tree,"ADD",.36,sync_bar.outputs[0]))
+glass = calc(tree,"MULTIPLY",calc(tree,"GREATER_THAN",x,-2.476),calc(tree,"LESS_THAN",x,-2.049))
+glass = calc(tree,"MULTIPLY",glass,calc(tree,"GREATER_THAN",y,tv_y+.153))
+glass = calc(tree,"MULTIPLY",glass,calc(tree,"LESS_THAN",y,tv_y+.466))
+glass = calc(tree,"MULTIPLY",glass,calc(tree,"LESS_THAN",z,5.235))
+tree.links.new(blend(tree,signal,(.008,.025,.043),(.29,.49,.62)),shader.inputs["Emission Color"])
+tree.links.new(calc(tree,"MULTIPLY",glass,2.2,clamp=False), shader.inputs["Emission Strength"])
+for end in ((-2.50,5.42,tv_y+.91),(-1.99,5.45,tv_y+.92)):
+    rod("Bent aerial", (-2.22,5.42,tv_y+.54), end, .008, bare_metal, 8)
+tea_glass = painted_surface("Dusty amber chai glass", "dirty_concrete", (.39,.204,.074), .11, rough=.28, dirt=.12)
+chai(-1.71,5.35,tv_y)
+strap_light(-3.75,3.84,5.53,TOP-.31,315)
+light("TV spill", "POINT", (-2.34,4.95,tv_y+.29), (.37,.65,1), 12, size=.18)
+part(put(asset("barrel_03"), (-7.34,5.27,MIDDLE), .45, 1, 900), "stock")
+middle_blocks.append((-7.34,5.27,.62,.62))
+scan("xdhlbde", -6.87,4.69,MIDDLE,(.38,.43,.80),680,-.13)
+shelf("Shuttering stock shelf", -1.55,-3.2,MIDDLE,2.04,.72,middle_blocks)
+scan("xelvejo", -1.10,-3.20,MIDDLE+.884,(.48,.40,.19),480)
+for i in range(3):
+    solid("Split shutter board offcut", (-2.30,-3.37+i*.11,MIDDLE+.883),
+          (-1.50+i*.045,-3.29+i*.11,MIDDLE+.944), wood, "stock", .008)
+
+# Flat sandbag pitch under the long drop. The center sack has the surveyed landing height.
+for z in (2.07,2.40,2.73):
+    for x in (4.99,5.52,6.05):
+        item = bag_variants[2]
+        part(put(item,(x,z,MIDDLE), .012, tuple((.53,.33,.115)/item[1]), 310), "stock")
+for i in range(3):
+    x = 5.08 + i*.295
+    solid("Climb step scaffold board", (x,3.30,MIDDLE+.043), (x+.285,3.89,MIDDLE+.115), wood, "fittings", .006)
+for z in (3.35,3.84):
+    solid("Climb step wood bearer", (5.075,z-.026,MIDDLE),(5.955,z+.026,MIDDLE+.044), wood,"fittings",.005)
+middle_boards = [(5.52,2.40,1.58,.985,0,MIDDLE+.115), (5.52,3.595,.885,.59,0,MIDDLE+.115)]
+
+# Roof: a hidden duffel and warm tea table above the blue town.
+brickwork("x", 1.25, 4.57, 5.18, 5.72, 1.02, proud=.13, elevation=TOP)
+brickwork("y", 5.73, 6.70, 1.25, 1.76, .94, proud=.10, elevation=TOP)
+brickwork("x", -8.65, -4.21, 6.86, 7.12, .94, elevation=TOP)
+brickwork("y", -.46, 2.03, -6.70, -6.48, .93, elevation=TOP)
+roof_blocks.extend(((2.91,5.45,3.32,.57), (1.50,6.215,.55,.99),
+                    (-6.43,6.98,4.44,.30), (-6.59,.79,.26,2.49)))
+reused_movable("bag", (2.53,6.27,TOP+.003), .13)
+scan("xdhlbde", 3.47,6.33,TOP,(.43,.37,.84),670,.28)
+scan("xelvejo", 4.37,5.42,TOP+1.023,(.34,.29,.17),440)
+scan("xdhhdfp", -4.97,5.76,TOP,(1.26,.62,.68),1300,.08)
+roof_blocks.append((-4.97,5.76,1.29,.72))
+chai(-4.67,5.72,TOP+.685)
+prop("modified_thermos",(-5.24,5.79,TOP+.682),.3,.96,520)
+scan("xelvejo", -4.09,6.17,TOP,(.52,.45,.22),440,-.21)
+part(put(chair, (-5.09,4.91,TOP), .42, .8/chair[1][2], 650), "stock")
+roof_blocks.append((-5.09,4.91,.59,.59))
+for x in (-6.28,-3.91):
+    rod("Tea shelter post",(x,6.55,TOP),(x,6.55,TOP+2.38),.045,bamboo,9)
+rod("Tea shelter ridge",(-6.32,6.55,TOP+2.38),(-3.86,6.55,TOP+2.38),.047,bamboo,9)
+cloth("Torn tea shelter",((-6.24,6.55,TOP+2.40),(-3.93,6.55,TOP+2.40),
+      (-3.72,5.41,TOP+2.05),(-6.37,5.41,TOP+2.09)), blue_sheet, 6, 22, .06,
+      tears={(8,6),(8,7),(9,7),(20,8),(21,8)})
+for x in (-6.31,-3.80):
+    rod("Tarp shelter rafter",(x,6.55,TOP+2.38),(x,5.40,TOP+2.01),.031,bamboo,8)
+rod("Tea lamp arm",(-6.21,6.55,TOP+2.34),(-5.18,5.86,TOP+2.21),.025,bamboo)
+strap_light(-5.18,5.86,TOP+1.84,TOP+2.21,248)
+rod("Stash lamp post", (3.94,5.73,TOP), (3.94,5.73,TOP+1.71), .027, bamboo, 8)
+rod("Stash lamp arm", (3.94,5.73,TOP+1.71), (3.63,6.14,TOP+1.69), .021, bamboo, 8)
+strap_light(3.63,6.14,TOP+1.42,TOP+1.69,122)
+
+cameras = [
+    {"at": [7.20,2.49,-7.40], "yaw": -.46},
+    {"at": [3.51,2.69,-.35], "yaw": 2.52},
+    {"at": [-2.81,5.59,-.28], "yaw": -.73},
+    {"at": [4.22,7.14,5.01], "yaw": 2.71},
+]
+camera_backs = [(7.27,-7.57,2.58), (3.44,-.32,2.78), (-3.08,-.27,5.68), (4.22,5.18,7.22)]
+for camera, back in zip(cameras, camera_backs):
+    x,y,z = camera["at"]
+    rod("Turning camera arm", back, (x,z,y), .025, iron, 10)
+    rod("Camera pivot collar", (x,z,y-.046), (x,z,y+.035), .047, bare_metal, 12)
+    solid("Camera mounting plate", (back[0]-.079,back[1]-.058,back[2]-.085),
+          (back[0]+.079,back[1]+.058,back[2]+.085), iron, "fittings", .008)
+
+floors = [
+    {"y":0, "walk":walk, "obstacles":obstacles, "holes":[]},
+    {"y":MIDDLE, "walk":walk, "obstacles":middle_blocks, "holes":[[1.525,2.55,2.45,4.0]]},
+    {"y":TOP, "walk":walk, "obstacles":roof_blocks, "holes":[[5.53,2.85,2.42,2.30]]},
+]
+climbs = [
+    {"from":0, "to":1, "foot":[1.34,.96], "top":[1.34,.13], "yaw":pi},
+    {"from":1, "to":2, "foot":[5.52,3.62], "top":[5.52,4.43], "yaw":0},
+]
+drops = [
+    {"from":2, "to":1, "edge":[5.52,1.69], "land":[5.52,2.40]},
+    {"from":1, "to":0, "edge":[.99,4.56], "land":[.99,3.49]},
+]
+for key, file in {
+    "charpai":"charpai/charpai.glb", "cooler":"cooler/cooler.glb", "barrel_03":"polyhaven/barrel_03/barrel_03.gltf",
+    "Television_01":"polyhaven/Television_01/Television_01.gltf",
+}.items():
+    USED[key]["sourceSha256"] = hashlib.sha256((SRC / file).read_bytes()).hexdigest()
+USED["Television_01"]["modifications"] = "Scaled, added weak reception to the glass and baked into night lighting"
 finish("site", walk, obstacles, [5.8, 1.6, -6.78, -.4], [5.96, -7.36],
-       {"top": [.012, .021, .05], "horizon": [.105, .088, .092]}, chapter="03,05")
+       {"top": [.012, .021, .05], "horizon": [.105, .088, .092]}, chapter="03,05",
+       metadata={"floors":floors, "climbs":climbs, "drops":drops, "cameras":cameras,
+                 "siteBoards":{0:boards, 1:middle_boards}})

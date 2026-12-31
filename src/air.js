@@ -224,8 +224,9 @@ export function installAir(scene, camera, sun) {
   const resized = engine.onResizeObservable.add(resize)
 
   let time = 0
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
   const update = () => {
-    time += Math.min(.05, engine.getDeltaTime() / 1000)
+    if (!reducedMotion.matches) time += Math.min(.05, engine.getDeltaTime() / 1000)
     for (const m of [airMaterial, dustMaterial]) {
       m.setFloat('time', time)
       m.setFloat('linearOutput', scene.imageProcessingConfiguration.applyByPostProcess ? 1 : 0)

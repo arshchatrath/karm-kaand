@@ -2,6 +2,7 @@
 import json
 import math
 from pathlib import Path
+import os
 import random
 import sys
 
@@ -9,10 +10,12 @@ import bpy
 from mathutils import Matrix, Vector
 import numpy as np
 
-SRC, OUT, MODE = (lambda a: (Path(a[0]), Path(a[1]), a[2]))(sys.argv[sys.argv.index("--") + 1:])
+source, out, MODE, *requested_views = sys.argv[sys.argv.index("--") + 1:]
+SRC, OUT = Path(source), Path(out)
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from coaching_export import OBSTACLES, WALK
-from place_kit import BOX, box, islands, load, mesh, model, part, put, shade, sign_material, surface, tris, vehicle, wires
+from place_kit import BOX, USED, box, credit, detailed_vehicle, islands, load, mesh, model, part, put, shade, sign_material, surface, tris, vehicle, wires
+from facades import Opening, Panel, masonry
 
 random.seed(1729)
 scene = bpy.context.scene
@@ -39,6 +42,7 @@ def slim(o, mat):
 
 # ---------- materials ----------
 # ---------- building ----------
+credit(SRC / "coaching-building", "residential_building")
 before = 0
 wall = surface("wall", "painted_plaster_wall", (.98, .84, .6), 3, gain=1.25, dirt=.75)
 trim = surface("trim", "dirty_concrete", (.47, .55, .45), 3, gain=1.3, dirt=.75)
@@ -76,7 +80,7 @@ box("stair-head", (5, 1, 19.5), (10, 6, 22.3), wall)
 
 
 def tank(x, y, z, r=.62, n=18, mat=None):
-    """Black rooftop water tank. Own model: the one free match needs a login."""
+    """Compact ribbed tank for the small stands on the neighbouring roofs."""
     ring = [(0, r), (.12, r)] + [(.12 + .19 * i + d, r + e) for i in range(6) for d, e in ((.03, -.03), (.08, -.03), (.12, 0), (.19, 0))]
     top = ring[-1][0]
     ring += [(top + .12, r * .8), (top + .22, r * .4), (top + .22, r * .28), (top + .3, r * .28), (top + .3, 0)]
@@ -89,8 +93,13 @@ def tank(x, y, z, r=.62, n=18, mat=None):
 
 
 box("tank-base", (-10.6, -7.2, 19.5), (-6.6, -5.2, 21), wall)
-for x in (-9.8, -8.4, -7.2):
-    tank(x + random.uniform(-.05, .05), -6.2, 21, .58)
+roof_tank, tank_size = model("water-tank", 1.3)
+dx, dy, yaw = (random.uniform(-.05, .05) for _ in range(3))
+roof_tank.materials.clear()
+roof_tank.materials.append(black)
+put((roof_tank, tank_size), (-8.6 + dx, -6.2 + dy, 21), yaw,
+    scale=(1, min(1, 1.85 / tank_size[1]), 1))
+USED["water-tank"]["modifications"] = "Rescaled, replaced the original finish with unbranded black plastic, and baked into the street"
 
 
 # ---------- signs ----------
@@ -127,13 +136,24 @@ for z in (5.6, 8.9, 12.3, 15.6):
 shutter = load("rollershutter_door")
 print("SHUTTER", {k: v[1].round(2) for k, v in shutter.items()}, flush=True)
 worn = surface("shutter", "worn_shutter", (.55, .66, .75), 1.6, dirt=.7)
-for i in (1, 3):  # two shops closed, one half open
+def rolling_shutter(x0, x1, y, z0, z1, face, material):
+    """Rolled slats with a shallow seam and a projecting bottom rail."""
+    count = round((z1 - z0) / .092)
+    pitch = (z1 - z0) / count
+    profile = [(z0, .028), (z0 + .038, .028)]
+    for i in range(count):
+        for fraction, depth in ((.45, .009), (.86, .009), (.96, -.004)):
+            profile.append((z0 + (i + fraction) * pitch, depth))
+    profile.append((z1, 0))
+    verts = [(x, y + face * depth, z) for z, depth in profile for x in (x0, x1)]
+    faces = [(2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2) for k in range(len(profile) - 1)]
+    mesh("shutter", verts, faces if face < 0 else [q[::-1] for q in faces], material)
+
+
+for i in (1, 3):  # partially lowered shutters on the institute frontage
     if i < len(bays):
         a, b = bays[i]
-        z0 = .62 if i == 3 else 1.75
-        n = int((3.4 - z0) / .09)
-        verts = [(x, -7.75 - (.025 if k % 2 else 0), z0 + k * (3.4 - z0) / n) for k in range(n + 1) for x in (a - .2, b + .2)]
-        mesh("shutter", verts, [(2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2) for k in range(n)], worn)
+        rolling_shutter(a - .2, b + .2, -7.75, .62 if i == 3 else 1.75, 3.4, -1, worn)
 
 chair = next(iter(load("plastic_monobloc_chair_01").values()))
 for x, y, r in ((3.2, -10.9, .4), (4.1, -11.1, -.5), (5, -10.8, 2.7)):
@@ -263,7 +283,15 @@ def stock(x0, x1, y, face, floor, top, kind, depth=1.2, counter=True):
             x += w + random.uniform(.05, .5)
     packs(boxes, face)
     a, b = f(.42, .47)
-    box("shop-light", ((x0 + x1) / 2 - .6, a, top - .16), ((x0 + x1) / 2 + .6, b, top - .11), shop_tube)
+    centre = (x0 + x1) / 2
+    box("shop-light", (centre - .6, a, top - .16), (centre + .6, b, top - .11), shop_tube)
+    if counter:
+        light = bpy.data.lights.new("shop fluorescent", "AREA")
+        light.shape, light.size, light.size_y = "RECTANGLE", 1.2, .05
+        light.energy, light.color = 28, (.86, .95, 1)
+        fixture = bpy.data.objects.new(light.name, light)
+        fixture.location = (centre, (a + b) / 2, top - .17)
+        scene.collection.objects.link(fixture)
 
 
 stock(bays[0][0], bays[0][1], -7.8, -1, shop_floor, 3.3, 0, .95, counter=False)
@@ -283,89 +311,34 @@ for name, x, y, yaw in (("xdggege", 2.6, -11.6, 0), ("xdhhdfp", -4.4, -10.9, .06
     put(piece, (x, y, .15), yaw, limit=1500)
 
 # ---------- street ----------
-car = next(iter(load("covered_car").values()))
-print("CAR", car[1].round(2), flush=True)
-for m in car[0].materials:  # years of dust on the cover, thick on top, caught in tight folds
-    t = m.node_tree
-    add, link = (lambda kind: t.nodes.new("ShaderNode" + kind)), t.links.new
-    bsdf = next(n for n in t.nodes if n.type == "BSDF_PRINCIPLED")
-    base = bsdf.inputs["Base Color"]
-    geometry, split, folds, stretch, blotch, much, rise, dust, bump = (add(k) for k in ("NewGeometry", "SeparateXYZ", "TexNoise", "Mapping", "TexNoise", "Math", "MapRange", "Mix", "Bump"))
-    link(geometry.outputs["Position"], stretch.inputs[0])
-    stretch.inputs["Scale"].default_value = (5.5, 2.2, 1.3)
-    link(stretch.outputs[0], folds.inputs["Vector"])
-    folds.inputs["Scale"].default_value, folds.inputs["Detail"].default_value, folds.inputs["Distortion"].default_value = 1.6, 5, 1.4
-    link(geometry.outputs["Position"], blotch.inputs["Vector"])
-    blotch.inputs["Scale"].default_value, blotch.inputs["Detail"].default_value = 3.5, 8
-    link(geometry.outputs["Normal"], split.inputs[0])
-    much.operation = "MULTIPLY_ADD"
-    link(split.outputs[2], much.inputs[0])
-    much.inputs[1].default_value = .45
-    link(blotch.outputs[0], much.inputs[2])
-    rise.inputs[1].default_value, rise.inputs[2].default_value, rise.inputs[3].default_value, rise.inputs[4].default_value = .3, 1.05, .12, .8
-    link(much.outputs[0], rise.inputs[0])
-    dust.data_type = "RGBA"
-    link(rise.outputs[0], dust.inputs[0])
-    if base.links:
-        link(base.links[0].from_socket, dust.inputs[6])
-    dust.inputs[7].default_value = (.36, .3, .22, 1)
-    link(dust.outputs[2], base)
-    bump.inputs["Strength"].default_value, bump.inputs["Distance"].default_value = .9, .06
-    link(folds.outputs[0], bump.inputs["Height"])
-    if bsdf.inputs["Normal"].links:
-        link(bsdf.inputs["Normal"].links[0].from_socket, bump.inputs["Normal"])
-    link(bump.outputs[0], bsdf.inputs["Normal"])
-put(car, (-8.2, -13.7, 0), math.pi / 2 if car[1][1] > car[1][0] else 0, limit=6000)
+car = detailed_vehicle("car", "road", "near")
+put(car, (-8.2, -13.7, 0), math.pi / 2 if car[1][1] > car[1][0] else 0, limit=6500)
 
 
 # ---------- vehicles ----------
-RUBBER, CHROME = surface("rubber", tint=(.03, .03, .03), dirt=.25), surface("chrome", tint=(.5, .5, .48), rough=.35, metal=.8, dirt=.3)
-
-
-rickshaw = vehicle("auto-simple", 2.6)
-bike = vehicle("motorcycle", 1.95, cover=((.488, .225, .525, .28), (.014, .285, .056, .318), (.92, .455, .97, .49)))
-scooter = vehicle("scooter-green", 1.75)
-cycle = vehicle("cycle", 1.8, wheels=("Bicycle-Back-Tire", "Bicycle-Front-Tire"), wheel_materials=(RUBBER, CHROME))
-for piece, x, y, yaw, limit in ((rickshaw, 6.6, -13.7, .04, 6500), (bike, -4.75, -13.35, 1.72, 5500), (scooter, -3.7, -13.3, 1.45, 6000),
-                               (cycle, -2.95, -13.25, 1.62, None), (cycle, 11.2, -12.75, .03, None),
-                               (rickshaw, -13.5, -29.2, 3.1, 2400), (bike, 9.5, -29.4, 1.5, 1800)):
+rickshaw = detailed_vehicle("auto", "coaching", "near")
+far_auto = detailed_vehicle("auto", "coaching-outer", "far")
+bike = detailed_vehicle("motorcycle", "coaching", "near")
+far_bike = detailed_vehicle("motorcycle", "coaching-outer", "far")
+scooter = detailed_vehicle("scooter", "road-far", "far")
+cycle = detailed_vehicle("bicycle", "coaching", "far")
+# These placement limits keep the detailed meshes within the shared street and market budget.
+for piece, x, y, yaw, limit in (
+    (rickshaw, 6.6, -13.7, .04, None),
+    (bike, -4.75, -13.35, 1.72, 10500),
+    (scooter, -3.7, -13.3, 1.45, 3300),
+    (cycle, -2.95, -13.25, 1.62, 1700),
+    (cycle, 11.2, -12.75, .03, 1450),
+    (far_auto, -13.5, -29.2, 3.1, 3500),
+    (far_bike, 9.5, -29.4, 1.5, 3100),
+):
     o = put(piece, (x, y, 0), yaw, limit=limit)
     o.name = "vehicle"
 
 
-# ---------- footpath market (Quixel Bazaar pieces) ----------
-ITEMS = {n: next(iter(load(n).values())) for n in (
-    "xdhhdfp", "ukqpfhsaw", "xemmcdc", "xesjeay", "xetncfm", "xetodbs", "xihlde1", "xfpkdfc", "xfpkdhe", "xdjlfcw", "xdjmdc1", "xdjkbcy", "xcxoed3",
-    "xdhlccu", "xdhlbde", "rlctbdhqx", "xj0kbig", "ueihbhefa", "xhllfcq", "xhllfjb", "xelvejo", "yccqdcq", "tltvai3fa", "xftjbbv")}
-bamboo = surface("bamboo", tint=(.42, .3, .16), dirt=.4)
-
-
-def lay(name, x, y, z=.15, size=1, limit=500):
-    return put(ITEMS[name], (x, y, z), random.uniform(-.25, .25), size, limit)
-
-
-# masala and grain
-shade(-19.4, -15.9, -11.35, -9.1, 2.35, (.05, .16, .42), poles=bamboo)
-put(ITEMS["xdhhdfp"], (-18.4, -10.1, .15), 0, (1.05, 1.1, 1), 700)
-put(ITEMS["xdhhdfp"], (-16.6, -10.1, .15), 0, (.75, 1.1, 1), 700)
-for i in range(16):
-    x, y = -19.15 + (i % 8) * .42, -10.42 + (i // 8) * .5
-    lay("ukqpfhsaw", x, y, .63, 1.25, 180)
-    lay(("xemmcdc", "xesjeay", "xetncfm", "xetodbs", "xihlde1", "xfpkdfc", "xfpkdhe")[i * 3 % 7], x, y, .7, 1.25 if i * 3 % 7 not in (2, 6) else .9, 190)
-for i, name in enumerate(("xdjmdc1", "xdjlfcw", "xdjkbcy", "xdjmdc1", "xcxoed3", "xdjlfcw", "xdjkbcy")):
-    lay(name, -19.2 + i * .52, -11 + .04 * (i % 2), size=1.05, limit=340)
-for i, name in enumerate(("xdhlccu", "xdhlbde", "xdhlccu", "xdhlbde", "xdhlccu")):
-    lay(name, -19 + i * .66, -9.3, limit=380)
-# clay pots and cloth
-shade(14.6, 18.2, -11.3, -9.1, 2.4, (.5, .3, .05), poles=bamboo)
-put(ITEMS["rlctbdhqx"], (17, -9.7, .15), 0, .95, 900)
-for i in range(4):
-    put(ITEMS["xj0kbig"], (16.2 + i * .52, -9.72, .52), random.uniform(-.1, .1), 1, 500)
-for i in range(12):
-    lay("ueihbhefa" if i % 3 else "xhllfjb", 14.9 + (i % 4) * .43, -10.85 + (i // 4) * .42, size=(.85, 1, .7)[i // 4] if i % 3 else 1.9, limit=380)
-for x, y, name, size in ((16.9, -10.8, "xelvejo", 1.3), (17.4, -10.85, "xftjbbv", 1), (17.9, -10.6, "yccqdcq", .9), (14.75, -9.45, "tltvai3fa", 1), (15.4, -9.4, "yccqdcq", 1)):
-    lay(name, x, y, size=size, limit=450)
-
+# Preserve the random sequence for the rest of the street after replacing the old market.
+for _ in range(65):
+    random.random()
 
 
 def painted_ground():
@@ -445,6 +418,7 @@ for _ in range(22):  # crumpled wrappers and cups against the kerb
     part(mesh("waste", points, [(i, (i + 1) % 5, 5 + (i + 1) % 5, 5 + i) for i in range(5)] + [(5 + i, 5 + (i + 1) % 5, 10) for i in range(5)], random.choice(WASTE)), "props")
 
 signboards = [sign_material(f"side-{i}") for i in range(6)]
+vijay_nagar_sign = sign_material("vijay-nagar")
 adverts = [sign_material(f"wall-{i}", painted=True) for i in range(5)]
 CLOTH = [surface("cloth", tint=c, rough=.95, dirt=.15) for c in ((.5, .09, .1), (.09, .17, .36), (.72, .68, .6), (.62, .4, .1), (.12, .3, .22), (.55, .3, .36), (.3, .32, .36))]
 advert = 0  # which wall advert comes next
@@ -488,7 +462,14 @@ def row(x0, x1, h, tint, y=-8, face=-1, detail=True):
     side = surface("side", "painted_plaster_wall", tint, 3, dirt=.8, gain=1.2)
     scan, fade = random.choice(("painted_plaster_wall", "dirty_concrete")), [random.uniform(.6, 1.05) for _ in range(3)][0]
     base = surface("base", scan, [c * fade for c in tint], 2.5, dirt=.85, gain=1.1)
-    slab("neighbour", x0, x1, -17, 0, 2.85, h, side)
+    slab("neighbour", x0, x1, -17, -.29, 2.85, h, side)
+    start, end = ((x0, y), (x1, y)) if face < 0 else ((x1, y), (x0, y))
+    elevation = Panel("Street facade", start, end, 2.85, h, "upper")
+    finish = masonry(tuple(c * .96 for c in tint), scan="worn_plaster_wall", tile=1.65, weather=.36)
+    brick = masonry((.7, .56, .46), scan="red_brick_03", tile=1.16, weather=.17)
+    openings = []
+    for xa, xb in ((x0, x0 + .065), (x1 - .065, x1)):
+        slab("wall return", xa, xb, -.29, 0, 2.85, h, side)
     slab("neighbour", x0, x1, -17, -1.4, 0, 2.85, base)
     slab("floor", x0, x1, -1.4, .06, 0, .17, trim)
     slab("awning", x0 + random.uniform(0, .4), x1 - random.uniform(0, .4), 0, .9, 3.75, 3.87, trim)
@@ -519,9 +500,21 @@ def row(x0, x1, h, tint, y=-8, face=-1, detail=True):
     last = x0
     for x in np.arange(x0 + .5, x1 - 3.4, 3.9):
         slab("pier", last, x, -1.4, 0, 0, 2.85, base)
+        if x - last > .28:
+            slab("pier shoe", last + .02, x - .02, -.02, .043, .16, .46, trim)
+            u = (last + x) / 2
+            slab("meter box", u - .085, u + .085, -.012, .07, 1.47, 1.71, steel)
+            slab("meter glass", u - .046, u + .046, .07, .074, 1.58, 1.65, glass)
+            slab("electrical conduit", u - .012, u + .012, -.01, .032, 1.71, 2.71, pvc)
         last = x + 3.3
         near = detail and abs(x + 1.6) < 25
         use = random.random()
+        if use < .62:
+            # Give the bake a separate back face to sample for each opening.
+            # On a long shared wall the samples can all land behind shelves or piers.
+            slab("bay-back", x, x + 3.3, -1.4, -1.38, .16, 3.1, base)
+            for edge in (x, x + 3.27):
+                slab("bay-return", edge, edge + .03, -1.38, -.11, .16, 2.86, base)
         if use < .3 and detail:
             if near:
                 kind = random.choice([k for k in (1, 1, 2, 3) if k not in lit] or [1])
@@ -531,10 +524,8 @@ def row(x0, x1, h, tint, y=-8, face=-1, detail=True):
             else:
                 stock(x, x + 3.3, f(-1.36), face, .17, 2.82, 1, 1.36, False)
         elif use < .62:
-            n = 14  # rolling shutter, some not quite down
             z = random.choice((.17, .17, .17, .5))
-            verts = [(a, f(-.08 - (.022 if k % 2 else 0)), z + k * (2.85 - z) / n) for k in range(n + 1) for a in (x, x + 3.3)]
-            mesh("shutter", verts, [(2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2) if face < 0 else (2 * k + 1, 2 * k, 2 * k + 2, 2 * k + 3) for k in range(n)], random.choice(SHUTTERS))
+            rolling_shutter(x, x + 3.3, f(-.08), z, 2.85, face, random.choice(SHUTTERS))
         else:
             slab("fill", x, x + 3.3, -1.4, 0, 0, 2.85, base)
             advert += 1
@@ -551,18 +542,24 @@ def row(x0, x1, h, tint, y=-8, face=-1, detail=True):
                 slab("door", d, d + 1.02, .05, .06, 2.14, 2.34, glass)
                 slab("step", d - .2, d + 1.2, 0, .5, 0, .24, stone)
         if use < .62:
-            flat("side-sign", x, x + 3.3, .95, 2.95, 3.65, signboards[advert_sign()])
+            board = signboards[advert_sign()]
+            if face == -1 and y == -8 and abs(x + 28.8) < .01:
+                board = vijay_nagar_sign
+            flat("side-sign", x, x + 3.3, .95, 2.95, 3.65, board)
             slab("sign-back", x - .03, x + 3.33, .88, .945, 2.92, 3.68, steel)
         balcony = random.random() < .5
         for z in floors:
             wide = 1.6 if style < .6 else 1.15
             a = x + 1.6 - wide / 2
-            slab("pane", a, a + wide, 0, .03, z, z + 1.5, glass)
+            left, right = (a - x0, a + wide - x0) if face < 0 else (x1 - a - wide, x1 - a)
+            openings.append(Opening(left - .07, right + .07, z - 2.9, z + 1.55 - 2.85, .23))
+            slab("pane", a - .07, a + wide + .07, -.28, -.23, z - .05, z + 1.55, glass)
             for k in (a - .06, a + wide / 2 - .03, a + wide):
-                slab("frame", k, k + .06, .03, .06, z - .05, z + 1.55, frame)
+                slab("frame", k, k + .06, -.23, -.19, z - .05, z + 1.55, frame)
+            slab("sill", a - .12, a + wide + .12, -.21, .15, z - .12, z - .047, trim)
             if random.random() < .5:
                 part_way = random.uniform(.3, .55) * wide
-                slab("curtain", a + .02, a + part_way, .03, .04, z + .05, z + 1.45, random.choice(curtain))
+                slab("curtain", a + .02, a + part_way, -.215, -.20, z + .05, z + 1.45, random.choice(curtain))
             for k in np.arange(a, a + wide + .05, .23 if detail else .4):
                 bar(k, .1, z - .05, z + 1.55, frame)
             slab("grill", a - .05, a + wide + .05, .1, .122, z + .72, z + .76, frame)
@@ -587,6 +584,8 @@ def row(x0, x1, h, tint, y=-8, face=-1, detail=True):
             elif odd < .5:
                 put(random.choice(units), (x + 3.05, f(.3), z - .2), 0 if face < 0 else math.pi, limit=320)
     slab("pier", last, x1, -1.4, 0, 0, 2.85, base)
+    elevation.render(finish, openings=openings, brick=brick if detail else None,
+                     detail="middle" if detail else "far")
 
 
 def advert_sign(count=[0]):
@@ -603,7 +602,7 @@ def brick_house(x, y, face, turned, paint, plaster, scale=1.2):
     """The blue brick building by Fridqeir (CC BY), repainted. Our plaster takes the place of its graffiti; windows and doors stay."""
     data, _ = model("brick-building", 6.79 * scale)
     walls = [surface("brick", "red_brick_03", paint, 1.15, dirt=.36, gain=1.25),
-             surface("band", "painted_plaster_wall", plaster, 2.1, dirt=.45, gain=1.2), trim]
+             surface("band", "plastered_wall_04", plaster, 1.75, dirt=.82, gain=1.15), trim]
     first = len(data.materials)
     pictures = [next((n.image.name for n in m.node_tree.nodes if n.type == "TEX_IMAGE"), "") for m in data.materials]
     for m in walls:
@@ -626,6 +625,9 @@ def brick_house(x, y, face, turned, paint, plaster, scale=1.2):
     return (lambda d: y + face * d), walls[1]
 
 
+junction = load("modular_electric_cables", {"cable_box_double"})["cable_box_double"]
+
+
 def shopfronts(x0, f, face, items, plaster=None):
     """Shutters, adverts, signs and an awning fixed to a flat wall."""
     def flat(name, xa, xb, d, za, zb, mat):
@@ -633,17 +635,29 @@ def shopfronts(x0, f, face, items, plaster=None):
         mesh(name, quad if face < 0 else [quad[1], quad[0], quad[3], quad[2]], [(0, 1, 2, 3)], mat, [(0, 0), (1, 0), (1, 1), (0, 1)])
     def slab(name, xa, xb, da, db, za, zb, mat):
         box(name, (xa, min(f(da), f(db)), za), (xb, max(f(da), f(db)), zb), mat)
-    if plaster:  # one clean sheet over the model's many slivers, which the bake cannot all tell from hidden ones
+    if plaster:  # one continuous render coat over the hard-to-pack model slivers
         slab("render", x0 + .12, x0 + 9.1, -.02, .008, 0, 3.5, plaster)
+        # A surface-mounted junction box and clipped conduits along the shop lintel.
+        # All of this sits outside the walking area and above the existing signs.
+        for offset, height in ((.22, 3.38), (4.55, 3.46)):
+            x = x0 + offset
+            slab("conduit", x, x0 + 8.97, .021, .046, height, height + .021, black)
+            slab("conduit", x, x + .021, .021, .046, 2.75, height, black)
+            put(junction, (x, f(.008 + junction[1][1] * .75), 2.72),
+                0 if face < 0 else math.pi, 1.5, 440)
+            for clip in np.arange(x + .35, x0 + 8.9, .9):
+                slab("conduit-clip", clip, clip + .022, .015, .055, height - .012, height + .033, steel)
     for kind, at, wide, pick in items:
         x = x0 + at
         if kind == "advert":
             flat("wall-advert", x, x + wide, .015, .4, .4 + wide * .72, adverts[pick])
             continue
         slab("fill", x - .1, x + wide + .1, 0, .1, .15, 2.75, trim)
-        n = 14
-        verts = [(a, f(.12 + (.022 if k % 2 else 0)), .15 + k * 2.5 / n) for k in range(n + 1) for a in (x, x + wide)]
-        mesh("shutter", verts, [(2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2) if face < 0 else (2 * k + 1, 2 * k, 2 * k + 2, 2 * k + 3) for k in range(n)], SHUTTERS[pick % 3])
+        rolling_shutter(x, x + wide, f(.13), .15, 2.65, face, SHUTTERS[pick % 3])
+        for jamb in (x - .045, x + wide):
+            slab("shutter-guide", jamb, jamb + .045, .10, .17, .15, 2.7, steel)
+        centre = x + wide * .5
+        slab("shutter-pull", centre - .065, centre + .065, .157, .187, .19, .225, steel)
         flat("side-sign", x, x + wide, .5, 2.8, 2.8 + wide * .211, signboards[pick])
         slab("sign-back", x - .03, x + wide + .03, .12, .49, 2.77, 2.83 + wide * .211, steel)
 
@@ -691,14 +705,56 @@ for x, turn, tint in ((-60, math.pi / 2, (.7, .74, .6)), (60, -math.pi / 2, (.8,
     row(-19, 19, 14.2 if x < 0 else 11.4, tint, detail=False)
     for o in set(scene.objects) - old:
         o.matrix_world = Matrix.Translation((x, -21, 0)) @ Matrix.Rotation(turn, 4, "Z") @ o.matrix_basis
+# Close the sightline at the south-east junction behind the pavement.
+# Leave a setback between the compound wall and the upper storeys.
+corner_wall = surface("corner limewash", "plastered_wall_04", (.83, .75, .58), 2.2, dirt=.8)
+corner_brick = surface("corner brick", "red_brick_03", (.72, .58, .47), 1.45, dirt=.55)
+box("junction-tar", (56, -30.2, -.2), (60.1, -12.2, 0), GROUND)
+box("junction-paving", (56, -33.4, -.2), (60.1, -30.2, .15), GROUND)
+box("junction-paving", (56, -12.2, -.2), (60.1, -7.9, .15), GROUND)
+box("compound-wall", (40.8, -34.4, -.2), (60.2, -33.1, 3.05), corner_wall)
+box("compound-coping", (40.8, -34.5, 3.05), (60.2, -33, 3.2), trim)
+for x in (43.1, 48.6, 54.5, 59.7):
+    box("compound-pier", (x, -33.22, -.2), (x + .36, -32.94, 3.2), corner_wall)
+box("corner-house", (43.0, -47, -.2), (59.6, -37, 8.7), corner_brick)
+box("corner-parapet", (42.95, -37.24, 8.7), (59.65, -36.95, 9.3), corner_wall)
+for x, z in ((45.1, 5.1), (49.3, 5.3), (55.4, 5.1)):
+    box("corner-window-shade", (x - .21, -37.08, z + 1.4), (x + 1.51, -36.43, z + 1.52), trim)
+    box("corner-window", (x, -37.04, z), (x + 1.3, -36.96, z + 1.31), dark)
+    for bar_x in (x + .24, x + .51, x + .78, x + 1.05):
+        box("corner-window-bar", (bar_x, -36.96, z), (bar_x + .025, -36.91, z + 1.31), steel)
+
 for o in set(scene.objects) - had:
-    if o.name.split(".")[0] not in ("side-sign", "wall-advert"):
+    if o.type in ("MESH", "CURVE") and o.name.split(".")[0] not in ("side-sign", "wall-advert"):
         part(o, "rows")
 bpy.context.view_layer.update()
 
 
+# Give the player-height fronts their own atlas. Deep floor slabs and the distant
+# row volumes otherwise leave little room for the plaster pixels behind the stalls.
+from coaching_export import exterior_group
+
+for obj in tuple(scene.objects):
+    if obj.type != "MESH":
+        continue
+    group = obj.get("place_part") or exterior_group(obj)
+    if group not in {"rows", "shopfront"}:
+        continue
+    vertices = [obj.matrix_world @ Vector(point) for point in obj.bound_box]
+    lo_x, lo_y, lo_z = map(min, zip(*vertices))
+    hi_x, hi_y, hi_z = map(max, zip(*vertices))
+    label = obj.name.split(".")[0]
+    facing_lane = -9.55 <= lo_y <= -7.87 or -33.05 <= hi_y <= -31.52
+    close_wall = (label != "gap" and lo_x >= -31 and hi_x <= 31 and facing_lane
+                  and lo_z >= -.05 and hi_z - lo_z >= .25 and hi_z <= 3.6
+                  and hi_y - lo_y <= 1.45)
+    if close_wall or group == "shopfront":
+        part(obj, "shopfront" if close_wall else "rows")
+
+
 # ---------- skyline: light tower blocks by jungle_jim (CC BY), far behind the rows, in haze ----------
 def skyline():
+    credit(SRC / "skyline", "skyline")
     old = set(bpy.data.objects)
     bpy.ops.import_scene.gltf(filepath=str(SRC / "skyline" / "skyline.glb"))
     new = [o for o in bpy.data.objects if o not in old]
@@ -746,7 +802,387 @@ def skyline():
 
 
 skyline()
+
+# ---------- footpath market ----------
+from coaching import BAZAAR_SCAN_GROUPS
+from coaching_export import BAZAAR_STALLS
+
+FLOOR = .15
+market_rng = random.Random(481)
+scan_sizes = {key: density // 1024 for density, names in BAZAAR_SCAN_GROUPS.items() for key in names.split()}
+scan_meshes, tinted_meshes = {}, {}
+detail_scans = {"rlctbdhqx", "xdhhdfp", "xdwkber", "xdyibgr", "xfpkdhe"}
+market_wood = surface("market worn timber", "wood_table_worn", (.73, .58, .43), .65, dirt=.7)
+bamboo = surface("market bamboo", "wood_table_worn", (.84, .79, .45), .46, dirt=.42)
+for material in (market_wood, bamboo):
+    nodes, links = material.node_tree.nodes, material.node_tree.links
+    shader = next(node for node in nodes if node.type == "BSDF_PRINCIPLED")
+    bump = next(node for node in nodes if node.type == "BUMP")
+    links.new(shader.inputs["Roughness"].links[0].from_socket, bump.inputs["Height"])
+    bump.inputs["Distance"].default_value = .012
+joint = surface("bamboo nodes", tint=(.27, .20, .092), rough=.76, dirt=.36)
+jute = surface("tied jute", tint=(.24, .17, .09), rough=.85, dirt=.45)
+stained_metal = surface("scale metal", tint=(.34, .31, .25), rough=.48, metal=.54, dirt=.54)
+
+
+def scan(key, x, y, z, size, limit, yaw=0, tilt=(0, 0), tint=None, *, mesh_index=0):
+    """Set measured dimensions in metres, with the lowest point at the display surface."""
+    if key not in scan_meshes:
+        scan_meshes[key] = list(load(key, maps=scan_sizes[key]).values())
+        USED[key]["modifications"] = "Full PBR maps, resized, selectively retinted and reduced per instance, baked into Coaching Street"
+    data, original = scan_meshes[key][mesh_index]
+    if tint is not None:
+        cache_key = key, mesh_index, tint
+        if cache_key not in tinted_meshes:
+            copy = data.copy()
+            copy.materials[0] = data.materials[0].copy()
+            copy.materials[0].node_tree.nodes["Scan tint"].inputs[2].default_value = (*tint, 1)
+            tinted_meshes[cache_key] = copy
+        data = tinted_meshes[cache_key]
+    scale = tuple(w / d if w else 1 for w, d in zip(size, original))
+    if key not in detail_scans and limit >= 120:
+        limit = round(limit * .72)
+    o = put((data, original), (x, y, z), yaw, scale, limit)
+    o.name = "market-" + key
+    if any(tilt):
+        from mathutils import Euler
+        o.rotation_euler = (*tilt, yaw)
+        rotation = Euler((*tilt, yaw)).to_matrix() @ Matrix.Diagonal(scale)
+        o.location.z -= min((rotation @ v.co).z for v in data.vertices)
+    return o
+
+
+def rod(name, start, end, radius, material, sides=7, rings=None):
+    """Build a capped, tapered pole. Slightly wider rings describe the bamboo nodes."""
+    start, end = Vector(start), Vector(end)
+    axis = (end - start).normalized()
+    u = axis.cross(Vector((0, 1, 0))).normalized()
+    if u.length < .1:
+        u = axis.cross(Vector((1, 0, 0))).normalized()
+    v = axis.cross(u)
+    rings = rings or [(0, 1), (1, .88)]
+    vertices = [start.lerp(end, k) + (u * math.cos(a) + v * math.sin(a)) * radius * width
+                for k, width in rings for a in (i * math.tau / sides for i in range(sides))]
+    faces = [(j * sides + i, j * sides + (i + 1) % sides, (j + 1) * sides + (i + 1) % sides, (j + 1) * sides + i)
+             for j in range(len(rings) - 1) for i in range(sides)]
+    faces += [tuple(reversed(range(sides))), tuple((len(rings) - 1) * sides + i for i in range(sides))]
+    o = mesh(name, vertices, faces, material)
+    if material == bamboo and len(rings) > 2:
+        o.data.materials.append(joint)
+        for i, polygon in enumerate(o.data.polygons[:-2]):
+            polygon.material_index = int(i // sides % 3 == 1)
+    return o
+
+
+def pole(a, b, radius):
+    count = max(1, int((Vector(b) - Vector(a)).length / .51))
+    rings = [(0, 1)]
+    for i in range(count):
+        t = (i + .5) / count
+        taper = 1 - .2 * t
+        rings.extend(((t - .013, taper), (t, taper * 1.18), (t + .009, taper * 1.07)))
+    rings.append((1, .77))
+    return rod("bamboo tube", a, b, radius, bamboo, rings=rings)
+
+
+def tarp_material(name, tint, rough=.63):
+    m = surface(name, tint=tint, rough=rough, dirt=.69)
+    t = m.node_tree
+    shader = next(n for n in t.nodes if n.type == "BSDF_PRINCIPLED")
+    shader.inputs["Sheen Weight"].default_value = .15
+    uv = t.nodes.new("ShaderNodeTexCoord")
+    n = t.nodes.new("ShaderNodeTexNoise")
+    t.links.new(uv.outputs["UV"], n.inputs["Vector"])
+    n.inputs["Scale"].default_value, n.inputs["Detail"].default_value = 128, 3
+    bump = t.nodes.new("ShaderNodeBump")
+    bump.inputs["Distance"].default_value, bump.inputs["Strength"].default_value = .018, .26
+    t.links.new(n.outputs["Fac"], bump.inputs["Height"])
+    t.links.new(bump.outputs[0], shader.inputs["Normal"])
+    color = shader.inputs["Base Color"]
+    mod = t.nodes.new("ShaderNodeMixRGB")
+    mod.blend_type, mod.inputs[0].default_value = "MULTIPLY", .33
+    t.links.new(color.links[0].from_socket, mod.inputs[1])
+    t.links.new(n.outputs["Fac"], mod.inputs[2])
+    t.links.new(mod.outputs[0], color)
+    return m
+
+
+def canopy(x, width, color, variation, front=2.22):
+    """Bias-cut tarpaulin, side panel patches, rolled hems and lashings."""
+    left, right = x - width * .48, x + width * .48
+    y0, y1 = -10.67, -9.36
+    palette = [tarp_material(f"awning {variation} {i}", tuple(k * f for k in color))
+               for i, f in enumerate((1, .71, 1.14))]
+    patch = tarp_material(f"repair {variation}", (.19, .17, .095) if variation % 2 else (.13, .15, .14))
+    n, m = 24, 8
+
+    def point(u, v):
+        middle = math.sin(math.pi * u)
+        pleat = (.012 * math.sin(u * 8 * math.pi + 2.3 * v + variation)
+                 + .009 * math.sin(u * 15 * math.pi + v * 4.7)) * (.3 + .7 * (1 - v))
+        return (left + (right - left) * u + .023 * math.sin(v * math.pi * 2 + u * 5),
+                y0 + (y1 - y0) * v + .028 * middle * (1 - v) * math.cos(u * 20),
+                front + v * (.37 + .05 * math.cos(u * math.pi + variation))
+                - .12 * math.sin(v * math.pi * .82) * middle
+                - .095 * middle * (1 - v) + pleat * (.25 + .75 * middle))
+
+    def fabric(name, vertices, uv, rows, cols, material):
+        quads = [(j * cols + i, j * cols + i + 1, (j + 1) * cols + i + 1, (j + 1) * cols + i)
+                 for j in range(rows - 1) for i in range(cols - 1)]
+        o = mesh(name, vertices, quads, material)
+        layer = o.data.uv_layers.new()
+        for loop in o.data.loops:
+            layer.uv[loop.index].vector = uv[loop.vertex_index]
+        for face in o.data.polygons:
+            face.use_smooth = True
+        shell = o.modifiers.new("Cloth thickness and rim", "SOLIDIFY")
+        shell.thickness, shell.offset = .007, 0
+        return o
+
+    uv = [(i / n, j / m) for j in range(m + 1) for i in range(n + 1)]
+    o = fabric("sagged awning", [point(*q) for q in uv], uv, m + 1, n + 1, palette[0])
+    for mat in palette[1:] if variation == 2 else palette[1:2]:
+        o.data.materials.append(mat)
+    for p in o.data.polygons:
+        col = p.index % n
+        p.material_index = 1 if col in (0, 1, n - 2, n - 1) else 2 if variation == 2 and 8 <= col <= 12 else 0
+
+    # A hanging folded hem has thickness, a changing drop and daylight around each tie.
+    uv = [(i / n, k) for k in (0, 1) for i in range(n + 1)]
+    hem = [(a, b - .012 * k, c - k * (.064 + .014 * math.sin(u * 13 + variation)))
+           for u, k in uv for a, b, c in (point(u, 0),)]
+    fabric("awning valance", hem, uv, 2, n + 1, palette[1])
+    left_col = 4 + variation
+    uv = [(i / n, j / m) for j in range(1, 4) for i in range(left_col, left_col + 6)]
+    for offset in (-.009, .009):
+        cloth = [(a, b, z + offset) for a, b, z in (point(*q) for q in uv)]
+        repair = fabric("stitched tarp repair", cloth, uv, 3, 6, patch)
+        repair.modifiers[0].thickness = .003
+        repair.data.materials.append(palette[2])
+        for face in repair.data.polygons:
+            if face.index % 5 in (0, 4):
+                face.material_index = 1
+
+    corners = [Vector(point(u, v)) for u, v in ((0, 0), (1, 0), (0, 1), (1, 1))]
+    for i, tip in enumerate(corners):
+        tip.z += .02
+        foot = tip.copy()
+        foot.x += .039 if i % 2 == 0 else -.029
+        foot.y += .04 if i < 2 else -.04
+        foot.z = FLOOR
+        pole(foot, tip + Vector((.012, .01, .08)), .026 if i < 2 else .031)
+        for z in (.016, .029, .043):
+            rod("rope around pole", tip + Vector((0, 0, z)), tip + Vector((0, 0, z + .007)), .031, jute)
+    for a, b in ((0, 1), (2, 3), (0, 2), (1, 3)):
+        pole(corners[a] - Vector((0, 0, .057)), corners[b] - Vector((0, 0, .057)), .021)
+    wires([(corners[2], corners[3], .05)], .006, jute)
+
+
+def slate(key, x, y, z, width=.34, turn=0):
+    q = Vector((x, y, z))
+    matrix = Matrix.Rotation(turn, 3, "Z")
+    h = width * 240 / 440
+    def board(name, recess, scale, material):
+        return mesh(name, [q + matrix @ Vector((u * width * scale, v + recess, h * j))
+                           for u, v, j in ((-.5, 0, 0), (.5, 0, 0), (.5, .07, 1), (-.5, .07, 1))],
+                    [(0, 1, 2, 3)], material, [(0, 0), (1, 0), (1, 1), (0, 1)])
+    board("slate backing", .014, 1.06, market_wood).modifiers.new("Slate thickness", "SOLIDIFY").thickness = .018
+    board(key, -.006, 1, sign_material(key))
+
+
+def masala(x):
+    canopy(x, 3.38, (.17, .33, .45), 0)
+    scan("xdhhdfp", x - .24, -9.92, FLOOR, (2.28, .69, .63), 2900, -.018)
+    scan("xdghefg", x + 1.13, -9.87, FLOOR, (.70, .65, .72), 2200, .045)
+    # A platform balance with a shallow steel pan and two iron weights.
+    box("balance base", (x + .98, -10.11, .87), (x + 1.32, -9.75, .943), stained_metal)
+    rod("balance pillar", (x + 1.15, -9.97, .93), (x + 1.15, -9.97, 1.07), .045, stained_metal)
+    scan("vlrjcdc", x + 1.04, -9.96, 1.03, (.34, .27, .065), 700, -.11, tint=(.76, .75, .66))
+    rod("balance weights", (x + 1.36, -9.95, .873), (x + 1.36, -9.95, .953), .041, stained_metal)
+    rod("balance weights", (x + 1.46, -9.94, .873), (x + 1.46, -9.94, .923), .028, stained_metal)
+    dishes = (
+        (-1.18, -10.02, "ukqpfhsaw", "xemmcdc", .35, .124, (1.18, .60, .52)),
+        (-.71, -10.17, "xemnbiu", "xesjeay", .44, .19, (1.12, .97, .70)),
+        (-.24, -10.04, "vlrjcdc", "xiihday", .38, .13, (.84, 1.02, .77)),
+        (.22, -10.13, "xemnbiu", "xihlde1", .43, .16, (1.13, .83, .75)),
+        (.64, -10.00, "xd0pbbt", "xetodbs", .31, .089, (1, .91, .77)),
+        (-.94, -9.73, "xemnbiu", "xetncfm", .31, .079, (1, 1, .93)),
+        (-.48, -9.73, "xelvejo", "xfpkdhe", .36, .095, (1, 1, .92)),
+        (.06, -9.73, "ukqpfhsaw", "xemmcdc", .35, .145, (1.16, .79, .44)),
+    )
+    for i, (dx, y, cup, fill, d, h, tint) in enumerate(dishes):
+        turn = market_rng.uniform(-.65, .65)
+        scan(cup, x + dx, y, .777, (d, d * .86, .085 + .009 * (i % 3)), 880, turn)
+        # The bowl and contents share a bearing point, but retain their distinct shapes.
+        width = .63 if cup == "xd0pbbt" else .74
+        scan(fill, x + dx, y, .831, (d * width, d * width * .86, h),
+             1950 if fill == "xfpkdhe" else 570, turn + .26, tint=tint)
+    scan("xemmcdz", x + 1.43, -9.80, .872, (.18, .17, .041), 550, .42)
+    for i, (key, dx, y, w, h) in enumerate((
+        ("xdjmdc1", -1.38, -10.49, .43, .43), ("xdjlfbl", -.89, -10.52, .44, .35),
+        ("xdjkbcy", -.38, -10.48, .48, .50), ("xdjlfcw", 1.31, -10.49, .44, .40),
+    )):
+        scan(key, x + dx, y, FLOOR, (w, .39, h), 1450, i * .47 - .63)
+    scan("xdhlccu", x - 1.32, -9.47, FLOOR, (.44, .31, .80), 1200, .52)
+    scan("xdhlbde", x + .60, -9.41, FLOOR, (.46, .26, .96), 1200, -.51)
+    scan("xfxibbe", x - .04, -9.47, FLOOR, (.72, .34, .64), 900, .15)
+    scan("riiveayqx", x + .37, -10.19, .79, (.24, .09, .044), 520, -.29, (0, .05))
+    scan("riiveayqx", x - .37, -10.5, .64, (.24, .09, .04), 430, -.75, tint=(.77, .72, .64))
+    scan("xetodbs", x - 1.37, -10.485, .555, (.27, .25, .025), 320, -.32)
+    scan("xfpkdhe", x - .88, -10.535, .461, (.28, .25, .038), 950, -.17)
+    spill_rng = random.Random(175)
+    for i in range(15):
+        dx, y = spill_rng.uniform(-1.11, -.75), spill_rng.uniform(-10.73, -10.61)
+        size = spill_rng.uniform(.019, .047)
+        scan("xetodbs" if i % 4 else "xetncfm", x + dx, y, .151,
+             (size, size * .63, .002 + size * .12), 24, i * .83)
+    slate("market-masala", x + .78, -10.27, .79, .39, -.085)
+    slate("market-dal", x - .65, -10.67, .22, .31, .13)
+
+
+def baskets(x):
+    canopy(x, 3.21, (.54, .31, .14), 1, 2.17)
+    scan("xdhhdfp", x + .14, -9.80, FLOOR, (2.5, .61, .53), 2100, .021)
+    for key, dx, y, z, size, turn, lod in (
+        ("ueihbhefa", -1.25, -10.48, FLOOR, (.43, .39, .62), .4, 3100),
+        ("xhllfcq", -.79, -10.44, FLOOR, (.36, .34, .47), -.19, 2100),
+        ("xhllfjb", 1.18, -10.44, FLOOR, (.42, .35, .43), .55, 1800),
+        ("xhtobeb", -.39, -9.76, .69, (.35, .36, .47), .37, 1550),
+        ("xhllfjb", -.85, -9.76, .68, (.31, .29, .39), 2.1, 1200),
+        ("xelvejo", .30, -9.83, .68, (.52, .46, .24), -.17, 1950),
+        ("xelvejo", .31, -9.85, .78, (.45, .40, .19), .68, 850),
+        ("ukqpfhsaw", .36, -9.88, .84, (.37, .34, .13), 1.0, 750),
+        ("xftjbbv", 1.08, -9.78, .68, (.55, .39, .14), -1.2, 1700),
+        ("vhnmbdcs", .88, -10.40, FLOOR, (.32, .32, .22), -.25, 900),
+        ("yccqdcq", -.25, -10.46, FLOOR, (.48, .39, .24), -.10, 880),
+        ("xdwkbin", -.24, -10.42, .31, (.38, .3, .14), .14, 1150),
+    ):
+        scan(key, x + dx, y, z, size, lod, turn)
+    for key, dx, z, size, tilt, yaw, top in (
+        ("xftjbbv", -.97, 1.24, (.60, .54, .09), (1.31, .05), -.21, 1.77),
+        ("xd0pbbt", .05, 1.42, (.55, .51, .12), (1.48, -.08), .16, 1.92),
+        ("xelvejo", .86, 1.34, (.43, .39, .20), (1.1, .15), .23, 1.75),
+    ):
+        scan(key, x + dx, -9.62, z, size, 1450, yaw, tilt)
+        wires([((x + dx - .075, -9.60, top), (x + dx, -9.38, 2.42), .016)], .005, jute)
+    slate("market-baskets", x + .88, -10.19, .70, .34, .11)
+
+
+def cloth_stall(x):
+    canopy(x, 3.32, (.27, .38, .24), 2, 2.27)
+    scan("rlctbdhqx", x - .02, -9.62, FLOOR, (2.81, .62, 2.19), 3850, .031)
+    scan("tgmsdc0fa", x + 1.45, -9.46, FLOOR, (.069, .064, 1.94), 370, .09, (0, -.06))
+    scan("xdhhdfp", x + .10, -10.04, FLOOR, (2.55, .78, .46), 2050, -.02)
+    for key, dx, y, bottom, size, yaw, tilt, limit in (
+        ("xdwkber", .92, -9.47, .85, (1.12, 1.37, .025), -.08, (1.46, -.038), 1600),
+        ("xdyibgr", -.15, -9.43, .73, (.94, 1.54, .026), .045, (1.51, .04), 1740),
+    ):
+        rug = scan(key, x + dx, y, bottom, size, limit, yaw, tilt)
+        rug["market_rug_front"] = True
+        top = bottom + size[1] * math.sin(tilt[0])
+        for side in (-.32, .32):
+            at = x + dx + side * size[0]
+            wires([((at, y + .09, top - .045), (at - .016, -9.48, 2.30), .011)], .005, jute)
+    scan("xj0kbig", x - 1.12, -9.58, .86, (.48, .27, 1.11), 1700, .17, tint=(1.12, .86, .61))
+    scan("xj1iehq", x + 1.04, -9.94, FLOOR, (.59, .43, .19), 1020, -.07, tint=(1.39, .86, .61))
+    scan("xdwkber", x + .19, -10.09, .611, (1.50, .58, .016), 1250, -.03)
+    for i, (key, width, depth, tint) in enumerate((
+        ("xdyibgr", .54, .41, (1, .87, .80)),
+        ("xdwkber", .46, .37, (.80, 1, .90)),
+        ("xdyibgr", .39, .31, (.76, .88, 1.17)),
+    )):
+        scan(key, x + .94 + .025 * i, -10.15 + .021 * i, .617 + .033 * i,
+             (width, depth, .038), 620, -.13 + .13 * i, tint=tint)
+    for i, (dx, y, z, k, width, tint) in enumerate((
+        (-.70, -10.24, .634, "xdwlcar", 1.04, (.93, .83, .77)),
+        (-.61, -10.03, .66, "xdyjaex", 1.24, (1, .84, .76)),
+        (-.61, -9.86, .75, "xdwlcar", .98, (.83, .92, .78)),
+    )):
+        scan(k, x + dx, y, z, (width, .12 + i * .013, .13), 1000, -.12 + i * .08, tint=tint)
+    for i, (dx, y, z, tint) in enumerate(((.44, -10.19, .62, (1, 1, 1)), (.54, -9.87, .68, (.82, .93, 1.08)),
+                                                   (1.13, -10.48, FLOOR, (1.16, .78, .61)))):
+        scan("xfthfgf", x + dx, y, z, (.43 + i * .02, .37, .13), 1400, .17 - i * .20,
+             (.15 * i, -.1 * i), tint)
+    for i, tint in enumerate(((.62, .75, 1.24), (.75, .98, .85), (1.23, .79, .62))):
+        scan("xj1iehq", x - 1.27 + i * .035, -10.14, FLOOR + i * .09,
+             (.38 - i * .045, .35, .13), 660, -.12 + i * .14, tint=tint)
+    slate("market-cloth", x + .09, -10.44, .635, .34, -.12)
+
+
+def pile(x, y, z, items, rows, extent, limit):
+    """Stagger the bottom layer, then cover it with a looser, narrower second layer."""
+    width, depth = extent
+    for j, count in enumerate(rows):
+        for i in range(count):
+            key, w, d, h, tint = items[(i + 2 * j) % len(items)]
+            size = market_rng.uniform(.84, 1.17)
+            dx = width * ((i + .5 + .12 * (j % 2)) / count - .5)
+            dy = depth * ((j + .5) / len(rows) - .5)
+            turn = market_rng.uniform(-math.pi, math.pi)
+            scan(key, x + dx + market_rng.uniform(-.027, .027), y + dy + market_rng.uniform(-.022, .022),
+                 z + market_rng.uniform(0, .022), (w * size, d * size, h * size), limit, turn,
+                 (market_rng.uniform(-.16, .16), market_rng.uniform(-.23, .23)), tint)
+    for i in range(max(rows) - 1):
+        key, w, d, h, tint = items[(i + 1) % len(items)]
+        scan(key, x + width * (i / max(1, max(rows) - 2) - .5) * .69,
+             y + market_rng.uniform(-.085, .085), z + h * .60,
+             (w, d, h), limit, market_rng.uniform(-3, 3), (.27, -.15), tint)
+
+
+def sabzi(x):
+    canopy(x, 3.22, (.55, .48, .34), 3, 2.14)
+    scan("xdhhdfp", x -.11, -9.97, FLOOR, (2.48, .77, .48), 2300, .017)
+    for key, dx, y, z, size, yaw in (
+        ("yexjfhk", -.83, -10.05, .63, (.79, .57, .18), -.14),
+        ("yccqdcq", .07, -9.98, .63, (.80, .56, .24), .11),
+        ("xelvejo", .91, -10.02, .63, (.68, .52, .24), -.24),
+        ("yexjfhk", 1.10, -10.52, FLOOR, (.73, .43, .19), -.11),
+        ("yccqdcq", -.72, -9.49, FLOOR, (.67, .36, .25), .11),
+        ("ukqpfhsaw", -.03, -10.51, FLOOR, (.49, .38, .17), .45),
+    ):
+        scan(key, x + dx, y, z, size, 1300, yaw)
+    garlic = (("tlwlachjw", .096, .087, .085, (1.07, .98, .84)),
+              ("tlwlachjw", .096, .092, .09, (1, 1, .98)),
+              ("tlzleaihw", .069, .048, .042, (1.0, .88, .78)))
+    greens = (("vd4kbcljw", .24, .065, .067, (1.05, 1.2, .95)),
+              ("vdsicd0jw", .28, .083, .079, (1.06, 1.08, .88)))
+    fruit = tuple(("vewlad1iw", .103, .101, .103, t) for t in ((1.11, 1.01, .78), (.90, 1.13, .73), (1.12, .97, .84)))
+    roots = (("veujfawjw", .20, .059, .054, (1.0, .90, .82)), *greens)
+    pile(x - .83, -10.06, .755, garlic, (6, 5, 6), (.64, .37), 230)
+    pile(x + .08, -9.97, .792, greens, (4, 4, 4), (.59, .37), 280)
+    pile(x + .92, -10.01, .760, fruit, (5, 6, 5), (.48, .32), 250)
+    pile(x + 1.10, -10.53, .275, roots, (4, 4), (.55, .24), 230)
+    pile(x - .03, -10.50, .25, garlic, (4, 3), (.33, .23), 210)
+    slate("market-sabzi", x - .52, -10.41, .66, .36, -.15)
+    slate("market-fruit", x + .99, -10.45, .55, .34, .11)
+
+
+for (name, x, width), dress in zip(BAZAAR_STALLS, (masala, baskets, cloth_stall, sabzi), strict=True):
+    before_market = set(scene.objects)
+    dress(x)
+    if name == "masala":
+        jerrycan = next(iter(load("plastic_jerrycan").values()))
+        put(jerrycan, (x + .35, -9.50, FLOOR), .30, .29 / jerrycan[1][2], 750)
+    for o in set(scene.objects) - before_market:
+        part(o, "bazaar-west" if x < 0 else "bazaar-east")
+
 bpy.context.view_layer.update()
+for group in ("bazaar-west", "bazaar-east"):
+    dg = bpy.context.evaluated_depsgraph_get()
+    count = 0
+    for o in (obj for obj in scene.objects if obj.get("place_part") == group):
+        evaluated = o.evaluated_get(dg)
+        data = evaluated.to_mesh()
+        count += sum(len(p.vertices) - 2 for p in data.polygons)
+        evaluated.to_mesh_clear()
+    print("BAZAAR GEOMETRY", group, count, flush=True)
+
+bpy.context.view_layer.update()
+for scan in ("asphalt_01", "tarred_gravel", "gravel_floor_02", "sandy_gravel", "concrete_pavement",
+             "concrete_pavers_02", "patterned_concrete_pavers", "concrete_floor_worn_001", "cracked_concrete"):
+    credit(SRC / "polyhaven" / scan, scan)
+    USED[scan]["modifications"] = "Retinted, layered and baked into the street surface"
+scene["place_sources"] = json.dumps(list(USED.values()))
 scene["place"] = json.dumps(dict(
     spawn=[-9, 1.6, -21, .42], walk=WALK, obstacles=OBSTACLES, entrance=[-1.4, -10.9],
     sky=dict(top=[.5, .62, .84], horizon=[.86, .87, .86]),
@@ -778,21 +1214,40 @@ prefs.get_devices()
 for d in prefs.devices:
     d.use = d.type == "OPTIX"
 scene.cycles.device, scene.cycles.use_denoising = "GPU", True
-scene.cycles.samples = 160 if MODE == "full" else 32
+scene.cycles.samples = 160 if MODE == "full" else 8 if requested_views else 16
 scene.render.resolution_x, scene.render.resolution_y = (1920, 1080) if MODE == "full" else (960, 540)
 scene.render.resolution_percentage = 100
 scene.render.image_settings.file_format = "JPEG"
 scene.view_settings.view_transform, scene.view_settings.exposure = "AgX", .55
 camera = scene.camera = bpy.data.objects.new("cam", bpy.data.cameras.new("cam"))
 scene.collection.objects.link(camera)
-bpy.ops.wm.save_as_mainfile(filepath=str(SRC / "coaching-building" / "coaching.blend"), compress=True)
+blend_file = Path(os.environ.get("KARM_EXTERIOR_BLEND", SRC / "coaching-building" / "coaching.blend"))
+blend_file.parent.mkdir(parents=True, exist_ok=True)
+bpy.ops.wm.save_as_mainfile(filepath=str(blend_file), compress=True)
 if MODE == "scene":
     raise SystemExit
 VIEWS = (("street", (-17, -25.5, 1.65), (0, -8, 9.2), 20), ("gate", (6.5, -18.5, 1.65), (-2.5, -8, 4.6), 24),
-         ("across", (3, -14, 1.65), (-8, -33, 5), 24), ("road", (-15.5, -20.5, 1.65), (-9.5, -17.6, 0), 24), ("left", (4, -21, 1.65), (-24, -13, 4.5), 22),
-         ("right", (-4, -20, 1.65), (22, -14, 4.5), 22), ("shops", (-6.5, -13, 1.65), (-8, -8, 2), 26), ("kerb", (3.5, -15, 1.65), (-1, -11.8, 0), 26))
+         ("across", (3, -14, 1.65), (-8, -33, 5), 24), ("house-base", (23, -13, 1.65), (28.7, -8, 1.25), 25), ("left", (4, -21, 1.65), (-24, -13, 4.5), 22),
+         ("south-east", (21.7, -21, 1.65), (51, -37, 2.0), 26), ("right", (-4, -20, 1.65), (22, -14, 4.5), 22), ("shops", (-6.5, -13, 1.65), (-8, -8, 2), 26), ("masala-wall", (-12.5, -13.6, 1.65), (-17.9, -8, 1.55), 24))
+if MODE == "bazaar":
+    # Look renders run on the shared 6 GB GPU. The saved scene above retains the full maps.
+    bpy.data.orphans_purge(do_recursive=True)
+    scene.render.use_simplify = True
+    scene.cycles.texture_limit_render = "2048"
+    scene.cycles.max_bounces = 4
+    scene.render.use_persistent_data = True
+    VIEWS = tuple((name, (x + offset, -12.63, 1.64), (x, -10.34, 1.11), 20)
+                  for (name, x, _), offset in zip(BAZAAR_STALLS, (-.43, -.56, .51, .50)))
+    VIEWS += (("along", (-21.1, -13.22, 1.75), (-10.3, -9.95, 1.47), 23),
+              ("texture", (-18.87, -11.11, 1.60), (-18.52, -10.07, .83), 42))
+    unknown = set(requested_views) - {name for name, *_ in VIEWS}
+    if unknown:
+        raise ValueError(f"Unknown bazaar views: {', '.join(sorted(unknown))}")
+    if requested_views:
+        VIEWS = tuple(view for view in VIEWS if view[0] in requested_views)
+
 for name, at, look, lens in VIEWS:
     camera.location, camera.data.lens = at, lens
     camera.rotation_euler = (Vector(look) - Vector(at)).to_track_quat("-Z", "Y").to_euler()
-    scene.render.filepath = str(OUT / name)
+    scene.render.filepath = str(OUT / (name if MODE == "bazaar" else f"street-{name}"))
     bpy.ops.render.render(write_still=True)

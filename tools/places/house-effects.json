@@ -2,45 +2,47 @@
   "place": "house",
   "prefix": "house",
   "exposure": 1.8,
-  "spawn": [-2.9, 1.6, -2.85, 0.48],
+  "spawn": [-2.9, 1.6, -2.85, 0.52],
   "exits": [
     {"at": [-2.95, -3.08], "label": "Leave Ira's flat", "to": "street", "spawn": [5.2, -16.6, 0.25]}
   ],
   "fan": {"part": "fan", "pivot": [-1.47, 2.654, 0.72], "radiansPerSecond": 2.1},
   "effects": {
-    "sky": {"mood": "dusk", "level": 0.75, "tint": [1, 0.94, 0.85]},
-    "sun": {"to": [0.32, -0.46, -0.88], "colour": [1.9, 1.25, 0.73]},
+    "sky": {"mood": "dusk", "level": 0.13, "tint": [1, 0.9, 0.75]},
+    "sun": {"to": [0.32, -0.36, -0.88], "colour": [2.1, 1.35, 0.72]},
     "lamps": [
-      {"at": [1.013, 1.216, 3.194], "colour": [1, 0.52, 0.21], "strength": 0.008, "reach": 0.75, "flicker": "bulb"},
-      {"at": [9.04, 1.27, 2.09], "colour": [1, 0.67, 0.36], "strength": 0.013, "reach": 1.8},
-      {"at": [2.22, 2.527, -1.92], "colour": [1, 0.78, 0.55], "strength": 0.009, "reach": 2.25},
-      {"at": [-3.82, 2.235, -0.13], "colour": [1, 0.75, 0.53], "strength": 0.007, "reach": 1.7},
-      {"at": [1.99, 2.565, 3.33], "colour": [1, 0.75, 0.53], "strength": 0.007, "reach": 1.65},
-      {"at": [4.91, 2.335, 2.35], "colour": [1, 0.75, 0.53], "strength": 0.007, "reach": 1.35}
+      {"at": [1.33, 0.872, 3.14], "colour": [1, 0.52, 0.21], "strength": 0.012, "reach": 0.7, "flicker": "bulb"},
+      {"at": [9.04, 1.27, 2.09], "colour": [1, 0.67, 0.36], "strength": 0.013, "reach": 1.6},
+      {"at": [2.37, 2.527, -1.85], "colour": [1, 0.78, 0.55], "strength": 0.009, "reach": 2},
+      {"at": [3.73, 1.5, 3.18], "colour": [1, 0.72, 0.45], "strength": 0.011, "reach": 1.4},
+      {"at": [-3.82, 1.995, -0.86], "colour": [1, 0.75, 0.53], "strength": 0.007, "reach": 1.1},
+      {"at": [-3.82, 1.995, 2.34], "colour": [1, 0.75, 0.53], "strength": 0.007, "reach": 1.1},
+      {"at": [4.18, 2.175, 2.35], "colour": [1, 0.75, 0.53], "strength": 0.007, "reach": 1.2},
+      {"at": [7.9, 2.96, 1.6], "colour": [1, 0.8, 0.58], "strength": 0.007, "reach": 1.6}
     ],
     "shafts": [
-      {"at": [-2.49, 1.27, 3.37], "into": [0, -1], "size": [0.48, 1.9], "length": 3.9, "colour": [1, 0.73, 0.42], "strength": 0.067},
-      {"at": [-1.35, 1.27, 3.48], "into": [0, -1], "size": [1.35, 1.95], "length": 4.2, "colour": [1, 0.79, 0.53], "strength": 0.058},
-      {"at": [8.46, 1.69, 3.61], "into": [0, -1], "size": [1.17, 1.27], "length": 3.15, "colour": [1, 0.76, 0.47], "strength": 0.042}
+      {"at": [-1.4, 1.25, 3.4], "into": [0.34, -0.94], "size": [1.05, 2.1], "length": 4.4, "colour": [1, 0.76, 0.45], "strength": 0.06},
+      {"at": [-2.6, 1.25, 3.3], "into": [0.34, -0.94], "size": [1.1, 2.1], "length": 3.2, "colour": [1, 0.8, 0.55], "strength": 0.035},
+      {"at": [8.5, 1.7, 3.5], "into": [0.34, -0.94], "size": [0.95, 1.4], "length": 2.9, "colour": [1, 0.76, 0.47], "strength": 0.045}
     ],
     "motes": [
-      {"kind": "dust", "at": [-1.29, 1.25, 2.22], "box": [2.4, 1.8, 2.3], "count": 45, "colour": [1, 0.76, 0.53], "alpha": 0.17},
-      {"kind": "dust", "at": [8.62, 1.55, 2.64], "box": [1.5, 1.65, 1.6], "count": 17, "colour": [1, 0.75, 0.45], "alpha": 0.13}
+      {"kind": "dust", "at": [-0.9, 1.25, 1.7], "box": [2.4, 1.8, 2.6], "count": 45, "colour": [1, 0.76, 0.53], "alpha": 0.17},
+      {"kind": "dust", "at": [8.62, 1.55, 2.5], "box": [1.5, 1.65, 1.6], "count": 17, "colour": [1, 0.75, 0.45], "alpha": 0.13}
     ],
     "sway": [
-      {"part": "curtains", "from": [-3.56, 0.03, 3.24], "to": [-2.34, 2.74, 3.46], "hold": "top", "amount": 0.051},
-      {"part": "curtains", "from": [-0.47, 0.03, 3.24], "to": [0.88, 2.74, 3.46], "hold": "top", "amount": 0.041},
-      {"part": "curtains", "from": [7.16, 0.75, 3.41], "to": [7.99, 2.70, 3.62], "hold": "top", "amount": 0.026},
-      {"part": "curtains", "from": [9.14, 0.75, 3.41], "to": [9.85, 2.70, 3.62], "hold": "top", "amount": 0.031}
+      {"part": "curtains", "from": [-3.3, 0, 3.3], "to": [-1.88, 2.63, 3.46], "hold": "top", "amount": 0.045},
+      {"part": "curtains", "from": [-0.95, 0, 3.3], "to": [0.6, 2.63, 3.46], "hold": "top", "amount": 0.04},
+      {"part": "curtains", "from": [7.1, 0.75, 3.45], "to": [8.05, 2.63, 3.6], "hold": "top", "amount": 0.022},
+      {"part": "curtains", "from": [8.95, 0.75, 3.45], "to": [9.85, 2.63, 3.6], "hold": "top", "amount": 0.022}
     ],
     "surfaces": {
-      "shell": {"kind": "plaster", "metres": 1.2, "depth": 0.12, "gloss": 0.025, "fade": 8}
+      "shell": {"kind": "plaster", "metres": 1.2, "depth": 0.08, "gloss": 0.025, "fade": 8}
     },
     "water": {
-      "part": "ground", "height": 0, "roughness": 0.41, "strength": 0.24, "ripple": 0, "cool": false,
-      "pools": [[-0.15, -0.15, 5.0, 4.1], [8.12, 1.68, 2.55, 2.3]]
+      "part": "ground", "height": 0, "roughness": 0.41, "strength": 0.3, "ripple": 0, "cool": false,
+      "pools": [[0, 0, 4, 3.5], [4.85, 1.5, 0.85, 1.05], [7.9, 1.65, 2.25, 2]]
     },
     "people": 0.95,
-    "look": {"contrast": 1.06, "vignette": 0.19, "highlightsHue": 38, "highlightsDensity": 15, "midtonesHue": 31, "midtonesDensity": 6, "shadowsHue": 216, "shadowsDensity": 5}
+    "look": {"contrast": 1.06, "vignette": 0.19, "highlightsHue": 38, "highlightsDensity": 5, "midtonesHue": 31, "midtonesDensity": 0, "shadowsHue": 216, "shadowsDensity": 7}
   }
 }

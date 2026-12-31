@@ -1,0 +1,183 @@
+{
+  "assets": [
+    {
+      "path": "assets/key-art.webp",
+      "source": "Karm Kaand_ Exam Scandal Files.png",
+      "author": "Karm Kaand project, supplied key art",
+      "license": "project-original",
+      "edits": "Downscaled to 1320 pixels wide and converted to WebP. Replaced the real-world exam name with the fictional Sanjeevani Entrance Test on a textured label. Screen-blended warm monochrome VHS tracking texture into the poster.",
+      "sha256": "5111976d31341515344f45491603f2cfe5b48f15ec66b543e5605c8796e2dbbf",
+      "texture": {
+        "author": "Resource Boy",
+        "source": "https://resourceboy.com/textures/vhs-textures/",
+        "sha256": "01db5ea99fa72ec1dfc98c4b1a93b16334a9e5d1e818de2800c904e1b8ab8dd4",
+        "license": "Resource Boy License, commercial website composite only",
+        "licenseUrl": "https://resourceboy.com/license/",
+        "sourceFile": "006.jpg"
+      }
+    },
+    {
+      "path": "assets/street.webp",
+      "source": "tools/website_stills.py",
+      "author": "Karm Kaand project",
+      "license": "project-original",
+      "edits": "Photographed in the game with original black and white masks (tools/masks.js). Encoded as WebP at quality 82.",
+      "sha256": "87042be9772e23ebb26f336b3989f1f7c81c3ba99cd6778cafdbc6cc66344a37",
+      "underlyingAssets": "capture-credits.txt"
+    },
+    {
+      "path": "assets/rooftop.webp",
+      "source": "qa/graphics/final/roof-sun.jpg",
+      "author": "Karm Kaand project",
+      "license": "project-original",
+      "edits": "Downscaled to 1120 pixels wide and converted to WebP.",
+      "sha256": "a670367b413b6636e851136933c80a9423963d04084a59bf559c6328a677a1a1",
+      "underlyingAssets": "capture-credits.txt"
+    },
+    {
+      "path": "assets/basti.webp",
+      "source": "tools/website_stills.py",
+      "author": "Karm Kaand project",
+      "license": "project-original",
+      "edits": "Photographed in the game with original black and white masks (tools/masks.js). Encoded as WebP at quality 82.",
+      "sha256": "09374006587e5f8a41f978436c5c7a4bc0ac87747271a81d5edea864b0c9b0f9",
+      "underlyingAssets": "capture-credits.txt"
+    },
+    {
+      "path": "assets/office.webp",
+      "source": "qa/graphics/final/corridor.jpg",
+      "author": "Karm Kaand project",
+      "license": "project-original",
+      "edits": "Downscaled to 1120 pixels wide and converted to WebP.",
+      "sha256": "460c542410dcc8a029406a65bf4f1d130eed3bdc760d87e40290dbc4bb97ca4d",
+      "underlyingAssets": "capture-credits.txt"
+    },
+    {
+      "path": "assets/yard.webp",
+      "source": "qa/graphics/final/yard-sun.jpg",
+      "author": "Karm Kaand project",
+      "license": "project-original",
+      "edits": "Downscaled to 1120 pixels wide and converted to WebP.",
+      "sha256": "0dce77530ca33cc2e281ce633c18999bced38d78ff2c22ae15cf520d32abc01d",
+      "underlyingAssets": "capture-credits.txt"
+    },
+    {
+      "path": "assets/hall.webp",
+      "source": "qa/graphics/final/hall-rows.jpg",
+      "author": "Karm Kaand project",
+      "license": "project-original",
+      "edits": "Downscaled to 1120 pixels wide and converted to WebP.",
+      "sha256": "c97fa9afa2803be62d5a3855ba5f1f103711e37973793094c238c265b4b1d6c3",
+      "underlyingAssets": "capture-credits.txt"
+    },
+    {
+      "path": "assets/click.ogg",
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "edits": "Copied from the mirror and renamed. Volume adjusted during playback.",
+      "sha256": "ccfb7fa0cccdd9faec0eb16033c732b1e308d139d80f799161495d58f7adcdb9",
+      "mirror": "https://github.com/ricardo/overlay-motion/blob/main/public/sfx/library/kenney-click-001.ogg",
+      "mirrorCredits": "https://github.com/ricardo/overlay-motion/blob/main/docs/sfx-library.md"
+    },
+    {
+      "path": "assets/stamp.ogg",
+      "source": "https://kenney.nl/assets/impact-sounds",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "edits": "Copied from the mirror and renamed. Volume adjusted during playback.",
+      "sha256": "49e7ca88743fca974bb8676ea138b751cfd8f9033b5e7af8736c2a215d6edbc1",
+      "mirror": "https://github.com/ricardo/overlay-motion/blob/main/public/sfx/library/kenney-impact-soft.ogg",
+      "mirrorCredits": "https://github.com/ricardo/overlay-motion/blob/main/docs/sfx-library.md"
+    },
+    {
+      "path": "assets/slide.ogg",
+      "source": "https://kenney.nl/assets/casino-audio",
+      "author": "Kenney",
+      "license": "CC0-1.0",
+      "edits": "Copied from the mirror and renamed. Volume adjusted during playback.",
+      "sha256": "006cf9822d15d7063f8899e56041f41646df30adb6fbd8b974ee5d5420012690",
+      "mirror": "https://github.com/ricardo/overlay-motion/blob/main/public/sfx/library/kenney-card-slide.ogg",
+      "mirrorCredits": "https://github.com/ricardo/overlay-motion/blob/main/docs/sfx-library.md"
+    },
+    {
+      "path": "assets/barlow-condensed-black.ttf",
+      "source": "https://github.com/google/fonts/blob/main/ofl/barlowcondensed/BarlowCondensed-Black.ttf",
+      "author": "The Barlow Project Authors, led by Jeremy Tribby",
+      "license": "OFL-1.1",
+      "edits": "Renamed file.",
+      "sha256": "e74b750df582c608f35db467b711b2b60d2217618e85e60b72b42dfd00446cab"
+    },
+    {
+      "path": "assets/barlow-OFL.txt",
+      "source": "https://github.com/google/fonts/blob/main/ofl/barlowcondensed/OFL.txt",
+      "author": "The Barlow Project Authors, led by Jeremy Tribby",
+      "license": "OFL-1.1",
+      "edits": "Renamed file.",
+      "sha256": "186d750eb496a4c17a76385f82be6aea2ac1cf2de074a811d63786cf374ea73f"
+    },
+    {
+      "path": "assets/reel-classroom.webp",
+      "source": "qa/1080p/cinema-window.jpg",
+      "author": "Karm Kaand project",
+      "license": "project-original",
+      "edits": "Cropped to 1488 x 837 at x=288, y=132 to remove the capture HUD. Downscaled to 1280 x 720. Encoded as WebP at quality 90.",
+      "sha256": "34df878f69f2ef1064017f8fd60d52428af8e1623937d4e70a50e9cff804fbb3",
+      "underlyingAssets": "capture-credits.txt"
+    },
+    {
+      "path": "assets/reel-house.webp",
+      "source": "qa/places/house-study.jpg",
+      "author": "Karm Kaand project",
+      "license": "project-original",
+      "edits": "Encoded as WebP at quality 90.",
+      "sha256": "813d65e3d9adc8f72cfdc1de6dbf6a478263c5ca937ecc021c0cee5b924f8558",
+      "underlyingAssets": "capture-credits.txt"
+    },
+    {
+      "path": "assets/reel-site.webp",
+      "source": "qa/places/site-meeting.jpg",
+      "author": "Karm Kaand project",
+      "license": "project-original",
+      "edits": "Encoded as WebP at quality 90.",
+      "sha256": "8ff0d96313b5a03e7c5505123f48beabb4a79d1f40470e2908d3e898285a75c6",
+      "underlyingAssets": "capture-credits.txt"
+    },
+    {
+      "path": "assets/reel-basti-night.webp",
+      "source": "qa/places/basti-night-room.jpg",
+      "author": "Karm Kaand project",
+      "license": "project-original",
+      "edits": "Encoded as WebP at quality 90.",
+      "sha256": "bbe21005af785d84ce6fae8fbe9d42d5748f4c5a6dac830c89b3085237d40976",
+      "underlyingAssets": "capture-credits.txt"
+    },
+    {
+      "path": "assets/first-date.webp",
+      "source": "tools/website_stills.py",
+      "author": "Karm Kaand project",
+      "license": "project-original",
+      "edits": "Photographed in the game with original black and white masks (tools/masks.js). Encoded as WebP at quality 82.",
+      "sha256": "9ccd86808f4b44b26e7b4a8b32ca6f9c9a4ea1e5b1259c9bb157bc9e4f19dc40",
+      "underlyingAssets": "capture-credits.txt"
+    }
+  ],
+  "walk": {
+    "path": "walk/",
+    "source": "tools/walkthrough.py and tools/walkthrough_pack.py",
+    "author": "Karm Kaand project",
+    "license": "project-original",
+    "edits": "Photographed frame by frame in the game, with original black and white masks on the people (tools/masks.js). Door opening and night fade composited from those frames.",
+    "underlyingAssets": "capture-credits.txt",
+    "frames": {
+      "wide": {
+        "count": 362,
+        "sha256": "f7d385292b9b27802867cbe10a5ec1ffc54db0c5a2b0ce92b40bc13fa74539e9"
+      },
+      "tall": {
+        "count": 184,
+        "sha256": "d9c269307e10475541eadeb8c0a4f31a849973afecc8f53ea449de5281a7350a"
+      }
+    }
+  }
+}

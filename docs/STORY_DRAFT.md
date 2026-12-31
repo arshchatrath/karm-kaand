@@ -8,7 +8,7 @@ Marked **[user]** = the user's decision. Marked *(idea)* = suggested, not approv
 
 | Ch | Place | What happens | Play |
 | --- | --- | --- | --- |
-| 01 The Backbencher | classroom, coaching street, PG room | 38/180. Family pressure. Manu says Ira likes him, and that her father sits high in the exam office. | walk, talk, phone; tell Manu the truth or lie |
+| 01 The Backbencher | classroom, coaching street, PG room | 38/180. Family pressure. **[user]** Kabir and Ira match on Hinge. On their first date they discover they attend different batches at Margin. | walk, talk, phone; tell Manu the truth or lie |
 | 02 Love, Lies & Attendance | rooftop, Ira's house | **[user]** Kabir gets close to Ira to reach her father. He hides a mic in the house. Ira overhears her father talking about a guard, and takes the guard's number from his phone for Kabir. | dialogue; mission 1: plant the mic during a visit without being noticed |
 | 03 Everybody Has a Price | phone call, then the unfinished building | **[user]** Kabir calls the guard and manipulates him too. The guard will help only for money, and sets a meeting in a shady place. | phone call with bluff choices; the meeting |
 | 04 Dirty Money | junkyard, derelict building | **[user]** The choice: arrange a few lakhs, or do a dirty job. Either way he ends up doing the job: steal a shady bag from local goons in the abandoned building. | choice, then mission 2: get the bag out |
@@ -18,6 +18,14 @@ Marked **[user]** = the user's decision. Marked *(idea)* = suggested, not approv
 | 08 The Butterfly Effect | open | The consequences. | open |
 
 **Getting caught [user]:** a full-screen fail moment in the style of open-world crime games, then restart from the last checkpoint. Use our own words and look, not GTA's "WASTED". *(idea: "KAAND HO GAYA")*
+
+## First meeting, 28 December revision
+
+Kabir and Ira are both 20. After either reply to Manu, Kabir opens his Hinge match. Ira wants chai and a date without comparing marks. They agree to meet by a tea shop at five. Neither knows the other studies at Margin.
+
+Their first date is on the street. A note on Kabir's hand about a rattling fan gives their classroom away. He attends the morning batch, she attends in the evening. They have been answering each other's scribbles on the last bench by the window for months.
+
+The next day Ira invites him up to the coaching rooftop. She wants a study partner who will talk about mistakes instead of ranks. They agree to exchange mock papers at her house on Sunday. Only then does Kabir learn that her father works at the exam office. She notices his sudden interest. The Sunday visit leads into Mission 1. How Ira discovers his betrayal is still open.
 
 ## Details that make it hold together *(ideas)*
 
@@ -39,3 +47,14 @@ Sight and hearing of guards, a suspicion meter, hiding places, checkpoints, and 
 2. How does Ira find out that he used her?
 3. *Decided:* **[user]** the paper is real.
 4. Who catches up with him at the end: the police, the goons, Ira's father, or the guard?
+
+## Weapons (user decision, 29 December 2026)
+
+The goons carry pistols and the guards carry old .303 rifles. They are there as a threat: the player is never armed and nobody is shot unless the user decides otherwise.
+
+## New script and swapped places (user decision, 29 December 2026)
+
+- `docs/archive/story/FULL-SCRIPT.md` is the story now. Its direction stays; its dialogue may be rewritten to be funnier and more absurd.
+- **[user]** Kabir meets the corrupt guard in the **junkyard**. The **unfinished building** is the goons' den, where the bag is. This wins over chapters 03 to 05 above and over the junkyard setting of the script's mission 3.
+- **[user]** The unfinished building gets two to three storeys that Kabir climbs. High jumps end in a hard landing. Anyone hiding behind a shelf or similar crouches.
+- **[user]** Look to aim for: `qa/reference/aaa-target.jpg`.

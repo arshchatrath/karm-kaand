@@ -19,10 +19,17 @@ body[data-ready]>header{animation:title-out 1.6s 4s forwards}
 h1{margin:.25em 0;font:italic 30px Georgia}
 body>footer{position:fixed;bottom:0;left:0;padding:3vh 4vw;color:#fff9e5;text-shadow:0 1px 4px black;pointer-events:none;background:linear-gradient(0deg,#10090088,transparent);width:92vw}
 #door-prompt:not(:empty){display:table;margin-bottom:6px;padding:4px 8px;background:#171610;font-size:16px;line-height:22px;white-space:pre}
-@media(max-width:640px){body>footer{padding:12px;width:auto;right:0;font-size:13px;line-height:18px}}
+@media(max-width:640px){body>footer{padding:26px 12px 12px;background:linear-gradient(0deg,#100900e0 60%,transparent);width:auto;right:0;font-size:13px;line-height:18px}}
 #fallback{max-width:720px;margin:auto;padding:110px 16px 80px;overflow-wrap:break-word}
 #fallback a{color:#ffe3a9;display:inline-block;padding:12px 0}
 #fallback img{display:block;width:100%;height:auto}
+body:not([data-ready]):has(>.reel)>header{visibility:hidden}
+.stairs-cut,html.stairs body::before{content:'';position:fixed;inset:0;z-index:99;background:#000}
+.stairs-cut{animation:stairs-dark .4s both}
+@keyframes stairs-dark{from{opacity:0}}
+html.stairs body::before{transition:opacity .7s;pointer-events:none}
+html.stairs body[data-ready]::before{opacity:0}
+html.stairs body>header{display:none}
 </style>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="./src/type.css">
@@ -36,18 +43,30 @@ const scenes = {
   classroom: ['classroom', 1, 'Morning batch'],
   street: ['street', 1, 'Coaching street'],
   basti: ['lane', 1, 'The way home', { office: 7 }],
+  'basti-night': ['lane', 7, 'The night before the exam'],
   rooftop: ['rooftop', 2, 'After class'],
   house: ['house', 2, 'Tea with the family'],
-  site: ['building', 3, 'Third floor, no lift', { junkyard: 5 }],
-  junkyard: ['junkyard', 4, 'Behind the rail sheds'],
+  site: ['building', 4, 'Bajrangi den'],
+  junkyard: ['junkyard', 3, 'Behind the rail sheds', { site: 5 }],
   office: ['office', 6, 'Night shift'],
-  hall: ['exam hall', 7, 'Exam morning']
+  hall: ['exam hall', 7, 'Exam morning'],
+  road: ['Station Road', 1, 'The crossing', { house: 3, site: 5, office: 7 }],
+  platform: ['railway platform', 7, 'Chandreep Road'],
+  studio: ['news studio', 7, 'Darpan Samachar']
 }
 const asked = new URLSearchParams(location.search).get('scene')
+// Taking the stairs keeps the screen dark instead of showing a card. Only for this one load.
+if (new URLSearchParams(location.search).has('stairs')) {
+  document.documentElement.classList.add('stairs')
+  const url = new URL(location.href)
+  url.searchParams.delete('stairs')
+  history.replaceState(null, '', url)
+}
 let [sceneWord, chapter, line, later = {}] = scenes[Object.hasOwn(scenes, asked) ? asked : 'classroom']
 for (const [mission, next] of Object.entries(later)) {
-  try { if (JSON.parse(localStorage.getItem('margin.mission.' + mission))?.done) chapter = next } catch {}
+  try { if (JSON.parse(localStorage.getItem('margin.mission.' + mission) ?? (mission === 'site' ? localStorage.getItem('margin.mission.junkyard') : null))?.done) chapter = next } catch {}
 }
+if (line === 'Morning batch' && new URLSearchParams(location.search).get('via') === 'street:6') line = 'Evening batch'
 document.title = `Project Margin | ${chapters[chapter]} \u00b7 ${line}`
 const titleCard = `<small>0${chapter} &nbsp; / &nbsp; ${line}</small><h1>${chapters[chapter].replace('&', '&amp;')}</h1>`
 // Catches a script that fails to load and any error thrown before the room is ready.
@@ -64,19 +83,25 @@ addEventListener('error',function fail(e){
   document.readyState==='loading' ? addEventListener('DOMContentLoaded',show) : show()
 },true)
 </script>
+<link rel="stylesheet" href="./src/reel/reel.css">
 </head>
 <body><canvas id="room" tabindex="0" aria-label="Classroom camera. W A S D to move, arrow keys or drag to look, P for phone."></canvas>
 <svg width="0" height="0" style="position:absolute;pointer-events:none" aria-hidden="true">
   <defs>
     <filter id="glass-lens" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
-      <feImage id="lens-map" x="0" y="0" width="100%" height="100%" preserveAspectRatio="none" result="bend"/>
       <feDisplacementMap in="SourceGraphic" in2="bend" scale="22" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
   </defs>
 </svg>
+<div class="reel" aria-hidden="true"><article><b></b><strong></strong><span></span></article></div>
 <header></header>
 <footer><div id="door-prompt" role="status"></div><span id="controls">Loading classroom&#8230;</span></footer>
 <script>
+const reel = document.querySelector('.reel')
+reel.dataset.shot = asked === 'junkyard' ? 'yard' : Object.hasOwn(scenes, asked) ? asked : 'classroom'
+reel.querySelector('b').textContent = 'Case file / 0' + chapter
+reel.querySelector('strong').textContent = chapters[chapter]
+reel.querySelector('span').textContent = line
 document.querySelector('header').innerHTML = titleCard
 document.querySelector('canvas').setAttribute('aria-label', sceneWord[0].toUpperCase() + sceneWord.slice(1) + ' camera. W A S D to move, arrow keys or drag to look, P for phone.')
 document.querySelector('#controls').textContent = 'Loading ' + sceneWord + '\u2026'

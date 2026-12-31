@@ -90,11 +90,11 @@ void main() {
 #endif
 }`
 
-export function installMotes(scene, list, clock) {
+export function installMotes(scene, list, clock, own) {
   let seed = 8117
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
   const made = list.map(({ kind, at, box, count, colour, alpha = 1 }, i) => {
-    const mesh = new Mesh('motes-' + kind + i, scene)
+    const mesh = own(new Mesh('motes-' + kind + i, scene))
     const positions = [], uvs = [], indices = []
     for (let n = 0; n < count; n++) {
       const s = [random(), random(), random()], size = random()
@@ -104,10 +104,10 @@ export function installMotes(scene, list, clock) {
     Object.assign(new VertexData(), { positions, uvs, indices }).applyToMesh(mesh)
     mesh.alwaysSelectAsActiveMesh = true
     mesh.isPickable = false
-    const material = new ShaderMaterial(mesh.name, scene, { vertexSource, fragmentSource }, {
+    const material = own(new ShaderMaterial(mesh.name, scene, { vertexSource, fragmentSource }, {
       attributes: ['position', 'uv'], uniforms: ['view', 'projection', 'at', 'box', 'time', 'tint'],
       defines: ['#define ' + kind.toUpperCase()], needAlphaBlending: true
-    })
+    }))
     material.alphaMode = PREMULTIPLIED
     material.disableDepthWrite = true
     material.backFaceCulling = false

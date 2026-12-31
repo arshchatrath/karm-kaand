@@ -69,7 +69,7 @@ export function createStealth(level, { progress = 0, checkpoint = -1 } = {}) {
   const arrival = level.checkpoints[checkpoint] ?? level.spawn
   return {
     progress, checkpoint, hidden: null, hold: 0, caught: false,
-    guards: level.routes.map(route => {
+    guards: level.routes.map((route,index) => {
       // A checkpoint may sit on a patrol waypoint. Begin a little farther
       // along that patrol so a retry cannot start in immediate contact.
       const start = Math.max(0, route.findIndex(at => gap(at, arrival) > 1.25))
@@ -78,22 +78,30 @@ export function createStealth(level, { progress = 0, checkpoint = -1 } = {}) {
       return {
         at: [...route[start]], yaw: direction ? bearing(route[start], route[next]) : 0,
         next, direction, pause: 1, mode: 'patrol', suspicion: 0,
-        target: null, departure: null, witnessed: false
+        target: null, departure: null, witnessed: false,
+        floor:level.guardFloors?.[index] ?? 0
       }
     })
   }
 }
 
-export function nearbyAction(level, state, at) {
+export function nearbyAction(level, state, at, floor=state.floor ?? 0) {
   if (state.caught) return null
   const objective = level.objectives[state.progress]
   if (state.hidden) return { hide: state.hidden, label: 'Leave hiding spot' }
-  if (objective && !objective.hide && gap(at, objective.at) <= (objective.radius ?? 1.15)) {
+  if (objective && (level.objectiveReady?.(objective, state) ?? true) && (objective.floor ?? 0) === floor && !objective.hide && gap(at, objective.at) <= (objective.radius ?? 1.15)) {
     return { objective, label: objective.hint ?? objective.label }
   }
   if (!objective && level.objectives.length) return null
-  const hide = level.hides.find(spot => gap(at, spot.at) <= (spot.radius ?? 1))
+  const hide = level.hides.find(spot => (spot.floor ?? 0) === floor && gap(at, spot.at) <= (spot.radius ?? 1))
   return hide ? { hide, label: 'Hide · ' + hide.name } : null
+}
+
+export function waitingInCover(level, state) {
+  const next = level.objectives[state.progress]
+  return Boolean(state.hidden && next?.hide &&
+    (next.hide === '*' || state.hidden.name === next.hide) &&
+    (level.objectiveReady?.(next, state) ?? true))
 }
 
 function follow(guard, target, speed, dt, obstacles) {
@@ -111,24 +119,30 @@ function follow(guard, target, speed, dt, obstacles) {
   return gap(guard.at, target) < .04
 }
 
-export function stepStealth(level, previous, { at, moving, slow, interact, holding }, dt) {
+export function stepStealth(level, previous, { floor=0, ...input }, dt) {
   if (previous.caught || (previous.progress > 0 && previous.progress === level.objectives.length)) return previous
-  const state = { ...previous, guards: previous.guards.map(guard => ({ ...guard })) }
+  const { at, moving, slow, interact, holding, coverAt, airborne } = input
+  const state = { ...previous, floor, task: '', signal: '', line: '', meter: undefined, meterLabel: undefined,
+    watch: undefined, cue: undefined, tone: undefined, shadow: false, cameraLight: undefined,
+    guards: previous.guards.map(guard => ({ ...guard, blind: false, listening: false })) }
+  level.advance?.(state, { ...input, floor }, dt)
+  if (state.caught) return state
   const action = nearbyAction(level, state, at)
+  const playerObstacles = level.floors?.[floor]?.obstacles ?? level.obstacles
   if (interact && action?.hide) {
     state.hidden = state.hidden ? null : action.hide
     for (const guard of state.guards) {
-      guard.witnessed = Boolean(state.hidden && canSee(guard, at, level.obstacles))
+      guard.witnessed = Boolean(state.hidden && guard.floor === floor && canSee(guard, at, playerObstacles))
     }
   }
 
   // Where the player is a guest, being seen, heard or bumped into is fine.
   const welcome = (level.welcome ?? []).some(([x0, x1, z0, z1]) => at[0] > x0 && at[0] < x1 && at[1] > z0 && at[1] < z1)
   const next = level.objectives[state.progress]
-  const waitingInCover = next?.hide && state.hidden?.name === next.hide
-  const objective = waitingInCover ? next : action?.objective
+  const waiting = waitingInCover(level, state)
+  const objective = waiting ? next : action?.objective
   const seconds = objective?.seconds ?? 0
-  const acting = objective && (waitingInCover || (seconds ? holding : interact))
+  const acting = objective && (waiting || objective.threshold || (seconds ? holding : interact))
   state.hold = acting && seconds ? Math.min(seconds, state.hold + dt) : 0
   const noise = Math.max(
     acting ? (objective.noise ?? (seconds ? 5 : 0)) : 0,
@@ -136,32 +150,54 @@ export function stepStealth(level, previous, { at, moving, slow, interact, holdi
   )
 
   for (const [index, guard] of state.guards.entries()) {
+    if (airborne?.(index) || guard.away || guard.listening) continue
     const distance = gap(guard.at, at)
-    const seeing = !welcome && (!state.hidden || guard.witnessed) && canSee(guard, at, level.obstacles)
-    const hearing = !welcome && noise > 0 && distance <= noise &&
-      (distance <= noise * .35 || !blocked(guard.at, at, level.obstacles))
+    const guardFloor = level.floors?.[guard.floor ?? 0]
+    const obstacles = guardFloor ? [...guardFloor.obstacles ?? [],...guardFloor.holes ?? []] : level.obstacles
+    const sameFloor = (guard.floor ?? 0) === floor
+    const seeing = !guard.blind && sameFloor && !welcome && (!state.hidden || guard.witnessed) && canSee(guard, at, playerObstacles)
+    const hearing = !guard.blind && sameFloor && !welcome && noise > 0 && distance <= noise &&
+      (distance <= noise * .35 || !blocked(guard.at, at, playerObstacles))
     const sight = moving && slow ? .62 : 1.05
     guard.suspicion = clamp(guard.suspicion + dt * (seeing ? sight : hearing ? .48 : -.28), 0, 1)
-    if ((distance <= .48 && !welcome) || guard.suspicion >= 1) {
+    if (!input.noCatch && ((sameFloor && distance <= .48 && !welcome) || guard.suspicion >= 1)) {
       guard.suspicion = 1
       guard.mode = 'alert'
       state.caught = true
       continue
     }
-    if (seeing || hearing) guard.target = [...at]
+    if (seeing || hearing) {
+      guard.target = [...at]
+      guard.cover = null
+    } else if (coverAt && guard.target && !guard.cover && guard.suspicion >= .25) {
+      const spot = coverAt(guard,index)
+      if (spot) guard.cover = { ...spot, left:3, hold:0 }
+    }
+    if (guard.cover) {
+      const cover = {...guard.cover, left:guard.cover.left-dt}
+      guard.cover=cover
+      const holding = cover.hold > 0
+      if (holding) cover.hold-=dt
+      else if (follow(guard,cover.at,.8,dt,obstacles)) cover.hold=2.1
+      if (holding ? cover.hold <= 0 : cover.left <= 0) {
+        guard.cover=null
+        guard.target=null
+      }
+      continue
+    }
     if (guard.suspicion >= .3) {
       guard.departure ??= [...guard.at]
       guard.mode = 'suspicious'
-      if (guard.target) follow(guard, guard.target, seeing || hearing ? .95 : .7, dt, level.obstacles)
+      if (guard.target) follow(guard, guard.target, seeing || hearing ? .95 : .7, dt, obstacles)
     } else {
       guard.mode = guard.suspicion > 0 ? 'suspicious' : 'patrol'
       if (!guard.suspicion) guard.target = null
       const route = level.routes[index]
       if (guard.departure) {
-        if (follow(guard, guard.departure, 1.25, dt, level.obstacles)) guard.departure = null
+        if (follow(guard, guard.departure, level.pace ?? 1.25, dt, obstacles)) guard.departure = null
       } else if (guard.pause > 0) guard.pause -= dt
-      else if (follow(guard, route[guard.next], 1.25, dt, level.obstacles)) {
-        guard.pause = .9
+      else if (follow(guard, route[guard.next], level.pace ?? 1.25, dt, obstacles)) {
+        guard.pause = guard.stay = route[guard.next][2] ?? .9 // a patrol point may say how long to stand there
         if (guard.next === 0) guard.direction = Math.abs(guard.direction)
         if (guard.next === route.length - 1) guard.direction = -Math.abs(guard.direction)
         guard.next += guard.direction
@@ -174,7 +210,8 @@ export function stepStealth(level, previous, { at, moving, slow, interact, holdi
     state.progress++
     state.hold = 0
   }
-  const checkpoint = level.checkpoints.findIndex(pose => gap(at, pose) <= .7)
+  const checkpoint = level.checkpoints.findIndex(pose => (pose[3] ?? 0) === floor && gap(at, pose) <= .7)
   if (checkpoint !== -1) state.checkpoint = checkpoint
+  if (level.checkpointFor) state.checkpoint = level.checkpointFor(state)
   return state
 }

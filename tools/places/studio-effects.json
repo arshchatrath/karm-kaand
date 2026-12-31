@@ -1,0 +1,17 @@
+{
+  "place": "studio",
+  "prefix": "studio",
+  "exposure": 1,
+  "spawn": [0, 1.6, -14.25, 0],
+  "walk": [-8, 8, -16.8, 7.8],
+  "exits": [{ "at": [0, -15.8], "label": "Back to the service road", "to": "road" }],
+  "effects": {
+    "surfaces": {
+      "ground": { "kind": "plaster", "metres": 0.6, "depth": 0.12, "gloss": 0.02, "fade": 7 },
+      "walls": { "kind": "plaster", "metres": 0.7, "depth": 0.11, "gloss": 0.01, "fade": 8 },
+      "exterior": { "kind": "plaster", "metres": 0.75, "depth": 0.17, "gloss": 0.01, "fade": 10 }
+    },
+    "people": 0.9,
+    "look": { "globalSaturation": -2, "contrast": 1.02, "vignette": 0.08 }
+  }
+}

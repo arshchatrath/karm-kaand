@@ -12,10 +12,18 @@ from mathutils.bvhtree import BVHTree
 import numpy as np
 
 SCALE = 2.0  # texture 1.0 = this much light
-WALK = (-22, 22, -26, -10.75)  # Blender y is the game's z
+WALK = (-22, 22, -32.35, -10.75)  # Blender y is the game's z
+BAZAAR_STALLS = (("masala", -18.04, 3.48), ("baskets", -14.59, 3.32),
+                 ("cloth", 14.54, 3.42), ("sabzi", 18.16, 3.38))
+BAZAAR_PARTS = ("bazaar-west", "bazaar-east")
+BAZAAR_Y_MIN, BAZAAR_Y_MAX = -10.76, -9.25
+BAZAAR_OBSTACLES = [(x, (BAZAAR_Y_MIN + BAZAAR_Y_MAX) / 2, w, BAZAAR_Y_MAX - BAZAAR_Y_MIN)
+                    for _, x, w in BAZAAR_STALLS]
 OBSTACLES = [(-8.2, -13.7, 4.5, 1.9), (2.6, -11.6, 2.6, .75), (4.1, -10.95, 2.7, .9), (-4.4, -10.9, 1.95, 1),
              (-11.2, -10.2, .95, .85), (1.8, -10.95, 1.7, .9), (-14.5, -12.6, .3, .3), (9.5, -12.6, .3, .3),
-             (6.6, -13.7, 2.6, 1.35), (-4.75, -13.35, .95, 1.95), (-3.7, -13.3, .75, 1.75), (-2.95, -13.25, .5, 1.8), (11.2, -12.75, 1.8, .5), (-17.65, -10.4, 3.7, 2.1), (16.4, -10.3, 3.8, 2.2)]
+             (6.6, -13.7, 2.6, 1.35), (-4.75, -13.35, .95, 1.95), (-3.7, -13.3, .75, 1.75), (-2.95, -13.25, .5, 1.8), (11.2, -12.75, 1.8, .5),
+             # Covered auto and motorcycle against the opposite kerb.
+             (-13.51, -29.18, 2.6, 1.36), (9.48, -29.4, 1, 1.96)] + BAZAAR_OBSTACLES
 
 
 def exterior_group(o):
@@ -65,24 +73,45 @@ def shelves(me, layer, seen, size_pixels):
 def configure_cycles(scene, samples):
     scene.render.engine = "CYCLES"
     prefs = bpy.context.preferences.addons["cycles"].preferences
-    try:
-        prefs.compute_device_type = "OPTIX"
-        prefs.get_devices()
-    except (TypeError, RuntimeError):
-        scene.cycles.device = "CPU"
-    else:
+    # Match bake_blender's GPU priority and make the actual selection visible in bake logs.
+    for kind in ("OPTIX", "CUDA", "HIP"):
+        try:
+            prefs.compute_device_type = kind
+            prefs.get_devices()
+        except (TypeError, RuntimeError):
+            continue
+        selected = [device.name for device in prefs.devices if device.type == kind]
+        if not selected:
+            continue
         for device in prefs.devices:
-            device.use = device.type == "OPTIX"
-        scene.cycles.device = "GPU" if any(device.use for device in prefs.devices) else "CPU"
+            device.use = device.type == kind
+        scene.cycles.device = "GPU"
+        print("CYCLES", kind, ", ".join(selected), flush=True)
+        break
+    else:
+        scene.cycles.device = "CPU"
+        print("CYCLES CPU (no supported GPU found)", flush=True)
     scene.cycles.samples = samples
     scene.cycles.use_denoising = True
 
 
-def export(tmp, size_pixels, samples, prefix):
+def visibility_eyes(metadata):
+    """Sample the playable floor rectangles from standing eye height."""
+    eyes = []
+    for floor in metadata.get("floors") or ({"walk": metadata["walk"], "y": 0},):
+        x0, x1, z0, z1 = floor["walk"]
+        height = floor["y"] + 1.6
+        eyes.extend(Vector((x, z, height)) for x in np.linspace(x0, x1, 13) for z in np.linspace(z0, z1, 6))
+    return eyes
+
+
+def export(tmp, size_pixels, samples, prefix, market_size=None):
     scene = bpy.context.scene
+    source_place = prefix.removesuffix("-night")
+    triangle_budget, part_budget = (290_000, 9) if source_place == "junkyard" else (120_000, 8)
     if "place" in scene:
         metadata = json.loads(scene["place"])
-    elif prefix == "exterior":
+    elif source_place == "exterior":
         metadata = dict(spawn=[-9, 1.6, -21, .42], walk=WALK, obstacles=OBSTACLES, entrance=[-1.4, -10.9],
                         sky=dict(top=[.5, .62, .84], horizon=[.86, .87, .86]))
     else:
@@ -116,9 +145,13 @@ def export(tmp, size_pixels, samples, prefix):
                     me.materials[index] = fallback
         name = o.get("place_part")
         if name is None:
-            name = exterior_group(o) if prefix == "exterior" else "structure"
+            name = exterior_group(o) if source_place == "exterior" else "structure"
         if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
             raise ValueError(f"Invalid bake part name: {name!r}")
+        if name in BAZAAR_PARTS and o.get("market_rug_front"):
+            # The thin front and rim can peek around the rail between sampled eye positions.
+            front = me.attributes.new("market_rug_front", "BOOLEAN", "FACE")
+            front.data.foreach_set("value", [p.normal.y <= .15 for p in me.polygons])
         groups.setdefault(name, []).append(bpy.data.objects.new(o.name, me))
     for o in list(scene.objects):
         if o.type in ("MESH", "CURVE"):
@@ -147,8 +180,7 @@ def export(tmp, size_pixels, samples, prefix):
         polys += [tuple(base + i for i in p.vertices) for p in o.data.polygons]
         base += len(o.data.vertices)
     tree = BVHTree.FromPolygons(verts, polys)
-    x0, x1, y0, y1 = metadata["walk"]
-    eyes = [Vector((x, y, 1.6)) for x in np.linspace(x0, x1, 13) for y in np.linspace(y0, y1, 6)]
+    eyes = visibility_eyes(metadata)
     random.shuffle(eyes)
     visible, tris = {}, {}
     for name, o in parts.items():
@@ -158,6 +190,16 @@ def export(tmp, size_pixels, samples, prefix):
             tris[name].setdefault(t.polygon_index, []).append((t.area + 1e-9, *(o.data.vertices[i].co.copy() for i in t.vertices)))
     for name, o in parts.items():
         flags = np.zeros(len(o.data.polygons), bool)
+        view_points = eyes
+        if name in BAZAAR_PARTS:
+            half = BAZAAR_STALLS[:2] if name == "bazaar-west" else BAZAAR_STALLS[2:]
+            left = half[0][1] - half[0][2] / 2
+            right = half[-1][1] + half[-1][2] / 2
+            # Include shoppers by the curb and the raised third-person camera.
+            view_points = [Vector((x, y, z))
+                           for y, z, step in ((-11.22, 1.67, .62), (-12.1, 1.6, 1),
+                                              (-13.8, 2.35, 1.45), (-16, 2.78, 2))
+                           for x in np.arange(left - 1.1, right + 1.2, step)] + eyes
         for p in o.data.polygons:
             c, n = p.center, p.normal
             points = [c]
@@ -168,7 +210,7 @@ def export(tmp, size_pixels, samples, prefix):
                     _, a, b, k = random.choices(fan, weights)[0]
                     u, v = sorted((random.random(), random.random()))
                     points.append(a * u + b * (v - u) + k * (1 - v))
-            for eye in eyes:
+            for eye in view_points:
                 # Only front-facing surfaces are rendered by the game.
                 for q in points:
                     d = eye - q
@@ -183,6 +225,12 @@ def export(tmp, size_pixels, samples, prefix):
                         break
                 if flags[p.index]:
                     break
+        front = o.data.attributes.get("market_rug_front")
+        if front is not None:
+            rug = np.empty(len(flags), dtype=bool)
+            front.data.foreach_get("value", rug)
+            print("RUG FRONT COVERAGE", int((rug & ~flags).sum()), "additional faces", flush=True)
+            flags |= rug
         visible[name] = flags
         print("VISIBLE", name, len(flags), "->", int(flags.sum()), flush=True)
 
@@ -190,11 +238,17 @@ def export(tmp, size_pixels, samples, prefix):
     shown = sum(len(fan) for name in parts for index, fan in tris[name].items() if visible[name][index])
     count = sum(bool(flags.any()) for flags in visible.values())
     print("BUDGET", shown, "tris in", count, "parts", flush=True)
-    if prefix != "exterior" and (count > 8 or shown > 120_000):
-        raise ValueError(f"{prefix}: {shown:,} triangles in {count} parts exceeds the 8-part or 120,000-triangle budget")
+    if source_place != "exterior" and (count > part_budget or shown > triangle_budget):
+        raise ValueError(f"{prefix}: {shown:,} triangles in {count} parts exceeds the {part_budget}-part or {triangle_budget:,}-triangle budget")
 
+    if source_place == "exterior" and any(name in groups for name in BAZAAR_PARTS):
+        if shown > 197_707 or count > 10:
+            raise ValueError(f"Bazaar street exceeds 197,707 triangles or 10 parts: {shown:,} in {count}")
+
+    del tree, verts, polys, tris
     # Invisible parts still cast shadows during baking but need no atlas.
     parts = {name: obj for name, obj in parts.items() if visible[name].any()}
+    bpy.data.orphans_purge(do_recursive=True)
 
     density = {}
     for name, o in parts.items():
@@ -224,10 +278,15 @@ def export(tmp, size_pixels, samples, prefix):
     # ---------- bake ----------
     configure_cycles(scene, samples)
     scene.cycles.max_bounces, scene.cycles.sample_clamp_indirect = 6, 4
+    if market_size is not None:
+        scene.render.use_simplify = True
+        scene.cycles.texture_limit_render = "2048"
     info, blob = [], bytearray()
     for name, o in parts.items():
-        small = prefix == "exterior" and name in ("upper", "neighbours") or density.get(name, 0) > 1500  # nobody stands that close
+        small = source_place == "exterior" and name in ("upper", "neighbours") or density.get(name, 0) > 1500  # nobody stands that close
         size = size_pixels // 2 if small else size_pixels
+        if name in BAZAAR_PARTS:
+            size = market_size or size_pixels
         image = bpy.data.images.new(name, size, size, float_buffer=True)
         for m in {m.name: m for m in o.data.materials if m}.values():
             m.use_nodes = True
@@ -240,18 +299,33 @@ def export(tmp, size_pixels, samples, prefix):
         bpy.ops.object.bake(type="COMBINED", margin=6)
         px = np.empty(size * size * 4, np.float32)
         image.pixels.foreach_get(px)
-        light, scale = px.reshape(size, size, 4)[:, :, :3], SCALE
+        rgba = px.reshape(size, size, 4)
+        light, scale = rgba[:, :, :3], SCALE
         if scene.get("fit_light"):  # a dark part uses all 256 steps, or the compression shows as black squares
             lit = light.max(2)
             scale = round(float(np.clip(np.percentile(lit[lit > 0], 99.9) * 1.05, .125, SCALE)), 4)
-        rgb = np.clip(light / scale, 0, 1)
-        rgb = np.where(rgb <= .0031308, rgb * 12.92, 1.055 * rgb ** (1 / 2.4) - .055)
-        rgb = np.clip(rgb + (np.random.default_rng(1).random(rgb.shape) - .5) / 255, 0, 1)
+            del lit
+        clipped = round(float((light > scale).mean()), 4)
+        # Convert in strips. Full-atlas float64 dither buffers can page out a 4K bake.
+        rng = np.random.default_rng(1)
+        for row in range(0, size, 128):
+            dst = light[row:row + 128]
+            rgb = np.clip(dst / scale, 0, 1)
+            rgb = np.where(rgb <= .0031308, rgb * 12.92, 1.055 * rgb ** (1 / 2.4) - .055)
+            dst[:] = np.clip(rgb + (rng.random(rgb.shape) - .5) / 255, 0, 1)
+        rgba[:, :, 3] = 1
         out = bpy.data.images.new(name + "-out", size, size)
         out.colorspace_settings.name = "Non-Color"
-        out.pixels.foreach_set(np.concatenate([rgb, np.ones((size, size, 1))], 2).astype(np.float32).ravel())
+        out.pixels.foreach_set(px)
         out.filepath_raw, out.file_format = str(tmp / f"{name}.png"), "PNG"
         out.save()
+        # The atlas images and the linear pixel buffers are only needed for this part.
+        for material in {m.name: m for m in o.data.materials if m}.values():
+            node = material.node_tree.nodes.active
+            material.node_tree.nodes.remove(node)
+        bpy.data.images.remove(image)
+        bpy.data.images.remove(out)
+        del px, rgba, light, dst, rgb
 
         me = o.data
         me.calc_loop_triangles()
@@ -269,17 +343,17 @@ def export(tmp, size_pixels, samples, prefix):
             entry[key + "Offset"] = len(blob)
             blob += data.tobytes()
         info.append(entry)
-        print("PART", name, len(keep), "tris", size, "px, scale", scale, "clipped", round(float((light > scale).mean()), 4), flush=True)
+        print("PART", name, len(keep), "tris", size, "px, scale", scale, "clipped", clipped, flush=True)
     (tmp / f"{prefix}.bin").write_bytes(blob)
     (tmp / f"{prefix}.json").write_text(json.dumps(dict(version=1, parts=info, **metadata), separators=(",", ":")), encoding="utf-8")
     if "place_sources" in scene:
         credits = dict(sources=json.loads(scene["place_sources"]), chapter=scene.get("place_chapter", ""))
         (tmp / "sources.json").write_text(json.dumps(credits), encoding="utf-8")
-    if prefix != "exterior" and (len(info) > 8 or sum(p["indices"] for p in info) > 360_000):
-        raise ValueError(f"{prefix}: bake exceeded the 8-part or 120,000-triangle budget")
+    if source_place != "exterior" and (len(info) > part_budget or sum(p["indices"] for p in info) > triangle_budget * 3):
+        raise ValueError(f"{prefix}: bake exceeds its geometry budget")
     print("EXPORTED", sum(p["indices"] for p in info) // 3, "tris", len(blob), "bytes", flush=True)
 
 
 if __name__ == "__main__":
-    folder, size, samples, prefix = sys.argv[sys.argv.index("--") + 1:]
-    export(Path(folder), int(size), int(samples), prefix)
+    folder, size, samples, prefix, *market = sys.argv[sys.argv.index("--") + 1:]
+    export(Path(folder), int(size), int(samples), prefix, int(market[0]) if market else None)

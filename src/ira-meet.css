@@ -1,0 +1,35 @@
+﻿.on-date > :is(header,footer,#pause-trigger){visibility:hidden}
+#ira-meet{position:fixed;inset:0;box-sizing:border-box;margin:0;width:100%;max-width:none;height:100%;max-height:none;border:0;padding:0;background:linear-gradient(#140d0766,transparent 20%,transparent 50%,#140d07ed);color:#fff4da;font:clamp(16px,1.55vw,23px)/1.35 'Segoe UI',sans-serif}
+#ira-meet::backdrop{background:transparent}
+#ira-meet small,#ira-meet b{font:bold .76em/1.4 monospace;letter-spacing:.11em;color:#ffcb79}
+#ira-meet small{position:absolute;top:4%;left:4%;max-width:65%;text-shadow:0 1px 4px #000}
+#ira-meet section{position:absolute;bottom:4%;left:50%;transform:translateX(-50%);width:min(90%,840px);display:flex;gap:1em;align-items:end;justify-content:space-between;background:#190e08d9;border-left:3px solid #ffa34e;padding:.8em 1em;box-sizing:border-box}
+#ira-meet p{margin:.15em 0 0}
+#ira-meet nav{display:flex;gap:8px}
+#ira-meet button{min-height:44px;font:bold 15px 'Segoe UI',sans-serif;background:#241c16;color:#fff1d4;border:1px solid #fff4da66;border-radius:5px;padding:8px 14px;white-space:nowrap;cursor:pointer}
+#ira-meet button:disabled{opacity:.45;cursor:default}
+#ira-meet nav button:last-child{background:#ffcd82;color:#251406}
+#ira-meet button:focus-visible,#ira-meet button:hover{outline:2px solid white;outline-offset:2px}
+#ira-meet .leave-date{position:absolute;right:4%;top:3%}
+@media(max-width:760px){#ira-meet section{display:block}#ira-meet nav{justify-content:end;margin-top:8px}}
+@media(max-height:440px){#ira-meet section{display:flex;width:97%;padding:.4em;font-size:14px;bottom:1%}#ira-meet button{white-space:normal;padding:4px 8px}}
+#ira-meet [hidden]{display:none !important}
+#ira-meet .date-shak{position:absolute;top:10%;left:4%;padding:.35rem .65rem;background:#190e08e8}
+#ira-meet .date-shak meter{width:6em}
+#ira-meet section:has(.date-replies:not([hidden])){display:block}
+#ira-meet .date-replies{display:grid;gap:.35rem;margin-top:.6rem}
+#ira-meet .date-replies button{text-align:left;white-space:normal}
+/* The date is a film: words under the picture, no box. talk.js reuses this file, so everything here sits under .film. */
+#ira-meet.film{background:none}
+#ira-meet.film small{top:calc(11vh + 14px);left:32px;font:600 17px/1.3 Hind,'Segoe UI',sans-serif;letter-spacing:0;color:#fff4da}
+#ira-meet.film .date-shak{top:calc(11vh + 42px);left:32px;padding:0;background:none;text-shadow:0 1px 4px #000}
+#ira-meet.film .leave-date{top:calc(11vh + 12px);right:28px;background:#0007;border-color:#fff3}
+#ira-meet.film section{bottom:calc(11vh + 18px);display:block;background:none;border:0;padding:0;text-align:center;width:min(88%,900px);text-shadow:0 1px 3px #000,0 0 14px #000c}
+#ira-meet.film b{font:600 17px/1.2 Hind,'Segoe UI',sans-serif;letter-spacing:0}
+#ira-meet.film p{font:500 clamp(20px,1.9vw,30px)/1.3 Hind,'Segoe UI',sans-serif;text-wrap:balance}
+#ira-meet.film nav{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#ira-meet.film .date-replies{width:min(100%,640px);margin:.7rem auto 0;gap:8px}
+#ira-meet.film .date-replies button{background:#120d0ad9;font:500 18px/1.3 Hind,'Segoe UI',sans-serif;padding:10px 18px}
+#ira-meet.film .date-replies button:is(:hover,:focus-visible){background:#ffcd82;color:#251406;outline:0}
+#ira-meet .date-fail{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:20px;background:#0006}
+#ira-meet .date-fail strong{font:400 clamp(44px,7vw,104px)/1 'Yatra One',serif;color:#ffcb79;text-shadow:0 3px 18px #000}

@@ -19,7 +19,7 @@
 #story-phone button, #story-prompt { font: inherit; color: inherit; cursor: pointer; transition: border-color .18s, background-color .18s, transform .18s; }
 #story-phone button:focus-visible, #story-prompt:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 #story-phone button:active, #story-prompt:active { transform: scale(.98); }
-#story-phone [hidden] { display: none; }
+:is(#story-phone [hidden], #story-prompt[hidden]) { display: none; }
 
 #story-prompt {
   position: fixed; right: 2.5vw; bottom: 3vh; z-index: 2; display: flex; align-items: center; gap: 12px;

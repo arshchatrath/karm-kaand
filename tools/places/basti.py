@@ -165,7 +165,8 @@ import bpy  # noqa: E402
 from mathutils import Matrix, Vector  # noqa: E402
 
 import place_kit as kit  # noqa: E402
-from place_kit import box, load, mesh, part, put, surface, tris, vehicle, wires  # noqa: E402
+from place_kit import BOX, box, load, mesh, part, put, surface, tris, vehicle, wires  # noqa: E402
+from facades import Opening, Panel, masonry
 
 kit.SIGNS = PRINTS
 rng = Random(427)
@@ -288,6 +289,7 @@ def glow(m, color, strength):
 BRICK = surface("brick", "red_brick_03", (.95, .84, .76), 1.15, gain=1.5, dirt=.5)
 CEMENT = surface("cement", "worn_plaster_wall", (.78, .74, .68), 2.2, gain=1.1, dirt=.6)
 SLAB = surface("slab", "dirty_concrete", (.78, .74, .67), 2, gain=1.2, dirt=.65)
+METER_CONCRETE = masonry((.94, .89, .80), scan="dirty_concrete", tile=.8, weather=.28)
 AQUA = aged("aqua limewash", (.36, .72, .82), "red_brick_03", .62)
 PINK = aged("pink limewash", (.88, .5, .43), "worn_plaster_wall", .5)
 OCHRE = aged("ochre limewash", (.95, .7, .3), "red_brick_03", .45)
@@ -463,7 +465,10 @@ def book(kind, x, y, z, yaw, group, thick=.035, size=(.17, .235)):
 def lamp(kind, name, at, color, energy, size, aim=None):
     data = bpy.data.lights.new(name, kind)
     data.color, data.energy = color, energy
-    setattr(data, "angle" if kind == "SUN" else "shadow_soft_size", size)
+    if kind == "AREA":
+        data.size = size
+    else:
+        setattr(data, "angle" if kind == "SUN" else "shadow_soft_size", size)
     o = bpy.data.objects.new(name, data)
     o.location = at
     if aim is not None:
@@ -544,38 +549,51 @@ def house(group, x, y, yaw, walls, depth=3.4, wide=3.0, end=None, back=CEMENT):
     """Stack 3 m storeys: each is a pack wall with a slab, a sunshade and what stands behind it."""
     turn = Matrix.Translation((x, y, 0)) @ Matrix.Rotation(yaw, 4, "Z")
 
-    def bit(lo, hi, mat):
-        o = block(group, lo, hi, mat)
+    def bit(lo, hi, mat, atlas):
+        o = block(atlas, lo, hi, mat)
         o.data.transform(turn)
+    a = turn @ Vector((-wide / 2, 0, 0))
+    b = turn @ Vector((wide / 2, 0, 0))
+    facade = Panel("Lane facade", a.xy, b.xy, 0, 3 * len(walls), group)
     for storey, name in enumerate(walls):
+        # Leave atlas space for the scanned frontage at player height.
+        atlas = "east" if storey else group
+        facade.group = atlas
         z = 3 * storey
         window = "Window" in name
         put_at = turn @ Vector((0, 0, z))
-        place(slum(name, 2000 if window else 1100, ("Cloth_",)), group, put_at, yaw, (wide / 3, 1, 1))
-        bit((-wide / 2 + .02, .165, z), (wide / 2 - .02, depth, z + 2.88), back)
-        bit((-wide / 2 - .03, -.12, z + 2.87), (wide / 2 + .03, depth + .05, z + 3), SLAB)
+        place(slum(name, 2000 if window else 1100, ("Cloth_",)), atlas, put_at, yaw, (wide / 3, 1, 1))
+        bit((-wide / 2 + .02, .165, z), (wide / 2 - .02, depth, z + 2.88), back, "east")
+        bit((-wide / 2 - .03, -.12, z + 2.87), (wide / 2 + .03, depth + .05, z + 3), SLAB, atlas)
         if window or "Door" in name:
             half, z0 = (.72, 2.3) if window else (.62, 2.28)
-            bit((-half, -.42, z + z0), (half, .02, z + z0 + .06), SLAB)
+            bit((-half, -.42, z + z0), (half, .02, z + z0 + .06), SLAB, atlas)
             half *= wide / 3
-            bit((-half, .16, z + .92 * window), (half, .164, z + 2.2), DARK)  # the export drops unseen slivers: no sky through them
+            bit((-half, .16, z + .92 * window), (half, .164, z + 2.2), DARK, atlas)  # the export drops unseen slivers: no sky through them
             if not window:
-                bit((-half, -.06, z - .01), (half, .16, z + .04), SLAB)
+                bit((-half, -.06, z - .01), (half, .16, z + .04), SLAB, atlas)
         if name.startswith(H):  # posts close the joints beside bare brick
             for side in (-1, 1):
-                bit((side * wide / 2, -.035, z), (side * (wide / 2 - .17), .12, z + 2.87), SLAB)
+                bit((side * wide / 2, -.035, z), (side * (wide / 2 - .17), .12, z + 2.87), SLAB, atlas)
+        if (round(abs(x) * 10) + storey) % 3 == 0:
+            u = wide - .22
+            facade.solid("meter backplate", u - .09, u + .09, z + 1.4, z + 1.64, .075, .13, METER_CONCRETE)
+            facade.solid("meter lid", u - .067, u + .067, z + 1.43, z + 1.61, .126, .175, IRON)
+            facade.solid("meter glass", u - .045, u + .045, z + 1.52, z + 1.574, .172, .178, PANE)
+            facade.tube("clipped conduit", [(u, z + 1.64, .136), (u, z + 2.58, .083),
+                                           (u - .13, z + 2.7, .077)], .014, IRON, 5)
         if storey and window:  # a clothes rail and a stained sill
             for px in (-.75, .75):
-                bit((px - .012, -.5, z + 1.0), (px + .012, .02, z + 1.025), IRON)
-            bit((-.8, -.5, z + 1.0), (.8, -.475, z + 1.025), IRON)
+                bit((px - .012, -.5, z + 1.0), (px + .012, .02, z + 1.025), IRON, atlas)
+            bit((-.8, -.5, z + 1.0), (.8, -.475, z + 1.025), IRON, atlas)
     roof = 3 * len(walls)
     if end == "parapet":
-        place(slum("Parapet_Brick_Laje_3m", 680), group, turn @ Vector((0, 0, roof)), yaw, (wide / 3, 1, .82))
+        place(slum("Parapet_Brick_Laje_3m", 680), "east", turn @ Vector((0, 0, roof)), yaw, (wide / 3, 1, .82))
         for side in (-1, 1):  # bars left standing for the floor they will add one day
-            place(slum("Column_Stub_Rebar_Starter_Bars", 520, swap={"Glass_Bottle_Green": PANE}), group, turn @ Vector((side * (wide / 2 - .12), .07, roof + .5)), yaw, (.55, .55, .55))
+            place(slum("Column_Stub_Rebar_Starter_Bars", 520, swap={"Glass_Bottle_Green": PANE}), "east", turn @ Vector((side * (wide / 2 - .12), .07, roof + .5)), yaw, (.55, .55, .55))
     elif end == "wall":
-        bit((-wide / 2, 0, roof), (wide / 2, .13, roof + .72), back)
-        bit((-wide / 2 - .02, -.03, roof + .72), (wide / 2 + .02, .17, roof + .78), SLAB)
+        bit((-wide / 2, 0, roof), (wide / 2, .13, roof + .72), back, "east")
+        bit((-wide / 2 - .02, -.03, roof + .72), (wide / 2 + .02, .17, roof + .78), SLAB, "east")
     return turn, roof
 
 
@@ -601,7 +619,7 @@ tank(a, .5, 1.6, roof, "north")
 b, roof = house("north", -10.46, 1.4, SOUTH, (T + "Door_3m", T + "Window_3m"), end="parapet")
 door(b, "Door_Leaf_Shack_Planks", "north")
 house("north", -13.46, 1.4, SOUTH, (P + "Pink_3m", H + "Window_High_3m"), end="wall")
-house("north", -16.46, 1.4, SOUTH, (H + "Concrete_Frame_3m", P + "Green_3m"), end="parapet")
+house("east", -16.46, 1.4, SOUTH, (H + "Concrete_Frame_3m", P + "Green_3m"), end="parapet")
 # south side
 c, _ = house("south", 2.9, -1.4, NORTH, (P + "Green_Door_3m", H + "Window_Basculante_3m"), end="parapet", back=BRICK)
 door(c, "Door_Leaf_Steel_Blue", "south")
@@ -615,24 +633,24 @@ door(c, "Door_Leaf_Steel_Blue", "south")
 c, roof = house("south", -12.1, -1.4, NORTH, (P + "Green_3m",), end="wall")
 tank(c, 0, 1.2, roof, "south")
 house("south", -15.1, -1.4, NORTH, (H + "Window_Basculante_3m", T + "Window_3m"), end="wall")
-house("south", -17.4, .3, EAST, (P + "Pink_Window_3m", P + "Green_Door_3m"), wide=4.4, end="parapet")  # closes the far end
+house("east", -17.4, .3, EAST, (P + "Pink_Window_3m", P + "Green_Door_3m"), wide=4.4, end="parapet")  # closes the far end
 # the turn: PG side, then houses climbing with the stair
-d, roof = house("east", 1, 6.46, EAST, (T + "Door_3m", H + "Window_Basculante_3m"), depth=3.9, end="parapet", back=BRICK)
+d, roof = house("things", 1, 6.46, EAST, (T + "Door_3m", H + "Window_Basculante_3m"), depth=3.9, end="parapet", back=BRICK)
 door(d, "Door_Leaf_Steel_Green", "east")
 tank(d, .7, 1.3, roof, "east")
-house("east", 1, 9.46, EAST, (P + "Pink_3m", P + "Pink_Window_3m"), depth=3.9, end="wall")
+house("things", 1, 9.46, EAST, (P + "Pink_3m", P + "Pink_Window_3m"), depth=3.9, end="wall")
 house("east", 1, 12.46, EAST, (H + "Concrete_Frame_3m", P + "Yellow_Window_3m", H + "Window_High_3m"), depth=3.9, end="parapet")
-house("east", 4.4, .1, WEST, (P + "Yellow_Window_3m", T + "Window_3m"), end="wall")
-place(slum("Shack_Tin_Wall_Door_3m6", 2600), "east", (4.44, 3.42, 0), WEST)
+house("things", 4.4, .1, WEST, (P + "Yellow_Window_3m", T + "Window_3m"), end="wall")
+place(slum("Shack_Tin_Wall_Door_3m6", 2600), "room", (4.44, 3.42, 0), WEST)
 door(Matrix.Translation((4.44, 3.42, 0)) @ Matrix.Rotation(WEST, 4, "Z"), "Door_Leaf_Shack_Planks", "east", swing=.42)
 place(slum("Shack_Tin_Roof_3m6", 2600), "east", (4.44, 3.42, .02), WEST)
 block("east", (4.95, 1.65, 0), (7.6, 5.2, 2.05), DARK)
-place(slum("Shack_Tin_Wall_Side_Window_3m", 2600), "east", (4.44, 6.72, 0), WEST)
+place(slum("Shack_Tin_Wall_Side_Window_3m", 2600), "room", (4.44, 6.72, 0), WEST)
 place(slum("Roof_Steel_Corrugated_Rusty_3m", 2100), "east", (4.44, 6.72, 2.3), WEST)
 block("east", (4.6, 5.25, 0), (7.6, 8.2, 2.3), CEMENT)
 house("east", 7.7, 3.4, WEST, (H + "Concrete_Frame_3m", P + "Pink_Window_3m", H + "Window_Basculante_3m"), wide=3.6, end="parapet", back=BRICK)
 house("east", 7.7, 6.9, WEST, (H + "Concrete_Frame_3m", P + "Green_3m"), wide=3.4, end="wall")
-house("east", 4.4, 9.75, WEST, (H + "Window_High_3m", T + "Window_3m"), end="parapet", back=BRICK)
+house("things", 4.4, 9.75, WEST, (H + "Window_High_3m", T + "Window_3m"), end="parapet", back=BRICK)
 house("east", 4.4, 12.75, WEST, (H + "Concrete_Frame_3m", P + "Green_3m", P + "Yellow_Window_3m"), end="wall")
 # the stair nobody needs to climb: two flights to the upper lane
 for y, z in ((9, 0), (12, 1.63)):
@@ -649,12 +667,22 @@ place(slum(H + "Window_Basculante_3m", 2100), "east", (2.3, 17.6, 6.33))
 block("east", (.8, 17.77, 6.33), (3.8, 20, 9.2), BRICK)
 for x, y, w, h, mat in ((-3.6, 21, 4.6, 8.6, GREEN), (6.4, 20, 4.4, 9.6, INDIGO), (1.4, 24, 5, 12, OCHRE), (-9, 9, 5, 7.4, PINK), (-14.5, 9.5, 5.2, 8.2, LIME),
                         (9.6, 13, 4, 8.8, LIME), (-5, -8.4, 5, 5.2, GREEN), (5.6, -8, 5, 8.6, PINK), (-12, -8.8, 5, 7.6, OCHRE), (-20.6, 3, 3, 8.6, INDIGO)):
-    block("east" if y > 11 else "south" if y < 0 else "north", (x, y, 0), (x + w, y + 3, h), mat)
-    for k in range(int(h // 3)):  # the hill of houses behind: storeys and dark windows
-        block("south", (x - .1, y - .15, 3 * k + 2.85), (x + w + .1, y + 3.1, 3 * k + 3), SLAB)
-        for side in (.25, .7):
-            front = y - .03 if y > 0 else y + 3.0
-            block("south", (x + w * side, front, 3 * k + 1), (x + w * side + .9, front + .04, 3 * k + 2.1), PANE)
+    group = "east"
+    south = y > 0
+    corners = [(a, b, z) for a in (x, x + w) for b in (y, y + 3) for z in (0, h)]
+    part(mesh("Lane facade / rear building", corners,
+              [face for i, face in enumerate(BOX) if i != (2 if south else 3)], mat), group)
+    a, b = ((x, y), (x + w, y)) if south else ((x + w, y + 3), (x, y + 3))
+    panel = Panel("Lane facade / rear building", a, b, 0, h, group)
+    holes = []
+    for k in range(int(h // 3)):
+        for u in (.27 * w, .71 * w):
+            hole = Opening(u - .45, u + .45, 3 * k + .95, 3 * k + 2.15, .23)
+            holes.append(hole)
+            panel.window(hole, PANE, IRON, SLAB, grille=False, bevel=False)
+        panel.solid("floor slab edge", .012, w - .012, 3 * k + 2.84, 3 * k + 2.96, -.05, .12, SLAB)
+    panel.render(mat, openings=holes, detail="far")
+    panel.solid("parapet coping", .012, w - .012, h - .07, h + .04, -.24, .09, SLAB)
 
 
 # ---------- the PG: real walls, because the player goes in ----------
@@ -683,7 +711,16 @@ def pierced(group, along, a0, a1, z0, z1, holes, t0, t1, mat):
 DOOR, WINDOW = (-.48, .64, 0, 2.08), (-2.4, -1.25, 1.02, 2.14)
 X0, X1, Y0, Y1, TOP = -2.78, .82, 1.58, 4.78, 2.9
 pierced("north", "x", -2.96, 1, 0, 3, (DOOR, WINDOW), 1.4, 1.49, AQUA)
-pierced("east", "y", 1.4, 4.96, 0, 3, (), .91, 1, AQUA)
+pierced("things", "y", 1.4, 4.96, 0, 3, (), .91, 1, AQUA)
+# The shell faces remain available to the lane join and room lighting.
+pg_front = Panel("PG facade", (-2.96, 1.4), (1, 1.4), 0, 3, "north")
+pg_screed = masonry((.58, .69, .65), scan="dirty_concrete", tile=1.24)
+pg_front.solid("window shade", .35, 1.91, 2.24, 2.34, -.06, .36, pg_screed)
+pg_front.solid("shade drip", .38, 1.88, 2.217, 2.255, .31, .34, pg_screed)
+pg_front.tube("rainwater pipe", [(3.77, 2.96, .11), (3.79, 2.8, .09), (3.79, .19, .08),
+                                 (3.86, .11, .09)], .025, IRON, 6)
+for z in (.42, 1.55, 2.62):
+    pg_front.solid("pipe strap", 3.749, 3.831, z, z + .025, .008, .11, IRON)
 for z0, z1, mat in ((0, 1.22, ROOM_LOW), (1.22, TOP, ROOM_HIGH)):
     pierced("room", "x", X0 - .09, X1 + .09, z0, z1, (DOOR, WINDOW), 1.49, Y0, mat)
     pierced("room", "x", X0 - .09, X1 + .09, z0, z1, (), Y1, Y1 + .09, mat)
@@ -694,18 +731,18 @@ for lo, hi in (((X0, Y1 - .006, 1.2), (X1, Y1, 1.235)), ((X0, Y0, 1.2), (X0 + .0
 for lo, hi in (((X0, Y1 - .012, 0), (X1, Y1, .1)), ((X0, Y0, 0), (X0 + .012, Y1, .1)), ((X1 - .012, Y0, 0), (X1, Y1, .1))):
     block("room", lo, hi, SLAB)
 block("room", (X0 - .1, 1.49, TOP), (X1 + .1, Y1 + .1, TOP + .06), CEILING)
-block("north", (-2.98, 1.28, 2.96), (1.12, 5, 3.1), SLAB)
+block("east", (-2.98, 1.28, 2.96), (1.12, 5, 3.1), SLAB)
 for x in (-1.62, -.36):  # iron girders carrying stone slabs
     block("room", (x - .05, Y0, TOP - .11), (x + .05, Y1, TOP - .095), IRON)
     block("room", (x - .012, Y0, TOP - .1), (x + .012, Y1, TOP), IRON)
 for y in (2.35, 3.15, 3.95):
     block("room", (X0, y, TOP - .008), (X1, y + .012, TOP + .001), DARK)
-block("north", (-2.98, 1.3, 3.1), (-.6, 1.42, 3.62), AQUA)
+block("east", (-2.98, 1.3, 3.1), (-.6, 1.42, 3.62), AQUA)
 for x in (-.45, -.05, .35, .75):  # the parapet's unfinished half
     place(slum("Column_Stub_Rebar_Starter_Bars", 520, swap={"Glass_Bottle_Green": PANE}), "north", (x + .12, 1.42, 3.06), 0, (.55, .55, .55))
-block("north", (-.62, 1.3, 3.1), (1.1, 1.42, 3.24), BRICK)
-place(slum("Tank_Water_Black_500L", 650), "north", (.2, 3.4, 3.1), 1)
-place(slum("Antenna_TV_Mast", 680), "north", (-2.2, 3.6, 3.1), .4)
+block("east", (-.62, 1.3, 3.1), (1.1, 1.42, 3.24), BRICK)
+place(slum("Tank_Water_Black_500L", 650), "east", (.2, 3.4, 3.1), 1)
+place(slum("Antenna_TV_Mast", 680), "east", (-2.2, 3.6, 3.1), .4)
 
 for x0, x1 in ((DOOR[0] - .01, DOOR[0] + .05), (DOOR[1] - .05, DOOR[1] + .01)):
     block("room", (x0, 1.385, 0), (x1, 1.6, 2.09), TEAL)
@@ -742,12 +779,27 @@ place(scanned("cardboard_box_01"), "things", (-1.4, 4.5, 1.925), .2, .8)
 place(slum("Clothes_Folded_Stack", 650), "things", (-1.02, 4.42, 1.925), .4)
 stop(-1.76, -.78, 4.18, Y1)
 
-desk = place(scanned("wooden_table_02"), "things", (.225, 4.4, .004))
+desk = place(scanned("wooden_table_02"), "room" if NIGHT else "things", (.225, 4.4, .004))
+desk.name = "Study desk scan"
 stop(-.38, X1, 3.98, Y1)
 TABLE = top(desk, .2, 4.4)
 chair = place(scanned("painted_wooden_chair_01"), "things", (.08, 3.72, .004), math.pi + .22)
 stop(-.2, .36, 3.46, 3.98)
-reading = place(scanned("desk_lamp_arm_01"), "things", (-.17, 4.6, TABLE), -.6, .8, 2200)
+reading_mesh, reading_size = scanned("desk_lamp_arm_01")
+if NIGHT:
+    # The scan has split seams that tear at the arm joints during reduction.
+    import bmesh
+
+    reading_mesh = reading_mesh.copy()
+    editing = bmesh.new()
+    editing.from_mesh(reading_mesh)
+    bmesh.ops.remove_doubles(editing, verts=list(editing.verts), dist=.00015)
+    editing.to_mesh(reading_mesh)
+    editing.free()
+    reading_mesh.update()
+reading = place((reading_mesh, reading_size), "room" if NIGHT else "things",
+                (-.17, 4.6, TABLE), -.6, .8, 3800 if NIGHT else 2200)
+reading.name = "Study lamp scan"
 z = TABLE
 for kind, turn_by, thick in ((0, .05, .05), (2, -.12, .042), (3, .16, .036), (1, -.05, .03)):
     z = book(kind, .64, 4.6, z, turn_by, "things", thick)
@@ -873,8 +925,8 @@ bay = -7.46  # Ram Bharose's shop: a real recess with real shelves
 block("north", (bay - 1.5, 1.4, 0), (bay - 1.32, 3.1, 3), OCHRE)
 block("north", (bay + 1.32, 1.4, 0), (bay + 1.5, 3.1, 3), OCHRE)
 block("north", (bay - 1.5, 1.4, 2.45), (bay + 1.5, 1.56, 3), OCHRE)
-block("north", (bay - 1.4, 2.7, 0), (bay + 1.4, 9, 2.9), GREEN)
-block("north", (bay - 1.5, 1.3, 2.95), (bay + 1.5, 6, 3.08), SLAB)
+block("east", (bay - 1.4, 2.7, 0), (bay + 1.4, 9, 2.9), GREEN)
+block("east", (bay - 1.5, 1.3, 2.95), (bay + 1.5, 6, 3.08), SLAB)
 block("north", (bay - 1.35, 1.5, 2.45), (bay + 1.35, 2.75, 2.5), SLAB)
 floor(bay - 1.32, bay + 1.32, 1.4, 2.7, .003, RED_FLOOR)
 block("north", (bay - 1.25, 1.12, 0), (bay + .62, 1.52, .84), TEAL)
@@ -954,8 +1006,10 @@ for _ in range(230):
     u = n.cross(Vector((0, 0, 1))).normalized() * rng.uniform(.013, .021)
     v = n.cross(u).normalized() * rng.uniform(.026, .04)
     k = len(verts)
-    verts += [c - v, c + u, c + v, c - u]
-    faces += [(k, k + 1, k + 2, k + 3), (k + 3, k + 2, k + 1, k)]
+    front = (c - v, c + u, c + v, c - u)
+    verts.extend(front)
+    verts.extend(p - n * .002 for p in front)
+    faces.extend(((k, k + 1, k + 2, k + 3), (k + 7, k + 6, k + 5, k + 4)))
 part(mesh("tulsi", verts, faces, LEAF), "lane")
 part(wires([((-.92, 1.12, .58), (-.92 + .12 * math.cos(k), 1.12 + .12 * math.sin(k), 1.05), .02) for k in range(6)], .005, WOOD), "lane")
 
@@ -1050,6 +1104,9 @@ part(wires([((-2.5, -1.235, 2.93), (-1.7, -1.235, 2.93), 0)], .014, TUBE), "sout
 if NIGHT:
     glow(TUBE, (.78, .9, 1), 14)
     lamp("POINT", "Lane tube", (-2.1, -1.19, 2.9), (.78, .9, 1), 30, .2)
+    # Soft spill from the tube-lit lane, through the PG window and along the bend.
+    lamp("AREA", "PG window bounce", (-1.47, 1.96, 1.68), (.72, .84, 1), 5, 1.25, (.22, 1, -.44))
+    lamp("AREA", "Lane tube bounce", (-.9, -.35, 1.65), (.78, .9, 1), 12, 1.5, (1, .3, -.24))
     lamp("SUN", "Moon", (0, 0, 12), (.5, .66, 1), .12, .03, (.3, .62, -.72))
 else:
     lamp("SUN", "Late sun from the south-west", (0, 0, 12), (1, .74, .47), 9, .012, (.695, .486, -.53))

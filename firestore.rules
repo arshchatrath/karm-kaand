@@ -1,0 +1,32 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid
+        && request.auth.token.firebase.sign_in_provider == 'google.com';
+    }
+    // Name and age are required and the game is for 16 and over. The same limits are in website/player-account.js.
+    match /profiles/{uid} {
+      function valid(data) {
+        return data.keys().hasAll(['name', 'age', 'updated'])
+          && data.keys().hasOnly(['name', 'age', 'gender', 'location', 'updated'])
+          && data.name is string && data.name.size() >= 1 && data.name.size() <= 40
+          && data.age is int && data.age >= 16 && data.age <= 120
+          && (!('gender' in data) || data.gender in ['Woman', 'Man', 'Non-binary', 'Other'])
+          && (!('location' in data) || (data.location is string && data.location.size() <= 60))
+          && data.updated == request.time;
+      }
+      allow get, delete: if owner(uid);
+      allow create, update: if owner(uid) && valid(request.resource.data);
+    }
+    match /players/{uid} {
+      allow get, delete: if owner(uid);
+      allow create, update: if owner(uid)
+        && exists(/databases/$(database)/documents/profiles/$(uid))
+        && request.resource.data.keys().hasOnly(['checkpoint', 'updated'])
+        && request.resource.data.checkpoint is string
+        && request.resource.data.checkpoint.size() <= 8192
+        && request.resource.data.updated == request.time;
+    }
+  }
+}

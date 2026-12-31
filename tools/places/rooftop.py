@@ -131,6 +131,7 @@ import numpy as np  # noqa: E402
 from mathutils import Euler, Matrix, Vector  # noqa: E402
 
 import place_kit as kit  # noqa: E402
+from facades import Opening, Panel, masonry
 from place_kit import box, calc, load, marked_floor, mesh, part, put, surface, tris, wires  # noqa: E402
 
 kit.SIGNS = PRINTS
@@ -445,8 +446,10 @@ def leaves(group, at, count, spread, tall, size, mat, seed=1):
         u = n.orthogonal().normalized() * size * own.uniform(.4, .65)
         v = n.cross(u).normalized() * size * own.uniform(.8, 1.2)
         k = len(verts)
-        verts += [c - v, c + u, c + v, c - u]
-        faces += [(k, k + 1, k + 2, k + 3), (k + 3, k + 2, k + 1, k)]
+        front = (c - v, c + u, c + v, c - u)
+        verts.extend(front)
+        verts.extend(p - n * .002 for p in front)
+        faces.extend(((k, k + 1, k + 2, k + 3), (k + 7, k + 6, k + 5, k + 4)))
     return part(mesh("leaves", verts, faces, mat), group)
 
 
@@ -462,7 +465,7 @@ def lamp(kind, name, at, color, energy, size, aim=None):
 
 
 # ---------- floor: flat quads only ----------
-FLOOR = surface("roof screed", "concrete_floor_damaged_01", (.84, .82, .77), 2.6, gain=1.3, dirt=.3)
+FLOOR = surface("roof screed", "concrete_floor_damaged_01", (.84, .82, .77), 1.85, gain=1.3, dirt=.3)
 marked_floor(FLOOR, (-X, X, -Y, Y), worn=(((4.8, 3.6), (1.5, 3.4), (-1.5, 2), (-4.5, -1.6), (-6.6, -3.6)), ((6.6, 1), (6.6, -4.2))),
              oil=((-2.9, -1.4, .4, .3), (7.6, -5.2, .5, .4)), water=((-.75, 3.95, .85, .4), (-3.7, .9, .55, .3), (2.75, -2.0, .6, .3)),
              dust_tint=(1.0, .93, .82), water_color=(.098, .112, .125), pixels=36, seed=11)
@@ -506,7 +509,9 @@ def coping(x0, x1, y0, y1, z):
 W = .23
 for x0, x1, y0, y1, mat in ((-X - W, X + W, -Y - W, -Y, CREAM), (-X - W, -X, -Y, -5.9, CREAM), (-X - W, -X, -2.9, Y, CREAM), (-X - W, -3.2, Y, Y + W, BRICK),
                             (-3.2, 5.2, Y, Y + W, CREAM), (X, X + W, -Y, 2.4, CREAM)):
-    block("shell", (x0, y0, -.02), (x1, y1, .94), mat)
+    # The rectangular parapet bays can share the metric shelf atlas with the notices.
+    atlas = "signs" if max(x1 - x0, y1 - y0) <= 10 else "shell"
+    block(atlas, (x0, y0, -.02), (x1, y1, .94), mat)
     coping(x0, x1, y0, y1, .94)
 # pierced cement blocks beside the two chairs: the low sun falls through them
 block("shell", (-X - W, -5.9, 0), (-X, -2.9, .22), CREAM)
@@ -528,8 +533,10 @@ for x, y, yaw in ((-X - .12, Y + .12, .1), (-3.2, Y + .12, 1.6), (-X - .12, 1.6,
 SX, SY, SH, D0, D1 = 5.2, 2.4, 2.55, 3.6, 4.55
 for lo, hi in (((SX, SY, 0), (SX + .2, D0, SH)), ((SX, D1, 0), (SX + .2, Y + W, SH)), ((SX, D0, 2.1), (SX + .2, D1, SH)), ((SX + .2, SY, 0), (X + W, SY + .2, SH)),
                ((SX + .2, Y, 0), (X + W, Y + W, SH)), ((X, SY + .2, 0), (X + W, Y, SH))):
-    block("shell", lo, hi, AQUA)
-block("shell", (SX - .28, SY - .28, SH), (X + W + .1, Y + W + .1, SH + .13), SLAB)
+    # The two outside elevations and the roof slab share the distant-roof atlas.
+    outside = lo[0] == X or lo[1] == Y
+    block("roofs" if outside else "signs", lo, hi, AQUA)
+block("roofs", (SX - .28, SY - .28, SH), (X + W + .1, Y + W + .1, SH + .13), SLAB)
 for lo, hi in (((SX - .28, SY - .28), (X + W, SY - .16)), ((SX - .28, SY - .28), (SX - .16, Y + W))):  # a kerb with bars and rain spouts
     block("shell", (*lo, SH + .13), (*hi, SH + .3), MOSSY)
 block("shell", (SX - .5, D0 - .25, 2.2), (SX, D1 + .25, 2.27), SLAB)
@@ -815,6 +822,15 @@ SKINS = [skin("roof pink", (.85, .5, .42), "worn_plaster_wall"), skin("roof ochr
          skin("roof blue", (.36, .55, .74), "worn_plaster_wall"), skin("roof green", (.5, .66, .46), "worn_plaster_wall"), BRICK, CEMENT]
 ROOFS = [surface(f"far screed {i}", folder, tint, 3, gain=gain, dirt=.35) for i, (folder, tint, gain) in enumerate((
     ("dirty_concrete", (.86, .78, .67), 1.35), ("concrete_floor_damaged_01", (.82, .7, .58), 1.25), ("worn_mossy_plasterwall", (.8, .75, .62), 1.3)))]
+NEIGHBOUR_PLASTER = (
+    masonry((1.24, .73, .62), scan="painted_plaster_wall", tile=2.1),
+    masonry((1.35, 1.04, .59), scan="painted_plaster_wall", tile=2.1),
+    masonry((1.29, 1.24, 1.09), scan="painted_plaster_wall", tile=2.1),
+    masonry((.58, .85, 1.12), scan="painted_plaster_wall", tile=2.1),
+    masonry((.77, 1.02, .71), scan="painted_plaster_wall", tile=2.1),
+    masonry((1.15, .92, .82), scan="red_brick_03", tile=1.25),
+    masonry((1.10, 1.03, .91), scan="worn_plaster_wall", tile=2.0),
+)
 PANE = surface("dusty pane", tint=(.075, .085, .085), rough=.22, dirt=.3)
 SHUTTER = surface("painted shutter", tint=(.12, .24, .22), rough=.6, dirt=.4)
 
@@ -826,18 +842,39 @@ def small_tank(x, y, z, blue=False):
     place(slum("Tank_Water_Blue_500L" if blue else "Tank_Water_Black_500L", 420), "roofs", (x, y, z + .68), rng.uniform(0, 6))
 
 
-def window(x, y, z, yaw, lit=False):
-    turn = Matrix.Translation((x, y, z)) @ Matrix.Rotation(yaw, 4, "Z")
-    pieces = [((-.55, -.03, 0), (.55, .02, 1.15), glow(surface("lit room", tint=(1, .7, .4), dirt=0), (1, .55, .22), 1.2) if lit else PANE), ((-.75, -.45, 1.3), (.75, .02, 1.37), SLAB), ((-.68, -.14, -.1), (.68, .02, -.02), SLAB)]
-    pieces += [((a - .035, -.06, 0), (a + .035, -.02, 1.15), SHUTTER) for a in (-.55, 0, .55)] + [((-.55, -.06, h - .03), (.55, -.02, h + .03), SHUTTER) for h in (0, .8, 1.15)]
-    for lo, hi, mat in pieces:
-        block("roofs", lo, hi, mat).data.transform(turn)
+LIT_PANE = glow(surface("lit room", tint=(1, .7, .4), dirt=0), (1, .55, .22), 1.2)
 
 
 def neighbour(x0, x1, y0, y1, top, seed, wall=.85, hut=None, windows=()):
     """A flat-roofed house: parapet, screed, and a stair head at hut = (x, y, yaw)."""
     body, w = SKINS[seed % len(SKINS)], .2
-    block("roofs", (x0, y0, -12), (x1, y1, top - .02), body)
+    sides = (
+        ((x0, y0), (x1, y0), SOUTH), ((x1, y0), (x1, y1), EAST),
+        ((x1, y1), (x0, y1), NORTH), ((x0, y1), (x0, y0), WEST),
+    )
+    nearest = min(sides, key=lambda side: math.hypot(*(a + b for a, b in zip(*side[:2]))))
+    if not windows:
+        a, b, yaw = nearest
+        windows = tuple((a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, top - 2.4, yaw)
+                        for u in (.29, .71))
+    for a, b, yaw in sides:
+        panel = Panel(f"Neighbour facade {x0:g},{y0:g} / {yaw:.2f}", a, b, -12, top - .02, "roofs")
+        openings = []
+        for x, y, z, bearing, *lit in windows:
+            if bearing != yaw:
+                continue
+            u = (Vector((x, y, -12)) - panel.start).dot(panel.across)
+            hole = Opening(u - .55, u + .55, z + 12, z + 13.15, .22)
+            openings.append(hole)
+            panel.window(hole, LIT_PANE if lit and lit[0] else PANE, SHUTTER, SLAB,
+                         grille=(seed % 3 != 1), bevel=False)
+        panel.render(NEIGHBOUR_PLASTER[seed % len(NEIGHBOUR_PLASTER)], openings=openings, detail="far")
+        if (a, b, yaw) == nearest:
+            panel.solid("slab edge", .015, panel.width - .015, panel.height - .22, panel.height - .09,
+                        -.04, .12, MOSSY)
+            u = panel.width * .87
+            panel.tube("rainwater pipe", [(u, panel.height - .23, .12), (u, panel.height - 1.0, .07),
+                                         (u, max(.05, panel.height - 4.3), .07)], .032, BAR, 6)
     FLAT(x0, x1, y0, y1, top, ROOFS[seed % 3], "roofs")
     for lo, hi in (((x0, y0), (x1, y0 + w)), ((x0, y1 - w), (x1, y1)), ((x0, y0 + w), (x0 + w, y1 - w)), ((x1 - w, y0 + w), (x1, y1 - w))):
         block("roofs", (*lo, top), (*hi, top + wall), body)
@@ -847,8 +884,6 @@ def neighbour(x0, x1, y0, y1, top, seed, wall=.85, hut=None, windows=()):
         turn = Matrix.Translation((x, y, top)) @ Matrix.Rotation(yaw, 4, "Z")
         for lo, hi, mat in (((-1.5, 0, 0), (1.5, 3, 2.4), body), ((-1.75, -.3, 2.4), (1.75, 3.2, 2.53), SLAB), ((-.45, -.03, .02), (.45, .02, 1.95), SHUTTER), ((-.7, -.4, 2.05), (.7, 0, 2.12), SLAB)):
             block("roofs", lo, hi, mat).data.transform(turn)
-    for q in windows:
-        window(*q)
     for x, y in ((x0 + .1, y0 + .1), (x1 - .1, y1 - .1), (x0 + .1, y1 - .1)):
         if own.random() < .6:
             for a in (-.07, .07):
@@ -1003,11 +1038,23 @@ CLOTH = [far(f"far cloth {i}", tint) for i, tint in enumerate(((.75, .1, .07), (
 own = Random(31)
 
 
-def house(x0, x1, y0, y1, low, top, mat, wall=.8):
+def house(x0, x1, y0, y1, low, top, mat, wide, tall, wall=.8):
     """Walls that rise past a flat roof, in one mesh."""
     ring = lambda k, z: [(x0 + k, y0 + k, z), (x1 - k, y0 + k, z), (x1 - k, y1 - k, z), (x0 + k, y1 - k, z)]
     faces = [(k + i, k + (i + 1) % 4, k + 4 + (i + 1) % 4, k + 4 + i) for k in (0, 4, 8) for i in range(4)] + [(12, 13, 14, 15)]
     part(mesh("far house", ring(0, low) + ring(0, top + wall) + ring(.25, top + wall) + ring(.25, top), faces, mat), "skyline")
+    sides = (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0)))
+    for a, b in sides:
+        panel = Panel("Sunset skyline", a, b, low, top + wall, "skyline")
+        panel.solid("parapet cap", .02, panel.width - .02, panel.height - .015, panel.height + .06, -.21, .09, LIME)
+        if panel.start.dot(panel.out) >= 0 or top - low < tall:
+            continue
+        z = math.floor((top + 500) / tall - .08) * tall - 500 + .74 * tall - low
+        if z + .09 > panel.height - wall:
+            continue
+        for n in range(round(panel.width / wide)):
+            u = (n + .5) * wide
+            panel.solid("window shade", u - .28 * wide, u + .28 * wide, z, z + .09, -.025, .26, LIME)
 
 
 def crown(x, y, z, r, seed):
@@ -1039,8 +1086,12 @@ def palm(x, y, z, lean):
         for j in range(2, 15):
             for way in (1, -1):
                 q, tip = len(verts), rib[j + 1] + side * way * .8 * (1 - abs(j / 15 - .4)) - Vector((0, 0, .4))
-                verts += [rib[j - 1], rib[j], tip]
-                faces += [(q, q + 1, q + 2), (q + 2, q + 1, q)]
+                root, mid = rib[j - 1], rib[j]
+                normal = (mid - root).cross(tip - root).normalized()
+                front = (root, mid, tip)
+                verts.extend(front)
+                verts.extend(p - normal * .002 for p in front)
+                faces.extend(((q, q + 1, q + 2), (q + 5, q + 4, q + 3)))
     part(mesh("far palm", verts, faces, TREE), "skyline")
 
 
@@ -1059,11 +1110,11 @@ for gx in range(-14, 15):
         x0, y0 = fit(x - 4.3, wide), fit(y - 4.3, wide)
         nx, ny = (round(own.uniform(7.2, 9.8) / wide) for _ in "xy")
         z = fit(own.uniform(-6.4, -1.4) + (own.random() ** 3 * 9 if off > .45 else own.random() ** 4 * 3), tall)
-        house(x0, x0 + nx * wide, y0, y0 + ny * wide, -8.2 if away > 58 else -12, z, mat)
+        house(x0, x0 + nx * wide, y0, y0 + ny * wide, -8.2 if away > 58 else -12, z, mat, wide, tall)
         if away > 105:
             continue
         ux, uy, big = x0 + wide * own.choice((0, nx - 2)), y0 + wide * own.choice((0, ny - 2)), own.random() < .4
-        house(ux, ux + wide * (1 + big), uy, uy + wide * (1 + big), z, z + tall * (1 if big else .8), mat, .6 if big else .1)
+        house(ux, ux + wide * (1 + big), uy, uy + wide * (1 + big), z, z + tall * (1 if big else .8), mat, wide, tall, .6 if big else .1)
         tx, ty = (x0 + 1.1 if ux > x0 else x0 + nx * wide - 1.1), y0 + 1.1 + own.random() * (ny * wide - 2.2)
         rod("skyline", (tx, ty, z), (tx, ty, z + .8), .5, PLAIN, 4)
         rod("skyline", (tx, ty, z + .8), (tx, ty, z + 2), .62, own.choice(TANKS), 9)

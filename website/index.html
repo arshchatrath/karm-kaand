@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Karm Kaand is a third-person satirical thriller about exam season, a first date and a leaked paper.">
+  <meta name="theme-color" content="#141611">
+  <meta property="og:title" content="Karm Kaand — The Exam Scandal Files">
+  <meta property="og:description" content="An indie story game about the entrance exam that was supposed to change Kabir’s life.">
+  <title>Karm Kaand — The Exam Scandal Files</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="reel.css">
+  <link rel="stylesheet" href="walk.css">
+  <link rel="stylesheet" href="player-account.css">
+  <link rel="stylesheet" href="mobile.css">
+  <script src="walk.js" defer></script>
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <div id="boot" hidden>
+    <canvas aria-hidden="true"></canvas>
+    <p role="status">Loading the walkthrough</p>
+    <button type="button">Skip</button>
+  </div>
+  <script src="boot.js"></script>
+  <a class="skip" href="#locations">Skip the walkthrough</a>
+  <header class="topbar">
+    <a class="mark" href="#top" aria-label="Karm Kaand home"><span aria-hidden="true">KK</span> KARM KAAND</a>
+    <nav aria-label="Main navigation">
+      <a href="play/">Play now</a>
+      <a href="#story">Story</a>
+      <a href="#locations">Locations</a>
+      <div id="player-account"></div>
+    </nav>
+    <button id="sound" class="sound" type="button" aria-label="Sound effects" aria-pressed="false" hidden><i aria-hidden="true"></i> <span>Sound off</span></button>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="walk" id="walk">
+      <div class="stage" aria-hidden="true">
+        <picture><source media="(max-aspect-ratio: 9/10)" srcset="walk/tall/000.webp"><img src="walk/wide/000.webp" width="1440" height="810" alt="" fetchpriority="high"></picture>
+        <canvas></canvas>
+      </div>
+
+      <section class="beat hero" data-from="street:0" data-to="street:.5" data-still="street" style="--run:210" aria-labelledby="title">
+        <div class="beat-in shell">
+          <div class="hero-copy">
+            <h1 id="title">KARM<br><em>KAAND</em></h1>
+            <p class="tagline">Every action has a kaand.</p>
+            <p class="lede">An indie third-person story game. Kabir got 38 out of 180. The next paper could change his life. It could also ruin everyone else’s.</p>
+            <div class="hero-actions">
+              <a class="cta" href="play/" data-play><span>Play now</span> <b aria-hidden="true">▶</b></a>
+              <button class="reel-trigger" id="open-reel" type="button" aria-haspopup="dialog" hidden><b aria-hidden="true">▶</b> Watch the reel</button>
+            </div>
+            <p class="needs">Free demo in your browser. You need a computer with a keyboard.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="beat side-left" id="date" data-from="street:.5" data-to="street:.72" data-still="chai" style="--run:170" aria-labelledby="date-title">
+        <div class="beat-in shell">
+          <div class="note">
+            <h2 id="date-title">CHAI<br>AT FIVE<span>.</span></h2>
+            <p>A Hinge match gets Kabir and Ira to the same chai stall. A note on his hand about a rattling fan gives away the classroom they share.</p>
+          </div>
+        </div>
+      </section>
+
+      <div class="beat gap" data-from="street:.72" data-to="class:.42" style="--run:300"></div>
+
+      <section class="beat" id="story" data-from="class:.42" data-to="class:.72" data-still="board" style="--run:230" aria-labelledby="story-title">
+        <div class="beat-in shell story">
+          <div class="story-copy">
+            <h2 id="story-title">THE RESULT<br>IS OUT<span>.</span></h2>
+            <p>Kabir’s mock score is up at Margin Coaching Centre. He’s got a result he can’t take home, and one friend he can still tell the truth.</p>
+          </div>
+        <article class="docket" aria-labelledby="mock-title">
+          <header class="docket-head"><span>Margin Coaching Centre</span><span>Mock test</span></header>
+          <h3 id="mock-title">Kabir’s result</h3>
+          <div class="score" aria-label="38 out of 180"><strong>38</strong><span>/ 180</span></div>
+          <div class="message"><small>MANU</small><p>Oye Kabir, mock ka result aa gaya na? Kitne marks aaye?</p></div>
+          <fieldset id="choices" hidden>
+            <legend>What do you tell Manu?</legend>
+            <button type="button" data-answer="truth" aria-pressed="false">Tell the truth</button>
+            <button type="button" data-answer="lie" aria-pressed="false">Lie about it</button>
+          </fieldset>
+          <p id="reply" role="status">Manu asks how Kabir did on the mock test.</p>
+        </article>
+        </div>
+      </section>
+
+      <section class="beat side-left" id="bench" data-from="class:.72" data-to="class:1" data-still="bench" style="--run:170" aria-labelledby="bench-title">
+        <div class="beat-in shell">
+          <div class="note">
+            <h2 id="bench-title">THE LAST<br>BENCH<span>.</span></h2>
+            <p>He goes in the morning, she goes in the evening. They’ve been writing to each other on the last bench by the window for months.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="beat" id="office" data-from="night:0" data-to="office:1" data-still="office" style="--run:330" aria-labelledby="office-title">
+        <div class="beat-in shell">
+          <div class="note">
+            <h2 id="office-title">THE EXAM<br>OFFICE<span>.</span></h2>
+            <p>Then the real Sanjeevani Entrance Test paper starts to look like a way out. In a city that measures everyone by rank, how much is first place worth?</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section id="locations" class="shell locations" aria-labelledby="locations-title">
+      <header class="locations-head reveal">
+        <div><h2 id="locations-title">ON LOCATION<span>.</span></h2></div>
+        <p>From the last cup of chai to the first bell.</p>
+      </header>
+      <div class="gallery">
+        <a class="shot reveal" href="assets/street.webp" data-note="Coaching lets out and the street fills up. There’s always time for chai before the next mock."><img src="assets/street.webp" alt="A sunlit street outside Margin Coaching Centre" loading="lazy" width="1120" height="630"><span><b>Coaching street</b><i aria-hidden="true">↗</i></span></a>
+        <a class="shot reveal" href="assets/rooftop.webp" data-note="The day after their first date, Ira invites Kabir up here to talk."><img src="assets/rooftop.webp" alt="City rooftops in the golden evening light" loading="lazy" width="1120" height="630"><span><b>Coaching rooftop</b><i aria-hidden="true">↗</i></span></a>
+        <a class="shot reveal" href="assets/basti.webp" data-note="A crowded lane outside. A single bulb over Kabir’s desk inside."><img src="assets/basti.webp" alt="A narrow basti lane between closely packed homes" loading="lazy" width="1120" height="630"><span><b>Basti lane</b><i aria-hidden="true">↗</i></span></a>
+        <a class="shot reveal" href="assets/office.webp" data-note="Fluorescent corridors and rooms full of records. Somewhere inside is the paper Kabir came for."><img src="assets/office.webp" alt="A dim corridor inside the exam office" loading="lazy" width="1120" height="630"><span><b>Exam office</b><i aria-hidden="true">↗</i></span></a>
+        <a class="shot reveal" href="assets/yard.webp" data-note="The light is going and Kabir still owes someone a favour."><img src="assets/yard.webp" alt="The junkyard at dusk" loading="lazy" width="1120" height="630"><span><b>Junkyard</b><i aria-hidden="true">↗</i></span></a>
+        <a class="shot reveal" href="assets/hall.webp" data-note="Rows of desks in the morning light. Whatever happened last night, the exam starts on time."><img src="assets/hall.webp" alt="Rows of desks in the exam hall" loading="lazy" width="1120" height="630"><span><b>Exam hall</b><i aria-hidden="true">↗</i></span></a>
+      </div>
+    </section>
+    <section class="shell keyart" aria-label="Key art">
+      <img src="assets/key-art.webp" alt="Karm Kaand key art arranged from confidential exam papers and photographs" loading="lazy" width="1320" height="743">
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <p><strong>KARM KAAND</strong><br>An indie game in development.</p>
+    <a href="capture-credits.txt">Screenshot credits</a>
+    <a href="credits.json">Asset credits</a>
+    <a href="terms.html">Terms &amp; privacy</a>
+    <a href="#top">Back to top ↑</a>
+  </footer>
+
+  <dialog class="reel" aria-labelledby="reel-title" id="reel">
+    <img class="reel-image" alt="" width="1280" height="720">
+    <article>
+      <p class="eyebrow" id="reel-caption"></p>
+      <h2 id="reel-title">The exam scandal files</h2>
+      <p id="reel-line" aria-live="polite"></p>
+    </article>
+    <div class="reel-controls">
+      <button id="reel-close" type="button" autofocus>Close <span aria-hidden="true">×</span></button>
+      <button id="reel-toggle" type="button">Pause</button>
+      <button id="reel-next" type="button">Next frame →</button>
+    </div>
+  </dialog>
+  <dialog class="lightbox" id="lightbox" aria-labelledby="shot-name">
+    <div class="lightbox-bar"><span id="shot-count"></span><button id="close-shot" type="button" autofocus>Close <span aria-hidden="true">×</span></button></div>
+    <img id="shot-image" alt="" width="1120" height="630">
+    <div class="lightbox-info" aria-live="polite"><h2 id="shot-name"></h2><p id="shot-note"></p></div>
+    <div class="lightbox-bar"><button id="previous" type="button">← Previous</button><button id="next" type="button">Next →</button></div>
+  </dialog>
+  <div class="cursor" aria-hidden="true"><svg width="24" height="26" viewBox="0 0 24 26"><path d="M3 2.5 21 12l-8.2 2.3L8.6 22z"/></svg><b>Kabir</b></div>
+  <script type="module">
+    if (location.protocol !== 'file:') {
+      const { mountAccount } = await import('./player-account.js')
+      mountAccount(document.querySelector('#player-account'))
+    }
+  </script>
+</body>
+</html>
