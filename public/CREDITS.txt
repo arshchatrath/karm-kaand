@@ -169,7 +169,7 @@ Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
 Changes: simplified, refitted, recoloured and baked together for this game.
 
 "Tennis shoes" by punkduck, https://static.makehumancommunity.org/assets/assetpacks/shoes02.html
-Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Licence: CC BY 3.0, http://creativecommons.org/licenses/by/3.0/
 Changes: simplified, refitted, recoloured and baked together for this game.
 
 "Grey backpack" by kj3987, https://sketchfab.com/3d-models/e00d974c4e994e76a8f69e7e3fdf0a30
@@ -289,4 +289,10 @@ Changes: simplified, refitted and recoloured for this game.
 
 "Flat shoes pointy 1" by Elvaerwyn, https://static.makehumancommunity.org/assets/assetpacks/shoes02.html
 Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, refitted and recoloured for this game.
+
+Kabir, prepared by tools/leads.py
+
+"Light skin male bronze (hands and arms)" by MargaretToigo, https://static.makehumancommunity.org/assets/assetpacks/skins02.html
+Licence: CC0 1.0
 Changes: simplified, refitted and recoloured for this game.

@@ -17,7 +17,6 @@ from people_blender import HumanService, activate, smooth
 
 THICK = .0020
 SWATCH, SWATCH_EDGE = .20, .025
-SHOE_TRIANGLES = 2200
 STEPS = {"kurta": .0165, "pants": .0200}
 
 
@@ -254,19 +253,19 @@ def pack(sizes, box, gap=.004):
     raise ValueError("parts do not fit")
 
 
-def shoes_for(name, macro, race, stem):
+def shoes_for(name, macro, race, look):
     """Fit the shoe model on a fresh copy of the same body, and return it alone."""
     from people_blender import TargetService
     before = set(bpy.data.objects)
     detail = TargetService.get_default_macro_info_dict()
     detail.update(macro, race=race)
     figure = HumanService.create_human(macro_detail_dict=detail)
-    shoe = base.wear(figure, stem, "Clothes")
+    shoe = base.wear(figure, look["stem"], "Clothes")
     activate(shoe)
     for mod in list(shoe.modifiers):
         shoe.modifiers.remove(mod)
     mod = shoe.modifiers.new("reduce", "DECIMATE")
-    mod.ratio = SHOE_TRIANGLES / base.triangles(shoe)
+    mod.ratio = look["triangles"] / base.triangles(shoe)
     bpy.ops.object.modifier_apply(modifier="reduce")
     world = shoe.matrix_world.copy()
     shoe.parent = None
@@ -276,10 +275,17 @@ def shoes_for(name, macro, race, stem):
     spots = coords(shoe.data)
     tip = spots[:, 1].min()
     share = 1 - smooth(tip, tip + .055, spots[:, 1])
-    spots[:, 2] -= share * (spots[:, 2] - spots[:, 2].min()) * .42
+    spots[:, 2] -= share * (spots[:, 2] - spots[:, 2].min()) * look["flat"]
     shoe.data.vertices.foreach_set("co", spots.astype(np.float32).ravel())
     for obj in set(bpy.data.objects) - before - {shoe}:
         bpy.data.objects.remove(obj, do_unlink=True)
+    if "cut" in look:  # the model's sock would come through the trousers
+        import bmesh
+        grid = bmesh.new()
+        grid.from_mesh(shoe.data)
+        bmesh.ops.delete(grid, geom=[f for f in grid.faces if f.calc_center_median().z > look["cut"]], context="FACES")
+        grid.to_mesh(shoe.data)
+        grid.free()
     shoe.name = "shoes"
     return shoe
 
@@ -352,6 +358,11 @@ def occlusion(p, n, tree, rays=36, far=.16, seed=2):
                 shut += 1 - (hit / far) ** .7 * .8
         out[i] = 1 - shut / rays
     return out
+
+
+def capped(step, most):
+    """Where joints fold hard the way back is nearly undefined and a small push would come out metres long."""
+    return step * min(1, most / max(np.linalg.norm(step), 1e-9))
 
 
 def dress(name, outfit, spec):
@@ -430,7 +441,7 @@ def dress(name, outfit, spec):
         short = .0085 * (1 - float(smooth(.04, .09, away[i]))) - (Vector(p[i]) - near).dot(normal)
         if short > 0:
             p[i] += np.array(normal) * short
-    shown = (away[tris].min(1) < .05) | (spots[..., 1].mean(1) < spec["kurta"]["slit"] + .03)
+    shown = (away[tris].min(1) < .05) | (spots[..., 1].mean(1) < spec["kurta"]["slit"] + spec["kurta"].get("lining", .03))
     kurta_p, kurta_tris, kurta_n = p, tris, vertex_normals(p, tris)
     lined(light, "kurta", p, sat, tris, spots, atlas, shown, swatches["kurta"], scale)
     for side, (points, _, marks) in enumerate(kurta):
@@ -472,7 +483,7 @@ def dress(name, outfit, spec):
         inner = (Vector(p[i]) - near).dot(normal)
         if inner < .0045:
             p[i] = np.array(near + normal * .0045)
-    keep = p[tris][..., 2].min(1) < measures.hip[2] + .01
+    keep = p[tris][..., 2].min(1) < max(measures.hip[2] + .01, spec["kurta"]["hem"] + .13)
     hem = spots[..., 1].max(1) < spec["trousers"]["hem"] + .05
     lined(light, "pants", p, None, tris[keep], spots[keep], atlas[keep], hem[keep], swatches["pants"], scale)
     for side in (0, 1):
@@ -529,6 +540,7 @@ def dress(name, outfit, spec):
     everything = BVHTree.FromPolygons([tuple(x) for x in np.vstack([a for a, _ in layers])],
                                       np.vstack([b + s for (_, b), s in zip(layers, starts)]).tolist())
     seen = np.array([everything.ray_cast(Vector(a), Vector(b), .07)[0] is None for a, b in zip(q, m)])
+    seen &= q[:, 2] > spec["shoes"].get("sock", 0)
     arm = np.abs(q[:, 0]) > .17
     # The head model fills the neckline, and nothing between it and the shins ever shows.
     skip = (q[:, 2] > .35) & ~(measures.arm & arm)
@@ -539,7 +551,7 @@ def dress(name, outfit, spec):
         grown = seen.copy()
         grown[edges[seen[edges[:, 0]], 1]] = True
         grown[edges[seen[edges[:, 1]], 0]] = True
-        seen = grown & ~skip
+        seen = grown & ~skip & (q[:, 2] > spec["shoes"].get("sock", 0))
     # Toes stay inside the shoes.
     inside_shoe = np.zeros(len(q), dtype=bool)
     shoe_tree = BVHTree.FromPolygons([tuple(x) for x in sp], st.tolist())
@@ -643,7 +655,8 @@ def dress(name, outfit, spec):
     blend = np.einsum("vb,bij->vij", W, move)
     # Without the seated shape (a loader may leave it off) the trousers must still stay under the kurta.
     cover, own = (T[(owner[T] == key).all(1)] for key in ("kurta", "pants"))
-    for turn in range(3):
+    # A short shirt covers too little of them for this to matter.
+    for turn in range(3 if spec["kurta"]["hem"] < hip - .15 else 0):
         now = np.einsum("vij,vj->vi", blend[:, :3, :3], P) + blend[:, :3, 3]
         tree_out = BVHTree.FromPolygons([tuple(x) for x in now], cover.tolist())
         normals, shown = vertex_normals(now, own), 0
@@ -652,12 +665,13 @@ def dress(name, outfit, spec):
             spot, _, _, far = tree_out.ray_cast(Vector(now[row]) - n * .06, n, .08)
             if spot is not None and far < .06 + .006:
                 shown += far < .06
-                P[row] += np.linalg.inv(blend[row, :3, :3]) @ (np.array(n) * max(far - .06 - .006, -.035))
+                P[row] += capped(np.linalg.inv(blend[row, :3, :3]) @ (np.array(n) * max(far - .06 - .006, -.035)), .030)
         print(f"  trousers through the kurta without the seated shape: {shown}", flush=True)
     back = np.linalg.inv(blend)
     moved = np.einsum("vij,vj->vi", back[:, :3, :3], S) + back[:, :3, 3]
     delta = np.where(has[:, None], moved - P, 0)
-    high_cloth = np.where(owner == "kurta", 1 - smooth(hip + .06, hip + .22, P[:, 2]) , 1)
+    low, high = spec["kurta"].get("follows", (.06, .22))  # above the hips the seated shape fades out
+    high_cloth = np.where(owner == "kurta", 1 - smooth(hip + low, hip + high, P[:, 2]), 1)
     high_cloth[sleeve] = 0
     delta *= high_cloth[:, None]
     limit = .32
@@ -692,7 +706,7 @@ def dress(name, outfit, spec):
                     continue
                 shown += far < deep
                 if not final:
-                    delta[row] += turn_back[row] @ (np.array(n) * (far - deep - air))
+                    delta[row] += capped(turn_back[row] @ (np.array(n) * (far - deep - air)), .045)
             print(f"  {inner} through {outer}: {shown} points {'left' if final else 'moved'}", flush=True)
     delta = np.clip(delta, -limit, limit)
 
@@ -733,6 +747,8 @@ def dress(name, outfit, spec):
                  armhole=np.array([measures.shoulder[0], measures.shoulder[2]]), neck=np.array([neck_x, neck_z]))
     for title, f in fines.items():
         shade = occlusion(f.p, f.n, tree)
+        if title == "pants":
+            shade = np.maximum(shade, spec["trousers"].get("open", 0))  # a short shirt rides up and lets light in
         at = np.where(f.panel[:, None, None] > 0, atlas_of((title, 1 if title != "dupatta" else 0), f.uv), atlas_of((title, 0), f.uv))
         saved.update({f"{title}_uv": at, f"{title}_n": f.n[f.tris], f"{title}_ao": shade[f.tris], f"{title}_flat": f.uv, f"{title}_side": f.panel})
     for i, ring in enumerate(rings):

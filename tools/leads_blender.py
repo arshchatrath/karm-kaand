@@ -7,6 +7,7 @@ import math
 from pathlib import Path
 import sys
 import traceback
+from types import SimpleNamespace
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import bpy
@@ -22,6 +23,8 @@ SKIN_PARTS = ("M_Face", "M_BackHead", "M_GumsTongue", "M_Teeth")
 BODIES = {
     "ira": dict(macro=dict(gender=0., age=.5, weight=.27, muscle=.38, height=.53, proportions=.6, cupsize=.40, firmness=.6),
                 race=dict(caucasian=.6, asian=.2, african=.2)),
+    "kabir": dict(macro=dict(gender=1., age=.42, weight=.36, muscle=.46, height=.58, proportions=.62, cupsize=.5, firmness=.5),
+                  race=dict(caucasian=.6, asian=.2, african=.2)),
 }
 IRIS_RADIUS, IRIS_SHARE, VIEW_ANGLE = .0059, .20, None
 
@@ -278,6 +281,9 @@ STYLES = {
     "ira": dict(part=.010, knot=(-.028, .010), tail=.29, layers=((290, (.014, .020), (0, 3), (.0006, .0022), 9),
                                                                   (280, (.009, .015), (1, 5), (.0020, .0045), 9),
                                                                   (110, (.006, .010), (5, 8), (.0040, .0075), 8)), seed=4),
+    # Curls: how many, how long over the crown and at the sides (m), how wide the coil is and how far apart its turns are.
+    "kabir": dict(fringe=.0335, curls=((250, .55, (.0015, .006)), (425, 1., (.004, .014)), (105, 1.15, (.009, .021))),
+                  crown=.100, sides=.036, coil=(.0050, .0100), pitch=(.034, .054), brow=1.22, fine=(260, .62), moustache=430, seed=8),
 }
 
 
@@ -326,40 +332,13 @@ def skull(head, eye):
     return BVHTree.FromPolygons([tuple(v.co) for v in mesh.vertices], [tuple(p.vertices) for p in mesh.polygons])
 
 
-def hair(name):
-    from leads_face import brow_hairs, scalp
-    style = STYLES[name]
-    rng = np.random.default_rng(style["seed"])
-    head, lashes = bpy.data.objects["face"], bpy.data.objects["lashes"]
-    rig = bpy.data.objects["rig"]
-    eye = np.mean([base.bone_head(rig, f"eye_{s}") for s in "lr"], axis=0)
-    data = np.load(BUILD / "face.npz")
-    flat = data["neutral"]
-    centre = eye_centre(data)
-    to_face = lambda p: np.stack([p[..., 0], p[..., 2] - eye[2], -(p[..., 1] - eye[1])], -1) * 100 + centre
-    spots = world_points(head)
-    faces = [tuple(p.vertices) for p in head.data.polygons]
-    surface = BVHTree.FromPolygons([tuple(p) for p in spots], faces)
-    shell = skull(head, eye)
-    cards = Cards()
-
-    # Roots: random points over the scalp, thinning at the hairline.
-    corner = np.array([f[:3] for f in faces] + [(f[0], f[2], f[3]) for f in faces if len(f) == 4])
-    grown = scalp(to_face(spots), .25)
-    area = np.linalg.norm(np.cross(spots[corner[:, 1]] - spots[corner[:, 0]], spots[corner[:, 2]] - spots[corner[:, 0]]), axis=1)
-
-    def roots(count, power):
-        picks = rng.choice(len(corner), count, p=power / power.sum())
-        a, b = np.sort(rng.random((2, count)), axis=0)
-        w = np.stack([a, b - a, 1 - b], 1)
-        return (spots[corner[picks]] * w[..., None]).sum(1)
-
-    # The ears: what sticks out past the smooth skull at eye height.
-    auricle = np.array([p for p in spots if abs(p[0]) > .062 and abs(p[2] - eye[2]) < .045
-                        and (Vector(p) - shell.find_nearest(Vector(p))[0]).length > .005 and p[1] > eye[1] + .03])
-    ear_low, ear_high = auricle.min(0), auricle.max(0)
-    print("ears", np.round(ear_low - eye, 3), np.round(ear_high - eye, 3), flush=True)
-
+def tied(pieces):
+    """Hair combed back into a low knot with a tail and loose locks round the face."""
+    from leads_face import scalp
+    style, rng, rig, eye, to_face, spots, surface, shell, cards, corner, grown, area, roots, ear_low, ear_high = (
+        pieces.style, pieces.rng, pieces.rig, pieces.eye, pieces.to_face,
+        pieces.spots, pieces.surface, pieces.shell, pieces.cards, pieces.corner,
+        pieces.grown, pieces.area, pieces.roots, pieces.ear_low, pieces.ear_high)
     knot_z = eye[2] + style["knot"][0]
     hit = shell.ray_cast(Vector((0, .5, knot_z)), Vector((0, -1, 0)))[0]
     knot = np.array([0, hit.y + style["knot"][1], knot_z])
@@ -521,11 +500,152 @@ def hair(name):
         cards.ribbon(line, up, rng.uniform(.010, .017) * np.interp(t, (0, .15, .7, 1), (.55, 1, 1, .6)),
                      CLUMPS[rng.integers(5, 8) if wispy else rng.integers(0, 5)], tail_weights, 1, rng.random() < .5,
                      knot + np.array([0, .0, -.1]))
+    return count
+
+
+def curly(pieces):
+    """Short messy curls: every lock leaves the scalp, coils, and falls the way its part of the head sends it."""
+    style, rng, eye, spots, surface, cards = pieces.style, pieces.rng, pieces.eye, pieces.spots, pieces.surface, pieces.cards
+    corner, area, ear_low, ear_high = pieces.corner, pieces.area, pieces.ear_low, pieces.ear_high
+    middle = np.array([0, eye[1] + .085, eye[2] + .03])
+    on_head = {"look": 1.}
+    whorl = np.array([.012, eye[1] + .150, eye[2] + .115])  # where the hair turns, just off the middle at the back
+    power = area * pieces.grown[corner].min(1)
+    # Thicker along the temples and sideburns, where only paint would show between the locks.
+    spot = spots[corner].mean(1)
+    power = power * (1 + 2.6 * smooth(eye[1] + .062, eye[1] + .035, spot[:, 1]) * smooth(.045, .060, np.abs(spot[:, 0])))
+    first = len(cards.faces)
+    for count, share, lift in style["curls"]:
+        for root in pieces.roots(count, power):
+            if abs(root[0]) > .055 and (Vector(root) - pieces.shell.find_nearest(Vector(root))[0]).length > .006:
+                continue
+            near, normal, _, _ = surface.find_nearest(Vector(root))
+            n = np.array(normal)
+            up_here = float(smooth(eye[2] + .035, eye[2] + .100, root[2]))
+            length = (style["sides"] + (style["crown"] - style["sides"]) * up_here) * share * rng.uniform(.72, 1.18)
+            # Out of the whorl, forward over the forehead, down at the sides and nape.
+            out = (root - whorl) * [1.1, 1, .25]
+            out = out / (np.linalg.norm(out) + 1e-9) * up_here + np.array([0, .15, -1.]) * (1 - up_here) + rng.normal(0, .42, 3)
+            out -= n * (out @ n)
+            out /= np.linalg.norm(out) + 1e-9
+            steps = 8 if share < .8 else round((21 if up_here > .4 else 13) * (1.25 if share > 1.1 else 1))
+            rise, fine = rng.uniform(*lift), steps - 1
+            here, way = root + n * .0003, out * .8 + n * (.9 if share > .8 else .45)
+            spine, ups = [], []
+            for i in range(steps):
+                spine.append(here.copy())
+                ups.append(n)
+                way = way / np.linalg.norm(way)
+                here = here + way * length / fine
+                near, normal, _, _ = surface.find_nearest(Vector(here))
+                n, gap = np.array(normal), (here - np.array(near)) @ np.array(normal)
+                want = rise * (.7 + .3 * math.sin(i))
+                way = way + n * np.clip((want - gap) / .012, -.55, .9) + np.array([0, 0, -2.2 / fine]) + rng.normal(0, .36 / math.sqrt(fine), 3)
+                if gap < .0015:
+                    here = np.array(near) + n * .0015
+            spine, ups = np.array(spine), np.array(ups)
+            # The coil itself, opening out from the root.
+            t = np.linspace(0, 1, steps)
+            ahead = np.gradient(spine, axis=0)
+            ahead /= np.linalg.norm(ahead, axis=1, keepdims=True) + 1e-9
+            side = np.cross(ahead, ups)
+            side /= np.linalg.norm(side, axis=1, keepdims=True) + 1e-9
+            rim = np.cross(side, ahead)
+            coil = rng.uniform(*style["coil"]) * smooth(0, .30, t) * (.75 if share < .8 else 1)
+            turn = rng.uniform(0, 6.28) + rng.choice([-1, 1]) * 2 * np.pi * length * t / rng.uniform(*style["pitch"])
+            line = spine + side * (np.cos(turn) * coil)[:, None] + rim * ((np.sin(turn) * .8 + .8) * coil)[:, None]
+            for i in range(1, steps):
+                near, normal, _, _ = surface.find_nearest(Vector(line[i]))
+                gap = (Vector(line[i]) - near).dot(normal)
+                # Locks over the forehead hang in front of the glasses' rim, not through it.
+                if gap < .0014:
+                    line[i] = np.array(near + normal * .0014)
+            line[1:-1] = (line[:-2] + 2 * line[1:-1] + line[2:]) / 4
+            over_ear = (line[:, 1] > ear_low[1] - .004) & (line[:, 1] < ear_high[1]) & (line[:, 2] < ear_high[2] - .006) & (np.abs(line[:, 0]) > .060)
+            if over_ear.any():
+                continue
+            if line[:, 2].min() < eye[2] + .028 and line[line[:, 2].argmin(), 1] < eye[1] + .02:
+                continue
+            facing = rim * (.5 + .5 * np.sin(turn))[:, None] + ups * .8 + side * (np.cos(turn) * .55)[:, None]
+            # A lock on the bare forehead is seen flat: narrow, or its bends fold over themselves.
+            brow_ = line[-1, 1] < eye[1] + .035 and line[:, 2].min() < eye[2] + .085
+            wide = rng.uniform(.0072, .0128) * (.55 if brow_ else 1) * np.interp(t, (0, .15, .65, 1), (.65, 1, .95, .45))
+            clump, flip = CLUMPS[4 if brow_ else rng.integers(3, 7) if share > .8 else rng.integers(0, 5)], rng.random() < .5
+            low = line[line[:, 2].argmin()]
+            if brow_ and abs(low[0]) < .03 and low[2] < eye[2] + style.get("fringe", 0):
+                continue  # one long lock alone on the forehead reads as a scratch
+            cards.ribbon(line, facing, wide, clump, on_head, 1, flip, middle)
+    return len(cards.faces) - first
+
+
+def moustache(style, rng, ids, flat, centre, eye, surface, cards):
+    """Thin and young: single hairs that part under the nose and lie towards the corners of the mouth."""
+    lip = flat[ids[48:55]][:, :2]
+    lip = lip[np.argsort(lip[:, 0])]
+    nose = flat[ids[33]][1]
+    for _ in range(style["moustache"]):
+        side = rng.choice([-1, 1])
+        x = side * rng.beta(1.15, 1.35) * 2.45 + rng.normal(0, .04)
+        edge = np.interp(x, lip[:, 0], lip[:, 1])
+        tall = np.interp(abs(x), (0, .3, 1.2, 2.5), (.45, .62, .58, .30)) * min(1, (nose - edge) / 1.0)
+        a = np.array([x, edge + .24 + rng.random() ** .8 * tall])
+        slope = np.interp(abs(x), (0, .5, 2.4), (1.25, .80, .62)) + rng.normal(0, .20)
+        b = a + np.array([side * math.cos(slope), -math.sin(slope)]) * rng.uniform(.24, .52)
+        line = []
+        for t in np.linspace(0, 1, 4):
+            px, py = a + (b - a) * t
+            spot, normal, _, _ = surface.ray_cast(Vector(((px - centre[0]) * .01, eye[1] - .2, eye[2] + (py - centre[1]) * .01)), Vector((0, 1, 0)))
+            if spot is None:
+                break
+            line.append((np.array(spot + normal * (.0002 + .0010 * math.sin(t * 2.6))), np.array(normal)))
+        if len(line) == 4:
+            cards.ribbon([p for p, _ in line], [n for _, n in line], np.array([.0007, .0009, .0008, .0004]), TUFT, {"look": 1.}, 1,
+                         rng.random() < .5, None, True)
+
+
+def hair(name):
+    from leads_face import brow_hairs, scalp
+    style = STYLES[name]
+    rng = np.random.default_rng(style["seed"])
+    head, lashes = bpy.data.objects["face"], bpy.data.objects["lashes"]
+    rig = bpy.data.objects["rig"]
+    eye = np.mean([base.bone_head(rig, f"eye_{s}") for s in "lr"], axis=0)
+    data = np.load(BUILD / "face.npz")
+    flat = data["neutral"]
+    centre = eye_centre(data)
+    to_face = lambda p: np.stack([p[..., 0], p[..., 2] - eye[2], -(p[..., 1] - eye[1])], -1) * 100 + centre
+    spots = world_points(head)
+    faces = [tuple(p.vertices) for p in head.data.polygons]
+    surface = BVHTree.FromPolygons([tuple(p) for p in spots], faces)
+    shell = skull(head, eye)
+    cards = Cards()
+
+    # Roots: random points over the scalp, thinning at the hairline.
+    corner = np.array([f[:3] for f in faces] + [(f[0], f[2], f[3]) for f in faces if len(f) == 4])
+    grown = scalp(to_face(spots), .25)
+    area = np.linalg.norm(np.cross(spots[corner[:, 1]] - spots[corner[:, 0]], spots[corner[:, 2]] - spots[corner[:, 0]]), axis=1)
+
+    def roots(count, power):
+        picks = rng.choice(len(corner), count, p=power / power.sum())
+        a, b = np.sort(rng.random((2, count)), axis=0)
+        w = np.stack([a, b - a, 1 - b], 1)
+        return (spots[corner[picks]] * w[..., None]).sum(1)
+
+    # The ears: what sticks out past the smooth skull at eye height.
+    auricle = np.array([p for p in spots if abs(p[0]) > .062 and abs(p[2] - eye[2]) < .045
+                        and (Vector(p) - shell.find_nearest(Vector(p))[0]).length > .005 and p[1] > eye[1] + .03])
+    ear_low, ear_high = auricle.min(0), auricle.max(0)
+    print("ears", np.round(ear_low - eye, 3), np.round(ear_high - eye, 3), flush=True)
+
+    pieces = SimpleNamespace(style=style, rng=rng, rig=rig, eye=eye, to_face=to_face, spots=spots, surface=surface, shell=shell, cards=cards,
+                             corner=corner, grown=grown, area=area, roots=roots, ear_low=ear_low, ear_high=ear_high)
+    count = (curly if "curls" in style else tied)(pieces)
 
     # Brows.
+    hairs, slim = style.get("fine", (150, 1.))
     ids = __import__("json").loads((BUILD / "vertex_indices.json").read_text(encoding="utf-8"))["idx_to_landmark_verts"]
     for chosen in (ids[17:22], ids[22:27]):
-        root, tip, _ = brow_hairs(flat[chosen][:, :2], int(chosen[0]), 150)
+        root, tip, _ = brow_hairs(flat[chosen][:, :2], int(chosen[0]), hairs, style.get("brow", 1.))
         for a, b in zip(root, tip):
             line = []
             for t in np.linspace(0, 1, 4):
@@ -536,8 +656,10 @@ def hair(name):
                     break
                 line.append((np.array(spot + normal * (.0002 + .0011 * math.sin(t * 2.4))), np.array(normal)))
             if len(line) == 4:
-                cards.ribbon([p for p, _ in line], [n for _, n in line], np.array([.0011, .0014, .0012, .0007]), TUFT, on_head, 1,
+                cards.ribbon([p for p, _ in line], [n for _, n in line], np.array([.0011, .0014, .0012, .0007]) * slim, TUFT, {"look": 1.}, 1,
                              rng.random() < .5, None, True)
+    if "moustache" in style:
+        moustache(style, rng, ids, flat, centre, eye, surface, cards)
     obj = cards.build("strands")
 
     # Brow hairs ride on the skin when the face moves.
@@ -572,14 +694,17 @@ KURTAS = {
     "ira": dict(
         formal=dict(ease=1.07, sleeve_ease=1.17, sleeve=1.42, slit=.80, hem=.47, flare=-.034, neck=(.067, .034), front_drop=.100, back_drop=.022),
         casual=dict(ease=1.18, sleeve_ease=1.26, sleeve=1.12, slit=.78, hem=.52, flare=.004, neck=(.071, .034), front_drop=.088, back_drop=.022)),
+    # A T-shirt is a short kurta without side slits.
+    "kabir": dict(plain=dict(ease=1.16, straight=(.226, .248), sleeve_ease=1.15, sleeve=.80, armpit=.68, slit=.845, hem=.845, neck=(.079, .026), front_drop=.082, back_drop=.018, lining=.13, follows=(.22, .38))),
 }
 
 
 TROUSERS = {
     "ira": dict(formal=dict(waist=.97, hem=.095, ease=((.08, .30, .48, .80), (1.40, 1.11, 1.06, 1.02))),
                 casual=dict(waist=.97, hem=.075, ease=((.08, .30, .48, .80), (1.36, 1.10, 1.06, 1.02)))),
+    "kabir": dict(plain=dict(waist=1.02, hem=.088, lowest=.12, tubes=True, open=.55, ease=((.08, .30, .48, .80), (1.75, 1.36, 1.22, 1.08)))),
 }
-SCARVES = {"ira": dict(formal=dict(wide=.44, long=1.66, x=.094, front=.68, held=.118, open=.165, pleats=5, deep=.013))}
+SCARVES = {"ira": dict(formal=dict(wide=.44, long=1.66, x=.094, front=.68, held=.118, open=.165, pleats=5, deep=.013)), "kabir": {}}
 
 
 def under_layer(figure):
@@ -613,14 +738,14 @@ def cloth(name, outfit):
     def tell(what):
         print(f"{outfit}: {what}, {time.time() - begun:.0f}s", flush=True)
 
-    def garment(title, panels, stiff, bend, settle, mass=.18, layers=()):
-        obj, seams = tailor.sew(title, *panels, [under, *layers], dict(gap=.008))
+    def garment(title, panels, stiff, bend, settle, mass=.18, layers=(), tubes=None):
+        obj, seams = tailor.sew(title, *panels, [under, *layers], dict(gap=.008, tubes=tubes))
         pin = "pin" if "pin" in obj.vertex_groups else None
         tailor.solver(obj, 12, .3, sewing=30, gravity=0, quality=6, pin=None)
         tailor.run(obj, 30)
         gap = max((obj.data.vertices[a].co - obj.data.vertices[b].co).length for a, b in seams)
         tailor.weld(obj, seams)
-        tailor.round_seams(obj, under, .005)
+        tailor.round_seams(obj, under, .005, *((2, 4) if tubes else ()))
         tailor.solver(obj, stiff, bend, self_hit=True, quality=7, mass=mass, pin=pin)
         tailor.run(obj, settle)
         moved = tailor.push_out(obj, under, .002)
@@ -628,14 +753,17 @@ def cloth(name, outfit):
         tell(f"{title} {len(obj.data.vertices)} points, seams {gap * 1000:.0f} mm, {moved} pushed out")
         return obj
 
+    round_ = TROUSERS[name][outfit].get("tubes", False)
     outline = tailor.trouser_outline(measures, TROUSERS[name][outfit])
-    pants = garment("pants-" + outfit, [tailor.closed_panel(outline, .0095)] * 2, 16, .5, 26)
+    pants = garment("pants-" + outfit, [tailor.closed_panel(outline, .0095)] * 2, 16, .5, 40 if round_ else 26,
+                    tubes=round_ and tailor.Tubes(measures, outline, True))
     tailor.collider(pants, .0015)
     spec = KURTAS[name][outfit]
     outline = tailor.kurta_outline(measures, spec)
     neck_x, neck_z = outline[0][0]
     curve = lambda drop: [(neck_x * math.sin(a), neck_z - drop * max(math.cos(a), 0) ** .8) for a in np.linspace(0, math.pi / 2, 9)]
-    kurta = garment("kurta-" + outfit, [tailor.panel(outline, curve(spec[key]), .0085) for key in ("front_drop", "back_drop")], 14, .25, 45, layers=[pants])
+    kurta = garment("kurta-" + outfit, [tailor.panel(outline, curve(spec[key]), .0085) for key in ("front_drop", "back_drop")], 14, .25, 45, layers=[pants],
+                    tubes=round_ and tailor.Tubes(measures, outline, False))
     wrap = SCARVES[name].get(outfit)
     if wrap:
         tailor.collider(kurta, .002, 12)
@@ -655,6 +783,7 @@ def cloth(name, outfit):
 
 CASTS = {
     "ira": dict(gait=(.70, 32, 1.), swing=.62, arm_room=.243, seat=.105, knees=.085, lap=.113, slouch=0),
+    "kabir": dict(gait=(.74, 32, 1.), swing=.72, arm_room=.262, seat=.110, knees=.125, lap=.095, slouch=6, sink=-.004),
 }
 
 
@@ -728,13 +857,266 @@ def seat(name, outfit):
     bpy.context.scene["seated_frame"] = total
 
 
-SHOES = {"ira": dict(formal="elvs_flatshoe_pointy1", casual="elvs_flatshoe_pointy1")}
+# flat: how far a curled toe is pressed down.
+FLATS = dict(stem="elvs_flatshoe_pointy1", triangles=2200, flat=.42)
+SHOES = {"ira": dict(formal=FLATS, casual=FLATS), "kabir": dict(plain=dict(stem="punkduck_tennis_shoes", triangles=5200, flat=0, sock=.150, cut=.093))}
+
+
+# lens: half width and half height; apart: how far the lens middle sits outside the pupil.
+GLASSES = {"kabir": dict(lens=(.0265, .0178), apart=.0022, bridge=.004, drop=-.0030)}
+WIRED = {"kabir"}
 
 
 def dress(name, outfit):
     import leads_dress
     leads_dress.dress(name, outfit, dict(kurta=KURTAS[name][outfit], trousers=TROUSERS[name][outfit], scarf=SCARVES[name].get(outfit),
                                          shoes=SHOES[name][outfit], cast=CASTS[name], **BODIES[name]))
+
+
+def tube(line, radius, sides=6, wide=None, across=None):
+    """A closed rod along a line; wide and across make it a flat bar instead of a round one."""
+    line = np.asarray(line, dtype=float)
+    ahead = np.gradient(line, axis=0)
+    ahead /= np.linalg.norm(ahead, axis=1, keepdims=True)
+    guide = np.asarray(across if across is not None else (.13, .21, .97), dtype=float)
+    side = np.cross(ahead, guide)
+    side /= np.linalg.norm(side, axis=1, keepdims=True)
+    over = np.cross(side, ahead)
+    radius, wide = np.broadcast_to(radius, len(line)), np.broadcast_to(radius if wide is None else wide, len(line))
+    turn = np.arange(sides) / sides * 2 * np.pi + np.pi / sides
+    round_ = lambda f: np.sign(f) * np.abs(f) ** .6 if sides > 6 else f
+    rings = [p + s * (round_(np.cos(turn)) * r)[:, None] + o * (round_(np.sin(turn)) * w)[:, None]
+             for p, s, o, r, w in zip(line, side, over, radius, wide)]
+    places = np.vstack([*rings, line[:1], line[-1:]])
+    n, last = sides, len(line) - 1
+    faces = [(i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k) for i in range(last) for k in range(n)]
+    faces += [((k + 1) % n, k, len(places) - 2) for k in range(n)] + [(last * n + k, last * n + (k + 1) % n, len(places) - 1) for k in range(n)]
+    return places, faces
+
+
+def joined(name, parts, weights):
+    """Several rods as one mesh; weights gives the bone shares of a point."""
+    places, faces = [], []
+    for p, f in parts:
+        faces += [tuple(i + len(places) for i in face) for face in f]
+        places += [tuple(x) for x in p]
+    import bmesh
+    obj = make(name, places, faces, None)
+    grid = bmesh.new()
+    grid.from_mesh(obj.data)
+    bmesh.ops.recalc_face_normals(grid, faces=grid.faces)
+    grid.to_mesh(obj.data)
+    grid.free()
+    # The game paints these in one flat colour, so nothing needs to be cut apart for a texture.
+    obj.data.uv_layers.new(name="atlas", do_init=False)
+    for i, p in enumerate(places):
+        for bone, share in weights(np.array(p)).items():
+            if share > .004:
+                (obj.vertex_groups.get(bone) or obj.vertex_groups.new(name=bone)).add([i], share, "REPLACE")
+    return obj
+
+
+def ear_of(spots, eye, side):
+    """What stands out past the side of the head at eye level."""
+    return spots[(spots[:, 0] * side > .079) & (np.abs(spots[:, 2] - eye[2]) < .05) & (spots[:, 1] > eye[1] + .045)]
+
+
+def glasses(name):
+    """Rectangular frames that sit on this nose and these ears."""
+    look = GLASSES[name]
+    rig, head = bpy.data.objects["rig"], bpy.data.objects["face"]
+    spots = world_points(head)
+    eyes = [np.array(base.bone_head(rig, f"eye_{s}")) for s in "lr"]
+    eye = np.mean(eyes, axis=0)
+    surface = BVHTree.FromPolygons([tuple(p) for p in spots], [tuple(p.vertices) for p in head.data.polygons])
+    hit = lambda x, z: surface.ray_cast(Vector((x, eye[1] - .2, z)), Vector((0, 1, 0)))[0]
+    bridge_z = eye[2] + look["bridge"]
+    front = hit(0, bridge_z).y - .0025
+    half_w, half_h = look["lens"]
+    apart = abs(eyes[0][0]) + look["apart"]
+    tilt, wrap = math.radians(7), .10
+    lens_y = min(front + .0045, min(hit(s * x, z).y for s in (-1, 1) for x in (.018, .032, .046) for z in (eye[2] - half_h * .7, eye[2] + half_h)) - .006)
+    parts = []
+    turn = np.linspace(0, 2 * np.pi, 41)
+    power = 4.4
+    for s in (-1, 1):
+        c, d = np.cos(turn), np.sin(turn)
+        r = (np.abs(c) ** power + np.abs(d) ** power) ** (-1 / power)
+        x = s * apart + c * r * half_w * np.where(d < 0, .955, 1)
+        z = eye[2] + look["drop"] + d * r * half_h
+        y = lens_y + (np.abs(x) / .07) ** 2 * wrap * .07 + (eye[2] - z) * math.tan(tilt) * 1.0
+        ring = np.stack([x, y, z], 1)
+        p, f = tube(ring, .00165, 8, np.interp(d, (0, .6), (.00165, .0022)), (0, 1, 0))
+        parts.append((p, f))
+        # The arm: from the outer top corner back over the ear, then down behind it.
+        ear = ear_of(spots, eye, s)
+        high = ear[ear[:, 2].argmax()]
+        corner = np.array([s * (apart + half_w + .0010), lens_y + .0095, eye[2] + look["drop"] + half_h * .62])
+        side_x = lambda y, z: abs(surface.ray_cast(Vector((s * .14, y, z)), Vector((-s, 0, 0)))[0].x)
+        line = [corner + (0, -.004, 0), corner + (s * .0030, .002, 0)]
+        for t in np.linspace(.15, 1, 8):
+            y = corner[1] + (high[1] - corner[1]) * t
+            z = corner[2] + (high[2] + .0015 - corner[2]) * t
+            line.append(np.array([s * (max(side_x(y, z), .5 * abs(corner[0]) if t < .3 else 0) + .0030), y, z]))
+        for back, down in ((.012, .004), (.021, .014), (.026, .027)):
+            y, z = high[1] + back, high[2] - down
+            line.append(np.array([s * (min(side_x(y, z), abs(high[0])) - .001), y, z]))
+        line = np.array(line)
+        # The temple widens where the cheek does; never let it cut across the skin.
+        for _ in range(2):
+            line[2:-1, 0] = (line[1:-2, 0] + 2 * line[2:-1, 0] + line[3:, 0]) / 4
+        parts.append(tube(line, .00125, 6, np.interp(np.linspace(0, 1, len(line)), (0, .2, 1), (.0032, .0026, .0020)), (0, 0, 1)))
+        # Nose pads.
+        pad = np.array([s * .0078, lens_y + .006, bridge_z - .010])
+        parts.append(tube([pad + (0, -.004, .004), pad, pad + (s * .0014, .001, -.006)], (.0006, .0014, .0010), 6))
+    inner = apart - half_w
+    xs = np.linspace(-inner, inner, 9)
+    arch = np.stack([xs, lens_y - .0006 + 0 * xs, bridge_z + .0032 * (1 - (xs / inner) ** 2)], 1)
+    parts.append(tube(arch, .0016, 8, .0020, (0, 0, 1)))
+    return joined("frames", parts, lambda p: {"look": 1.})
+
+
+def earphones(name, outfit):
+    """White wired earphones: a bud in each ear, two leads that meet on the chest and one that goes to the pocket."""
+    rig, head = bpy.data.objects["rig"], bpy.data.objects["face"]
+    shirt = bpy.data.objects["solid"]
+    spots = world_points(head)
+    eye = np.mean([np.array(base.bone_head(rig, f"eye_{s}")) for s in "lr"], axis=0)
+    everything = np.vstack([spots, world_points(shirt)])
+    faces = [tuple(p.vertices) for p in head.data.polygons] + [tuple(i + len(spots) for i in p.vertices) for p in shirt.data.polygons]
+    tree = BVHTree.FromPolygons([tuple(p) for p in everything], faces)
+    neck = np.array(base.bone_head(rig, "neck_01"))
+    front_y = lambda x, z: tree.ray_cast(Vector((x, eye[1] - .5, z)), Vector((0, 1, 0)))[0].y
+    join = np.array([.006, 0, neck[2] - .165])
+    join[1] = front_y(join[0], join[2]) - .0025
+    parts = []
+    for s in (-1, 1):
+        ear = ear_of(spots, eye, s)
+        low, high = ear.min(0), ear.max(0)
+        # The ear canal: in front of the ear's middle, a little below it.
+        y, z = low[1] + (high[1] - low[1]) * .30, low[2] + (high[2] - low[2]) * .42
+        spot = tree.ray_cast(Vector((s * .14, y, z)), Vector((-s, 0, 0)))[0]
+        bud = np.array([spot.x + s * .0010, y, z])
+        parts.append(tube([bud - (s * .004, 0, 0), bud - (s * .001, 0, 0), bud + (s * .0030, -.0006, 0), bud + (s * .0050, -.0012, 0)], (.0045, .0072, .0068, .0032), 10))
+        stem = [bud + (s * .0030, -.0030, -.002), bud + (s * .0036, -.0045, -.012), bud + (s * .0034, -.0050, -.022)]
+        parts.append(tube(stem, (.0024, .0022, .0018), 8))
+        # The lead hangs clear of the jaw, lies on the collarbone and runs to the join.
+        rest = np.array([s * .056, 0, neck[2] + .004])
+        rest[1] = front_y(rest[0], rest[2]) - .003
+        keys = np.array([stem[-1], (stem[-1] * .55 + rest * .45) + (s * .002, -.003, 0), rest])
+        from mathutils.geometry import interpolate_bezier
+        line = []
+        slope = np.gradient(keys, axis=0) * .33
+        for a, b, u, v in zip(keys[:-1], keys[1:], slope[:-1], slope[1:]):
+            line += [np.array(q) for q in interpolate_bezier(Vector(a), Vector(a + u), Vector(b - v), Vector(b), 9)][:-1]
+        # On the shirt it follows the cloth.
+        t = np.linspace(0, 1, 15)[:, None]
+        on = rest + (join - rest) * t + np.array([s * .016, 0, 0]) * np.sin(t * np.pi) * (1 - t)
+        on[:, 1] = [front_y(x, z) - .003 for x, _, z in on]
+        parts.append(tube(lying(np.vstack([line, on]), tree, len(line)), .00112, 5))
+    # One lead from the join down to the front pocket, slack at the belly.
+    pocket = np.array([-.120, 0, world_points(shirt)[world_points(shirt)[:, 2] > .8][:, 2].min() + .035])
+    t = np.linspace(0, 1, 26)
+    line = np.stack([join[0] + (pocket[0] - join[0]) * t ** 2.2 + .010 * np.sin(t * 5), 0 * t, join[2] + (pocket[2] - join[2]) * t], 1)
+    line[:, 1] = [front_y(x, z) - .003 for x, _, z in line]
+    parts.append(tube(lying(line, tree, 0), .00100, 5))
+    parts.append(tube([join + (0, -.0005, .006), join + (0, -.0005, -.006)], (.0021, .0021), 8))
+
+    names = {g.index: g.name for g in shirt.vertex_groups}
+    shirt_at = world_points(shirt)
+    from mathutils.kdtree import KDTree
+    cloud = KDTree(len(shirt_at))
+    for i, p in enumerate(shirt_at):
+        cloud.insert(Vector(p), i)
+    cloud.balance()
+
+    def weights(p):
+        """Leads ride on the shirt; between ear and collar they pass smoothly from the head to the shoulders."""
+        out = {}
+        for _, i, d in cloud.find_n(Vector(p), 8):
+            for g in shirt.data.vertices[i].groups:
+                out[names[g.group]] = out.get(names[g.group], 0) + g.weight / (d + .006)
+        keep = sorted(out.items(), key=lambda kv: -kv[1])[:3]
+        total = sum(w for _, w in keep)
+        up = float(smooth(neck[2] + .025, eye[2] - .050, p[2]))
+        out = {b: w / total * (1 - up) for b, w in keep}
+        out["look"] = out.get("look", 0) + up
+        return out
+    obj = joined("earphones", parts, weights)
+    follow_seated(obj, neck[2], outfit)
+    return obj
+
+
+def follow_seated(obj, neck, outfit):
+    """Give the lead the seated shape of the shirt it lies on."""
+    from mathutils.kdtree import KDTree
+    solid = bpy.data.objects["solid"]
+    tag = np.load(base.LABELS / f"dress-{outfit}.npz")["light_tag"]
+    blocks = solid.data.shape_keys.key_blocks
+    at = np.array([tuple(v.co) for v in blocks["Basis"].data])
+    to = np.array([tuple(v.co) for v in blocks["seated-kurta"].data])
+    faces = [tuple(p.vertices) for p, t in zip(solid.data.polygons, tag) if t == "kurta"]
+    rows = np.unique(np.array([i for f in faces for i in f]))
+    cloud = KDTree(len(rows))
+    for i in rows:
+        cloud.insert(Vector(at[i]), int(i))
+    cloud.balance()
+    tree = BVHTree.FromPolygons([tuple(x) for x in to], faces)
+    obj.shape_key_add(name="Basis")
+    key = obj.shape_key_add(name="seated-kurta", from_mix=False)
+    key.value = 0
+    hem = at[rows][np.abs(at[rows][:, 0]) < .15][:, 2].min()
+    here = np.array([tuple(v.co) for v in obj.data.vertices])
+    move = np.zeros_like(here)
+    for i, v in enumerate(obj.data.vertices):
+        if v.co.z > neck:
+            continue
+        near = cloud.find_n(v.co, 6)
+        share = np.array([1 / (d + .004) for _, _, d in near])
+        place = Vector(np.array(v.co) + share @ np.array([to[k] - at[k] for _, k, _ in near]) / share.sum())
+        spot, normal, _, far = tree.find_nearest(place)
+        gap = (place - spot).dot(normal)
+        # At the hem the shirt rolls up; the lead goes with it instead of being pushed out of the roll.
+        if far < .02 and gap < .0012 and v.co.z > hem + .09:
+            place = place + normal * (.0012 - gap)
+        move[i] = np.array(place) - here[i]
+    beside = KDTree(len(here))
+    for i, p in enumerate(here):
+        beside.insert(Vector(p), i)
+    beside.balance()
+    ring = [[k for _, k, _ in beside.find_range(Vector(p), .010)] for p in here]
+    for _ in range(3):
+        move = np.array([move[k].mean(0) for k in ring])
+    # The last stretch slips into the fold at the lap, where a wire this thin would only fray.
+    move[:, 1] += .070 * (1 - smooth(hem + .100, hem + .125, here[:, 2]))
+    for i, p in enumerate(here + move):
+        key.data[i].co = p
+
+
+def lying(line, tree, after):
+    """Lift a lead off whatever it would cut into, and let it rest on it from the given point on."""
+    line = line.copy()
+    for turn_ in range(3):
+        for i in range(len(line)):
+            near, normal, _, far = tree.find_nearest(Vector(line[i]))
+            gap = (Vector(line[i]) - near).dot(normal)
+            if gap < .0018 or (i > after and far < .02):
+                line[i] = np.array(near + normal * .0018)
+        if turn_ < 2:
+            line[1:-1] = (line[:-2] + 2 * line[1:-1] + line[2:]) / 4
+    return line
+
+
+def extras(name, outfit):
+    """Everything worn on the head or hung round the neck, once the shirt is there to lie on."""
+    for key in ("frames", "earphones"):
+        old = bpy.data.objects.get(key)
+        if old:
+            bpy.data.objects.remove(old, do_unlink=True)
+    if name in GLASSES:
+        print(f"frames {triangles(glasses(name))} triangles", flush=True)
+    if name in WIRED:
+        print(f"earphones {triangles(earphones(name, outfit))} triangles", flush=True)
 
 
 def export(name, outfit, whole):
@@ -748,7 +1130,14 @@ def export(name, outfit, whole):
             for bone, matrix in now.items():
                 if bone != "Root":
                     matrix.translation.y += leads_motion.CHAIR_BACK
-        parts = {key: bpy.data.objects[key] for key in ("face", "eyes", "strands")}
+        worn = BUILD / f"extras-{outfit}.blend"
+        if name in GLASSES or name in WIRED:
+            with bpy.data.libraries.load(str(worn)) as (there, here):
+                here.objects = [key for key in EXTRAS if key in there.objects]
+            for obj in here.objects:
+                bpy.context.scene.collection.objects.link(obj)
+            bpy.context.view_layer.update()
+        parts = {key: bpy.data.objects[key] for key in ("face", "eyes", "strands", *EXTRAS) if key in bpy.data.objects}
         base.export_babylon(f"{name}-main", rig, None, clips, speed, parts)
         return
     rest = {b.name: rig.matrix_world @ b.matrix_local for b in rig.data.bones}
@@ -756,9 +1145,10 @@ def export(name, outfit, whole):
     (BUILD / f"{name}-{outfit}-raw.drop").write_text(str(bpy.context.scene["drop"]))
 
 
-PER_OUTFIT = ("cloth", "seat", "dress")
-AFTER = {"body": None, "hair": "body", "cloth": "body", "seat": "cloth", "dress": "seat", "export": "dress"}
-STAGES = {"body": body, "hair": hair, "cloth": cloth, "seat": seat, "dress": dress, "export": export}
+EXTRAS = ("frames", "earphones")
+PER_OUTFIT = ("cloth", "seat", "dress", "extras")
+AFTER = {"body": None, "hair": "body", "cloth": "body", "seat": "cloth", "dress": "seat", "extras": "dress", "export": "dress"}
+STAGES = {"body": body, "hair": hair, "cloth": cloth, "seat": seat, "dress": dress, "extras": extras, "export": export}
 if __name__ == "__main__":
     stage, *rest = base.names
     try:

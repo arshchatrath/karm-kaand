@@ -62,7 +62,7 @@ class Measures:
 
 
 def kurta_outline(m, spec):
-    """Half pattern (her left), from the neck point clockwise. Returns points and the kind of edge that follows each."""
+    """Half pattern of a kurta or T-shirt (the left side), from the neck point clockwise. Returns points and the kind of edge that follows each."""
     ease = spec["ease"]
     neck_x, neck_z = spec["neck"][0], m.neck[2] + spec["neck"][1]
     out = []
@@ -81,13 +81,19 @@ def kurta_outline(m, spec):
     for t in np.linspace(.35, reach, 6):
         line([top(t) + up * half(t)], "shoulder")
     out[-1] = (out[-1][0], "cuff")
-    for t in np.linspace(reach, .74, 6):
+    for t in np.linspace(reach, spec.get("armpit", .74), 6):
         line([top(t) - up * half(t)], "under")
     # The armhole curves into the side seam.
     chest = out[-1][0][1] - .028
     levels = np.linspace(chest, spec["slit"], 9)
     for z in levels:
+        if "straight" in spec:  # half widths under the arm and at the hem
+            line([(np.interp(z, (spec["hem"], chest), spec["straight"][::-1]), z)], "side")
+            continue
         line([(min(max(m.torso(z) / 4 * ease, m.torso(z + .06) / 4 * ease * .93), out[-1][0][0] + .02), z)], "side")
+    if spec["slit"] <= spec["hem"]:
+        out[-1] = (out[-1][0], "hem")
+        return out
     out[-1] = (out[-1][0], "slit")
     flare = out[-1][0][0]
     for z in np.linspace(spec["slit"], spec["hem"], 5)[1:]:
@@ -148,7 +154,11 @@ def trouser_outline(m, spec):
     crotch = m.hip[2] - .085
 
     def leg(z):
-        near = (np.abs(m.p[:, 2] - z) < .012) & ~m.arm & (m.p[:, 0] > 0)
+        z = max(z, spec.get("lowest", 0))  # below this the tape would run round the foot
+        for band in (.012, .024, .040):  # long shins have few points, so look a little further there
+            near = (np.abs(m.p[:, 2] - z) < band) & ~m.arm & (m.p[:, 0] > 0)
+            if near.sum() >= 8:
+                break
         t = np.clip((m.hip[2] - z) / (m.hip[2] - m.ankle[2]), 0, 1)
         return girth(m.p[near][:, :2]) / 4 * np.interp(z, spec["ease"][0], spec["ease"][1]), m.hip[0] + (m.ankle[0] - m.hip[0]) * t
 
@@ -201,6 +211,51 @@ def lay(points, faces, tree, sign, gap):
     return depth
 
 
+class Tubes:
+    """Starts a garment as round tubes exactly as wide as its pattern. Two flat panels would keep a ridge along the seams for good."""
+
+    def __init__(self, m, outline, legs):
+        self.legs = legs
+        rows = lambda kinds: np.array(sorted((p[1], p[0]) for p, k in outline if k in kinds))
+        self.outer = rows({"side", "hem"})
+        if legs:
+            inner = np.array(sorted((p[1], p[0]) for p, k in outline if k == "inseam"))
+            self.inner = np.vstack([[(self.outer[0, 0], inner[0, 1])], inner])
+            self.crotch = outline[-1][0][1]
+        self.top = self.outer[-1, 0]
+        levels, middles = np.linspace(self.outer[0, 0], self.top, 24), []
+        for z in levels:
+            near = ~m.arm
+            if legs:
+                near = near & (m.p[:, 0] > 0)
+            y = m.p[near & (np.abs(m.p[:, 2] - max(z, .12)) < .03), 1]
+            middles.append((y.min() + y.max()) / 2)
+        self.levels, self.middles = levels, np.convolve(np.pad(middles, 2, "edge"), np.ones(5) / 5, "valid")
+
+    def ring(self, u, w, y, sign, flat):
+        """Pattern distance u of a half width w on an ellipse with the same way round; flat is width over depth."""
+        b = 2 * w / np.pi / np.sqrt((flat ** 2 + 1) / 2)
+        turn = np.clip(u / w, -1, 1) * np.pi / 2
+        return b * flat * np.sin(turn), y + sign * b * np.cos(turn)
+
+    def place(self, points, depth, sign):
+        x, z = points.T
+        w, y = np.interp(z, *self.outer.T), np.interp(z, self.levels, self.middles)
+        tx, ty = self.ring(x, w, y, sign, 1.6 if self.legs else 1.45)
+        if self.legs:
+            low = np.interp(z, *self.inner.T)
+            middle, half = (w + low) / 2, np.maximum((w - low) / 2, .02)
+            side = np.where(x < 0, -1, 1)
+            lx, ly = self.ring(np.abs(x) - middle, half, y, sign, np.interp(z, (self.crotch - .30, self.crotch), (1., 1.15)))
+            # At the top both legs meet in the middle.
+            reach = self.ring(half, half, y, sign, np.interp(z, (self.crotch - .30, self.crotch), (1., 1.15)))[0]
+            middle = middle + (low + reach - middle) * smooth(self.crotch - .22, self.crotch, z)
+            share = smooth(self.crotch - .03, self.crotch + .15, z)
+            return np.stack([side * (middle + lx) * (1 - share) + tx * share, ly * (1 - share) + ty * share, z], 1)
+        share = 1 - smooth(self.top - .13, self.top - .01, z)
+        return np.stack([x + (tx - x) * share, depth + (ty - depth) * share, z], 1)
+
+
 def together(objects):
     """One searchable surface out of everything already worn."""
     spots, faces = [], []
@@ -220,8 +275,10 @@ def sew(name, front, back, layers, spec):
     assert marks[:shared] == back_marks[:shared]
     ring = [i for i, k in enumerate(marks) if k != "neck"]
     tree = together(layers)
-    place = [(x, y, z) for (x, z), y in zip(fp, lay(fp, ff, tree, -1, spec["gap"]))]
-    place += [(x, y, z) for (x, z), y in zip(bp, lay(bp, bf, tree, 1, spec["gap"]))]
+    place = []
+    for points, own, sign in ((fp, ff, -1), (bp, bf, 1)):
+        depth = lay(points, own, tree, sign, spec["gap"])
+        place += [tuple(p) for p in (spec["tubes"].place(points, depth, sign) if spec.get("tubes") else np.c_[points[:, 0], depth, points[:, 1]])]
     faces = ff + [tuple(i + n for i in f[::-1]) for f in bf]
     sewn = lambda i: marks[i] in SEWN or marks[i - 1] in SEWN
     edges = [(i, i + n) for i in ring if sewn(i)]

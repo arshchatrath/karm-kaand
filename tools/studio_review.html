@@ -43,9 +43,10 @@
     import { CreateGround } from '@babylonjs/core/Meshes/Builders/groundBuilder.js'
     import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial.js'
     import { installGrade } from '/src/grade.js'
-    import { loadPerson } from '/src/people.js'
 
     const query = new URLSearchParams(location.search)
+    // &loader=/qa/loader/people.js tries a changed loader before anyone edits the real one.
+    const { loadPerson } = await import(query.get('loader') ?? '/src/people.js')
     const status = document.querySelector('output')
     const canvas = document.querySelector('canvas')
     const engine = new Engine(canvas, true, { preserveDrawingBuffer: true })

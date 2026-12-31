@@ -6,7 +6,7 @@
 
 | Who | Status | Next |
 |---|---|---|
-| Kabir | In game | Current face stays. Dido was tried four times and looked worse |
+| Kabir | In game, made by tools/leads.py | Needs the loader change described in his pull request |
 | Ira | In game, made by tools/leads.py, two outfits | Hair and skin in motion |
 | Ira's father | In game | Face still below target |
 | Chaiwala, uncle, invigilator, constable, gate guard | In game | |

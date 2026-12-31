@@ -16,6 +16,9 @@ MODES = 40
 # Each lead: random modes from a seed, a second seed to blend with, then deliberate changes on top.
 LEADS = {
     "ira": dict(seeds=((20, 14, .62), (20, 3, .38)), modes={0: 2.3, 2: -1., 3: -.8, 4: -.4}, uneven=.36, rest=dict(eyeBlink=.23, eyeSquint=.14, mouthSmile=(.12, .06), mouthPress=.10, mouthRollLower=.05)),
+    "kabir": dict(sheet="men", seeds=((31, 14, .60), (32, 5, .45)), modes={}, uneven=.42,
+                  brow=1.22, lids=.15,
+                  rest=dict(eyeBlink=.20, eyeSquint=.12, browInnerUp=.12, browDown=.22, mouthSmile=(.05, .10), mouthPress=.16, mouthRollLower=.08)),
 }
 EXPRESSIONS = {
     "blink": dict(eyeBlink=1., cheekSquint=.10),
@@ -66,8 +69,8 @@ def atlas_uv(vt, corners, mats):
     return uv
 
 
-def brow_hairs(corners_xy, seed, count=520):
-    """Root and tip of each eyebrow hair in front view, for one brow given its five landmarks."""
+def brow_hairs(corners_xy, seed, count=520, full=1.):
+    """Root and tip of each eyebrow hair in front view, for one brow given its five landmarks; full is its thickness."""
     rng = np.random.default_rng(seed)
     order = corners_xy[np.argsort(np.abs(corners_xy[:, 0]))]
     t = rng.beta(1.05, 1.15, count)
@@ -76,7 +79,7 @@ def brow_hairs(corners_xy, seed, count=520):
     ahead /= np.linalg.norm(ahead, axis=1, keepdims=True)
     up = np.stack([-ahead[:, 1], ahead[:, 0]], -1)
     up *= np.sign(up[:, 1:2])
-    thick = np.interp(t, (0, .12, .5, .8, 1), (.22, .34, .31, .18, .05))
+    thick = np.interp(t, (0, .12, .5, .8, 1), (.22, .34, .31, .18, .05)) * full
     across = rng.uniform(-1, 1, count)
     root = centre + up * (across * thick)[:, None] - np.array([0, .10])
     # Inner hairs stand up, outer ones lie along the brow, the top edge combs down into it.
@@ -113,14 +116,18 @@ def pack(folder, out):
              mats=np.array(mats), identity=read[:len(modes)], expr=read[len(modes):], names=np.array([p.stem for p in shapes]))
 
 
-def candidates(seed):
+# The ranges the leading modes are drawn from: mode, low, high. The first one runs from heavy male to slight female.
+SHEETS = {"women": (.75, ((0, 1.5, 2.1), (1, -1.3, .1), (2, -1.1, .3), (4, -.4, .9))),
+          "men": (.80, ((0, -.4, .7), (1, -1.8, -.4), (2, -.9, .5), (3, -1.4, .1), (4, -.4, .9)))}
+
+
+def candidates(seed, sheet="women"):
     """The numbered contact sheet the leads were picked from."""
     rng = np.random.default_rng(seed)
-    modes = rng.normal(size=(18, MODES)) * .75
-    modes[:, 0] = rng.uniform(1.5, 2.1, 18)
-    modes[:, 1] = rng.uniform(-1.3, .1, 18)
-    modes[:, 2] = rng.uniform(-1.1, .3, 18)
-    modes[:, 4] = rng.uniform(-.4, .9, 18)
+    spread, ranges = SHEETS[sheet]
+    modes = rng.normal(size=(18, MODES)) * spread
+    for mode, low, high in ranges:
+        modes[:, mode] = rng.uniform(low, high, 18)
     return modes
 
 
@@ -134,7 +141,7 @@ def mirror(base):
 def shape(model, name, out):
     spec, data = LEADS[name], np.load(model)
     base, identity = data["base"], data["identity"]
-    weights = sum(candidates(seed)[pick] * share for seed, pick, share in spec["seeds"])
+    weights = sum(candidates(seed, spec.get("sheet", "women"))[pick] * share for seed, pick, share in spec["seeds"])
     for mode, value in spec["modes"].items():
         weights[mode] = value
     moved = np.tensordot(weights, identity[:MODES], 1)
@@ -157,6 +164,8 @@ def shape(model, name, out):
     neutral = neutral + mix(rest)
     morphs = {key: mix(recipe) for key, recipe in EXPRESSIONS.items()}
     morphs["blink"] = mix(EXPRESSIONS["blink"] | dict(eyeBlink=1.16 - rest["eyeBlink"], eyeSquint=-rest["eyeSquint"]))
+    # Tired lids already hang; looking down must not shut them.
+    morphs["lids-down"] = mix(EXPRESSIONS["lids-down"] | dict(eyeBlink=spec.get("lids", EXPRESSIONS["lids-down"]["eyeBlink"])))
     np.savez(out, neutral=neutral, quads=data["quads"], uvi=data["uvi"], vt=data["vt"], mats=data["mats"], pairs=pairs,
              keys=np.array(list(morphs)), morphs=np.stack(list(morphs.values())).astype(np.float32))
     print(f"{name}: face shaped, asymmetry {np.linalg.norm(neutral - neutral[pairs] * [-1, 1, 1], axis=1)[matched].max():.2f} cm at most, "

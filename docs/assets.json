@@ -4451,18 +4451,7 @@
       "path": "public/people/kabir-colour.webp",
       "modifications": "Garments and skins recoloured, reduced and combined on one baked atlas. Ear ghosts painted off both cheeks.",
       "sha256": "da306a83d73214478bc073aa4c43a9f478b0808fc730207093cfcc8f7ffb81ff",
-      "companionFiles": [
-        {
-          "path": "public/people/kabir.babylon",
-          "shippedBytes": 2082609,
-          "sha256": "ba06c1d3fb151de919b69f2a0a98a26ebbd0e2a117a0430e1423677044b59f13"
-        },
-        {
-          "path": "public/people/kabir.bin",
-          "shippedBytes": 2980884,
-          "sha256": "741224919f8ddd72cd61dda3d7b79dbbb9adc300c52e87f7a15de602834cf07a"
-        }
-      ],
+      "companionFiles": [],
       "appearance": {
         "script": "tools/kabir_wardrobe.py",
         "sha256": "fc9bbdaf3977ce910e78e85c7bf0c0dd7e00e8341bb1a25e2fcc13a3d1be4e29",
@@ -4594,18 +4583,7 @@
       "path": "public/people/kabir-normal.webp",
       "modifications": "Garments and skins recoloured, reduced and combined on one baked atlas.",
       "sha256": "8029f354a5b98e7980938727e82c086774788760b8aed97e06d7419102a5db79",
-      "companionFiles": [
-        {
-          "path": "public/people/kabir.babylon",
-          "shippedBytes": 2082609,
-          "sha256": "ba06c1d3fb151de919b69f2a0a98a26ebbd0e2a117a0430e1423677044b59f13"
-        },
-        {
-          "path": "public/people/kabir.bin",
-          "shippedBytes": 2980884,
-          "sha256": "741224919f8ddd72cd61dda3d7b79dbbb9adc300c52e87f7a15de602834cf07a"
-        }
-      ],
+      "companionFiles": [],
       "appearance": {
         "script": "tools/kabir_wardrobe.py",
         "sha256": "8029f354a5b98e7980938727e82c086774788760b8aed97e06d7419102a5db79",
@@ -4720,18 +4698,7 @@
       "path": "public/people/kabir-surface.webp",
       "modifications": "Garments and skins recoloured, reduced and combined on one baked atlas.",
       "sha256": "ba00bc9a680e6915c81169953df233440f33a1229d1566abb6af4cf14266f6d1",
-      "companionFiles": [
-        {
-          "path": "public/people/kabir.babylon",
-          "shippedBytes": 2082609,
-          "sha256": "ba06c1d3fb151de919b69f2a0a98a26ebbd0e2a117a0430e1423677044b59f13"
-        },
-        {
-          "path": "public/people/kabir.bin",
-          "shippedBytes": 2980884,
-          "sha256": "741224919f8ddd72cd61dda3d7b79dbbb9adc300c52e87f7a15de602834cf07a"
-        }
-      ],
+      "companionFiles": [],
       "appearance": {
         "script": "tools/kabir_wardrobe.py",
         "sha256": "ba00bc9a680e6915c81169953df233440f33a1229d1566abb6af4cf14266f6d1",
@@ -64212,6 +64179,1026 @@
       "path": "public/people/ira-casual-solid-surface.webp",
       "shippedBytes": 74056,
       "sha256": "753dded1ba94fe6a7a75b7c0c27c2ffa5e8a6059f5ca4e88d385a70ce31c3666"
+    },
+    {
+      "name": "kabir-face-colour",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 560556,
+      "resolution": "4096px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-face-colour.webp",
+      "shippedBytes": 560556,
+      "sha256": "fcc07de141a6146241e3a186cc49f06987fa6a17d3fdd52f9fc3ff352a54dc90",
+      "companionFiles": [
+        {
+          "path": "public/people/kabir.babylon",
+          "shippedBytes": 6458445,
+          "sha256": "5c57296c5bda895638657d1f359ac0977c38b47c8c02a744d063a10acc007e56"
+        },
+        {
+          "path": "public/people/kabir.bin",
+          "shippedBytes": 7002398,
+          "sha256": "6b91218a2698ccffc6365f8874699cef4a875dc6031c6745dc349ae1346810e1"
+        }
+      ]
+    },
+    {
+      "name": "kabir-face-normal",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 713320,
+      "resolution": "4096px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-face-normal.webp",
+      "shippedBytes": 713320,
+      "sha256": "e5262a3c7ea5b886b2faadc6ef00cf852f64d57c5fb200727055b6ac64fa3615"
+    },
+    {
+      "name": "kabir-face-surface",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 147904,
+      "resolution": "2048px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-face-surface.webp",
+      "shippedBytes": 147904,
+      "sha256": "a34373fc872825c4656ae3114bfe76ffe92c6c3e31cb37436ae3a97868f06bf9"
+    },
+    {
+      "name": "kabir-eyes-colour",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 12864,
+      "resolution": "1024px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-eyes-colour.webp",
+      "shippedBytes": 12864,
+      "sha256": "d072c65aaf575dcd8b26a4bead510cb8782144c5fb4ab0abdd377a407be8d43b"
+    },
+    {
+      "name": "kabir-eyes-normal",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 2312,
+      "resolution": "1024px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-eyes-normal.webp",
+      "shippedBytes": 2312,
+      "sha256": "d0d8a72d4d1702a3ef823bfebddd5e4e06d868a9e5246fe892b56964f544aba3"
+    },
+    {
+      "name": "kabir-eyes-surface",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 5248,
+      "resolution": "1024px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-eyes-surface.webp",
+      "shippedBytes": 5248,
+      "sha256": "c0765f389f7109a093a981c30c1e7691b43e38534020d00d2bd417b357b03cb1"
+    },
+    {
+      "name": "kabir-strands-colour",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 365996,
+      "resolution": "2048px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-strands-colour.webp",
+      "shippedBytes": 365996,
+      "sha256": "91542bfa7140181e1b565a4ed3400fcc3d290caebee106fe795c957961cc4f76"
+    },
+    {
+      "name": "kabir-strands-normal",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 273408,
+      "resolution": "2048px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-strands-normal.webp",
+      "shippedBytes": 273408,
+      "sha256": "9b16fec6cbbac6866727ed482689d8268db61099496aaccb6b5d9d0e75a47de5"
+    },
+    {
+      "name": "kabir-strands-surface",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 76760,
+      "resolution": "2048px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-strands-surface.webp",
+      "shippedBytes": 76760,
+      "sha256": "21486bb939d3c3cb967e3da5a3ebaecc02c64660a856846d36be93f31d62add1"
+    },
+    {
+      "name": "kabir-frames-colour",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 68,
+      "resolution": "64px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-frames-colour.webp",
+      "shippedBytes": 68,
+      "sha256": "12e81370e6c39de99f6098ffd98cca223a2df8c6e1768451df02f9a6954c9c66"
+    },
+    {
+      "name": "kabir-frames-normal",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 84,
+      "resolution": "64px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-frames-normal.webp",
+      "shippedBytes": 84,
+      "sha256": "648cd6cb0ba119d0c0702580218edc35fc3ce01570d04474107b7511110abc77"
+    },
+    {
+      "name": "kabir-frames-surface",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 88,
+      "resolution": "64px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-frames-surface.webp",
+      "shippedBytes": 88,
+      "sha256": "4e199a325b021910cd24db219d5b935944c32a15f499a5ce77ee7d41b9f5b979"
+    },
+    {
+      "name": "kabir-earphones-colour",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 70,
+      "resolution": "64px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-earphones-colour.webp",
+      "shippedBytes": 70,
+      "sha256": "dc71023c04a65a81333251d14c4150de685c84339f66fe8f26932f801b000bd6"
+    },
+    {
+      "name": "kabir-earphones-normal",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 84,
+      "resolution": "64px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-earphones-normal.webp",
+      "shippedBytes": 84,
+      "sha256": "648cd6cb0ba119d0c0702580218edc35fc3ce01570d04474107b7511110abc77"
+    },
+    {
+      "name": "kabir-earphones-surface",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 88,
+      "resolution": "64px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-earphones-surface.webp",
+      "shippedBytes": 88,
+      "sha256": "12d9eee87eb85a0e956f4d2549ccd94e414dfc089f9bd3fc783c7b8445923cbd"
+    },
+    {
+      "name": "kabir-solid-colour",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 1016218,
+      "resolution": "4096px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-solid-colour.webp",
+      "shippedBytes": 1016218,
+      "sha256": "b228ee202fdefe686ad57b44eded8d43bf073aadc644b7777e08fde3cd099946"
+    },
+    {
+      "name": "kabir-solid-normal",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 584898,
+      "resolution": "4096px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-solid-normal.webp",
+      "shippedBytes": 584898,
+      "sha256": "4e194c19ee7c01be592759e5f86175016b147f7353a4b9e4b8873cda35504d39"
+    },
+    {
+      "name": "kabir-solid-surface",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 55594,
+      "resolution": "2048px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-solid-surface.webp",
+      "shippedBytes": 55594,
+      "sha256": "3b88947916b404a20b748e4c17011f6441c90680c15459de4779f8651be9fed4"
     }
   ],
   "vehicleBakeInputs": {
@@ -65049,76 +66036,68 @@
   ],
   "characterModels": {
     "kabir": {
-      "source": "tools/portraits_blender.py",
+      "source": "tools/leads.py",
       "author": "Karm Kaand",
-      "license": "See underlying character atlas licences and in-game credits",
-      "base": {
-        "student-strap.babylon": "99bd49823b80ef923b57649446a255c656b2280e6ae22b29f926af665295fd41"
-      },
-      "modifications": "Resculpted brow, cheek, nose and jaw volumes. Attached fine hair guides to the original rig.",
+      "license": "CC-BY-4.0",
+      "redistribution": false,
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
       "files": [
         {
           "path": "public/people/kabir.babylon",
-          "shippedBytes": 6010786,
-          "sha256": "ac7ea02ec4552e871d74fd6c69d9beb782efd15bfcbac0571b2a5b71a3f22ed6"
+          "shippedBytes": 6458445,
+          "sha256": "5c57296c5bda895638657d1f359ac0977c38b47c8c02a744d063a10acc007e56"
         },
         {
           "path": "public/people/kabir.bin",
-          "shippedBytes": 2980884,
-          "sha256": "741224919f8ddd72cd61dda3d7b79dbbb9adc300c52e87f7a15de602834cf07a"
+          "shippedBytes": 7002398,
+          "sha256": "6b91218a2698ccffc6365f8874699cef4a875dc6031c6745dc349ae1346810e1"
         }
       ],
-      "localBlendSha256": "67fa275677443d5dc34ac5c2d0a67ce4b81fcb198130633f524f4a452ebc23e2",
-      "blenderTriangles": {
-        "solid": 266328,
-        "strands": 2760,
-        "frames": 4848,
-        "earphones": 528,
-        "curls": 323700,
-        "moustache": 1992,
-        "Hair and stubble guides": 247568
-      },
-      "accessories": {
-        "script": "tools/kabir_model.py",
-        "edits": "Fitted TBM Glasses Frames 01, authored curls, wired earphones and young moustache.",
-        "author": "spamrakuen",
-        "license": "CC0-1.0",
-        "source": "https://static.makehumancommunity.org/assets/assetpacks/glasses01.html",
-        "sha256": "f5e1c2d23416cbf62280c4fa2b92c3aa1a2127edeb774b928d41788fb4b13ed8"
-      },
-      "transfer": {
-        "master": "male",
-        "script": "tools/fit_cast.py",
-        "indexOrder": "tools/order_cast.mjs",
-        "tool": "meshoptimizer 1.3.0 (MIT)",
-        "source": "https://github.com/zeux/meshoptimizer",
-        "edits": "Transfer the Studio face depth to the existing rig, retaining vertex indices, weights, UVs and facial actions. Reorder opaque triangles only.",
-        "cache": {
-          "solid": {
-            "triangles": 11101,
-            "LRU16": [
-              19642,
-              8071
-            ],
-            "LRU32": [
-              17192,
-              7692
-            ],
-            "applied": true
-          },
-          "curls": {
-            "triangles": 53950,
-            "LRU16": [
-              29050,
-              29050
-            ],
-            "LRU32": [
-              29050,
-              29050
-            ],
-            "applied": false
-          }
-        }
+      "carriedMotion": {
+        "clips": [
+          "freehang",
+          "hardland",
+          "roll",
+          "cover"
+        ],
+        "source": "https://www.mixamo.com",
+        "author": "Adobe Mixamo",
+        "license": "Mixamo royalty-free",
+        "redistribution": false,
+        "permission": "The contributor states they have permission to use Mixamo (1 January 2027). No written copy on file.",
+        "modifications": "Taken from the earlier kabir.babylon and fitted to the new body."
       }
     },
     "ira": {
