@@ -1,6 +1,6 @@
 ﻿import assert from 'node:assert/strict'
 import test from 'node:test'
-import { cityRoute, travelURL, loadJourney, saveJourney } from '../src/city-route.js'
+import { chapterAccess, cityRoute, travelURL, loadJourney, saveJourney } from '../src/city-route.js'
 import { places } from '../src/place.js'
 
 test('the guide connects the phone, meetings, three missions and exam in order', () => {
@@ -72,4 +72,16 @@ test('meeting saves are versioned, tolerate corrupt data and cannot turn arbitra
   assert.deepEqual(loadJourney(storage),{job:true,deal:false})
   saveJourney(null,empty)
   assert.deepEqual(loadJourney(null),empty)
+})
+
+test('the web build stops after chapter 2 and keeps later places locked, even with a later save', () => {
+  const later = ['junkyard', 'site', 'office', 'basti-night', 'hall', 'platform', 'studio']
+  const fresh = { oneWorld: true, demo: true, choice: 'draft', ira: 'house' }
+  assert.equal(chapterAccess(fresh, () => false).house, true)
+  assert.equal(cityRoute('street', fresh, () => false).next, 'house')
+  for (const [state, done] of [[{ ...fresh, visited: true }, () => false], [{ ...fresh, visited: true, job: true, deal: true, examOver: true }, () => true]]) {
+    const access = chapterAccess(state, done), route = cityRoute('street', state, done)
+    for (const id of later) assert.equal(access[id], 'Coming soon')
+    assert.deepEqual([route.next, route.mode, route.chapter], [null, 'stay', 2])
+  }
 })

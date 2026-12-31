@@ -45,12 +45,14 @@ export const epilogue = {
   }
 }
 
-export function mountEndTitle() {
+export function mountEndTitle(note = 'KAAND HO GAYA') {
   const title = document.createElement('dialog')
   title.id = 'story-ending'
   title.setAttribute('aria-label', 'To be continued')
-  title.innerHTML = '<p>KAAND HO GAYA</p><h1>TO BE CONTINUED</h1><form method="dialog"><button>Close</button></form>'
+  title.innerHTML = '<p></p><h1>TO BE CONTINUED</h1><form method="dialog"><button>Close</button></form>'
+  title.firstChild.textContent = note
   title.addEventListener('close', () => title.remove(), { once: true })
   document.body.append(title)
   title.showModal()
+  return title
 }

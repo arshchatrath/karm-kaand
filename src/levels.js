@@ -1,5 +1,5 @@
 import { HISTORY } from './checkpoints.js'
-import { travelURL } from './city-route.js'
+import { travelURL, webDemo } from './city-route.js'
 
 // Starting saves from qa/demo.html, in the same story order.
 const json = JSON.stringify
@@ -50,7 +50,7 @@ const returnParam = 'levels-return'
 // ponytail: turn this off (drop `desktop`) before a public release.
 export function levelsEnabled(params, dev = import.meta.env?.DEV === true,
   desktop = globalThis.location?.protocol === 'game:') {
-  return dev || desktop || params.get('levels') === '1'
+  return !webDemo && (dev || desktop || params.get('levels') === '1')
 }
 
 // Arrival normally records a new checkpoint. Keep the restored history exact.

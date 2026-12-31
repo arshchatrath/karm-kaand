@@ -40,7 +40,7 @@ import './rides-route.css'
 import { mountCityGuide } from './city-guide.js'
 import { atlasLocation } from './city-atlas.js'
 import { cityAccess } from './city-access.js'
-import { afterDream, cityRoute, travelURL, placeName, loadJourney, saveJourney } from './city-route.js'
+import { afterDream, cityRoute, travelURL, placeName, loadJourney, saveJourney, webDemo } from './city-route.js'
 import { playFall } from './story-fall.js'
 import { guardAt, mountGuardMeeting } from './guard-meeting.js'
 import { epilogueBeat, mountExamMorning, loadStep, saveStep, scripts } from './exam-morning.js'
@@ -155,7 +155,7 @@ async function start() {
   })
   const asked = sceneName(params)
   const oneWorld = params.get('world') !== '0'
-  const initial = {...journey,...readExam(),choice:loadChoice(device),ira:iraDestination(device).scene,guardCalled:loadGuardCall(device),oneWorld}
+  const initial = {...journey,...readExam(),choice:loadChoice(device),ira:iraDestination(device).scene,guardCalled:loadGuardCall(device),oneWorld,demo:webDemo}
   // Joined places are one scene: asking for the guest opens the host with the player standing in the guest's part.
   const { access, join: legacyJoin, gates, daylight } = cityAccess(asked, initial, missionDone, demo)
   const connected = oneWorld && Boolean(outdoorPlace(asked))
@@ -394,7 +394,7 @@ async function start() {
   })
   const getRoute = () => {
     const route = cityRoute(world ? here() : name, {
-      ...journey, ...phoneOpen.progress(), ...readExam(), oneWorld, meeting: Boolean(meeting?.available),
+      ...journey, ...phoneOpen.progress(), ...readExam(), oneWorld, demo: webDemo, meeting: Boolean(meeting?.available),
       reading: Boolean(morning?.isConnected && readingReach())
     }, missionDone)
     if (variant === 'B' && route.mode === 'manu') {
@@ -490,7 +490,11 @@ async function start() {
       label: 'Sit with Ira', reach: 1.3, point: () => pointAt(insideHouse),
       available: () => here() === 'house' && !journey.visited && !missionDone('house'),
       run() {
-        playScene({ title: 'Sunday afternoon', cues: houseVisit, finish: () => { remember('visited'); storyCut() } })
+        playScene({ title: 'Sunday afternoon', cues: houseVisit, finish: () => {
+          remember('visited')
+          if (webDemo) mountEndTitle('CHAPTER 3 IS COMING SOON').addEventListener('close', storyCut, { once: true })
+          else storyCut()
+        } })
       }
     })
     const talkAgain = () => playScene({

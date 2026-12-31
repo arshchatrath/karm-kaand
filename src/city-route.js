@@ -43,9 +43,15 @@ export function saveJourney(storage, journey) {
   try { storage.setItem(journeyKey, JSON.stringify({ ...journey, v: 1 })) } catch { /* session only */ }
 }
 
+// The public web build stops after chapter 2. tools/site.mjs sets the flag; the desktop and dev builds have no limit.
+// To publish more chapters, take their places out of afterDemo and move the ending in cityRoute.
+export const webDemo = import.meta.env?.VITE_DEMO === '1'
+const afterDemo = ['junkyard', 'site', 'office', 'basti-night', 'hall', 'platform', 'studio']
+
 // All routes use this single unlock list, including scene links and walking exits.
 // A completed mission from an earlier build still unlocks visits to that place.
 export function chapterAccess(state, done) {
+  if (state.demo) return { ...chapterAccess({ ...state, demo: false }, done), ...Object.fromEntries(afterDemo.map(id => [id, 'Coming soon'])) }
   const office = done('office'), yard = done('site') || office, house = done('house') || yard
   const invitations = house || state.ira === 'house'
   const afterExam = office && state.examOver
@@ -65,6 +71,7 @@ export function chapterAccess(state, done) {
 }
 
 export function stageNumber(state, done) {
+  if (state.demo) return Math.min(2, stageNumber({ ...state, demo: false }, done))
   if (state.oneWorld) {
     if (state.deal || done('office')) return 5
     if (state.micOffer || done('house')) return 4
@@ -85,6 +92,7 @@ export function cityRoute(name, state, done) {
     return { id, label, note: locked ? access[id] : note, locked }
   })
   const beat = (next, objective, action, mode = 'travel') => ({ next, objective, action, mode, destinations, chapter, chapterCount: state.oneWorld ? 5 : 7 })
+  if (state.demo && (state.visited || done('house') || done('site') || done('office'))) return beat(null, 'To be continued. Chapter 3 is coming soon.', 'Keep exploring', 'stay')
   if (done('office')) {
     const ending = state.examOver && epilogue[state.endBeat]
     if (ending) {
