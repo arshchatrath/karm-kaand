@@ -501,6 +501,14 @@ async function start() {
     label: meeting.label || 'Talk to Ira', reach: 1.7, available: () => meeting.available && (meeting.floor ?? 0) === motor.state.floor,
     point: () => meeting.floor ? [meeting.at[0], LANDING.y + 1.45, meeting.at[1]] : pointAt(meeting.at), run: () => meeting.start(),
   })
+  // Up on the slab beside her, the sunset plays by itself.
+  if (meeting) {
+    const watch = scene.onBeforeRenderObservable.add(() => {
+      if (!meeting.floor || motor.state.floor !== meeting.floor || motor.busy || modal()) return
+      scene.onBeforeRenderObservable.remove(watch)
+      meeting.start()
+    })
+  }
   let storyGuard
   if (guardOffer) interactions.add({
     label: 'Talk to the guard', reach: 1.7, point: () => pointAt(guardAt),

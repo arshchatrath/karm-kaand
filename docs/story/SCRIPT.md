@@ -42,11 +42,11 @@ This file is the source of truth for the game’s story, chapter order, dialogue
 
 **D070 · Kabir** — [quietly] Daant dete toh theek tha.
 
-*A frame scrapes across the floor. A girl in a mustard dupatta leans into it. Keep her face out of view.*
+*The corridor holds still, Kabir in it and the 38 hanging beside him. Then the whole picture turns out to be a flat panel the size of the screen. A girl in a mustard dupatta walks in beside it, in front of it and bigger than anyone in it, plants both hands on its edge and leans in. Keep her face out of view.*
 
 **D080 · Girl** — [out of breath] Zara side. Bhaari hai.
 
-*She shoves the frame past him. The 38 falls and breaks. The frame fills the screen and becomes the Hinge chat.*
+*She shoves the picture sideways in heavy, uneven heaves. It scrapes and tips on its corner; its edge shows, and behind it there is only black. Inside the picture the jolt knocks the 38 off its cords and it breaks. She pushes the picture right off the screen, and the black becomes the Hinge chat.*
 
 ### Hinge · On-screen chat
 

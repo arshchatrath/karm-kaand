@@ -1,4 +1,4 @@
-// Chapter 1, Friday morning: the phone, the corridor of marksheets, the girl with the frame, then Hinge.
+// Chapter 1, Friday morning: the phone, the corridor of marksheets, the girl who pushes the picture away, then Hinge.
 // It is its own small scene, so nothing of the city loads behind it. Shots: docs/story/CHAPTER-1-SHOTS.md.
 import { Scene } from '@babylonjs/core/scene.js'
 import { FreeCamera } from '@babylonjs/core/Cameras/freeCamera.js'
@@ -16,7 +16,12 @@ import { TransformNode } from '@babylonjs/core/Meshes/transformNode.js'
 import { CreateBox } from '@babylonjs/core/Meshes/Builders/boxBuilder.js'
 import { CreatePlane } from '@babylonjs/core/Meshes/Builders/planeBuilder.js'
 import { CreateCylinder } from '@babylonjs/core/Meshes/Builders/cylinderBuilder.js'
+import { RenderTargetTexture } from '@babylonjs/core/Materials/Textures/renderTargetTexture.js'
+import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial.js'
+import { ImageProcessingConfiguration } from '@babylonjs/core/Materials/imageProcessingConfiguration.js'
+import { Space } from '@babylonjs/core/Maths/math.axis.js'
 import { createCinema } from './cinema.js'
+import { PICTURE, WALK_IN, GRIP, LET_GO, END as BLACK, JOLT, HEAVE_STARTS, heave, lensAt, smooth } from './dream-push.js'
 import { sounds } from './film-sound.js'
 import { line, playVoice, stopVoice } from './dialogue.js'
 import { loadPerson } from './people.js'
@@ -119,6 +124,11 @@ export async function playDream(engine, canvas) {
     subtitle.hidden = true
   }
 
+  // A7 to A9 play on a black stage in front of the corridor. Made first, so anything that falls back to the newest scene finds the corridor.
+  const stage = new Scene(engine)
+  stage.clearColor = new Color4(0, 0, 0, 1)
+  stage.metadata = { highPolyPeople: true }
+  Object.assign(stage.imageProcessingConfiguration, { toneMappingEnabled: true, toneMappingType: 1, contrast: 1.22, exposure: 1.55, vignetteEnabled: true, vignetteWeight: 1.8 })
   const scene = new Scene(engine)
   scene.clearColor = new Color4(.006, .005, .008, 1)
   scene.metadata = { highPolyPeople: true, portraitDetail: true }
@@ -266,20 +276,6 @@ export async function playDream(engine, canvas) {
   papa.intensity = 14
   papa.range = 4
   papa.includedOnlyMeshes = [chair, stain, ...scene.meshes.filter(m => ['floor', 'wall'].includes(m.name))]
-
-  // The girl pushes the same frame at more than twice the size.
-  const heavy = new TransformNode('heavy frame', scene)
-  const big = copy('frame', heavy)
-  big.scaling.setAll(2.35)
-  const back2 = CreatePlane('blank', { width: 1.25, height: 1.86, sideOrientation: 2 }, scene)
-  back2.parent = heavy
-  back2.position.z = -.01
-  const blank = back2.material = new PBRMaterial('blank', scene)
-  blank.albedoColor = new Color3(.62, .55, .45)
-  blank.metallic = 0
-  blank.roughness = .9
-  shadows.addShadowCaster(back2)
-  heavy.position.set(0, 1.0, 60)
   const fan = new TransformNode('fan', scene)
   const blades = copy('fan-blades', fan)
   copy('fan', fan)
@@ -295,13 +291,42 @@ export async function playDream(engine, canvas) {
   const people = { assetRoot: BASE + 'people/', sunDirection: new Vector3(.35, -.55, -.8) }
   const [kabir, girl] = await Promise.all([
     loadPerson(scene, 'kabir', { ...people, portrait: true, brightness: 1, position: new Vector3(0, 0, .6), yaw: Math.PI }),
-    loadPerson(scene, 'ira', { ...people, iraOutfit: 'formal', brightness: .9, position: new Vector3(-9, 0, 40), yaw: 0 }),
+    loadPerson(stage, 'ira', { ...people, iraOutfit: 'formal', brightness: .9, position: new Vector3(-9, 0, 0), yaw: 0 }),
   ])
-  for (const person of [kabir, girl]) for (const mesh of person.root.getChildMeshes()) {
+  for (const mesh of kabir.root.getChildMeshes()) {
     if (!mesh.name.includes('shadow')) shadows.addShadowCaster(mesh, false)
   }
-  girl.root.setEnabled(false)
   scene.metadata.cast = { kabir, girl }
+
+  // The picture: the corridor's own camera, grade and all, renders into it, so it looks like the screen until it moves.
+  const picture = new RenderTargetTexture('picture', { width: engine.getRenderWidth(), height: engine.getRenderHeight() }, scene, false, true, 0, false, Texture.BILINEAR_SAMPLINGMODE)
+  picture.wrapU = picture.wrapV = Texture.CLAMP_ADDRESSMODE
+  const lens = new FreeCamera('stage lens', new Vector3(0, 1, 0), stage)
+  lens.fov = PICTURE.fov
+  lens.minZ = .05
+  const lead = new TransformNode('picture corner', stage) // the bottom front corner it leads with
+  const glass = CreatePlane('picture', { size: 1 }, stage)
+  const shown = glass.material = new StandardMaterial('picture', stage)
+  shown.diffuseColor = Color3.Black()
+  shown.specularColor = Color3.Black()
+  shown.emissiveTexture = picture
+  shown.disableLighting = true
+  shown.imageProcessingConfiguration = new ImageProcessingConfiguration()
+  shown.imageProcessingConfiguration.isEnabled = false // graded once already, in the corridor
+  const rim = CreateBox('picture edge', { size: 1 }, stage)
+  const paint = rim.material = new StandardMaterial('picture edge', stage)
+  paint.diffuseColor = new Color3(.62, .56, .48)
+  paint.specularColor = new Color3(.04, .04, .04)
+  for (const mesh of [glass, rim]) mesh.parent = lead
+  const board = new HemisphericLight('picture edge', new Vector3(-.7, .5, -.5), stage)
+  board.intensity = .8
+  board.includedOnlyMeshes = [rim]
+  const spill = new PointLight('picture spill', Vector3.Zero(), stage) // the corridor's light on her
+  spill.parent = lead
+  spill.diffuse = new Color3(1, .78, .52)
+  spill.intensity = 2.4
+  spill.range = 3.5
+  spill.excludedMeshes = [glass, rim]
 
   const tick = new Set()
   scene.onBeforeRenderObservable.add(() => {
@@ -318,9 +343,12 @@ export async function playDream(engine, canvas) {
     }
     tick.add(step)
   })
-  const resize = () => engine.resize()
+  const resize = () => {
+    engine.resize()
+    if (picture.getInternalTexture()) picture.resize({ width: engine.getRenderWidth(), height: engine.getRenderHeight() }) // gone after A9
+  }
   addEventListener('resize', resize, on)
-  await scene.whenReadyAsync()
+  await Promise.all([scene.whenReadyAsync(), stage.whenReadyAsync()])
   film.shot({ at: [0, 1.1, -30.9], look: [0, 3.2, -29.9], fov: .8, fovTo: .66, seconds: 14, blur: false })
   const phoneView = html => {
     const phone = document.createElement('div')
@@ -346,6 +374,7 @@ export async function playDream(engine, canvas) {
   title.id = 'dream-title'
   title.innerHTML = '<p>Chapter 1</p><h2>Ek Sach Do</h2><p></p>'
   ui.append(title)
+  stage.render() // under the title, so her shaders are built before she is needed
   engine.runRenderLoop(() => scene.render())
   document.body.dataset.ready = '1'
   await click(title.lastChild, 'Start')
@@ -440,15 +469,15 @@ export async function playDream(engine, canvas) {
   await pause(2.6)
   await say('D070', 1)
 
-  // A7: she comes from behind the camera. Only her back, the dupatta and the frame.
+  // A7: the corridor holds. Then it turns out to be a picture, and she walks in beside it. Her back, the dupatta, her hands.
   mirror.setEnabled(false)
   face.dispose()
   clearInterval(beat)
   back.intensity = 150
-  const spot = FRAMES[5].z + .75 // the line she pushes along, just past the 38
+  const spot = FRAMES[5].z + .75 // where Kabir stands, just past the 38
   kabir.lookAt(null)
   kabir.root.position.set(1.5, 0, spot + .5)
-  kabir.root.rotation.y = Math.PI / 2 // facing her
+  kabir.root.rotation.y = Math.PI / 2 // facing the left of the picture, where she will be
   const last = frames[5]
   last.root.position.set(.95, last.y, spot - .35)
   last.root.rotation.y = Math.PI / 2
@@ -457,70 +486,145 @@ export async function playDream(engine, canvas) {
   const key = new SpotLight('key', new Vector3(1.6, 3.4, spot - 1.8), new Vector3(-1, -1.15, .7), 1.5, 2, scene)
   key.diffuse = new Color3(1, .76, .46)
   key.intensity = 46
-  girl.root.setEnabled(true)
-  girl.root.rotation.set(-.2, -Math.PI / 2, 0)
-  girl.play('walk')
-  const gait = scene.getAnimatableByTarget(girl.skeleton)
-  if (gait) gait.speedRatio = .75
-  heavy.rotation.set(0, Math.PI / 2, .05)
-  const push = x => {
-    girl.root.position.set(x, 0, spot)
-    heavy.position.set(x + .62, 1.0, spot)
-  }
-  push(-3.2)
-  sound.scrape()
-  const shove = during(5.2, t => push(-3.2 + 2.35 * t))
-  film.shot({ at: [-4.1, 1.15, spot - 1.25], to: [-2.6, 1.2, spot - 1.35], look: [-1.6, 1.12, spot], lookTo: [.2, 1.18, spot], fov: .78, seconds: 5.2, sway: .016, focus: 2.1, fstop: 3 })
-  const voice = say('D080', .45, 'Ladki') // her name would give the date away
-  setTimeout(sound.scrape, 1700)
-  setTimeout(sound.scrape, 3400)
-  await Promise.all([shove, voice])
+  film.shot({ at: [-1.6, 1.3, spot - 1.5], to: [-1.5, 1.3, spot - 1.45], look: [1.2, 1.15, spot + .1], fov: .72, seconds: 12, sway: .008, focus: 3.6, fstop: 3.4 })
+  // Draw the corridor into the picture once a frame while it holds, so every material is ready for it before the swap.
+  picture.renderList = scene.meshes
+  const warm = scene.onAfterRenderObservable.add(() => picture.render())
+  await during(.6, () => {})
+  scene.onAfterRenderObservable.remove(warm)
 
-  // A8: the frame clips the 38. It drops and breaks.
-  film.shot({ at: [-.6, .95, spot - 2.5], look: [.75, 1.0, spot - .3], lookTo: [.85, .35, spot - .3], fov: .74, seconds: .9, sway: .02, focus: 2.7, fstop: 3.4 })
-  last.root.rotation.y = 0
-  last.root.position.set(.95, last.y, spot - .5)
-  for (const cord of last.cords) cord.setEnabled(false)
-  const drop = last.y - .5
-  during(1.1, t => push(-.85 + .7 * t))
-  await during(.52, t => {
-    last.root.position.y = last.y - drop * t * t
-    last.root.rotation.z = -.5 * t
-    last.root.rotation.x = .16 * t
-  })
-  sound.smash()
-  film.kick(.09)
+  // A8: the 38 is knocked off its cords inside the picture, and breaks into 38 pieces.
   const shards = []
-  for (let i = 0; i < 26; i++) {
-    const shard = CreateBox('shard', { width: .03 + Math.random() * .1, height: .02 + Math.random() * .12, depth: .006 }, scene)
-    shard.material = i % 3 ? blank : string
-    shard.position.set(.95 + (Math.random() - .5) * .5, .15 + Math.random() * .6, spot - .52)
-    shards.push([shard, new Vector3((Math.random() - .5) * 3, 1 + Math.random() * 2.4, -Math.random() * 2.2), Math.random() * 14])
-  }
-  await during(1.25, (t, dt) => {
-    last.root.rotation.x = .16 + 1.36 * Math.min(1, t * 2.4) ** 2
-    last.root.position.y = .5 - .46 * Math.min(1, t * 2.4) ** 2
-    for (const [shard, v, spin] of shards) {
-      if (shard.position.y < .012) { shard.position.y = .008; shard.rotation.x = Math.PI / 2; continue }
-      v.y -= 9.8 * dt
-      shard.position.addInPlace(v.scale(dt))
-      shard.rotation.x += spin * dt
-      shard.rotation.z += spin * .7 * dt
+  const breakSheet = async () => {
+    for (const cord of last.cords) cord.setEnabled(false)
+    const drop = last.y - .5
+    await during(.52, t => {
+      last.root.position.y = last.y - drop * t * t
+      last.root.rotation.z = -.5 * t
+      last.root.rotation.x = .16 * t
+    })
+    sound.smash()
+    film.kick(.09)
+    const [paper, wood] = ['sheet', 'frame'].map(name => last.root.getChildMeshes().find(mesh => mesh.name === name).material)
+    for (let i = 0; i < 38; i++) {
+      const shard = CreateBox('shard', { width: .03 + Math.random() * .1, height: .02 + Math.random() * .12, depth: .006 }, scene)
+      shard.material = i % 3 ? paper : wood
+      shard.position.set(.95 + (Math.random() - .5) * .3, .15 + Math.random() * .6, spot - .35 + (Math.random() - .5) * .5)
+      shards.push([shard, new Vector3(.4 - Math.random() * 2.6, 1 + Math.random() * 2.4, (Math.random() - .5) * 3), Math.random() * 14])
     }
-  })
-  await pause(.5)
+    await during(1.25, (t, dt) => {
+      last.root.rotation.x = .16 + 1.36 * Math.min(1, t * 2.4) ** 2
+      last.root.position.y = .5 - .46 * Math.min(1, t * 2.4) ** 2
+      for (const [shard, v, spin] of shards) {
+        if (shard.position.y < .012) { shard.position.y = .008; shard.rotation.x = Math.PI / 2; continue }
+        v.y -= 9.8 * dt
+        shard.position.addInPlace(v.scale(dt))
+        shard.rotation.x += spin * dt
+        shard.rotation.z += spin * .7 * dt
+      }
+    })
+  }
 
-  // A9: the empty frame comes at the lens and becomes the chat.
-  kabir.root.setEnabled(false)
-  heavy.rotation.z = 0
-  girl.root.setEnabled(false)
-  heavy.position.set(-.4, 1.1, spot)
-  sound.scrape()
-  film.shot({ at: [2.7, 1.1, spot], to: [.35, 1.1, spot], look: [-.4, 1.1, spot], fov: .8, seconds: 1.8, sway: .01, blur: false })
-  key.position.set(3, 2.6, spot - .6)
-  key.setDirectionToTarget(new Vector3(-.4, 1, spot))
-  await pause(1.75)
+  // From here the corridor's camera films into `picture`, which stands on the stage exactly where the screen was.
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches
+  const skin = girl.root.getChildMeshes().find(mesh => mesh.skeleton)
+  const bone = name => girl.skeleton.bones.find(b => b.name === name)
+  const arms = ['l', 'r'].map(side => ['upperarm_', 'lowerarm_', 'hand_'].map(part => bone(part + side)))
+  const head = bone('head')
+  const gait = girl.skeleton.getAnimationRange('walk'), span = gait.to - gait.from
+  const loop = (girl.skeleton.metadata?.walkSpeed ?? 1.25) * span / 30 // metres one walk loop covers, so her feet keep up
+  const turn = 1, toward = new Vector3(Math.cos(turn), 0, Math.sin(turn)) // into the picture, away from the lens
+  const right = new Vector3(toward.z, 0, -toward.x), down = new Vector3(0, -1, 0)
+  const refresh = node => { if (node.parent) refresh(node.parent); node.computeWorldMatrix(true) }
+  const onPicture = (x, y, z) => Vector3.TransformCoordinates(new Vector3(x, y, z), lead.getWorldMatrix())
+  // Turns `part` so the bone after it points at `goal`.
+  const aim = (part, tip, goal) => {
+    const from = part.getAbsolutePosition(skin), was = tip.getAbsolutePosition(skin).subtract(from).normalize()
+    const want = goal.subtract(from).normalize(), axis = Vector3.Cross(was, want), sin = axis.length()
+    if (sin < 1e-4) return
+    const angle = Math.atan2(sin, Vector3.Dot(was, want))
+    axis.scaleInPlace(1 / sin)
+    part.rotate(axis, angle, Space.WORLD, skin)
+    const now = tip.getAbsolutePosition(skin).subtract(from).normalize()
+    if (Vector3.Dot(now, want) < Vector3.Dot(was, want)) part.rotate(axis, -2 * angle, Space.WORLD, skin)
+  }
+  // Two bones: the elbow bends towards `pole` and the hand lands on `goal`.
+  const reach = ([upper, lower, hand], goal, pole) => {
+    const s = upper.getAbsolutePosition(skin), e = lower.getAbsolutePosition(skin)
+    const a = Vector3.Distance(s, e), b = Vector3.Distance(e, hand.getAbsolutePosition(skin)), to = goal.subtract(s)
+    const d = Math.min(a + b - .001, Math.max(.01, to.length())), dir = to.normalize()
+    const along = (a * a - b * b + d * d) / (2 * d), out = Math.sqrt(Math.max(0, a * a - along * along))
+    const bend = pole.subtract(dir.scale(Vector3.Dot(pole, dir))).normalize()
+    aim(upper, lower, s.add(dir.scale(along)).addInPlace(bend.scaleInPlace(out)))
+    aim(lower, hand, goal)
+  }
+  let u = 0, trod = 0, steps = 0, placed = false, letGo, voice, broken, finish
+  const fired = new Set(), ended = new Promise(done => { finish = done })
+  const once = (name, at, act) => { if (u >= at && !fired.has(name)) { fired.add(name); act() } }
+  const push = () => {
+    u += Math.min(.05, engine.getDeltaTime() / 1000)
+    const aspect = engine.getAspectRatio(lens), h = 2 * PICTURE.depth * Math.tan(PICTURE.fov / 2), w = h * aspect
+    const { shift, roll, yaw } = heave(u, still)
+    lead.position.set(w / 2 + shift * w, 0, PICTURE.depth)
+    lead.rotation.set(0, yaw, -roll) // it tips onto the corner it leads with
+    glass.position.set(-w / 2, h / 2, 0)
+    glass.scaling.set(w, h, 1)
+    rim.position.set(-w / 2, h / 2, PICTURE.thick / 2 + .003)
+    rim.scaling.set(w, h, PICTURE.thick)
+    spill.position.set(-w + .6, 1.3, -.7)
+    refresh(lead)
+    const at = lensAt(u, aspect, still)
+    lens.position.set(at.x, h / 2, at.z)
+    lens.setTarget(new Vector3(at.x, h / 2, at.z + 1))
+
+    // An arm's length from its leading edge, or walking there, or the few steps after she lets go.
+    const edge = onPicture(-w, 0, 0)
+    edge.y = 0
+    let place = edge.subtract(toward.scale(PICTURE.reach))
+    place.subtractInPlace(toward.scale(1.6 * (1 - smooth((u - WALK_IN[0]) / WALK_IN[1]))))
+    if (u >= LET_GO) {
+      letGo ??= place
+      place = letGo.add(new Vector3(.4 * smooth((u - LET_GO) / .9), 0, 0))
+    }
+    if (placed) trod += Vector3.Distance(girl.root.position, place)
+    placed = true
+    girl.root.position.copyFrom(place)
+    if (u > LET_GO + 1) girl.play('idle')
+    else girl.play('walk', { frame: trod / loop % 1 * span })
+    if (trod > (steps + 1) * loop / 2) { steps++; sound.step() }
+    const grip = smooth((u - GRIP) / .45) * (1 - smooth((u - LET_GO) / .35))
+    girl.root.rotation.set(-.22 * grip, -Math.PI / 2 - turn, 0)
+    refresh(skin)
+    if (grip > 0) arms.forEach((arm, i) => {
+      // Her right hand flat on the front by the edge, her left on the edge itself.
+      const goal = i ? onPicture(-w + .05, 1.18, -.015) : onPicture(-w - .015, 1.36, .05)
+      const side = i ? right : right.negate()
+      reach(arm, Vector3.Lerp(arm[2].getAbsolutePosition(skin), goal, grip), side.scale(.6).addInPlace(down).subtractInPlace(toward.scale(.3)))
+    })
+    head.rotate(Vector3.Up(), -.85, Space.WORLD, skin) // her face turned further away
+
+    HEAVE_STARTS.forEach((start, i) => once('heave ' + i, start, () => { sound.scrape(); film.kick(.03) }))
+    once('voice', GRIP + .6, () => { voice = say('D080', .45, 'Ladki') }) // her name would give the date away
+    once('look', HEAVE_STARTS[0] + .3, () => kabir.lookAt(new Vector3(-2.2, 1.5, spot - 2)))
+    once('jolt', JOLT, () => { broken = breakSheet() })
+    once('slide', LET_GO, sound.scrape)
+    once('gone', BLACK, finish)
+  }
+  const show = () => stage.render()
+  stage.onBeforeRenderObservable.add(push)
+  camera.outputRenderTarget = picture
+  engine.runRenderLoop(show)
+  await ended
+  await Promise.all([voice, broken])
+
+  // A9: the black behind the picture becomes the chat.
   await film.toBlack(260)
+  engine.stopRenderLoop(show)
+  camera.outputRenderTarget = null
+  girl.dispose()
+  stage.dispose()
+  picture.dispose()
+  for (const [shard] of shards) shard.dispose()
 
   // B: Hinge. The player sends Kabir's side.
   const chat = phoneView('<header>Ira<small>Hinge · Matched</small></header><ol></ol><footer></footer>')

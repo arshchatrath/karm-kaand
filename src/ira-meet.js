@@ -5,6 +5,7 @@ import './ira-meet.css'
 import { createDateStage, TABLE } from './date-stage.js'
 
 import captions from './voiced-lines.json' with { type: 'json' }
+import { createRoofFilm } from './roof-film.js'
 import { LANDING } from './rooftop-landing.js'
 import { line, loadVoices, playVoice, stopVoice } from './dialogue.js'
 
@@ -36,25 +37,34 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
   if (params.get('meet') !== 'ira' || (!roofDay && name !== 'street')) return null
   const script = roofDay ? roof : date
   let [x,z] = roofDay ? [-6.6,-4.5] : TABLE
-  let eye = new Vector3(-4.9,1.58,-4.28)
   const floor = await place.live()
   let position = new Vector3(x,floor.at(x,z).height,z)
-  // The date is filmed: its stage owns both actors and the camera. The rooftop keeps one fixed eye.
+  // Both talks are filmed: a stage owns the actors and the camera, so neither depends on where the player looked.
   const stage = roofDay ? null : await createDateStage(scene, scene.activeCamera, place, floor)
   const actor = stage?.ira ?? await loadPerson(scene,'ira',{
     iraOutfit: 'casual',
-    brightness: 1.65,
-    position, yaw: Math.atan2(x-eye.x,z-eye.z),
+    brightness: 1.65, terrain: {}, // she sits over the slab's edge; no terrain means no fall
+    position, yaw: Math.atan2(-1.7,-.22),
     assetRoot: import.meta.env.BASE_URL + 'people/',
     sunDirection: Vector3.FromArray(place.effects.sun.to)
   })
-  if (roofDay) floor.follow(actor.root,{shadow:false})
+  let film
+  if (roofDay) {
+    const kabir = await loadPerson(scene,'kabir',{
+      portrait: true, terrain: {}, position,
+      assetRoot: import.meta.env.BASE_URL + 'people/',
+      sunDirection: Vector3.FromArray(place.effects.sun.to)
+    })
+    kabir.root.setEnabled(false)
+    for (const person of [actor,kabir]) floor.follow(person.root,{shadow:false})
+    film = createRoofFilm(scene,scene.activeCamera,actor,kabir)
+  }
   place.obstacles.push(roofDay ? [x,z,.4,.4] : [x,z,2.5,.8])
   const dialog = document.createElement('dialog')
   dialog.id = 'ira-meet'
   dialog.setAttribute('aria-label', roofDay ? 'On the coaching rooftop' : 'First date with Ira')
   dialog.innerHTML = '<small></small><div class="date-shak" hidden><label>Shak <meter min="0" max="3" value="0"></meter></label></div><section><div aria-live="polite" aria-atomic="true"><b></b><p></p></div><nav><button type="button">Back</button><button type="button" autofocus>Next</button></nav><div class="date-replies" hidden></div></section><button class="leave-date" type="button">Leave</button><div class="date-fail" role="alert" hidden><strong>KAAND HO GAYA</strong><button type="button">Phir se try karo</button></div>'
-  dialog.classList.toggle('film', Boolean(stage))
+  dialog.classList.add('film')
   document.body.append(dialog)
   const [back,next,leave] = dialog.querySelectorAll('button')
   const replies = dialog.querySelector('.date-replies')
@@ -123,8 +133,8 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
       const started = i > 5 || Boolean(answer?.advances)
       heading.textContent = started ? 'Baatein nikalwao' : 'Date enjoy karo'
       stage.show({ cue, who, words, choosing, step: i }, clip)
-      if (!choosing) autoplay(clip, words)
-    } else actor.lookAt(eye)
+    } else film.show({ who, step: i, last: i === script.length - 1 }, clip)
+    if (!choosing) autoplay(clip, words)
     back.hidden = !roofDay
     back.disabled = i === 0
     next.hidden = choosing
@@ -195,8 +205,6 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
       ;[x, z] = LANDING.stand.ira
       position = new Vector3(x, LANDING.y, z)
       actor.root.position.copyFrom(position)
-      eye = new Vector3(LANDING.stand.kabir[0], LANDING.y + 1.55, LANDING.stand.kabir[1])
-      actor.lookAt(eye)
       return dialog.close()
     }
     if (!answer || answer.advances) i++
@@ -220,7 +228,16 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
       closing = true
       await stage.close()
       closing = false
-    } else if (completed) actor.root.setEnabled(false)
+    } else {
+      closing = true
+      await film.close()
+      closing = false
+      if (completed) actor.root.setEnabled(false)
+      else {
+        actor.root.position.copyFrom(position)
+        actor.play('idle')
+      }
+    }
     if (shak === 3) {
       i = shak = 0
       answer = undefined
@@ -257,12 +274,15 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
         dialog.showModal()
         return roll(!i)
       }
-      camera.position.copyFrom(eye)
-      camera.fov = .47
-      camera.setTarget(new Vector3(x,position.y+1.36,z))
       document.body.classList.add('on-date')
+      lines.hidden = true
       dialog.showModal()
-      draw()
+      film.open(rooftopFloor ? 'slab' : 'floor').then(() => {
+        if (!dialog.open) return
+        lines.hidden = false
+        draw()
+        next.focus()
+      })
     }
   }
 }

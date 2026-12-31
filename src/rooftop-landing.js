@@ -41,6 +41,20 @@ export const LANDING = {
   drop: { from: 1, to: 0, edge: [-1.9, 4.5], land: [-1.95, 4.34] }
 }
 
+// Where each stands or sits, and the shots: `two` holds both and the sun, `near` closes in on her.
+export const ROOF = {
+  floor: {
+    clip: 'idle', y: 0, turn: .75, ira: [-6.6, -4.5], kabir: [-6.35, -3.35], eyes: 1.5,
+    two: { at: [-3.7, 1.75, -2.9], to: [-3.95, 1.7, -3], look: [-11.31, 1.61, -5.37], fov: .8, seconds: 16 },
+    near: { at: [-4.9, 1.7, -3.5], to: [-5.05, 1.68, -3.55], look: [-12.21, 1.7, -6.75], fov: .74, seconds: 10 }
+  },
+  slab: {
+    clip: 'sit', y: LANDING.y - .45, turn: .2, ira: [-2.45, 6.05], kabir: [-2.45, 5.35], eyes: 1.17,
+    two: { at: [-0.5, 1.98, 7.5], to: [-0.75, 1.95, 7.3], look: [-7.43, 1.98, 3.5], fov: .8, seconds: 24 },
+    near: { at: [-1.35, 1.92, 7], to: [-1.42, 1.9, 6.92], look: [-8.35, 1.92, 3.12], fov: .76, seconds: 12 }
+  }
+}
+
 // Moves whole baked pieces. Null when the bake has changed, so old ranges never tear a new one apart.
 export function movedPieces({ positions, indices }, pieces) {
   if (indices.length < pieces.at(-1).end * 3) return null

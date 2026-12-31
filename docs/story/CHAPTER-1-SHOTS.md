@@ -20,9 +20,9 @@ Follows [SCRIPT.md](SCRIPT.md). Every shot runs live in the game's 3D engine, so
 | A4 | Follows behind; lens tightens and the light dims with each frame | 91%, 74%, 61, 52, Nakul AIR 9. D020 to D060 |
 | A5 | Slow stop | 38/180. No voice. Papa's empty chair and an empty scooter spot |
 | A6 | Inside the mirror, slow push to Kabir's face | D070 |
-| A7 | From behind the girl, low | Mustard dupatta, heavy frame scraping. Her face stays hidden. D080 |
-| A8 | Side, quick shake | The 38 falls and breaks |
-| A9 | The big frame fills the lens | It becomes the Hinge chat |
+| A7 | Still on the corridor; the lens backs off a little and the corridor turns out to be a flat picture standing in black | Mustard dupatta. She walks in beside the picture, plants both hands on its edge and shoves; it scrapes sideways in heavy heaves. Her face stays hidden. D080 |
+| A8 | The same, inside the moving picture | The jolt knocks the 38 off its cords and it breaks |
+| A9 | The picture slides off the screen | The black behind it becomes the Hinge chat |
 
 ## B. Hinge chat
 

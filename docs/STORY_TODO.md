@@ -10,7 +10,7 @@ Already done: all 99 spoken lines match the script word for word, and each has a
 
 ## 1. Ek Sach Do (Friday): built, waiting for the user's review
 
-- [x] **Dream.** Title, fan, Manu's message, walk past six marksheets, empty chair, mirror, girl with the frame, 38 breaks. (`src/dream.js`)
+- [x] **Dream.** Title, fan, Manu's message, walk past six marksheets, empty chair, mirror, the girl shoves the whole picture off the screen, 38 breaks. (`src/dream.js`)
 - [x] **Hinge chat.** The player taps to send. Ends outside the PG with the Chai Point objective.
 - [x] **Chai Point date.** Eleven camera setups, three reply rounds, Shak meter, Mummy's call or text, both phones, Kabir's smile. (`src/date-stage.js`, `src/ira-meet.js`)
 - [x] **Failed date.** Ira leaves, KAAND HO GAYA, retry at the table.
@@ -18,9 +18,9 @@ Already done: all 99 spoken lines match the script word for word, and each has a
 
 ## 2. Kal Shaam Chhat Pe (Saturday and Sunday)
 
-- [ ] **Rooftop talk and climb: test.** The player can climb to the raised slab by the tank.
+- [x] **Rooftop talk and climb.** Both talks are filmed with the sunset always in the shot; the second starts by itself once Kabir is on the slab. (`src/roof-film.js`)
 - [ ] **Ira leads the way.** She currently jumps straight to the slab. She should walk there.
-- [ ] **"Haath do": missing.** Kabir reaches down and helps Ira up, then they sit side by side facing the sunset.
+- [ ] **"Haath do": missing.** Kabir reaches down and helps Ira up. (They already sit side by side facing the sunset.)
 - [ ] **Leaving for Ira's house.** Kabir picks up his mock and red pen in his room.
 - [ ] **Daytime visit: captions only.** Ira opens the door, papers on the dining table, Rao passes the study, Ira keeps the paper.
 - [ ] **Shamsher seen across the lane.** He unlocks his room while Ira points him out.
