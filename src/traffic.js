@@ -6,8 +6,21 @@ import { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial.js'
 import { Texture } from '@babylonjs/core/Materials/Textures/texture.js'
 import { TransformNode } from '@babylonjs/core/Meshes/transformNode.js'
 import { Color3 } from '@babylonjs/core/Maths/math.color.js'
-import { Vector3 } from '@babylonjs/core/Maths/math.vector.js'
+import { Matrix, Vector3 } from '@babylonjs/core/Maths/math.vector.js'
 import { liveLight } from './live-light.js'
+import { loadPerson } from './people.js'
+import driverPose from './auto-driver-pose.json' with { type: 'json' }
+
+export async function loadAutoDriver(scene) {
+  const driver=await loadPerson(scene,'shopkeeper',{
+    assetRoot:(import.meta.env?.BASE_URL ?? './')+'people/',
+    shadow:false,softSkin:false
+  })
+  scene.stopAnimation(driver.skeleton)
+  for (const bone of driver.skeleton.bones) bone._matrix=Matrix.FromArray(driverPose[bone.name])
+  driver.root.setEnabled(false)
+  return driver
+}
 
 const START_X = -36.8
 const MAIN_LANE_Z = 1.85
@@ -116,7 +129,7 @@ export function createRoadTraffic(obstacles) {
 }
 
 /** Install after the player has been placed and the cast has joined the obstacle list. */
-export async function installTraffic(scene, name, place, player, ride) {
+export async function installTraffic(scene, name, place, player, ride, driver) {
   if (name !== 'road' || scene.isDisposed) return null
   const { obstacles } = place
   const traffic = ride ?? createRoadTraffic(obstacles)
@@ -136,6 +149,7 @@ export async function installTraffic(scene, name, place, player, ride) {
     sun?.dispose()
     farPaint?.dispose(false, false)
     paint?.dispose(false, true)
+    driver?.dispose()
     container?.dispose()
     pivot?.dispose()
   }
@@ -205,21 +219,34 @@ export async function installTraffic(scene, name, place, player, ride) {
       pivot.computeWorldMatrix(true) // the floor shadow reads the new pose in the same frame
     }
     setPose()
+    const passengerSeat = ride && new TransformNode('auto passenger seat', scene)
+    if (passengerSeat) {
+      passengerSeat.parent = pivot
+      passengerSeat.position.set(-.12, .63, -.65)
+    }
+    if (driver) {
+      driver.root.name='auto driver'
+      driver.root.parent=pivot
+      driver.root.position.set(0,.32,.51)
+      driver.root.rotation.y=Math.PI
+      driver.root.scaling.y=.90
+      driver.root.setEnabled(true)
+    }
     if (!ride) obstacles.push(traffic.footprint)
     let detailedParked = true
     tick = scene.onBeforeRenderObservable.add(() => {
       if (traffic.advance(scene.getEngine().getDeltaTime() / 1000, player.position)) setPose()
-      if (!distant) return
+      if (ride || !distant) return
       const slowEnough = traffic.speed <= DETAIL_SPEED
       if (slowEnough === detailedParked) return
       detailedParked = slowEnough
       mesh.removeLODLevel(distant)
       mesh.addLODLevel(detailedParked ? DETAIL_DISTANCE : 0, distant)
-    })
+    }, -1, Boolean(ride))
     const followLight = live?.follow ?? liveLight(scene, () => ({ level: 1, height: .014 }))
     follow = followLight(pivot, { width: 1.95, depth: 3.2 })
     onDispose = scene.onDisposeObservable.add(dispose)
-    return { mesh, traffic, dispose }
+    return { mesh, traffic, passengerSeat, dispose }
   } catch (error) {
     dispose()
     if (!scene.isDisposed) console.warn('Station Road auto left out:', error.message)

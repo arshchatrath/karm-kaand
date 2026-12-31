@@ -97,6 +97,9 @@ void main() {
 precision highp float;
 uniform sampler2D baked;
 uniform float gain;
+#ifdef BAKED_TINT
+uniform vec3 bakedTint;
+#endif
 #ifdef THIN_INSTANCES
 varying vec3 paint;
 #endif
@@ -106,6 +109,13 @@ uniform vec3 bounce;
 varying vec2 texCoord;
 varying vec3 place;
 ${AIR}
+#ifdef HOUSE_SWEEP
+uniform float beamHeight;
+uniform vec2 beamOffset;
+uniform vec4 beamZones[2];
+uniform vec4 beamAt[2];
+uniform vec2 beamAim[2];
+#endif
 #ifdef GRAIN
 uniform sampler2D grain;
 uniform float metres;
@@ -168,6 +178,9 @@ void main() {
   // The deepest shadows keep only a few of the 256 steps, and the picture format leaves coloured blocks in them.
   c = mix(vec3(dot(c, vec3(.3, .59, .11))), c, smoothstep(.01, .08, max(c.r, max(c.g, c.b))));
   vec3 linear = mix(c / 12.92, pow((c + 0.055) / 1.055, vec3(2.4)), step(vec3(0.04045), c)) * gain;
+#ifdef BAKED_TINT
+  linear *= bakedTint;
+#endif
 #ifdef THIN_INSTANCES
   linear *= paint;
 #endif
@@ -267,6 +280,32 @@ void main() {
     glance *= wetness.z;
     linear = mix(linear, linear * (wetness.w > 0. ? .35 : 1.) * (1. - glance) + min(image, vec3(4.)) * glance, wet);
   }
+#endif
+#ifdef HOUSE_SWEEP
+  vec2 ground = place.xz + beamOffset;
+  float beam = 0.;
+  vec3 wallNormal = cross(dFdx(place), dFdy(place));
+  wallNormal /= max(length(wallNormal), 1e-10);
+  for (int j = 0; j < 2; j++) {
+    vec4 zone = beamZones[j];
+    if (ground.x <= zone.x || ground.x >= zone.y || ground.y <= zone.z || ground.y >= zone.w) continue;
+    for (int i = 0; i < 2; i++) {
+      vec2 arm = ground - beamAt[i].xy;
+      float gap = length(arm);
+      float edge = dot(arm / max(gap, .001), beamAim[i]);
+      float radius = beamAt[i].z;
+      if (edge <= beamAt[i].w || gap >= radius) continue;
+      // The detection cone still owns the edge. Fade entirely inside it.
+      float cone = smoothstep(0., .65, (edge - beamAt[i].w) / (1. - beamAt[i].w));
+      float falloff = (1. - smoothstep(radius * .76, radius, gap)) / (1. + .11 * gap * gap);
+      float centreHeight = beamHeight - gap * .48;
+      float vertical = (place.y - centreHeight) / (.30 + .19 * gap);
+      float glow = .14 + .86 * exp(-vertical * vertical);
+      vec3 incidence = normalize(vec3(arm.x, place.y - beamHeight, arm.y) + vec3(0., .0001, 0.));
+      beam = max(beam, cone * falloff * glow * (.30 + .70 * abs(dot(wallNormal, incidence))));
+    }
+  }
+  linear += beam * vec3(1., .84, .66) * (.15 + 1.45 * min(.55, dot(linear, vec3(.24, .65, .11))));
 #endif
   gl_FragColor = vec4(throughAir(linear, ray, reach), 1.);
 }`

@@ -24,7 +24,13 @@ let allowed = null
 
 /** A mission may limit where the auto goes: limitRides(['office']). null opens every place again. */
 export const limitRides = names => { allowed = names }
-export const rides = morning => rideDestinations(allowed, places, missionDone, morning)
+export const rides = (morning, returnToStreet = false) => {
+  const options = rideDestinations(allowed, places, missionDone, morning)
+  if (returnToStreet && (!allowed || allowed.includes('street'))) {
+    options.push({ to:'street', label:'Coaching Street', note:'By the coaching centre' })
+  }
+  return options
+}
 
 /** The auto's list of places, in the style of the pause menu. Returns { open, isOpen }. */
 export function mountRides(go, available = rides) {

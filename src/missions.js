@@ -3,7 +3,8 @@ import { denLevel, removeBakedDenProps, renderDen, showBagChoice } from './den.j
 import { readSiteProgress } from './site-save.js'
 import officeLevel from '../tools/places/office-level.json' with { type: 'json' }
 import houseLevel from '../tools/places/house-level.json' with { type: 'json' }
-import { houseStory, nightHouseStory } from './house-story.js'
+import { houseMic } from './house-mic.js'
+import { houseCameras, houseStory, nightHouseStory } from './house-story.js'
 import { officeStory, officeWorldStory } from './office-story.js'
 import { createGuardFallback, installMission } from './mission.js'
 import { loadPerson } from './people.js'
@@ -95,11 +96,12 @@ export async function installPlaceMission(scene, camera, name, place, options = 
       place.props.handcart?.setEnabled(false)
     }
   }
-  if (saved?.progress === level.objectives.length) return null
+  if (level.restart && saved?.done || saved?.progress === level.objectives.length) return null
   const assetRoot = (import.meta.env?.BASE_URL ?? './') + 'people/'
   const load = options.loadPerson ?? loadPerson
   const live = await place.live?.().catch(() => null)
-  const guards = await Promise.all(missions[name].guards.map(async (person, index) => {
+  const guards = await Promise.all(level.routes.map(async (_, index) => {
+    const person = missions[name].guards[index]
     const [x, z] = level.routes[index][0]
     const y = level.floors?.[level.guardFloors?.[index]]?.y ?? 0
     try {
@@ -116,6 +118,7 @@ export async function installPlaceMission(scene, camera, name, place, options = 
     }
   }))
   if (scene.isDisposed) return null
+  const renderMic = level.restart && options.parent ? houseMic(scene, options.parent) : null
   return installMission(scene, camera, level, {
     paused: options.paused, onProgress: options.onProgress, storage, motor: options.motor, idlePrompt: options.idlePrompt, playCue: options.playCue,
     noCatch: options.noCatch, preserveEntry: options.preserveEntry,
@@ -123,9 +126,11 @@ export async function installPlaceMission(scene, camera, name, place, options = 
     onComplete: name === 'site' && !options.preserveEntry
       ? state => showBagChoice(storage, state.checkpoint, options.onComplete)
       : options.onComplete,
-    saved, saveKey, eyeHeight: place.spawn?.[1], guards,
-    onFrame: name === 'site' && place.props
-      ? renderDen(place.props, level)
-      : undefined
+    saved: level.restart ? { progress: 0, checkpoint: -1 } : saved, saveKey, eyeHeight: place.spawn?.[1], guards,
+    onFrame: level.restart ? state => {
+      scene.metadata.houseBeams = state.house?.beams ?? houseCameras(0)
+      renderMic?.(state)
+    } : name === 'site' && place.props ? renderDen(place.props, level) : undefined,
+    onDispose: level.restart ? () => { delete scene.metadata.houseBeams } : undefined
   })
 }

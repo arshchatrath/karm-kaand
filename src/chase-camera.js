@@ -72,13 +72,50 @@ export function cameraClearance(place) {
   return clearance
 }
 
+export function autoView(view,place) {
+  const clearance=cameraClearance(place)
+  let heading, side=1
+  return ({x,y,z,yaw},dt,first) => {
+    const previous=first ? yaw : (heading ?? yaw)
+    const turn=Math.atan2(Math.sin(yaw-previous),Math.cos(yaw-previous))
+    heading=previous+turn*(1-Math.exp(-9*dt))
+    const aims=[side,-side].map(sign => {
+      const dx=sign*3.75*Math.cos(heading)+.68*Math.sin(heading)
+      const dz=-sign*3.75*Math.sin(heading)+.68*Math.cos(heading)
+      const room=clearance(x,y+1.22,z,dx,.30,dz)
+      return {dx,dz,room,sign}
+    })
+    const {dx,dz,room,sign}=aims[0].room>=.65 || aims[0].room>=aims[1].room ? aims[0] : aims[1]
+    side=sign
+    if (room<.24) {
+      // In a tight crossing, try an overhead boom before getting near the canopy.
+      const lift=clearance(x,y+1.64,z,0,2.1,0)
+      view.position.set(x,y+1.75+lift*1.95,z)
+    } else view.position.set(x+dx*room,y+1.22+.30*room,z+dz*room)
+    view.rotation.set(Math.atan2(view.position.y-y-.92,Math.hypot(view.position.x-x,view.position.z-z)),
+      Math.atan2(x-view.position.x,z-view.position.z),0)
+    view.fov=.84+.2*(1-room)
+  }
+}
+
 export function shoulderView(view,place,extraWalls=[]) {
   const clearance=cameraClearance(place)
   const walls=[...place.join?.cameraWalls ?? [],...extraWalls]
   const siteStandingEye=place.siteBoards ? place.spawn?.[1] : undefined
   let distance=1, dropOffset=0
-  return (anchor,motion,dt) => {
+  return (anchor,motion,dt,snap=false) => {
     const {x,y,z}=anchor.position
+    if (motion.crossing === 'window' && motion.lip) {
+      // Keep the roll readable when the shoulder boom would hit the lintel.
+      // Both directions use the courtyard side of the same opening.
+      const windowZ = motion.lip.z + Math.sign(Math.cos(motion.yaw)) * motion.lip.depth / 2
+      const cx = motion.lip.x + .78, cz = windowZ + 1.96, cy = motion.height + 1.70
+      const aimY = motion.height + .84 + motion.rise * .44
+      view.position.set(cx, cy, cz)
+      view.rotation.set(Math.atan2(cy - aimY, Math.hypot(x - cx, z - cz)), Math.atan2(x - cx, z - cz), 0)
+      view.fov = 1.05
+      return true
+    }
     const yaw=anchor.rotation.y, pitch=Math.max(-.68,Math.min(.76,anchor.rotation.x+.19))
     const sin=Math.sin(yaw),cos=Math.cos(yaw)
     const boom=2.85*Math.cos(pitch)
@@ -105,7 +142,7 @@ export function shoulderView(view,place,extraWalls=[]) {
         room=Math.min(room,Math.max(0,along-.13/Math.hypot(dx,rise,dz)))
       }
     }
-    distance=Math.min(room,distance+(room-distance)*(1-Math.exp(-9*dt)))
+    distance=snap ? room : Math.min(room,distance+(room-distance)*(1-Math.exp(-9*dt)))
     view.position.set(x+dx*distance,pivot+lift+rise*distance,z+dz*distance)
     view.rotation.set(pitch,yaw,0)
     view.fov=.97+.13*(1-distance)

@@ -1,5 +1,35 @@
 import { angleDelta, bearing } from './stealth.js'
-import { houseExit } from './world-layout.js'
+import { houseNight, moveBounds, sections, within } from './world-layout.js'
+import { cameraSees } from './den.js'
+import { mover } from './joins.js'
+
+const houseLocal = mover(sections.house).local
+const wallAt = houseLocal(houseNight.wall.x, houseNight.wall.z)
+const windowAt = houseLocal(houseNight.window.x, houseNight.window.z)
+const courtLand = houseLocal(houseNight.wall.x - .66, houseNight.wall.z)
+const spawn = houseLocal(...houseNight.spawn)
+const exit = houseLocal(...houseNight.exit)
+export const nightHouseObjective = 'Ira ke ghar ki deewar chadho, Rao ki study mein mic rakho, aur bina pakde niklo.'
+const escapeObjective = 'Mic lag gaya. Khidki se bahar niklo aur deewar se neeche utro.'
+const sweepHint = 'Light ka sweep dekho. Roshni hatne par chadho.'
+export const houseLightZones = [
+  moveBounds([houseNight.court[0], houseNight.wall.x + .63, houseNight.court[2], houseNight.court[3]], houseLocal),
+  [windowAt[0] - .36, windowAt[0] + .36, windowAt[1] - .38, windowAt[1] + .24]
+]
+const cameras = [
+  { at: houseLocal(61.94, 11.66), range: 4.6, angle: .20, from: -1.30, travel: -2.38, period: 9.4 },
+  { at: houseLocal(58.03, 11.72), range: 3.35, angle: .17, from: 1.61, travel: 1.65, period: 10.6 }
+]
+
+export function houseCameras(time) {
+  return cameras.map(({ at, range, angle, from, travel, period }) => ({
+    at, range, angle, yaw: from + travel * (.5 - .5 * Math.cos(time * Math.PI * 2 / period))
+  }))
+}
+
+export function houseLit(beams, at) {
+  return houseLightZones.some(box => within(...at, box)) && beams.some(beam => cameraSees(beam, at, []))
+}
 
 const sofa = [-.72, 1.45]
 const curtain = { name: 'Behind the study curtain', at: [7.76, 3.08], radius: .52, eye: .95 }
@@ -89,14 +119,47 @@ export function houseStory(level) {
 }
 
 export function nightHouseStory(level) {
-  const [, , mic, , leave] = level.objectives
+  const [, , oldMic] = level.objectives
+  const mic = { ...oldMic, at: [9.18, .50], radius: .55, glow: false, label: nightHouseObjective, hint: 'Mic rakho' }
   return {
-    ...level,
-    hides: [...level.hides, curtain],
+    ...level, spawn: [...spawn, -Math.PI / 2], checkpoints: [], routes: [], hides: [],
+    restart: true, saveOnlyOnComplete: true,
     objectives: [
-      { id: 'study', at: curtain.at, radius: .78, label: 'Rao ki study mein jao.' },
-      { ...mic, label: 'Mic rakho.' },
-      { ...leave, at: houseExit, radius: .23, threshold: true, seconds: 0, label: 'Bina pakde bahar niklo.' },
+      { id: 'wall', at: wallAt, glow: false, threshold: true, radius: 1, label: nightHouseObjective },
+      { id: 'study', at: windowAt, glow: false, threshold: true, radius: 1, label: nightHouseObjective },
+      mic,
+      { id: 'window', at: windowAt, glow: false, threshold: true, radius: 1, label: escapeObjective },
+      { id: 'leave', at: exit, glow: false, threshold: true, radius: .35, label: escapeObjective }
     ],
+    objectiveReady(goal, state) {
+      if (!state.house || state.house.traversing) return false
+      const [x,z] = state.house.at
+      if (goal.id === 'wall') return gap(state.house.at, courtLand) < .33
+      if (goal.id === 'study') return z < windowAt[1] - .4
+      if (goal.id === 'window') return z > windowAt[1] + .4
+      if (goal.id === 'leave') return x > wallAt[0] + .63
+      return z < windowAt[1] - .4
+    },
+    advance(state, { at, traversing, holding, noCatch }, dt) {
+      const before = state.house
+      const time = (before?.time ?? 0) + dt
+      const beams = houseCameras(time)
+      const lit = houseLit(beams, at)
+      if (lit && !noCatch) {
+        state.caught = true
+        for (const beam of beams) if (cameraSees(beam, at, [])) beam.yaw = bearing(beam.at, at)
+      }
+      state.house = { at, traversing, time, beams }
+      state.meter = Number(lit)
+      state.meterLabel = 'Camera exposure'
+      if (state.progress < 2 && at[1] >= windowAt[1]) state.signal = sweepHint
+      if (state.progress === 1 && !traversing && at[1] < windowAt[1] - .4) state.cue = 'chair'
+      if (state.progress === 2) {
+        if (holding && gap(at, mic.at) <= mic.radius && state.hold > .95) state.line = 'Kabir · Sorry, sir.'
+        else if (holding && gap(at, mic.at) <= mic.radius || gap(at, oldMic.at) < .9) {
+          state.line = 'Rao ka note · Ladka mehnati hai. Madad karna.'
+        }
+      }
+    }
   }
 }

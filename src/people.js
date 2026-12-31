@@ -450,15 +450,20 @@ export async function loadPerson(scene, name, {
   let disposed = false
 
   // `from` is the share of a loop to start at, so one gait takes over from another on the same foot.
-  function play(clip, { loop = !traversal?.[clip], from = 0, frame } = {}) {
+  function play(clip, { loop = !traversal?.[clip], from = 0, frame, snap = false } = {}) {
     if (disposed) return
     if (fall && clip !== 'hardland') return animation
     const range = skeleton.getAnimationRange(clip)
     if (!range) throw new RangeError('Unknown animation ' + clip)
     if (current !== clip) {
       animation?.stop()
+      // The auto changes position with the pose. There must be no blend from
+      // the previous pose after Kabir has moved on or off the seat.
+      const blended = snap ? skeleton.bones.flatMap(bone => bone.animations.filter(track => track.enableBlending)) : []
+      for (const track of blended) track.enableBlending = false
       animation = scene.beginAnimation(skeleton, range.from, range.to, loop, clip === 'walk' ? pace : 1)
-      if (from) animation.goToFrame(range.from + from * (range.to - range.from))
+      for (const track of blended) track.enableBlending = true
+      if (from || snap) animation.goToFrame(range.from + from * (range.to - range.from))
       if (wardrobe) setMorph('seated-kurta', clip === 'sit' ? 1 : 0)
       current = clip
     }

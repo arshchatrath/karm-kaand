@@ -1,11 +1,13 @@
 import { framePart, mover } from './joins.js'
-import { bendRoute, eastApproach, eastLink, houseWall, interiors, moveBounds, openPassage, roadDoors, sections, yardPassage } from './world-layout.js'
+import { bendRoute, eastApproach, eastLink, houseNight, houseYardWalls, interiors, moveBounds, openPassage, roadDoors, sections, yardPassage } from './world-layout.js'
 
 const road = mover(sections.road)
 const patch = { part: 'fronts', wall: [43.08, .12, -5.6, 46.45, 6.6, -5.6] }
 const housePlaster = {
   part: 'overhead', wall: [-29.575, .12, 8.85, -24.425, 6.15, 8.85], sample: [.34, .86, .66, .98]
 }
+const courtBrick = { ...patch, repeat: 1.55 }
+const brickTint = [1.06, 1.04, .70]
 const low = -2, high = 22
 
 function trim(parts, volumes) {
@@ -137,10 +139,44 @@ export function openWorldRoad(data, access, phase, bend) {
     }
   }
   if (phase === 'night' && access.house === true) {
-    const [left, right, near, far] = moveBounds(houseWall.bounds, road.local)
-    const wall = framePart(data.parts, { frame: [[left, .105, near, right, houseWall.y, far]], patch: housePlaster })
-    if (wall) constructions.push({ ...wall, name: 'house-climb-wall', scale: wall.scale * houseLight })
-    data.obstacles.push([(left + right) / 2, (near + far) / 2, right - left, far - near])
+    const boxes = [houseNight.lane, houseNight.court, ...houseYardWalls.map(box => box.slice(0, 4))]
+    for (const box of boxes) {
+      const [a, b, c, d] = moveBounds(box, road.local)
+      volumes.push([a - .015, .106, c - .015, b + .015, high, d + .015])
+    }
+    for (const [name, box] of [['lane', houseNight.lane], ['court', houseNight.court]]) {
+      const local = moveBounds(box, road.local)
+      data.obstacles = openPassage(data.obstacles, local)
+      const paving = pavement(data.parts.find(part => part.name === 'sidewalk'), local, .107, 'house-side-' + name)
+      if (paving) constructions.push({ ...paving, scale: paving.scale * (name === 'court' ? 1.18 : .92) })
+    }
+    const fence = houseYardWalls.map(([a, b, c, d, top]) => {
+      const [x0, x1, z0, z1] = moveBounds([a, b, c, d], road.local)
+      data.obstacles.push([(x0 + x1) / 2, (z0 + z1) / 2, x1 - x0, z1 - z0])
+      return [x0, .105, z0, x1, .105 + top, z1]
+    })
+    const [climb, ...returns] = fence
+    const masonry = framePart(data.parts, { frame: fence, patch: courtBrick })
+    if (masonry) constructions.push({ ...masonry, name: 'house-court-brick', tint: brickTint, scale: masonry.scale * 1.15 })
+    const cap = ([x0, , z0, x1, y, z1]) => [x0 - .018, y - .065, z0, x1 + .018, y, z1]
+    const stone = framePart(data.parts, { frame: [cap(climb), ...returns.map(cap)],
+      patch: { ...housePlaster, sample: [.34, .72, .66, .89] } })
+    if (stone) constructions.push({ ...stone, name: 'house-court-coping', scale: stone.scale * 1.7 })
+
+    // The baked apartment is faced from inside. Give the study a courtyard
+    // facade with the same jambs, knee wall and lintel as its authored sash.
+    const [x, , z] = sections.house.at
+    const facade = [
+      [5.59, 0, 7.24, 3.10],
+      [7.24, 0, 9.72, .91],
+      [9.72, 0, 10.25, 3.10],
+      [7.24, 2.47, 9.72, 3.10]
+    ].map(([a, bottom, b, top]) => {
+      const [u, v] = road.local(x + a, z + 3.807)
+      return [u, .105 + bottom, v, u + b - a, .105 + top, v + .012]
+    })
+    const study = framePart(data.parts, { frame: facade, patch: courtBrick })
+    if (study) constructions.push({ ...study, name: 'house-study-facade', tint: brickTint, scale: study.scale * 1.1 })
   }
   trim(data.parts.filter(part => !part.name.startsWith('kabadi-')), volumes)
   const filler = framePart(data.parts, { frame: walls, patch })
@@ -149,7 +185,27 @@ export function openWorldRoad(data, access, phase, bend) {
   data.parts.push(...constructions, ...filler ? [{ ...filler, name: 'city-entry-walls' }] : [])
 }
 
-export function trimWorldGuest(data, id, access) {
+// Reuse the house's baked pots and basket with their original UVs.
+function courtProp(source, name, [x,z,r,h], [a,b], scale, turn) {
+  const { positions:p, uvs, indices }=source
+  const points=[], mapped=[]
+  const cos=Math.cos(turn), sin=Math.sin(turn)
+  for (let i=0; i<indices.length; i+=3) {
+    const face=[indices[i],indices[i+1],indices[i+2]]
+    if (!face.every(v=>Math.abs(p[v*3]-x)<r && p[v*3+1]>-.015 && p[v*3+1]<h && Math.abs(p[v*3+2]-z)<r)) continue
+    for (const v of face) {
+      const dx=(p[v*3]-x)*scale, dz=(p[v*3+2]-z)*scale
+      points.push(a+dx*cos-dz*sin,p[v*3+1]*scale,b+dx*sin+dz*cos)
+      mapped.push(uvs[v*2],uvs[v*2+1])
+    }
+  }
+  if (!points.length) return null
+  return { name,texture:source.texture,scale:source.scale*.82,
+    positions:Float32Array.from(points),uvs:Float32Array.from(mapped),
+    indices:Uint32Array.from({length:points.length/3},(_,i)=>i) }
+}
+
+export function trimWorldGuest(data, id, access, phase) {
   const section = sections[id]
   if (section.trim) {
     const move = mover(section)
@@ -162,6 +218,37 @@ export function trimWorldGuest(data, id, access) {
     const [a, b, c, d] = moveBounds(yardPassage, mover(section).local)
     data.obstacles = openPassage(data.obstacles, [a, b, c, d])
     trim(data.parts, [[a, .03, c, b, 2.28, d]])
+  }
+  if (id === 'house' && phase === 'night') {
+    data.obstacles.push(houseNight.door)
+    const court=mover(section)
+    for (const [name,part,from,at,scale,turn] of [
+      ['court planter','furniture',[.60,-3.13,.24,.40],[58.07,11.47],.72,2.76],
+      ['court leaves','objects',[.60,-3.13,.24,1.2],[58.07,11.47],.72,2.76],
+      ['court spare pot','furniture',[9.78,1.72,.20,.38],[58.53,11.62],1,2],
+      ['court utility basket','furniture',[7.30,2.72,.16,.33],[61.75,11.62],1,0]
+    ]) {
+      const source=data.parts.find(piece=>piece.name===part)
+      const prop=source && courtProp(source,name,from,court.local(...at),scale,turn)
+      if (prop) data.parts.push(prop)
+    }
+    // Reuse the baked leaf's teak on its lane-facing side and give that side
+    // a visible lock and handle. The leaf stays in the original door casing.
+    const teak = { part: 'shell', wall: [-3.48, .015, -3.371, -2.36, 2.305, -3.371] }
+    const leaf = framePart(data.parts, { patch: teak, frame: [
+      [-3.495, .015, -3.488, -2.345, 2.305, -3.467],
+      [-3.35, .19, -3.505, -2.53, .93, -3.487],
+      [-3.35, 1.08, -3.505, -2.53, 2.045, -3.487]
+    ] })
+    const lock = framePart(data.parts, { patch: teak, frame: [
+      [-2.51, .91, -3.507, -2.447, 1.15, -3.487],
+      [-2.62, 1.065, -3.557, -2.45, 1.102, -3.504]
+    ] })
+    if (leaf) data.parts.push({ ...leaf, name: 'house-front-door', scale: leaf.scale * 1.15 })
+    if (lock) data.parts.push({ ...lock, name: 'house-front-lock', scale: lock.scale * .40 })
+    // The left curtain is drawn back from the usable part of the existing sash.
+    trim(data.parts.filter(part => part.name === 'curtains'), [[7.34, .73, 3.43, 8.04, 2.66, 3.63]])
+    return
   }
   if (!section.bore) return
   const move = mover(section)

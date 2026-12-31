@@ -7,6 +7,8 @@ import { Vector3 } from '@babylonjs/core/Maths/math.vector.js'
 import { Scene } from '@babylonjs/core/scene.js'
 import { createRoadTraffic, installTraffic, ROAD_TRIP_METRES, roadTrafficPose } from '../src/traffic.js'
 
+import { cityRide } from '../src/world-ride.js'
+
 const read = path => readFileSync(new URL('../' + path, import.meta.url))
 const road = JSON.parse(read('public/road.json'))
 const auto = read('public/traffic/station-auto.babylon')
@@ -202,4 +204,27 @@ test('the detailed auto switches mesh at distance while keeping one road collide
   dispose()
   assert.equal(place.obstacles.length, 0)
   assert.equal(scene.getMeshByName('Station Road auto far'), null)
+})
+
+test('a city ride carries its passenger seat through translation and a turn', async t => {
+  const engine = new NullEngine()
+  const scene = new Scene(engine)
+  scene.activeCamera = new FreeCamera('ride test', new Vector3(10, 2, 5), scene)
+  t.after(() => { scene.dispose(); engine.dispose() })
+  t.mock.method(globalThis, 'fetch', async () => new Response(auto))
+  const trip = cityRide({ terrain: { heightAt: () => .2 }, loaded: new Map() }, scene.activeCamera,
+    [[10, 10], [10, 11], [20, 11]], () => {})
+  const car = await installTraffic(scene, 'road', { obstacles: [] }, scene.activeCamera, trip)
+  const seat = () => car.passengerSeat?.getAbsolutePosition().asArray()
+  assert.ok(seat(), 'the ride exposes a seat attached to the auto')
+  t.mock.method(engine, 'getDeltaTime', () => 50)
+
+  scene.render()
+  const straight = seat()
+  assert.ok(straight[2] < trip.pose.z - .45, 'seat trails the centre heading north')
+  for (let frame = 0; frame < 35; frame++) scene.render()
+  const turned = seat()
+  assert.ok(turned[0] < trip.pose.x - .45, 'seat trails the centre heading east')
+  assert.ok(Math.abs(turned[1] - straight[1]) < 1e-6, 'seat stays at the same height above the vehicle')
+  assert.ok(Math.abs((turned[2] - trip.pose.z) + (straight[0] - 10)) < .015)
 })

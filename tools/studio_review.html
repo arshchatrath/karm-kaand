@@ -9,6 +9,22 @@
     canvas { display: block; width: 100vw; height: 100vh; touch-action: none; }
     nav { position: fixed; padding: .6rem; display: flex; gap: .5rem; }
   </style>
+  <script type="importmap">
+    {
+      "imports": {
+        "@babylonjs/core/": "../node_modules/@babylonjs/core/",
+        "@babylonjs/core/Engines/constants": "../node_modules/@babylonjs/core/Engines/constants.js",
+        "@babylonjs/core/Materials/effect": "../node_modules/@babylonjs/core/Materials/effect.js",
+        "@babylonjs/core/Materials/imageProcessingConfiguration": "../node_modules/@babylonjs/core/Materials/imageProcessingConfiguration.js",
+        "@babylonjs/core/Materials/colorCurves": "../node_modules/@babylonjs/core/Materials/colorCurves.js",
+        "@babylonjs/core/Maths/math.vector": "../node_modules/@babylonjs/core/Maths/math.vector.js",
+        "@babylonjs/core/Maths/math.color": "../node_modules/@babylonjs/core/Maths/math.color.js",
+        "@babylonjs/core/PostProcesses/postProcess": "../node_modules/@babylonjs/core/PostProcesses/postProcess.js",
+        "@babylonjs/core/PostProcesses/imageProcessingPostProcess": "../node_modules/@babylonjs/core/PostProcesses/imageProcessingPostProcess.js",
+        "@babylonjs/core/Lights/Shadows/shadowGenerator": "../node_modules/@babylonjs/core/Lights/Shadows/shadowGenerator.js"
+      }
+    }
+  </script>
 </head>
 <body>
   <nav><button data-clip="idle">Idle</button><button data-clip="walk">Walk</button><button data-clip="habit">Habit</button>
@@ -44,8 +60,10 @@
     floor.material.emissiveColor = new Color3(.30, .30, .29)
 
     const name = query.get('person') ?? 'manu'
-    const person = await loadPerson(scene, name, { assetRoot: query.has('shipped') ? '/people/' : '/qa/people/',
-      portraitLighting: true })
+    const assetRoot = import.meta.env?.DEV
+      ? query.has('shipped') ? '/people/' : '/qa/people/'
+      : '../public/people/'
+    const person = await loadPerson(scene, name, { assetRoot, portraitLighting: true })
     const angles = { front: -90, side: 0, back: 90, quarter: -48, face: -84, 'face-side': -6, 'face-quarter': -46, 'face-back': 80 }
     async function still(view, clip, at) {
       const { skeleton } = person
@@ -97,6 +115,7 @@
     })
     addEventListener('resize', () => engine.resize())
     engine.runRenderLoop(() => scene.render())
+    await scene.whenReadyAsync()
     window.review = { scene, person, still, sheet, ready: true }
     status.value = name
   </script>

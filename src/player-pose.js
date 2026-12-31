@@ -20,7 +20,8 @@ export function installPlayerPose(scene, { skeleton, root }) {
   const { pelvis, spine_01: waist, spine_03: chest, neck_01: neck } = bones
   const limbs = ['l', 'r'].map(name => ({
     thigh: bones['thigh_' + name], knee: bones['calf_' + name], foot: bones['foot_' + name],
-    shoulder: bones['upperarm_' + name], elbow: bones['lowerarm_' + name], hand: bones['hand_' + name], toe: bones['ball_' + name],
+    shoulder: bones['upperarm_' + name], elbow: bones['lowerarm_' + name], hand: bones['hand_' + name],
+    toe: bones['ball_' + name], finger: bones['middle_03_' + name],
   }))
   const absolute = new Map(skeleton.bones.map(bone => [bone, Matrix.Identity()]))
   const base = new Map()
@@ -121,19 +122,21 @@ export function installPlayerPose(scene, { skeleton, root }) {
   }
 
   // Hold the shoe outside the wall until it can land on top of the ledge.
-  function clearShoe(limb, y, z) {
+  function clearShoe(limb, y, z, depth = Infinity) {
     if (!limb.toe) return
     const ankle = position(limb.foot), toe = position(limb.toe)
-    const tip = Math.min(ankle.z,toe.z) - .045
+    const tip = Math.min(ankle.z,toe.z) - .055
     const sole = Math.min(ankle.y,toe.y) - .018
-    if (tip >= z || sole >= y) return
+    const heel = Math.max(ankle.z, toe.z) + .07
+    if (tip >= z || heel <= z - depth || sole >= y) return
     const step = y - sole
-    if (step <= .14) ankle.y += step
+    if (step <= .18) ankle.y += step
+    else if (ankle.z < z - depth / 2) ankle.z -= heel - (z - depth)
     else ankle.z += z - tip
     placeFoot(limb,ankle,0,0)
   }
 
-  function plantHand({ shoulder, elbow, hand }, target) {
+  function plantHand({ shoulder, elbow, hand, finger }, target, grip) {
     const origin = position(shoulder)
     const joint = position(elbow)
     const upper = joint.subtract(origin)
@@ -148,19 +151,23 @@ export function installPlayerPose(scene, { skeleton, root }) {
     aim(shoulder, upper, line.scale(along).addInPlace(bend.scale(Math.sqrt(Math.max(0, a * a - along * along)))))
     const nextJoint = position(elbow)
     aim(elbow, position(hand).subtract(nextJoint), origin.add(line.scale(distance)).subtract(nextJoint))
-    angles(hand, .38, 0, 0)
+    if (finger) {
+      const open = position(finger).subtract(position(hand))
+      const flat = new Vector3(0, -.017, -open.length())
+      aim(hand, open, Vector3.Lerp(open, flat, grip))
+    }
   }
 
   return function update({
     speed = 0, stride = 0, crouch = 0, kind = null, phase = 0,
-    reach = 0, side = 1, landing = 0, step = 0, lookYaw = 0, lookPitch = 0, authored = false, lip = null,
+    reach = 0, side = 1, landing = 0, rise = 0, step = 0, lookYaw = 0, lookPitch = 0, authored = false, lip = null,
   } = {}) {
     if (disposed) return
     restore()
     if (authored) {
       if (lip) {
         const y = lip.y - root.position.y, z = lip.z
-        for (const limb of limbs) clearShoe(limb, y, z)
+        for (const limb of limbs) clearShoe(limb, y, z, lip.depth)
       }
       return
     }
@@ -180,6 +187,7 @@ export function installPlayerPose(scene, { skeleton, root }) {
     const load = Math.max(impact, air * .65, stance)
     const grip = lip ? smooth((phase-.03)/.12) * (1-smooth((phase-.30)/.16)) : 0
     const dip = Math.min(.28, .18 * stance + .13 * impact + .26 * grip)
+    const brace = lip?.depth ? rise * (1 - smooth((phase - .30) / .10)) : 0
     const terrain = clamp(step, -.22, .22) * smooth(Math.abs(swing))
     const feet = dip || air || trailing || terrain ? limbs.map(limb => position(limb.foot)) : null
 
@@ -203,11 +211,11 @@ export function installPlayerPose(scene, { skeleton, root }) {
       const ground = (index === gaitLead ? terrain : 0) * (1 - air)
       if (dip || lift || ground) {
         const ankle = feet[index]
-        ankle.y += ground + lift * (action ? leading ? action.lift : action.trailing : 0)
+        ankle.y += ground - brace + lift * (action ? leading ? action.lift : action.trailing : 0)
         ankle.z -= lift * (action ? (leading ? action.advance : -.11) : 0)
         placeFoot(limb, ankle, load, -.25 * air * Number(leading))
-        if (lip && phase < .62) clearShoe(limb, lip.y - root.position.y, lip.z + .035)
       }
+      if (lip && (lip.depth || phase < .62)) clearShoe(limb, lip.y - root.position.y, lip.z, lip.depth)
 
       const reaching = index === hand ? cloth : 0
       const balancing = index === hand ? 0 : cloth
@@ -219,8 +227,8 @@ export function installPlayerPose(scene, { skeleton, root }) {
       angles(limb.elbow, .36 * air + .30 * impact + .23 * stance + .47 * reaching,
         -outward * .10 * reaching, 0)
       if (grip && limb.hand) {
-        const target = new Vector3(outward * .23, lip.y - root.position.y + .045, lip.z + .055)
-        plantHand(limb, Vector3.Lerp(position(limb.hand), target, grip))
+        const target = new Vector3(outward * .23, lip.y - root.position.y - .005, lip.z - .04)
+        plantHand(limb, Vector3.Lerp(position(limb.hand), target, grip), grip)
       }
     }
   }

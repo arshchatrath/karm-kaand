@@ -26,6 +26,8 @@ import { decodeExterior, readEffects, surfaceKinds, swayWeights } from './place'
 import { lightFromSky, loadSky, skyTurn } from './sky'
 import { createTerrain } from './terrain'
 import { extendStationRoad, openStationBounds, stationLight } from './station-kabadi.js'
+import { houseLightZones } from './house-story.js'
+import { sections } from './world-layout.js'
 import { openKabadi, openWorldRoad, openWorldStreet, trimWorldGuest } from './world-geometry.js'
 import { extendUpperLane, extendUpperStreet, kabadiSeam, openUpperLaneBounds, upperLaneHeight } from './upper-lane.js'
 
@@ -200,7 +202,7 @@ export async function installBakedPlace(scene, prefix, effects, cinema = true, {
       for (const part of data.parts) if (part.name === 'upper-lane-ground') part.floorY = kabadiSeam.y
     }
   }
-  if (section && !moved && nativePrefix !== 'road' && nativePrefix !== 'exterior') trimWorldGuest(data, section.id, section.access)
+  if (section && !moved && nativePrefix !== 'road' && nativePrefix !== 'exterior') trimWorldGuest(data, section.id, section.access, section.phase)
   const { good, bad } = readEffects(effects, data.parts.map(part => part.name))
   if (bad.length) console.warn(prefix + ': effects left out: ' + bad.join(', '))
   const { sky, haze, lamps, shafts, sway, bounce } = good
@@ -332,6 +334,10 @@ export async function installBakedPlace(scene, prefix, effects, cinema = true, {
   const tiles = new Map()
   const moving = [], turning = []
   const renderParts = data.parts.slice()
+  const sweep = section?.phase === 'night' && section.access.house === true &&
+    ['road', 'house'].includes(section.id)
+  const [houseX, , houseZ] = sections.house.at
+  const beamOffset = sweep && [section.at[0] - houseX, section.at[2] - houseZ]
   if (shutter) {
     const doors = shopOpenings(nativePrefix, data, !!section)
     const light = section?.phase === 'night' || prefix.endsWith('-night') ? .21 : section?.phase === 'dusk' ? .45 : 1
@@ -359,17 +365,32 @@ export async function installBakedPlace(scene, prefix, effects, cinema = true, {
     const receivesShadow = shadow && part.name !== 'sky' && !fan && !zones?.length
     if (zones?.length) mesh.setVerticesBuffer(new VertexBuffer(scene.getEngine(), swayWeights(part.positions, zones), 'sway', false, false, 1))
     const bouncePart = bounce && part.name !== 'sky' && part.name !== 'skyline'
-    const defines = [...airDefines, detail && '#define GRAIN', surface && '#define SURFACE', surface && packedDetail && '#define SCAN_TILE', areas && '#define GLOSS ' + areas.length,
+    const sweepPart = sweep && !['sky', 'skyline'].includes(part.name)
+    const defines = [...airDefines, part.tint && '#define BAKED_TINT', sweepPart && '#define HOUSE_SWEEP', detail && '#define GRAIN', surface && '#define SURFACE', surface && packedDetail && '#define SCAN_TILE', areas && '#define GLOSS ' + areas.length,
       pools && '#define POOLS ' + pools.length, bouncePart && '#define BOUNCE', zones?.length && '#define SWAY', receivesShadow && '#define KABIR_SHADOW',
       part.cuts && '#define CUTS ' + part.cuts.length].filter(Boolean)
     const material = new ShaderMaterial(part.name, scene, bakedShader, {
       attributes: ['position', 'uv', ...(zones?.length ? ['sway'] : [])],
-      uniforms: ['worldViewProjection', 'gain', 'time', 'metres', 'strength', 'fade', 'bumpShape', 'sunColour', 'skyTurn', 'glossAreas', 'screen', 'pools', 'wetness', 'mirrorHeight', 'cutLow', 'cutHigh', 'bounce', ...airUniforms],
+      uniforms: ['worldViewProjection', 'gain', 'time', 'metres', 'strength', 'fade', 'bumpShape', 'sunColour', 'skyTurn', 'glossAreas', 'screen', 'pools', 'wetness', 'mirrorHeight', 'cutLow', 'cutHigh', 'bounce', ...airUniforms,
+        ...(part.tint ? ['bakedTint'] : []),
+        ...(sweepPart ? ['beamHeight', 'beamOffset', 'beamZones', 'beamAt', 'beamAim'] : [])],
       samplers: ['baked', ...(detail ? ['grain'] : []), ...(surface ? ['bumps'] : []), ...(surface && packedDetail ? ['relief'] : []), ...(areas ? ['sky'] : []), ...(pools ? ['mirror'] : [])],
       defines
     })
     own(material)
     giveAir(material)
+    if (part.tint) material.setArray3('bakedTint',part.tint)
+    if (sweepPart) {
+      material.setFloat('beamHeight',2.16-section.at[1])
+      material.setArray2('beamOffset', beamOffset)
+      material.setArray4('beamZones', houseLightZones.flat())
+      material.onBindObservable.add(() => {
+        const beams = scene.metadata?.houseBeams
+        const effect = material.getEffect()
+        effect.setArray4('beamAt', beams?.flatMap(beam => [...beam.at, beam.range, Math.cos(beam.angle)]) ?? [0, 0, 0, 1, 0, 0, 0, 1])
+        effect.setArray2('beamAim', beams?.flatMap(beam => [Math.sin(beam.yaw), Math.cos(beam.yaw)]) ?? [0, 0, 0, 0])
+      })
+    }
     if (bouncePart) material.setArray3('bounce', bounce)
     if (part.cuts) {
       material.setArray3('cutLow', part.cuts.flatMap(cut => cut.slice(0, 3)))

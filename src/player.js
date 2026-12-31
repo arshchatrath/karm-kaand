@@ -2,7 +2,7 @@ import { FreeCamera } from '@babylonjs/core/Cameras/freeCamera.js'
 import { Vector3 } from '@babylonjs/core/Maths/math.vector.js'
 import { loadPerson } from './people.js'
 import { installPlayerPose } from './player-pose.js'
-import { shoulderView } from './chase-camera.js'
+import { autoView, shoulderView } from './chase-camera.js'
 import { turnTowards } from './locomotion.js'
 import { eyeDrop, homeRoom } from './home-camera.js'
 import { mover } from './joins.js'
@@ -28,7 +28,7 @@ export function chooseMove({ speed = 0, crouch = 0, kind = null, push = false },
   return { clip, rate:Math.min(1.7,Math.max(.45,speed/moves[clip])) }
 }
 
-export async function mountPlayer({scene,anchor,view,place,motor,laundry,meeting,guardOpen,guardAt,modal,sound,homeActions,residentDoor,act}) {
+export async function mountPlayer({scene,anchor,view,place,motor,laundry,meeting,guardOpen,guardAt,modal,sound,homeActions,residentDoor,ride,act}) {
   let actor
   try {
     actor = await loadPerson(scene,'kabir',{
@@ -63,6 +63,28 @@ export async function mountPlayer({scene,anchor,view,place,motor,laundry,meeting
     light?.follow(root,{shadow:false})
   }
   const contact=root?.getChildMeshes().find(m=>m.name==='person contact shadow')
+  const body=root?.getChildMeshes().find(m=>m.name==='solid')
+  const bodyIndices=body?.getIndices()
+  let withoutBag, seated=false, previousCar
+  const rideView=autoView(view,place)
+  const seatOffset=new Vector3(0,-.36,.27)
+  function setSeated(on) {
+    seated=on
+    homeActions?.setRiding(on)
+    if (contact) contact.setEnabled(!on)
+    if (!bodyIndices) return
+    // The packed body orders the backpack and its two straps together.
+    // Cinema subdivision preserves that order, multiplying every triangle equally.
+    const multiplier=bodyIndices.length/33303
+    if (![1,4,16].includes(multiplier)) return
+    if (on && !withoutBag) {
+      const start=9511*3*multiplier, end=11101*3*multiplier
+      withoutBag=new Uint32Array(bodyIndices.length-end+start)
+      withoutBag.set(bodyIndices.slice(0,start))
+      withoutBag.set(bodyIndices.slice(end),start)
+    }
+    body.setIndices(on ? withoutBag : bodyIndices,body.getTotalVertices())
+  }
   const guardTarget = new Vector3(guardAt[0],1.52,guardAt[1])
   let perspective=true
   // home: in Kabir's room now. leaving: share of the way back out to the shoulder camera.
@@ -73,6 +95,30 @@ export async function mountPlayer({scene,anchor,view,place,motor,laundry,meeting
   })
   scene.onBeforeRenderObservable.add(()=>{
     const dt=Math.min(.05,scene.getEngine().getDeltaTime()/1000)
+    const car=ride?.()
+    if (car) {
+      rideView(car.traffic.pose,dt,car!==previousCar)
+      previousCar=car
+      if (root) {
+        if (!seated) setSeated(true)
+        root.setEnabled(true)
+        const seat=car.passengerSeat
+        Vector3.TransformCoordinatesToRef(seatOffset,seat.computeWorldMatrix(true),root.position)
+        root.rotation.set(0,car.traffic.pose.yaw+Math.PI,0)
+        root.scaling.y=.76
+        actor.play('sit',{frame:15,snap:true})
+        pose({authored:true})
+      }
+      return
+    }
+    const dismount=Boolean(previousCar)
+    previousCar=undefined
+    if (seated) {
+      setSeated(false)
+      root.scaling.y=1
+      heading=anchor.rotation.y
+      move=acting=null
+    }
     const resting = homeActions?.update()
     const m=motor.state, {x,z}=anchor.position
     if (guardOpen()) {
@@ -102,7 +148,7 @@ export async function mountPlayer({scene,anchor,view,place,motor,laundry,meeting
         turnTowards(heading,m.yaw,dt*10.5)
     }
     const hands=talking ? null : laundry?.update(x,z,heading,dt,show ? anchor.rotation.y : undefined)
-    let visible=show && follow(anchor,m,dt)
+    let visible=show && follow(anchor,m,dt,dismount)
     // Out of the door, ease from the eye back to the shoulder instead of cutting through the facade.
     if(show && leaving<1) {
       leaving=Math.min(1,leaving+dt*2.5)
@@ -128,12 +174,12 @@ export async function mountPlayer({scene,anchor,view,place,motor,laundry,meeting
       contact.material.alpha=1-.7*Math.min(1,m.rise)
     }
     const walking=m.speed>.1 && !modal()
-    const traversalClip = m.cover ? 'cover' : m.kind
+    const traversalClip = m.cover ? 'cover' : m.kind === 'climb' && driven ? 'roll' : m.kind
     if(driven && actor.skeleton.getAnimationRange(traversalClip)) {
       actor.play(traversalClip,{frame:m.frame})
       move=null
-      const lip=m.lip && m.kind==='freehang' ? {
-        y:m.lip.y,
+      const lip=m.lip && (m.kind==='freehang' || m.kind==='climb') ? {
+        y:m.lip.y, depth:m.lip.depth,
         z:-(m.lip.x-x)*Math.sin(heading)-(m.lip.z-z)*Math.cos(heading),
       } : null
       pose({authored:true,lip})
@@ -159,7 +205,7 @@ export async function mountPlayer({scene,anchor,view,place,motor,laundry,meeting
     if(moves) {
       const next=chooseMove(walking ? {...m,push:wish?.push} : {...m,speed:0},moves,move?.clip)
       if(next.clip!==move?.clip) {
-        clip=actor.play(next.clip,{loop:next.loop,from:stepping && next.clip in moves ? beat() : 0})
+        clip=actor.play(next.clip,{loop:next.loop,snap:dismount,from:stepping && next.clip in moves ? beat() : 0})
       }
       move=next
       // Vaults and climbs are posed on top of a slowed stride.
@@ -172,12 +218,12 @@ export async function mountPlayer({scene,anchor,view,place,motor,laundry,meeting
     const glance = turnTowards(heading,anchor.rotation.y,.85)-heading
     const glanceWeight = Math.max(0,(m.crouch-.55)/.45)
     const lip = m.kind === 'climb' && m.lip ? {
-      y: m.lip.y,
+      y: m.lip.y, depth: m.lip.depth,
       z: -(m.lip.x-x)*Math.sin(heading)-(m.lip.z-z)*Math.cos(heading)
     } : null
     pose({...m, lip,
       // The clips already crouch, step and jump. Only what they lack is posed on top.
-      ...(moves && {crouch:m.crouch>.7 ? 0 : m.crouch*.35, speed:0, kind:m.kind==='jump' ? null : m.kind}),
+      ...(moves && {crouch:m.kind==='climb' ? m.crouch : m.crouch>.7 ? 0 : m.crouch*.35, speed:0, kind:m.kind==='jump' ? null : m.kind}),
       lookYaw:glance*glanceWeight,
       lookPitch:anchor.rotation.x*glanceWeight,reach:hands?.amount,side:hands?.side})
   })

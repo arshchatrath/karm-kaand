@@ -1,5 +1,16 @@
 {
   "version": 1,
+  "derivedAnimations": [
+    {
+      "name": "Auto driver seated pose",
+      "author": "Quaternius",
+      "source": "https://quaternius.com/packs/universalanimationlibrary.html",
+      "license": "CC0-1.0",
+      "path": "src/auto-driver-pose.json",
+      "modifications": "Used tools/player_moves.py to retarget frame 15 of Sitting_Idle_Loop to the existing shopkeeper rig.",
+      "sha256": "c80f932a7d5060930d91cabec1f25669ff1be2f5ce7ffb30cd68db9a695808c7"
+    }
+  ],
   "assets": [
     {
       "name": "plywood",
@@ -34531,19 +34542,19 @@
         "Karm Kaand": "All"
       },
       "source": "docs/reference/karm-kaand-city-map-drawn.png",
-      "sourceSha256": "980928fe9a9acf93ea78ad20f97cb693b0b5ea36a811842020bd48bfc4ba128b",
-      "sourceBytes": 260601,
+      "sourceSha256": "071c93063f0a2cc2aa353c367d6ffb495e7dfc610ada42d23640de68ed68a713",
+      "sourceBytes": 261100,
       "prompt": "tools/city_map.py",
       "license": "project-original",
       "terms": "Drawn by tools/city_map.py from the game's own road layout. No third-party art; labels use the project's OFL fonts.",
       "attribution": false,
       "redistribution": false,
-      "originalBytes": 260601,
-      "shippedBytes": 92566,
+      "originalBytes": 261100,
+      "shippedBytes": 92776,
       "resolution": "1536x1024",
       "path": "public/guide/city-map.webp",
       "modifications": "Encoded as WebP at quality 90, same pixel size.",
-      "sha256": "58cd8fcb1fd4ae287e86db596166018e77eb3cf38999812d82d8d28b0cb05855"
+      "sha256": "36b4f97854c1c2c1532b9ed72e27f9c248cb833eb51aa4bc0439bc6ef1ca3cdc"
     },
     {
       "name": "D010",

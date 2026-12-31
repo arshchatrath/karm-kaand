@@ -57,14 +57,52 @@ export const eastLink = [
 // Across the clear ground floor aisle. The north side of the den is divided
 // by a stair flight, which would strand a walker inside the western wall.
 export const yardPassage = [2.45, 6.1, 43.46, 44.94]
-const [wallX, wallZ] = road.flat(rooms.house.front[0], 9.15)
-const wallDepth = .18
-export const houseWall = {
-  x: wallX, z: wallZ, y: .93, halfDepth: wallDepth / 2,
-  bounds: rectangle(wallX, wallZ, rooms.house.width, wallDepth)
-}
 export const houseApproach = road.flat(rooms.house.front[0], 6.25)
-export const houseExit = mover(sections.house).local(wallX, wallZ - .88)
+const house = mover(sections.house)
+const [windowX, windowZ] = house.flat(7.66, 3.63)
+export const houseNight = {
+  lane: [62.30, 65.30, -3.05, 12.00],
+  court: [57.65, 62.30, 8.96, 12.00],
+  spawn: [63.07, 10.34],
+  exit: [63.28, 10.34],
+  door: [-2.92, -3.42, 1.15, .10],
+  wall: { x: 62.30, z: 10.34, axis: 'x', top: .94, near: .09, far: .09 },
+  window: { x: windowX, z: windowZ, axis: 'z', top: .9575, near: .155, far: .155 }
+}
+const { lane, court, wall } = houseNight
+export const houseYardWalls = [
+  [wall.x - wall.near, wall.x + wall.far, court[2], court[3], wall.top],
+  [court[0] - .18, court[0], court[2], court[3], 2.45],
+  [court[0] - .18, lane[1] + .18, court[3], court[3] + .18, 2.45],
+  [lane[1], lane[1] + .18, lane[2] + .30, lane[3], 2.85],
+  [lane[0] - .18, lane[0], lane[2] + .30, court[2], 2.85]
+]
+
+export function houseTraverse(x, z, dx, dz) {
+  for (const [name, ledge] of [['wall', houseNight.wall], ['window', houseNight.window]]) {
+    const alongX = ledge.axis === 'x'
+    const forward = alongX ? dx : dz
+    const across = alongX ? dz : dx
+    if (Math.abs(forward) < .9 || Math.abs(across) > .41) continue
+    const direction = Math.sign(forward)
+    const centre = alongX ? ledge.x : ledge.z
+    const position = alongX ? x : z
+    const offset = alongX ? z - ledge.z : x - ledge.x
+    const foot = centre - direction * (ledge.near + .43)
+    const end = centre + direction * (ledge.far + (name === 'window' ? .47 : .57))
+    const gap = Math.hypot(offset, position - foot)
+    if (Math.abs(offset) > (name === 'window' ? .25 : .54) || gap > .59 ||
+        direction * (position - centre) >= -(ledge.near + .18)) continue
+    const grasp = centre - direction * ledge.near
+    const point = coord => alongX ? { x: coord, z: ledge.z } : { x: ledge.x, z: coord }
+    const { x: a, z: b } = point(foot)
+    const label = name === 'wall' ? 'Climb' : direction < 0 ? 'Roll inside' : 'Roll outside'
+    return { a, b, gap, action: { ...point(end), kind: 'climb', duration: 1.12, label,
+      lip: { ...point(grasp), y: .105 + ledge.top }, depth: ledge.near + ledge.far,
+      crouch: name === 'window', crossing: name } }
+  }
+  return null
+}
 
 export function within(x, z, [left, right, back, front], margin = 0) {
   return x > left - margin && x < right + margin && z > back - margin && z < front + margin

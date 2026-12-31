@@ -6,7 +6,7 @@ import { mover } from '../src/joins.js'
 import { canWalk, decodeExterior } from '../src/place.js'
 import { extendStationRoad, openStationBounds } from '../src/station-kabadi.js'
 import { openKabadi, openWorldRoad, trimWorldGuest } from '../src/world-geometry.js'
-import { eastApproach, eastLink, roadDoors, sections, streamSections, within, yardPassage } from '../src/world-layout.js'
+import { eastApproach, eastLink, houseNight, houseTraverse, roadDoors, sections, streamSections, within, yardPassage } from '../src/world-layout.js'
 import { rideRoute } from '../src/world-ride.js'
 import { shopOpenings, shutterMatrices } from '../src/shutters.js'
 
@@ -37,6 +37,35 @@ test('the four road fronts only get a passage when the story unlocks them', () =
     const [u, v] = world.local(...world.flat(a, b))
     assert.ok(Math.abs(u - a) + Math.abs(v - b) < 1e-8)
   }
+})
+
+test('the night route has two reversible crossings and a shut front door', () => {
+  const access = { house: true }
+  const road = fixture('road-night'), house = fixture('house-night')
+  const street = mover(sections.road), room = mover(sections.house)
+  extendStationRoad(road, openKabadi(access), sections.road.at)
+  openStationBounds(road, openKabadi(access))
+  openWorldRoad(road, access, 'night', fixture('bend-night'))
+  trimWorldGuest(house, 'house', access, 'night')
+  assert.ok(road.parts.some(part => part.name === 'house-court-brick'))
+  assert.ok(house.obstacles.includes(houseNight.door))
+  const { wall, window, spawn } = houseNight
+  for (const [x, z] of [spawn, [63.8, 6], [wall.x - .7, wall.z], [window.x, window.z + .64]]) {
+    assert.ok(canWalk(...street.local(x, z), road.walk, road.obstacles), x + ', ' + z)
+  }
+  assert.ok(!canWalk(...street.local(wall.x, wall.z), road.walk, road.obstacles))
+  for (const [x, z, dx, dz, label] of [
+    [...spawn, -1, 0, 'Climb'], [wall.x - .66, wall.z, 1, 0, 'Climb'],
+    [window.x, window.z + .62, 0, -1, 'Roll inside'], [window.x, window.z - .62, 0, 1, 'Roll outside']
+  ]) {
+    const { a, b, action } = houseTraverse(x, z, dx, dz)
+    assert.equal(action.label, label)
+    const clear = (x, z) => z < window.z ? canWalk(...room.local(x, z), house.walk, house.obstacles)
+      : canWalk(...street.local(x, z), road.walk, road.obstacles)
+    if (label !== 'Climb') assert.ok(clear(a, b) && clear(action.x, action.z), label)
+    assert.equal(houseTraverse(x, z, -dx, -dz), null)
+  }
+  assert.equal(houseTraverse(49, .15, 0, 1), null)
 })
 
 test('the side passage reaches the usable aisle on both sides, clear of the den stair', () => {

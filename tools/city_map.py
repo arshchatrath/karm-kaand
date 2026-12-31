@@ -24,6 +24,9 @@ PLACES = [("Junkyard", -26, 2.45, 40.5, 58, "#8d7a63"), ("Unfinished Building", 
           ("Vijay Nagar", -40, -30, -11, 1, "#d99a5b"), ("Ira's House", 48, 62.1, 1.75, 8.95, "#c65b62"),
           ("Exam Office", 87, 105, -3.6, 15, "#d8b45a"), ("Exam Hall", 46, 67, -32, -14.4, "#b5533c"),
           ("News Studio", 93, 113, -32, -14.4, "#5b7fa6"), ("Rail Station", 118, 130, -19, 2, "#a8392e")]
+# The side lane from Station Road and walled court behind the study.
+HOUSE_LANE = (62.30, 65.30, -4.6, 12.00)
+HOUSE_COURT = (57.65, 62.30, 8.96, 12.00)
 STREETS = [("Coaching Street", -13, -21, 0), ("Station Road", 56, -9, 0), ("Kabadi Road", 16, 34, 0),
            ("Upper Lane", -43.7, 19, 90)]
 
@@ -89,6 +92,8 @@ def main():
         draw.rectangle(box(x0 + 1, x1 + 1, z0 - 1, z1 - 1), fill="#8a6a48")
         draw.rectangle(box(x0, x1, z0, z1), fill=roof, outline="#3a1a12", width=2 * SHARP)
         draw.rectangle(box(x0 + 1.4, x1 - 1.4, z0 + 1.4, z1 - 1.4), outline="#fff1d2", width=SHARP)
+    draw.rectangle(box(*HOUSE_LANE), fill='#2f6b6a', outline='#fff1d2', width=SHARP)
+    draw.rectangle(box(*HOUSE_COURT), fill='#d6c295', outline='#774b36', width=SHARP)
     for x in range(72, 81, 2):  # south barricade
         draw.rectangle(box(x, x + 1.2, -37.6, -36), fill="#f2b32c", outline="#3a1a12", width=SHARP)
     for gate in (-12, 21):

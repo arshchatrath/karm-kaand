@@ -15,6 +15,7 @@ export function createMotor(name, place) {
   let clips = {}
   let coverYaw = null
   let coverTime = 0
+  let landingCrouch = 0
   const heightAt = (x,z) => ground.heightAt(x,z,state.floor)
   let vx=0, vz=0, action, buffer=0, cooldown=0, elapsed=0, goal
   const state = { kind:null, phase:0, speed:0, stride:0, landing:0, step:0,
@@ -23,15 +24,16 @@ export function createMotor(name, place) {
     vx=vz=buffer=cooldown=elapsed=0
     action=goal=null
     coverYaw=null
-    coverTime=0
+    coverTime=landingCrouch=0
     state.floor=levels?.floors[floor] ? floor : 0
     Object.assign(state,{speed:0,kind:null,phase:0,landing:0,step:0,height:heightAt(pos.x,pos.z),
-      rise:0,hint:'',frame:null,cover:false,lip:null})
+      rise:0,hint:'',frame:null,cover:false,lip:null,crouch:0,crossing:null})
   }
   function begin(pos,route) {
     const y0=heightAt(pos.x,pos.z), y1=heightAt(route.x,route.z)
     action={...route,x0:pos.x,z0:pos.z,y0,y1}
-    state.lip = route.lip ?? null
+    state.crossing = route.crossing ?? null
+    state.lip = route.lip ? { ...route.lip, depth: route.depth } : null
     if(route.height>.5) action.duration=Math.max(route.duration,.83)
     state.kind=route.kind
     if(Math.hypot(route.x-pos.x,route.z-pos.z)>.01) state.yaw=Math.atan2(route.x-pos.x,route.z-pos.z)
@@ -179,9 +181,12 @@ export function createMotor(name, place) {
     const dx=(forward*Math.sin(yaw)+right*Math.cos(yaw))/(len||1)
     const dz=(forward*Math.cos(yaw)-right*Math.sin(yaw))/(len||1)
     const fx=len?dx:Math.sin(yaw), fz=len?dz:Math.cos(yaw)
+    landingCrouch = Math.max(0, landingCrouch - dt)
+    crouch ||= landingCrouch > 0
     const top=crouch?.82:slow?1.15:fast?4.4:2.6
     const ease=(rate)=>1-Math.exp(-rate*dt)
-    state.crouch+=((hidden || crouch ? 1 : slow ? .55 : 0)-state.crouch)*ease(13)
+    const stance = action?.crossing === 'wall' ? 0 : hidden || crouch ? 1 : slow ? .55 : 0
+    state.crouch+=(stance-state.crouch)*ease(13)
     state.landing=Math.max(0,state.landing-dt*4.6)
     state.hint=''
     state.frame=null
@@ -217,7 +222,7 @@ export function createMotor(name, place) {
       const approach=state.floor===0 && !climb && ground.approach(x,z,fx,fz)
       const curb=state.floor===0 && len && !slow && (name==='street'||name==='road') && ground.actionAt(x,z,fx,fz)
       const wall = approach?.action?.lip
-      if(climb || wall && !slow) state.hint='Space  Climb'
+      if(climb || wall && !slow) state.hint='Space  ' + (approach?.action?.label ?? 'Climb')
       else if(approach && !wall) state.hint='Space  Vault over'
       if (climb && buffer>0 && !crouch) {
         goal={...climb, climb:true}
@@ -249,21 +254,31 @@ export function createMotor(name, place) {
     if(action?.to !== undefined) special(pos,action,dt)
     else if(action) {
       const a=action
-      elapsed+=dt
+      // Hold C once both hands are on the boundary wall to wait at the lip.
+      if (!(a.crossing === 'wall' && crouch && state.phase >= .24 && state.phase < .31)) elapsed+=dt
       const t=state.phase=Math.min(1,elapsed/a.duration)
-      const travel = a.lip ? smooth((t-.29)/.56) : t
+      const travel = a.lip ? smooth((t-(a.crossing ? .31 : .29))/.56) : t
+      if (a.crouch) {
+        state.crouch = Math.max(state.crouch, smooth((t-.22)/.24))
+        // Use the tuck and shoulder roll, then settle directly into crouch.
+        // The full running clip travels over five metres and stands up again.
+        if (clips.roll && t >= .52) state.frame = 16 + 24 * (t-.52)/.48
+      }
       pos.x=a.x0+(a.x-a.x0)*travel
       pos.z=a.z0+(a.z-a.z0)*travel
       if (nextFloor) state.floor=nextFloor(state.floor,pos.x,pos.z)
       state.height=a.y0+(a.y1-a.y0)*t
-      state.rise=a.lip ? (a.lip.y - state.height + .035) * smooth((t-.22)/.32) * (1-smooth((t-.74)/.26))
+      state.rise=a.lip ? (a.lip.y - state.height + .035) * smooth((t-.20)/(a.crossing ? .31 : .34)) *
+          (1-smooth((t-(a.crossing ? .79 : .74))/(a.crossing ? .21 : .26)))
         : 4*t*(1-t)*a.height
       state.step=a.y1-a.y0
       if(t===1 && a.dropRoute) beginDrop(pos,a.dropRoute,a.yaw,a.running)
       else if(t===1) {
+        if (a.crouch) landingCrouch = 1.1
         state.landing=a.lip ? .6 : Math.min(1,a.height*1.8)
         state.kind=null
         state.lip=null
+        state.crossing=null
         action=null
         cooldown=.16
         vx=dx*top*.65

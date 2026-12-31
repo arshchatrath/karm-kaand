@@ -95,9 +95,9 @@ function mountHud(idlePrompt = () => '') {
       if (objectiveText.textContent !== objective) objectiveText.textContent = objective
       const action = nearbyAction(level, state, at)
       const fallback = idlePrompt()
-      const label = fallback === 'Space  Climb' ? fallback : action
+      const label = state.caught ? '' : fallback.startsWith('Space  ') ? fallback : action && !action.objective?.threshold
         ? (action.objective?.seconds > 0 ? 'Hold E  ' : 'E  ') + action.label
-        : state.caught ? '' : fallback
+        : fallback
       const active = Boolean(next || !level.objectives.length)
       if (prompt && (active || ownsPrompt) && prompt.textContent !== label) prompt.textContent = label
       ownsPrompt = active
@@ -191,7 +191,7 @@ export function installMission(scene, camera, data, options = {}) {
     camera.cameraRotation?.set(0, 0)
     options.motor?.reset(camera.position, floor)
   }
-  if (!options.preserveEntry) resetCamera()
+  if (!options.preserveEntry || level.restart) resetCamera()
 
   function release() {
     pressed.clear()
@@ -269,7 +269,7 @@ export function installMission(scene, camera, data, options = {}) {
         camera.cameraRotation?.set(0, 0)
       }
       if (failTime >= 2.1 || (failTime >= .42 && pressed.has('Enter'))) {
-        state = createStealth(level, state)
+        state = createStealth(level, level.restart ? undefined : state)
         scene.animationTimeScale = animationTimeScale
         failTime = 0
         release()
@@ -299,7 +299,7 @@ export function installMission(scene, camera, data, options = {}) {
       const { progress, checkpoint } = state
       previousGuards = state.guards
       state = stepStealth(level, state, {
-        noCatch: options.noCatch,
+        noCatch: options.noCatch, traversing: options.motor?.busy,
         at: [pos.x, pos.z], floor:options.motor?.state.floor, coverAt,
         airborne: index => options.guards?.[index]?.isFalling?.(),
         moving: previous[0] !== pos.x || previous[1] !== pos.z,
@@ -320,7 +320,7 @@ export function installMission(scene, camera, data, options = {}) {
         if (!reduced?.matches) scene.animationTimeScale = animationTimeScale * .2
       }
       const done = state.progress === level.objectives.length
-      if (saveKey && (!done || options.saveOnComplete !== false) &&
+      if (saveKey && (!level.saveOnlyOnComplete || done) && (!done || options.saveOnComplete !== false) &&
           (progress !== state.progress || checkpoint !== state.checkpoint)) {
         writeProgress(storage, saveKey, state, done)
       }
@@ -340,6 +340,7 @@ export function installMission(scene, camera, data, options = {}) {
     scene.onBeforeRenderObservable.remove(observer)
     scene.onDisposeObservable.remove(disposeObserver)
     options.guards?.forEach(guard => guard?.dispose())
+    options.onDispose?.()
     hud.dispose()
   }
   const disposeObserver = scene.onDisposeObservable.addOnce(dispose)
@@ -349,7 +350,7 @@ export function installMission(scene, camera, data, options = {}) {
     get objective() {
       if (reportedComplete || state.caught) return null
       const step = level.objectives[state.progress]
-      return step?.at ? { at: step.at, floor: step.floor ?? 0, label: state.task || step.label } : null
+      return step?.at ? { at: step.at, floor: step.floor ?? 0, label: state.task || step.label, glow: step.glow } : null
     },
     /** What the player's body is busy with, for the character: a clip, or pushing the cart while walking. */
     get act() {

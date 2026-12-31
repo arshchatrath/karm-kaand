@@ -1,6 +1,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import house from '../public/house.json' with { type: 'json' }
+import { houseCameras, houseLit } from '../src/house-story.js'
+import { houseNight, sections } from '../src/world-layout.js'
+import { mover } from '../src/joins.js'
 import { missionWalk } from './mission-walk.js'
 import { missionLevel } from '../src/missions.js'
 import { canWalk } from '../src/place.js'
@@ -97,4 +100,37 @@ test('a retry starts outside the study door, away from the father, and can still
   const end = play(retry, 0, saved)
   assert.equal(end.caught, false)
   assert.equal(end.progress, level.objectives.length)
+})
+
+
+test('night detection resets the sweep and only a grounded escape completes the mic mission', () => {
+  const night = normalizeLevel(missionLevel('house', house, true))
+  const local = mover(sections.house).local
+  const { wall, window, spawn, exit } = houseNight
+  const caughtAt = local(wall.x, wall.z)
+  const aimed = Array.from({ length: 190 }, (_, i) => i * dt).find(time => houseLit(houseCameras(time), caughtAt))
+  assert.ok(aimed > 0)
+  const start = createStealth(night)
+  let caught = stepStealth(night, start, { at: caughtAt }, aimed)
+  assert.ok(caught.caught)
+  assert.equal(stepStealth(night, caught, { at: local(...spawn) }, dt), caught)
+  const retry = stepStealth(night, createStealth(night), { at: local(...spawn) }, dt)
+  assert.deepEqual(retry.house.beams, houseCameras(dt))
+  assert.equal(retry.progress, 0)
+  assert.ok(!retry.caught)
+  let state = retry
+  const step = (at, input = {}) => { state = stepStealth(night, state, { at, noCatch: true, ...input }, dt) }
+  step(local(wall.x - .66, wall.z))
+  step(local(window.x, window.z - .625), { traversing: true })
+  assert.equal(state.progress, 1)
+  step(local(window.x, window.z - .625))
+  for (let i = 0; i < 28; i++) step(night.objectives[2].at, { holding: true })
+  assert.equal(state.progress, 3)
+  step(local(...exit))
+  assert.equal(state.progress, 3, 'exit requires returning through the study window')
+  step(local(window.x, window.z + .625))
+  step(local(...exit), { traversing: true })
+  assert.equal(state.progress, 4)
+  step(local(...exit))
+  assert.equal(state.progress, 5)
 })

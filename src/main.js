@@ -57,11 +57,11 @@ import { addDoors } from './doors.js'
 import { addSwitches, createSwitchClick } from './switches.js'
 import { casts, installCast, missionCastLoader } from './cast.js'
 import { installWorld, outdoorPlace } from './world.js'
-import { cityRide, hasCityRide, rideRoute } from './world-ride.js'
+import { autoStop, cityRide, dismountAuto, hasCityRide, rideRoute } from './world-ride.js'
 import { installWorldMission } from './world-mission.js'
 import { bagVoice, handoff, houseVisit, mapTalk, newDeal, offer, playScene } from './story-scenes.js'
 import { joins, movePeople, mover } from './joins.js'
-import { installTraffic } from './traffic.js'
+import { installTraffic, loadAutoDriver } from './traffic.js'
 import { installPlaceMission } from './missions.js'
 import { needsBase, rendererName } from './quality.js'
 import { onKabadi, stationArrival, stationExits } from './station-kabadi.js'
@@ -344,25 +344,46 @@ async function start() {
     for (let i = 0; i < 5; i++) setTimeout(() => sound.step(), 350 + i * 330)
     setTimeout(() => location.replace(url.href), 2000)
   }
-  let riding = false, rideCar
-  const available = () => rides(daylight).filter(ride => unlocked(ride.to) && (!world || hasCityRide(ride.to)))
+  let riding = false, rideCar, pickup='street'
+  const available = (from=pickup) => rides(daylight,Boolean(world && from!=='street'))
+    .filter(ride => unlocked(ride.to) && (!world || (hasCityRide(ride.to) && ride.to!==from)))
+  const hail = from => { pickup=from; auto.open() }
   const auto = mountRides(async to => {
     if (!world) return travel(to, exits.find(exit => exit.to === to || exit.after?.office === to) ?? exits.find(exit => exit.rides))
     if (!unlocked(to) || riding || readOnly()) return
-    const origin = hasCityRide(here()) ? here() : 'street'
-    const path = rideRoute(origin, to, [camera.position.x, camera.position.z])
+    const {x,z}=camera.position
+    const boarding=pickup==='street' ? [x,Math.min(-17.65,z)] : autoStop(pickup)
+    const path = rideRoute(pickup,to,boarding)
     if (path.length < 2) return
+    const start=camera.position.clone(), startLook=camera.rotation.clone()
     const arrive = () => {
-      riding = false
-      rideCar?.dispose()
+      const parked=rideCar
+      rideCar=undefined
+      riding=false
+      if (parked) {
+        const exit=dismountAuto(world.terrain,parked.traffic.pose)
+        if (exit) {
+          camera.position.set(exit.x,start.y,exit.z)
+          camera.rotation.set(0,exit.yaw,0)
+        } else {
+          camera.position.copyFrom(start)
+          camera.rotation.copyFrom(startLook)
+        }
+        setTimeout(parked.dispose,1700)
+      }
       motor.reset(camera.position)
+      motor.state.yaw=camera.rotation.y
       refreshRoute()
     }
     riding = true
     motor.stop()
+    const driver=await loadAutoDriver(scene).catch(error => console.warn('Auto driver unavailable:',error.message))
     const trip = cityRide(world, camera, path, arrive, height => { motor.state.height = height })
-    rideCar = await installTraffic(scene, 'road', place, camera, trip)
-    if (!rideCar) arrive()
+    rideCar = await installTraffic(scene, 'road', place, camera, trip, driver)
+    if (!rideCar) {
+      driver?.dispose()
+      arrive()
+    }
   }, available)
   const meeting = await prepareMeet(scene, camera, place, name, params, storage).catch(error => {
     console.warn('Ira meeting unavailable', error)
@@ -437,7 +458,7 @@ async function start() {
     if (floorHere() !== (exit.floor ?? 0)) return false
     if (exit.afterOffer && !journey.job && !missionDone('site')) return false
     if (name === 'site' && Boolean(exit.stairs) !== down()) return false
-    return exit.rides ? available().length > 0 :
+    return exit.rides ? available('street').length > 0 :
       unlocked(exit.to === 'street' && fromRoad ? 'road' : leadsTo(exit, missionDone, places, daylight))
   }
   const floor = prefix ? await place.live().catch(() => null) : null
@@ -450,8 +471,16 @@ async function start() {
       ? [exit.at[0],motor.terrain.heightAt(...exit.at,exit.floor ?? 0)+1.45,exit.at[1]]
       : pointAt(exit.at),
     available: () => usableExit(exit),
-    run: () => exit.rides ? auto.open() : travel(exit.to, exit),
+    run: () => exit.rides ? hail('street') : travel(exit.to, exit),
   })
+  if (world) for (const id of new Set(rides(daylight).map(ride=>ride.to))) {
+    if (!hasCityRide(id) || !unlocked(id)) continue
+    interactions.add({
+      label:'Take an auto',reach:1.6,edge:.38,point:()=>pointAt(autoStop(id)),
+      available:()=>!readOnly() && floorHere()===0 && rides(daylight).some(ride=>ride.to===id) && available(id).length>0,
+      run:()=>hail(id)
+    })
+  }
   // Upper Lane and Kabadi Road meet at a shut end: E loads the other side.
   if (!world && Object.hasOwn(crossings, name)) {
     const crossingState = () => ({ ...gates, scene: name, at: [camera.position.x, camera.position.z], floor: motor.state.floor,
@@ -498,7 +527,12 @@ async function start() {
       }
     })
     const talkAgain = () => playScene({
-      title: 'Shamsher changes the deal', cues: newDeal, finish: () => remember('micOffer')
+      title: 'Shamsher changes the deal', cues: newDeal, finish() {
+        remember('micOffer')
+        const url = new URL(travelURL(location.href, 'house'))
+        for (const key of ['resume', 'after-scene', 'level']) url.searchParams.delete(key)
+        location.replace(url.href)
+      }
     })
     interactions.add({
       label: 'Talk to Shamsher', reach: 1.8, point: () => pointAt(shamsher),
@@ -533,7 +567,7 @@ async function start() {
   let selected
   const fallbackPrompt = () => {
     selected = modal() || paused() || motor.busy || mission?.busy ? null : interactions.pick()
-    return motor.state.hint === 'Space  Climb' ? motor.state.hint : selected ? 'E  ' + selected.label : ''
+    return motor.state.hint.startsWith('Space  ') ? motor.state.hint : selected ? 'E  ' + selected.label : ''
   }
   // While a place has an unfinished mission, the mission moves the player and writes the prompt.
   mission = world || endingHere ? null : await installPlaceMission(scene, camera, name, place, {
@@ -566,7 +600,7 @@ async function start() {
     if (pinned === current) pinned = undefined
     refreshRoute()
     if (current !== 'office' && current !== 'site' && (current !== 'house' || !journey.micOffer)) return
-    if (mission || enteringMission || missionDone(current)) return
+    if (demo || mission || enteringMission || missionDone(current)) return
     enteringMission = installWorldMission(scene, camera, world, motor, current, {
       storage, noCatch: demo, playCue: playStoryCue,
       paused: () => modal() || paused(),
@@ -794,8 +828,8 @@ async function start() {
   // The anchor is eye height relative to the floor. Both views add motor.state.height.
   motor.reset(camera.position, world ? world.floorFor('street', startFloor) : startFloor)
   world?.tick(camera.position.x, camera.position.z, motor.state.floor)
-  await mountPlayer({scene,anchor:camera,view,place,motor,laundry,meeting,guardOpen,guardAt,modal,sound,homeActions,residentDoor,act:()=>
-    riding ? {clip:'sit'} : talk.open ? {clip:'talk'} : mission?.act ?? (gesture && performance.now()<gesture.until ? gesture : null)})
+  await mountPlayer({scene,anchor:camera,view,place,motor,laundry,meeting,guardOpen,guardAt,modal,sound,homeActions,residentDoor,
+    ride:()=>rideCar,act:()=>talk.open ? {clip:'talk'} : mission?.act ?? (gesture && performance.now()<gesture.until ? gesture : null)})
   scene.executeWhenReady(()=>{
     document.querySelector('#controls').textContent='WASD  Move   /   Drag or arrows  Look   /   '+(mission?'Hold C  Crouch   /   E  Act':'Hold R  Sprint   /   Space  Jump   /   Hold C  Crouch   /   E  Interact')
     document.body.dataset.ready='1'
@@ -824,7 +858,7 @@ async function start() {
       const routeGoal = objective(route, quiet || readOnly() || Boolean(morning?.isConnected&&!morning.hidden), floors ? level : 0)
       const goal = step?.at ?? routeGoal
       minimap(goal, quiet, floors ? level : 0)
-      const glow = step ? step.floor === motor.state.floor && step.at : floors ? coachingGlow(goal, level) : goal
+      const glow = step ? step.glow !== false && step.floor === motor.state.floor && step.at : floors ? coachingGlow(goal, level) : goal
       if (glow !== lit) {
         lit = glow
         goalLight.set(glow && (step ? [glow[0], motor.terrain.heightAt(...glow, step.floor), glow[1]] : onFloor(glow)))

@@ -25,9 +25,9 @@ export function siteCamera(camera, index, time, floors) {
   }
 }
 
-function cameraSees(camera, at, obstacles) {
-  return !camera.green && distance(camera.at, at) < 5.3 &&
-    Math.abs(angleDelta(camera.yaw, bearing(camera.at, at))) < radians(24) &&
+export function cameraSees(camera, at, obstacles) {
+  return !camera.green && distance(camera.at, at) < (camera.range ?? 5.3) &&
+    Math.abs(angleDelta(camera.yaw, bearing(camera.at, at))) < (camera.angle ?? radians(24)) &&
     // A bracket above a low wall can share its footprint. Other obstacles still break line of sight.
     !obstacles.some(obstacle => {
       const [x, z, w, d] = obstacle

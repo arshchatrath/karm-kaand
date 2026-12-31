@@ -111,7 +111,7 @@ export function cityRoute(name, state, done) {
   if (state.oneWorld && (state.visited || done('site') || done('house'))) {
     if (state.deal) return beat('office', 'Kal raat Sanjeevani exam office jao.', 'Exam office')
     if (done('house')) return beat('junkyard', 'Shamsher ke paas wapas jao. Naksha lo.', 'Talk to Shamsher', 'guard')
-    if (state.micOffer) return beat('house', 'Rao ki study mein mic rakho, aur bina pakde niklo.', 'Ira’s house')
+    if (state.micOffer) return beat('house', 'Ira ke ghar ki deewar chadho, Rao ki study mein mic rakho, aur bina pakde niklo.', 'Ira’s house')
     if (done('site')) return beat('junkyard', 'Bag le kar Shamsher ke paas wapas jao.', 'Talk to Shamsher', 'guard')
     if (state.job) return beat('site', 'Adhoori building se Bajrangi ka bag lao.', 'Unfinished building')
     return beat('junkyard', 'Junkyard mein Shamsher se milo.', 'Meet Shamsher', 'guard')

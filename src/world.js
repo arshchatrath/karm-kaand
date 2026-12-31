@@ -3,10 +3,11 @@ import { joins, mover } from './joins.js'
 import { atlasLocation } from './city-atlas.js'
 import { HOME } from './beacon.js'
 import { liveLight } from './live-light.js'
+import { houseLit } from './house-story.js'
 import { canWalk, places } from './place.js'
 import { installBakedPlace } from './street.js'
 import { createTerrain } from './terrain.js'
-import { eastLink, houseApproach, houseWall, moveBounds, roadDoors, sections, streamSections, within, yardPassage } from './world-layout.js'
+import { eastLink, houseApproach, houseNight, houseTraverse, houseYardWalls, moveBounds, roadDoors, sections, streamSections, within, yardPassage } from './world-layout.js'
 
 const outlines = [-60, 190, -78, 75]
 const surface = { walk: outlines, obstacles: [], y: 0 }
@@ -118,6 +119,8 @@ export async function installWorld(scene, asked, phase, access, cinema) {
   }, (id, error) => console.warn('City section unavailable', id, error))
   scene.onDisposeObservable.addOnce(() => loaded.dispose())
 
+  const nightHouse = phase === 'night' && access.house === true
+  const houseGround = (x, z) => nightHouse && [houseNight.lane, houseNight.court].some(box => within(x, z, box, .002))
   const host = outdoorPlace(asked)
   // The renderer uses one sky for the whole city, regardless of which region was the entry point.
   const first = await loaded.load('street')
@@ -127,7 +130,8 @@ export async function installWorld(scene, asked, phase, access, cinema) {
   const entry = joins[host]?.to === asked || asked === 'basti-night' ? joins[host].arrive : null
   const local = entry ? mover(joins[host]).point([entry[0], 1.6, entry[1]]) : localStart
   if (host === 'house') await loaded.load('road')
-  const spawn = host === 'house' ? [houseApproach[0], 1.6, houseApproach[1], 0] : [...start.forward.point(local.slice(0, 3)), start.forward.yaw(entry ? mover(joins[host]).yaw(entry[2]) : localStart[3])]
+  const spawn = host === 'house' ? nightHouse ? [houseNight.spawn[0], 1.6, houseNight.spawn[1], -Math.PI / 2]
+    : [houseApproach[0], 1.6, houseApproach[1], 0] : [...start.forward.point(local.slice(0, 3)), start.forward.yaw(entry ? mover(joins[host]).yaw(entry[2]) : localStart[3])]
 
   const location = (x, z) => {
     const candidates = loaded.loaded().sort((a, b) => ids.indexOf(b.id) - ids.indexOf(a.id))
@@ -156,6 +160,7 @@ export async function installWorld(scene, asked, phase, access, cinema) {
     }
     if (within(x, z, yardPassage)) return access.site === true && access.junkyard === true &&
       loaded.get('site') && loaded.get('junkyard') ? .105 : undefined
+    if (houseGround(x, z)) return .105
     for (const [id, { bore }] of roadDoors(access)) {
       if (!loaded.get(id) || !loaded.get('road')) continue
       if (within(...road.local(x, z), bore, -.035)) return .105
@@ -171,8 +176,13 @@ export async function installWorld(scene, asked, phase, access, cinema) {
     }
   })
   function clear(floor, x, z) {
-    if (!floor && phase === 'night' && access.house === true &&
-        within(x, z, houseWall.bounds, .22)) return false
+    if (!floor && nightHouse) {
+      if (houseYardWalls.some((wall, index) => within(x, z, wall, index === 0 ? .38 : .27))) return false
+      const [a, b] = moves.house.local(x, z)
+      const [u, v, w, d] = houseNight.door
+      if (Math.abs(a - u) < w / 2 + .22 && Math.abs(b - v) < d / 2 + .22) return false
+      if (a > 5.45 && a < 10.39 && Math.abs(z - houseNight.window.z) < houseNight.window.near + .39) return false
+    }
     const place = floor ? forFloor(floor) : location(x, z)
     const height = !floor && passage(x, z)
     if (!floor && eastLink.some(box => within(x, z, box, .001))) {
@@ -191,16 +201,9 @@ export async function installWorld(scene, asked, phase, access, cinema) {
     return Math.min(best, place.clearance(a, b, c, endX - a, dy, endZ - c))
   }, 1)
   const houseClimb = (x, z, dx, dz) => {
-    if (phase !== 'night' || access.house !== true || !loaded.get('house') || Math.abs(dx) > .38) return null
-    const direction = Math.sign(dz)
-    if (!direction || Math.abs(x - houseWall.x) > .41) return null
-    const a = houseWall.x, b = houseWall.z - direction * .36
-    const gap = Math.hypot(a - x, b - z)
-    if (gap > .62 || direction * (z - b) > .06) return null
-    const end = houseWall.z + direction * .53
-    if (!clear(0, a, b) || !clear(0, a, end)) return null
-    const lip = { x: a, z: houseWall.z - direction * (houseWall.halfDepth - .035), y: houseWall.y }
-    return { a, b, gap, action: { kind: 'climb', x: a, z: end, lip, duration: 1.05 } }
+    if (!nightHouse || !loaded.get('house')) return null
+    const route = houseTraverse(x, z, dx, dz)
+    return route && clear(0, route.a, route.b) && clear(0, route.action.x, route.action.z) ? route : null
   }
   const { heightAt, actionAt, approach, nextFloor, climbAt, coverAt, dropAt } = cityHeights(location, passage, forFloor, indexOf, floorOf, houseClimb)
   function below(x, z, y) {
@@ -216,10 +219,14 @@ export async function installWorld(scene, asked, phase, access, cinema) {
   }
   const lightAt = (x, z) => {
     const part = location(x, z)
-    return { level: part?.light?.(...part.forward.local(x, z)).level ?? .65, height: heightAt(x, z) }
+    const beams = scene.metadata?.houseBeams
+    const lit = beams && houseLit(beams, moves.house.local(x, z))
+    const level = lit ? 1 : part?.light?.(...part.forward.local(x, z)).level ?? .65
+    return { level, height: heightAt(x, z) }
   }
   const follow = liveLight(scene, lightAt, 1.2)
   const getLocation = (x, z) => {
+    if (houseGround(x, z) && z > houseNight.court[2]) return 'house'
     const part = location(x, z)
     if (!part) return 'road'
     const [a, b] = part.forward.local(x, z)
@@ -227,7 +234,7 @@ export async function installWorld(scene, asked, phase, access, cinema) {
     return region === 'basti' && phase === 'night' ? 'basti-night' : region
   }
   const home = mover(joins.street).flat(...HOME)
-  const stops = Object.entries(sections).flatMap(([id, section]) => section.mouth ? [[id, section.mouth]] : [])
+  const stops = Object.entries(sections).flatMap(([id, section]) => section.mouth ? [[id, id === 'house' && nightHouse ? houseNight.spawn : section.mouth]] : [])
   const marks = Object.fromEntries([
     ...stops, ['junkyard', sections.junkyard.centre], ['site', sections.site.centre],
     ['basti', home], ['basti-night', home], ['platform', road.flat(43, 0)], ['road', road.flat(0, 0)], ['street', [4.48, -11.9]]

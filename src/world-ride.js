@@ -16,6 +16,7 @@ const isStreet = id => ['street', 'basti', 'basti-night'].includes(id)
 const isYard = id => id === 'site' || id === 'junkyard'
 const onRoad = id => destinations[id] && !isStreet(id) && !isYard(id)
 export const hasCityRide = id => Object.hasOwn(destinations, id)
+export const autoStop = id => destinations[id]
 
 function spur(id) {
   const [x] = destinations[id]
@@ -35,10 +36,23 @@ export function rideRoute(from, to, start) {
     .filter((at, index, all) => index === 0 || Math.hypot(at[0] - all[index - 1][0], at[1] - all[index - 1][1]) > .03)
 }
 
+export function dismountAuto(terrain, {x,z,y,yaw}) {
+  const sin=Math.sin(yaw), cos=Math.cos(yaw)
+  for (const ahead of [0,.65,-.65,1.7,-1.7]) {
+    for (const side of [1.16,-1.16,1.8,-1.8]) {
+      const a=x+side*cos+ahead*sin, b=z-side*sin+ahead*cos
+      if (terrain.levels.clear(0,a,b) && Math.abs(terrain.heightAt(a,b)-y)<.35)
+        return { x:a, z:b, yaw:yaw+(side<0 ? Math.PI : 0) }
+    }
+  }
+  return null
+}
+
 export function cityRide(world, camera, path, onArrival, onMove) {
   const footprint = []
   let segment = 1, distance = 0, speed = 0, arrived = false
-  let pose = { x: path[0][0], z: path[0][1], yaw: camera.rotation.y, y: 0 }
+  const [x,z]=path[0]
+  let pose = { x, z, yaw: Math.atan2(path[1][0]-x,path[1][1]-z), y: world.terrain.heightAt(x,z) }
   return {
     footprint, spawnClear: () => true,
     get speed() { return speed },
@@ -51,12 +65,13 @@ export function cityRide(world, camera, path, onArrival, onMove) {
       speed = Math.min(5.2, speed + seconds * 2.7, Math.sqrt(8 * (span - distance)) + .35)
       distance = Math.min(span, distance + speed * Math.min(.05, seconds))
       const t = span ? distance / span : 1
-      const x = from[0] + dx * t, z = from[1] + dz * t, yaw = Math.atan2(dx, dz)
+      const x = from[0] + dx * t, z = from[1] + dz * t
+      const turn = Math.atan2(dx, dz) - pose.yaw
+      const yaw = pose.yaw + Math.atan2(Math.sin(turn),Math.cos(turn)) * (1-Math.exp(-12*seconds))
       pose = { x, z, yaw, y: world.terrain.heightAt(x, z) }
       camera.position.x = x
       camera.position.z = z
       onMove?.(pose.y)
-      camera.rotation.y += Math.atan2(Math.sin(yaw - camera.rotation.y), Math.cos(yaw - camera.rotation.y)) * .22
       if (t === 1) {
         distance = 0
         if (++segment === path.length) {

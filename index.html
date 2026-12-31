@@ -66,9 +66,20 @@ let [sceneWord, chapter, line, later = {}] = scenes[Object.hasOwn(scenes, asked)
 for (const [mission, next] of Object.entries(later)) {
   try { if (JSON.parse(localStorage.getItem('margin.mission.' + mission) ?? (mission === 'site' ? localStorage.getItem('margin.mission.junkyard') : null))?.done) chapter = next } catch {}
 }
+let title = chapters[chapter]
+if (asked === 'house') {
+  try {
+    const journey = JSON.parse(localStorage.getItem('karm-kaand:journey'))
+    if (journey?.micOffer && !JSON.parse(localStorage.getItem('margin.mission.house'))?.done) {
+      chapter = 4
+      title = 'Aaj Raat'
+      line = 'Sunday night'
+    }
+  } catch {}
+}
 if (line === 'Morning batch' && new URLSearchParams(location.search).get('via') === 'street:6') line = 'Evening batch'
-document.title = `Project Margin | ${chapters[chapter]} \u00b7 ${line}`
-const titleCard = `<small>0${chapter} &nbsp; / &nbsp; ${line}</small><h1>${chapters[chapter].replace('&', '&amp;')}</h1>`
+document.title = `Project Margin | ${title} \u00b7 ${line}`
+const titleCard = `<small>0${chapter} &nbsp; / &nbsp; ${line}</small><h1>${title.replace('&', '&amp;')}</h1>`
 // Catches a script that fails to load and any error thrown before the room is ready.
 addEventListener('error',function fail(e){
   if(document.body?.dataset.ready || (e.target!==window && e.target.tagName!=='SCRIPT')) return

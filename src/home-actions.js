@@ -14,14 +14,14 @@ export function addHomeActions(scene, interactions, camera, floor, move, storage
   const aim = yaw => move ? move.yaw(yaw) : yaw
   const point = ([x, z], height) => [x, floor(x, z) + height, z]
   const key = 'margin.kabir-backpack'
-  let worn = true, actor, pack, pose
+  let worn = true, actor, pack, pose, riding = false
   try {
     const saved = JSON.parse(storage.getItem(key))
     worn = saved?.v !== 1 || saved.worn !== false
   } catch { /* new guest */ }
 
   // A mesh on a bone is not a child of the body, so hiding the body leaves the bag in the air.
-  const follow = () => pack.setEnabled(!worn || actor.root.isEnabled())
+  const follow = () => pack.setEnabled(!worn || (!riding && actor.root.isEnabled()))
   function dress() {
     if (!pack) return
     const chest = actor.skeleton.bones.find(bone => bone.name === 'spine_03')
@@ -86,6 +86,7 @@ export function addHomeActions(scene, interactions, camera, floor, move, storage
   })
   return {
     mount,
+    setRiding(on) { riding = on; if (pack) follow() },
     get busy() { return Boolean(pose) },
     update() {
       if (!pose) return null

@@ -123,19 +123,26 @@ export function framePart(parts, { frame, patch }) {
   for (const [a, b, c, d, e, f] of frame) {
     const lo = [a, b, c], hi = [d, e, f]
     for (let axis = 0; axis < 3; axis++) for (const side of [0, 1]) {
-      const u = axis === 0 ? 2 : 0, v = axis === 1 ? 2 : 1, first = out.positions.length / 3
-      for (const [s, t] of [[0, 0], [1, 0], [1, 1], [0, 1]]) {
-        const point = []
-        point[axis] = side ? hi[axis] : lo[axis]
-        point[u] = s ? hi[u] : lo[u]
-        point[v] = t ? hi[v] : lo[v]
-        out.positions.push(...point)
-        // Long faces are squeezed onto the patch rather than run past its edge.
-        const du = Math.min(wide * (u1 - u0), hi[u] - lo[u]) * s
-        const dv = Math.min(tall * (v1 - v0), hi[v] - lo[v]) * t
-        out.uvs.push(...map(x0 + wide * u0 + du, y0 + tall * v0 + dv))
+      const u = axis === 0 ? 2 : 0, v = axis === 1 ? 2 : 1
+      const width = hi[u] - lo[u], height = hi[v] - lo[v]
+      const sampleW = wide * (u1 - u0), sampleH = tall * (v1 - v0)
+      const density = patch.repeat ?? 1
+      const columns = patch.repeat ? Math.max(1, Math.ceil(width * density / sampleW)) : 1
+      const rows = patch.repeat ? Math.max(1, Math.ceil(height * density / sampleH)) : 1
+      for (let column = 0; column < columns; column++) for (let row = 0; row < rows; row++) {
+        const first = out.positions.length / 3
+        for (const [s, t] of [[0, 0], [1, 0], [1, 1], [0, 1]]) {
+          const point = []
+          point[axis] = side ? hi[axis] : lo[axis]
+          point[u] = lo[u] + (column + s) * width / columns
+          point[v] = lo[v] + (row + t) * height / rows
+          out.positions.push(...point)
+          const du = Math.min(sampleW, width * density / columns) * s
+          const dv = Math.min(sampleH, height * density / rows) * t
+          out.uvs.push(...map(x0 + wide * u0 + du, y0 + tall * v0 + dv))
+        }
+        out.indices.push(first, first + 1, first + 2, first, first + 2, first + 3, first, first + 2, first + 1, first, first + 3, first + 2)
       }
-      out.indices.push(first, first + 1, first + 2, first, first + 2, first + 3, first, first + 2, first + 1, first, first + 3, first + 2)
     }
   }
   return { name: 'gateway', positions: Float32Array.from(out.positions), uvs: Float32Array.from(out.uvs), indices: Uint32Array.from(out.indices), texture: source.texture, scale: source.scale }
