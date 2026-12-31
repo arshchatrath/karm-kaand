@@ -1861,141 +1861,6 @@
       }
     },
     {
-      "path": "public/people/ira-face-colour.webp",
-      "shippedBytes": 528228,
-      "sha256": "9d147e0b70475f684c184f674fe8aba6ed5e770d4473f37957bbd1b04e430ac4",
-      "name": "ira-face-colour",
-      "channel": "character map",
-      "person": "ira",
-      "source": "Direct from the maker, as stated by the user on 29 December 2026",
-      "authors": {
-        "Amber model maker": "Amber"
-      },
-      "license": "Maker's direct permission for use in this game, as stated by the user. Written copy not yet on file",
-      "attribution": false,
-      "redistribution": false,
-      "underlyingSources": [
-        {
-          "name": "Amber",
-          "source": "Direct from the maker, as stated by the user on 29 December 2026",
-          "archive": "C:/dev/karm-assets/people/Amber_Blender.rar",
-          "archiveBytes": 697681958,
-          "sha256": "bb2ee3fd46a0497b75e8dca58b0a8f0c3a8f17088ad872c67f40b8f082fe8585",
-          "license": "Maker's direct permission for use in this game, as stated by the user. Written copy not yet on file",
-          "matchingListing": {
-            "author": "Martinthedark-",
-            "url": "https://www.cgtrader.com/free-3d-models/character/woman/amber-free-high-poly-3d-model",
-            "license": "Editorial License (no AI)",
-            "commercialUse": false
-          },
-          "modifications": [
-            "CC rig exported with four-weight skinning and retargeted UAL clips",
-            "Modest wardrobe replaces source garments and occluded body geometry",
-            "Skin and sclera graded from the source maps, with original pore and iris detail retained",
-            "Brow roots baked and original fringe, bun and loose dark-brown hair cards retained",
-            "Packed game mesh and WebP material maps"
-          ],
-          "status": "Approved by the user for the game",
-          "note": "The archive's Windows download tag names cgtrader.com, where the public listing is Editorial. Keep the maker's written permission with the project before any public release.",
-          "title": "Amber",
-          "author": "Amber model maker",
-          "url": "Direct from the maker, as stated by the user on 29 December 2026"
-        }
-      ],
-      "buildScript": "tools/people_amber.py",
-      "modifications": "CC rig exported with four-weight skinning and retargeted UAL clips. Modest wardrobe replaces source garments and occluded body geometry. Skin and sclera graded from the source maps, with original pore and iris detail retained. Brow roots baked and original fringe, bun and loose dark-brown hair cards retained. Packed game mesh and WebP material maps."
-    },
-    {
-      "path": "public/people/ira-face-normal.webp",
-      "shippedBytes": 730658,
-      "sha256": "cb53823bacb4572b59cb42fde6fce8034f890c837cc0e55d39cdad632276f4e9",
-      "name": "ira-face-normal",
-      "channel": "character map",
-      "person": "ira",
-      "source": "Direct from the maker, as stated by the user on 29 December 2026",
-      "authors": {
-        "Amber model maker": "Amber"
-      },
-      "license": "Maker's direct permission for use in this game, as stated by the user. Written copy not yet on file",
-      "attribution": false,
-      "redistribution": false,
-      "underlyingSources": [
-        {
-          "name": "Amber",
-          "source": "Direct from the maker, as stated by the user on 29 December 2026",
-          "archive": "C:/dev/karm-assets/people/Amber_Blender.rar",
-          "archiveBytes": 697681958,
-          "sha256": "bb2ee3fd46a0497b75e8dca58b0a8f0c3a8f17088ad872c67f40b8f082fe8585",
-          "license": "Maker's direct permission for use in this game, as stated by the user. Written copy not yet on file",
-          "matchingListing": {
-            "author": "Martinthedark-",
-            "url": "https://www.cgtrader.com/free-3d-models/character/woman/amber-free-high-poly-3d-model",
-            "license": "Editorial License (no AI)",
-            "commercialUse": false
-          },
-          "modifications": [
-            "CC rig exported with four-weight skinning and retargeted UAL clips",
-            "Modest wardrobe replaces source garments and occluded body geometry",
-            "Skin and sclera graded from the source maps, with original pore and iris detail retained",
-            "Brow roots baked and original fringe, bun and loose dark-brown hair cards retained",
-            "Packed game mesh and WebP material maps"
-          ],
-          "status": "Approved by the user for the game",
-          "note": "The archive's Windows download tag names cgtrader.com, where the public listing is Editorial. Keep the maker's written permission with the project before any public release.",
-          "title": "Amber",
-          "author": "Amber model maker",
-          "url": "Direct from the maker, as stated by the user on 29 December 2026"
-        }
-      ],
-      "buildScript": "tools/people_amber.py",
-      "modifications": "CC rig exported with four-weight skinning and retargeted UAL clips. Modest wardrobe replaces source garments and occluded body geometry. Skin and sclera graded from the source maps, with original pore and iris detail retained. Brow roots baked and original fringe, bun and loose dark-brown hair cards retained. Packed game mesh and WebP material maps."
-    },
-    {
-      "path": "public/people/ira-face-surface.webp",
-      "shippedBytes": 211104,
-      "sha256": "fd43c91f1328b77b24fb95ab54f5a468051611a513d62886ff9097207a6d4cfb",
-      "name": "ira-face-surface",
-      "channel": "character map",
-      "person": "ira",
-      "source": "Direct from the maker, as stated by the user on 29 December 2026",
-      "authors": {
-        "Amber model maker": "Amber"
-      },
-      "license": "Maker's direct permission for use in this game, as stated by the user. Written copy not yet on file",
-      "attribution": false,
-      "redistribution": false,
-      "underlyingSources": [
-        {
-          "name": "Amber",
-          "source": "Direct from the maker, as stated by the user on 29 December 2026",
-          "archive": "C:/dev/karm-assets/people/Amber_Blender.rar",
-          "archiveBytes": 697681958,
-          "sha256": "bb2ee3fd46a0497b75e8dca58b0a8f0c3a8f17088ad872c67f40b8f082fe8585",
-          "license": "Maker's direct permission for use in this game, as stated by the user. Written copy not yet on file",
-          "matchingListing": {
-            "author": "Martinthedark-",
-            "url": "https://www.cgtrader.com/free-3d-models/character/woman/amber-free-high-poly-3d-model",
-            "license": "Editorial License (no AI)",
-            "commercialUse": false
-          },
-          "modifications": [
-            "CC rig exported with four-weight skinning and retargeted UAL clips",
-            "Modest wardrobe replaces source garments and occluded body geometry",
-            "Skin and sclera graded from the source maps, with original pore and iris detail retained",
-            "Brow roots baked and original fringe, bun and loose dark-brown hair cards retained",
-            "Packed game mesh and WebP material maps"
-          ],
-          "status": "Approved by the user for the game",
-          "note": "The archive's Windows download tag names cgtrader.com, where the public listing is Editorial. Keep the maker's written permission with the project before any public release.",
-          "title": "Amber",
-          "author": "Amber model maker",
-          "url": "Direct from the maker, as stated by the user on 29 December 2026"
-        }
-      ],
-      "buildScript": "tools/people_amber.py",
-      "modifications": "CC rig exported with four-weight skinning and retargeted UAL clips. Modest wardrobe replaces source garments and occluded body geometry. Skin and sclera graded from the source maps, with original pore and iris detail retained. Brow roots baked and original fringe, bun and loose dark-brown hair cards retained. Packed game mesh and WebP material maps."
-    },
-    {
       "path": "public/people/ira-solid-colour.webp",
       "shippedBytes": 490028,
       "sha256": "5cff35cef8679504bafb01c59d708ab47923e99484ad6ebe3f2b1762d507261d",
@@ -2063,18 +1928,7 @@
       "buildScript": "tools/people_ira.py",
       "originalBytes": 409280,
       "modifications": "Fitted and reshaped for the fictional character, recoloured and baked; rig and motion retargeted.",
-      "companionFiles": [
-        {
-          "path": "public/people/ira.babylon",
-          "shippedBytes": 993347,
-          "sha256": "122fd3d0884de72ae5d3a8fcf75c56897546a8dff2ace62d06ff0bff4e2dba71"
-        },
-        {
-          "path": "public/people/ira.bin",
-          "shippedBytes": 2114460,
-          "sha256": "e1e4d48b5f6fbbf28b3f62f09a96f2554b756f6edf188c9b9c4cd40ba8fc3663"
-        }
-      ],
+      "companionFiles": [],
       "complexion": "tools/complexion.py, natural pigment variation on the original skin masks",
       "referenceStudy": {
         "author": "Karm Kaand via OpenAI GPT Image 2",
@@ -2203,18 +2057,7 @@
       "buildScript": "tools/people_ira.py",
       "originalBytes": 212738,
       "modifications": "Fitted and reshaped for the fictional character, recoloured and baked; rig and motion retargeted.",
-      "companionFiles": [
-        {
-          "path": "public/people/ira.babylon",
-          "shippedBytes": 993347,
-          "sha256": "122fd3d0884de72ae5d3a8fcf75c56897546a8dff2ace62d06ff0bff4e2dba71"
-        },
-        {
-          "path": "public/people/ira.bin",
-          "shippedBytes": 2114460,
-          "sha256": "e1e4d48b5f6fbbf28b3f62f09a96f2554b756f6edf188c9b9c4cd40ba8fc3663"
-        }
-      ],
+      "companionFiles": [],
       "portraitPass": {
         "script": "tools/wardrobe_maps.py",
         "baseSha256": "e4cbd2b9b64fafa8d724c57e2186643d9d406250533efefece04e6a7364d4b6d",
@@ -2335,18 +2178,7 @@
       "buildScript": "tools/people_ira.py",
       "originalBytes": 39628,
       "modifications": "Fitted and reshaped for the fictional character, recoloured and baked; rig and motion retargeted.",
-      "companionFiles": [
-        {
-          "path": "public/people/ira.babylon",
-          "shippedBytes": 993347,
-          "sha256": "122fd3d0884de72ae5d3a8fcf75c56897546a8dff2ace62d06ff0bff4e2dba71"
-        },
-        {
-          "path": "public/people/ira.bin",
-          "shippedBytes": 2114460,
-          "sha256": "e1e4d48b5f6fbbf28b3f62f09a96f2554b756f6edf188c9b9c4cd40ba8fc3663"
-        }
-      ],
+      "companionFiles": [],
       "portraitPass": {
         "script": "tools/wardrobe_maps.py",
         "baseSha256": "54ee36c835744b93d4749fbfe6a8d6f2a003ab52ec28e99b4420d2b5c9c83a48",
@@ -2398,631 +2230,6 @@
         ],
         "encoder": "tools/portraits.py"
       }
-    },
-    {
-      "path": "public/people/ira-strands-colour.webp",
-      "shippedBytes": 2169414,
-      "sha256": "fa5915afc7f2ad32c8519a01c6366dcee8be74338af57671430fabdca922adc8",
-      "name": "ira-strands-colour",
-      "channel": "character map",
-      "person": "ira",
-      "source": "Direct from the maker, as stated by the user on 29 December 2026",
-      "authors": {
-        "Amber model maker": "Amber"
-      },
-      "license": "Maker's direct permission for use in this game, as stated by the user. Written copy not yet on file",
-      "attribution": false,
-      "redistribution": false,
-      "underlyingSources": [
-        {
-          "name": "Amber",
-          "source": "Direct from the maker, as stated by the user on 29 December 2026",
-          "archive": "C:/dev/karm-assets/people/Amber_Blender.rar",
-          "archiveBytes": 697681958,
-          "sha256": "bb2ee3fd46a0497b75e8dca58b0a8f0c3a8f17088ad872c67f40b8f082fe8585",
-          "license": "Maker's direct permission for use in this game, as stated by the user. Written copy not yet on file",
-          "matchingListing": {
-            "author": "Martinthedark-",
-            "url": "https://www.cgtrader.com/free-3d-models/character/woman/amber-free-high-poly-3d-model",
-            "license": "Editorial License (no AI)",
-            "commercialUse": false
-          },
-          "modifications": [
-            "CC rig exported with four-weight skinning and retargeted UAL clips",
-            "Modest wardrobe replaces source garments and occluded body geometry",
-            "Skin and sclera graded from the source maps, with original pore and iris detail retained",
-            "Brow roots baked and original fringe, bun and loose dark-brown hair cards retained",
-            "Packed game mesh and WebP material maps"
-          ],
-          "status": "Approved by the user for the game",
-          "note": "The archive's Windows download tag names cgtrader.com, where the public listing is Editorial. Keep the maker's written permission with the project before any public release.",
-          "title": "Amber",
-          "author": "Amber model maker",
-          "url": "Direct from the maker, as stated by the user on 29 December 2026"
-        }
-      ],
-      "buildScript": "tools/people_amber.py",
-      "modifications": "CC rig exported with four-weight skinning and retargeted UAL clips. Modest wardrobe replaces source garments and occluded body geometry. Skin and sclera graded from the source maps, with original pore and iris detail retained. Brow roots baked and original fringe, bun and loose dark-brown hair cards retained. Packed game mesh and WebP material maps."
-    },
-    {
-      "path": "public/people/ira-strands-normal.webp",
-      "shippedBytes": 79194,
-      "sha256": "a5476466d4848e9bd1318206b4cc9ff794dc8f8f011cb7424ef17bd5c56e5dc0",
-      "name": "ira-strands-normal",
-      "channel": "character map",
-      "person": "ira",
-      "source": "Direct from the maker, as stated by the user on 29 December 2026",
-      "authors": {
-        "Amber model maker": "Amber"
-      },
-      "license": "Maker's direct permission for use in this game, as stated by the user. Written copy not yet on file",
-      "attribution": false,
-      "redistribution": false,
-      "underlyingSources": [
-        {
-          "name": "Amber",
-          "source": "Direct from the maker, as stated by the user on 29 December 2026",
-          "archive": "C:/dev/karm-assets/people/Amber_Blender.rar",
-          "archiveBytes": 697681958,
-          "sha256": "bb2ee3fd46a0497b75e8dca58b0a8f0c3a8f17088ad872c67f40b8f082fe8585",
-          "license": "Maker's direct permission for use in this game, as stated by the user. Written copy not yet on file",
-          "matchingListing": {
-            "author": "Martinthedark-",
-            "url": "https://www.cgtrader.com/free-3d-models/character/woman/amber-free-high-poly-3d-model",
-            "license": "Editorial License (no AI)",
-            "commercialUse": false
-          },
-          "modifications": [
-            "CC rig exported with four-weight skinning and retargeted UAL clips",
-            "Modest wardrobe replaces source garments and occluded body geometry",
-            "Skin and sclera graded from the source maps, with original pore and iris detail retained",
-            "Brow roots baked and original fringe, bun and loose dark-brown hair cards retained",
-            "Packed game mesh and WebP material maps"
-          ],
-          "status": "Approved by the user for the game",
-          "note": "The archive's Windows download tag names cgtrader.com, where the public listing is Editorial. Keep the maker's written permission with the project before any public release.",
-          "title": "Amber",
-          "author": "Amber model maker",
-          "url": "Direct from the maker, as stated by the user on 29 December 2026"
-        }
-      ],
-      "buildScript": "tools/people_amber.py",
-      "modifications": "CC rig exported with four-weight skinning and retargeted UAL clips. Modest wardrobe replaces source garments and occluded body geometry. Skin and sclera graded from the source maps, with original pore and iris detail retained. Brow roots baked and original fringe, bun and loose dark-brown hair cards retained. Packed game mesh and WebP material maps."
-    },
-    {
-      "path": "public/people/ira-strands-surface.webp",
-      "shippedBytes": 443950,
-      "sha256": "377330c43a05a262544e9cd4bbb98a6534d8fa8cf75f1437a109cf39a6dfa823",
-      "name": "ira-strands-surface",
-      "channel": "character map",
-      "person": "ira",
-      "source": "Direct from the maker, as stated by the user on 29 December 2026",
-      "authors": {
-        "Amber model maker": "Amber"
-      },
-      "license": "Maker's direct permission for use in this game, as stated by the user. Written copy not yet on file",
-      "attribution": false,
-      "redistribution": false,
-      "underlyingSources": [
-        {
-          "name": "Amber",
-          "source": "Direct from the maker, as stated by the user on 29 December 2026",
-          "archive": "C:/dev/karm-assets/people/Amber_Blender.rar",
-          "archiveBytes": 697681958,
-          "sha256": "bb2ee3fd46a0497b75e8dca58b0a8f0c3a8f17088ad872c67f40b8f082fe8585",
-          "license": "Maker's direct permission for use in this game, as stated by the user. Written copy not yet on file",
-          "matchingListing": {
-            "author": "Martinthedark-",
-            "url": "https://www.cgtrader.com/free-3d-models/character/woman/amber-free-high-poly-3d-model",
-            "license": "Editorial License (no AI)",
-            "commercialUse": false
-          },
-          "modifications": [
-            "CC rig exported with four-weight skinning and retargeted UAL clips",
-            "Modest wardrobe replaces source garments and occluded body geometry",
-            "Skin and sclera graded from the source maps, with original pore and iris detail retained",
-            "Brow roots baked and original fringe, bun and loose dark-brown hair cards retained",
-            "Packed game mesh and WebP material maps"
-          ],
-          "status": "Approved by the user for the game",
-          "note": "The archive's Windows download tag names cgtrader.com, where the public listing is Editorial. Keep the maker's written permission with the project before any public release.",
-          "title": "Amber",
-          "author": "Amber model maker",
-          "url": "Direct from the maker, as stated by the user on 29 December 2026"
-        }
-      ],
-      "buildScript": "tools/people_amber.py",
-      "modifications": "CC rig exported with four-weight skinning and retargeted UAL clips. Modest wardrobe replaces source garments and occluded body geometry. Skin and sclera graded from the source maps, with original pore and iris detail retained. Brow roots baked and original fringe, bun and loose dark-brown hair cards retained. Packed game mesh and WebP material maps."
-    },
-    {
-      "path": "public/people/ira-eyes-colour.webp",
-      "shippedBytes": 48610,
-      "sha256": "2ef638d06dbbe3fd5694c4f800d9b8161c12f6003029e6cd251b356c83032105",
-      "name": "ira-eyes-colour",
-      "channel": "character map",
-      "person": "ira",
-      "source": "Direct from the maker, as stated by the user on 29 December 2026",
-      "authors": {
-        "Amber model maker": "Amber"
-      },
-      "license": "Maker's direct permission for use in this game, as stated by the user. Written copy not yet on file",
-      "attribution": false,
-      "redistribution": false,
-      "underlyingSources": [
-        {
-          "name": "Amber",
-          "source": "Direct from the maker, as stated by the user on 29 December 2026",
-          "archive": "C:/dev/karm-assets/people/Amber_Blender.rar",
-          "archiveBytes": 697681958,
-          "sha256": "bb2ee3fd46a0497b75e8dca58b0a8f0c3a8f17088ad872c67f40b8f082fe8585",
-          "license": "Maker's direct permission for use in this game, as stated by the user. Written copy not yet on file",
-          "matchingListing": {
-            "author": "Martinthedark-",
-            "url": "https://www.cgtrader.com/free-3d-models/character/woman/amber-free-high-poly-3d-model",
-            "license": "Editorial License (no AI)",
-            "commercialUse": false
-          },
-          "modifications": [
-            "CC rig exported with four-weight skinning and retargeted UAL clips",
-            "Modest wardrobe replaces source garments and occluded body geometry",
-            "Skin and sclera graded from the source maps, with original pore and iris detail retained",
-            "Brow roots baked and original fringe, bun and loose dark-brown hair cards retained",
-            "Packed game mesh and WebP material maps"
-          ],
-          "status": "Approved by the user for the game",
-          "note": "The archive's Windows download tag names cgtrader.com, where the public listing is Editorial. Keep the maker's written permission with the project before any public release.",
-          "title": "Amber",
-          "author": "Amber model maker",
-          "url": "Direct from the maker, as stated by the user on 29 December 2026"
-        }
-      ],
-      "buildScript": "tools/people_amber.py",
-      "modifications": "CC rig exported with four-weight skinning and retargeted UAL clips. Modest wardrobe replaces source garments and occluded body geometry. Skin and sclera graded from the source maps, with original pore and iris detail retained. Brow roots baked and original fringe, bun and loose dark-brown hair cards retained. Packed game mesh and WebP material maps."
-    },
-    {
-      "path": "public/people/ira-eyes-normal.webp",
-      "shippedBytes": 45056,
-      "sha256": "bf7f4b18e5af378bbccd2e4d987a4078150134d2e4aa9a28101d33c7ad6f5c5f",
-      "name": "ira-eyes-normal",
-      "channel": "character map",
-      "person": "ira",
-      "source": "Direct from the maker, as stated by the user on 29 December 2026",
-      "authors": {
-        "Amber model maker": "Amber"
-      },
-      "license": "Maker's direct permission for use in this game, as stated by the user. Written copy not yet on file",
-      "attribution": false,
-      "redistribution": false,
-      "underlyingSources": [
-        {
-          "name": "Amber",
-          "source": "Direct from the maker, as stated by the user on 29 December 2026",
-          "archive": "C:/dev/karm-assets/people/Amber_Blender.rar",
-          "archiveBytes": 697681958,
-          "sha256": "bb2ee3fd46a0497b75e8dca58b0a8f0c3a8f17088ad872c67f40b8f082fe8585",
-          "license": "Maker's direct permission for use in this game, as stated by the user. Written copy not yet on file",
-          "matchingListing": {
-            "author": "Martinthedark-",
-            "url": "https://www.cgtrader.com/free-3d-models/character/woman/amber-free-high-poly-3d-model",
-            "license": "Editorial License (no AI)",
-            "commercialUse": false
-          },
-          "modifications": [
-            "CC rig exported with four-weight skinning and retargeted UAL clips",
-            "Modest wardrobe replaces source garments and occluded body geometry",
-            "Skin and sclera graded from the source maps, with original pore and iris detail retained",
-            "Brow roots baked and original fringe, bun and loose dark-brown hair cards retained",
-            "Packed game mesh and WebP material maps"
-          ],
-          "status": "Approved by the user for the game",
-          "note": "The archive's Windows download tag names cgtrader.com, where the public listing is Editorial. Keep the maker's written permission with the project before any public release.",
-          "title": "Amber",
-          "author": "Amber model maker",
-          "url": "Direct from the maker, as stated by the user on 29 December 2026"
-        }
-      ],
-      "buildScript": "tools/people_amber.py",
-      "modifications": "CC rig exported with four-weight skinning and retargeted UAL clips. Modest wardrobe replaces source garments and occluded body geometry. Skin and sclera graded from the source maps, with original pore and iris detail retained. Brow roots baked and original fringe, bun and loose dark-brown hair cards retained. Packed game mesh and WebP material maps."
-    },
-    {
-      "path": "public/people/ira-eyes-surface.webp",
-      "shippedBytes": 2116,
-      "sha256": "f1bc1a6240fb1fd731a83b6260ff257f54cee3fce07a72d3ccf22866ce3cb6cd",
-      "name": "ira-eyes-surface",
-      "channel": "character map",
-      "person": "ira",
-      "source": "Direct from the maker, as stated by the user on 29 December 2026",
-      "authors": {
-        "Amber model maker": "Amber"
-      },
-      "license": "Maker's direct permission for use in this game, as stated by the user. Written copy not yet on file",
-      "attribution": false,
-      "redistribution": false,
-      "underlyingSources": [
-        {
-          "name": "Amber",
-          "source": "Direct from the maker, as stated by the user on 29 December 2026",
-          "archive": "C:/dev/karm-assets/people/Amber_Blender.rar",
-          "archiveBytes": 697681958,
-          "sha256": "bb2ee3fd46a0497b75e8dca58b0a8f0c3a8f17088ad872c67f40b8f082fe8585",
-          "license": "Maker's direct permission for use in this game, as stated by the user. Written copy not yet on file",
-          "matchingListing": {
-            "author": "Martinthedark-",
-            "url": "https://www.cgtrader.com/free-3d-models/character/woman/amber-free-high-poly-3d-model",
-            "license": "Editorial License (no AI)",
-            "commercialUse": false
-          },
-          "modifications": [
-            "CC rig exported with four-weight skinning and retargeted UAL clips",
-            "Modest wardrobe replaces source garments and occluded body geometry",
-            "Skin and sclera graded from the source maps, with original pore and iris detail retained",
-            "Brow roots baked and original fringe, bun and loose dark-brown hair cards retained",
-            "Packed game mesh and WebP material maps"
-          ],
-          "status": "Approved by the user for the game",
-          "note": "The archive's Windows download tag names cgtrader.com, where the public listing is Editorial. Keep the maker's written permission with the project before any public release.",
-          "title": "Amber",
-          "author": "Amber model maker",
-          "url": "Direct from the maker, as stated by the user on 29 December 2026"
-        }
-      ],
-      "buildScript": "tools/people_amber.py",
-      "modifications": "CC rig exported with four-weight skinning and retargeted UAL clips. Modest wardrobe replaces source garments and occluded body geometry. Skin and sclera graded from the source maps, with original pore and iris detail retained. Brow roots baked and original fringe, bun and loose dark-brown hair cards retained. Packed game mesh and WebP material maps."
-    },
-    {
-      "path": "public/people/ira-casual-solid-colour.webp",
-      "shippedBytes": 185010,
-      "sha256": "00909e841ef9e150f872deb8632330164ff936308a775bbaae26b7fa2a55debd",
-      "name": "ira-casual-solid-colour",
-      "channel": "character map",
-      "person": "ira",
-      "source": "https://sketchfab.com/3d-models/kurta-and-palazzo-8f0e0e368fa9401ba93e5ae2f7703335",
-      "authors": {
-        "virtualpandora": "Kurta and palazzo",
-        "Elvaerwyn": "Flatshoe plain 1"
-      },
-      "license": "CC-BY-4.0",
-      "attribution": true,
-      "redistribution": true,
-      "underlyingSources": [
-        {
-          "name": "Kurta and palazzo",
-          "author": "virtualpandora",
-          "outfit": "casual",
-          "archive": "C:/dev/karm-assets/people/ira-suit/kurta_and_palazzo.glb",
-          "source": "https://sketchfab.com/3d-models/kurta-and-palazzo-8f0e0e368fa9401ba93e5ae2f7703335",
-          "license": "CC-BY-4.0",
-          "sha256": "5ea1cd4b49953f77a6a4812702a5bb4bad57aff9db71f232dbe60d94c56c8053",
-          "modifications": [
-            "CLO garment and palazzo fitted to Amber in metres and skinned",
-            "Mint colour, teal pants, block print and cotton weave",
-            "Source collar label removed",
-            "Kurta hem weights and lap clearance refined for the seated pose",
-            "Also used as the adaptable formal cut"
-          ],
-          "title": "Kurta and palazzo",
-          "url": "https://sketchfab.com/3d-models/kurta-and-palazzo-8f0e0e368fa9401ba93e5ae2f7703335"
-        },
-        {
-          "name": "Flatshoe plain 1",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "source": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html",
-          "sha256": "1167caada1054d687021ce199d78d87cd25fbcff8d0ad4aef5f6a070b6172b78",
-          "archive": "C:/dev/karm-assets/people/shoes02/clothes/elvs_flatshoe_plain1/elvs_basic_flatshoe2a.obj",
-          "modifications": [
-            "Reused from backed-up Ira and fitted to Amber’s ankles"
-          ],
-          "title": "Flatshoe plain 1",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
-        }
-      ],
-      "buildScript": "tools/people_amber.py",
-      "modifications": "CLO garment and palazzo fitted to Amber in metres and skinned. Mint colour, teal pants, block print and cotton weave. Source collar label removed. Kurta hem weights and lap clearance refined for the seated pose. Also used as the adaptable formal cut."
-    },
-    {
-      "path": "public/people/ira-casual-solid-normal.webp",
-      "shippedBytes": 51242,
-      "sha256": "f52709438f4ae8cb6779491db24373b8c69a52598e187d414df51240cbfe9865",
-      "name": "ira-casual-solid-normal",
-      "channel": "character map",
-      "person": "ira",
-      "source": "https://sketchfab.com/3d-models/kurta-and-palazzo-8f0e0e368fa9401ba93e5ae2f7703335",
-      "authors": {
-        "virtualpandora": "Kurta and palazzo",
-        "Elvaerwyn": "Flatshoe plain 1"
-      },
-      "license": "CC-BY-4.0",
-      "attribution": true,
-      "redistribution": true,
-      "underlyingSources": [
-        {
-          "name": "Kurta and palazzo",
-          "author": "virtualpandora",
-          "outfit": "casual",
-          "archive": "C:/dev/karm-assets/people/ira-suit/kurta_and_palazzo.glb",
-          "source": "https://sketchfab.com/3d-models/kurta-and-palazzo-8f0e0e368fa9401ba93e5ae2f7703335",
-          "license": "CC-BY-4.0",
-          "sha256": "5ea1cd4b49953f77a6a4812702a5bb4bad57aff9db71f232dbe60d94c56c8053",
-          "modifications": [
-            "CLO garment and palazzo fitted to Amber in metres and skinned",
-            "Mint colour, teal pants, block print and cotton weave",
-            "Source collar label removed",
-            "Kurta hem weights and lap clearance refined for the seated pose",
-            "Also used as the adaptable formal cut"
-          ],
-          "title": "Kurta and palazzo",
-          "url": "https://sketchfab.com/3d-models/kurta-and-palazzo-8f0e0e368fa9401ba93e5ae2f7703335"
-        },
-        {
-          "name": "Flatshoe plain 1",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "source": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html",
-          "sha256": "1167caada1054d687021ce199d78d87cd25fbcff8d0ad4aef5f6a070b6172b78",
-          "archive": "C:/dev/karm-assets/people/shoes02/clothes/elvs_flatshoe_plain1/elvs_basic_flatshoe2a.obj",
-          "modifications": [
-            "Reused from backed-up Ira and fitted to Amber’s ankles"
-          ],
-          "title": "Flatshoe plain 1",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
-        }
-      ],
-      "buildScript": "tools/people_amber.py",
-      "modifications": "CLO garment and palazzo fitted to Amber in metres and skinned. Mint colour, teal pants, block print and cotton weave. Source collar label removed. Kurta hem weights and lap clearance refined for the seated pose. Also used as the adaptable formal cut."
-    },
-    {
-      "path": "public/people/ira-casual-solid-surface.webp",
-      "shippedBytes": 46236,
-      "sha256": "9b7d55795ebfc3a67fb36a347d3b553cf5fd3feb9f3656068ae240a942641724",
-      "name": "ira-casual-solid-surface",
-      "channel": "character map",
-      "person": "ira",
-      "source": "https://sketchfab.com/3d-models/kurta-and-palazzo-8f0e0e368fa9401ba93e5ae2f7703335",
-      "authors": {
-        "virtualpandora": "Kurta and palazzo",
-        "Elvaerwyn": "Flatshoe plain 1"
-      },
-      "license": "CC-BY-4.0",
-      "attribution": true,
-      "redistribution": true,
-      "underlyingSources": [
-        {
-          "name": "Kurta and palazzo",
-          "author": "virtualpandora",
-          "outfit": "casual",
-          "archive": "C:/dev/karm-assets/people/ira-suit/kurta_and_palazzo.glb",
-          "source": "https://sketchfab.com/3d-models/kurta-and-palazzo-8f0e0e368fa9401ba93e5ae2f7703335",
-          "license": "CC-BY-4.0",
-          "sha256": "5ea1cd4b49953f77a6a4812702a5bb4bad57aff9db71f232dbe60d94c56c8053",
-          "modifications": [
-            "CLO garment and palazzo fitted to Amber in metres and skinned",
-            "Mint colour, teal pants, block print and cotton weave",
-            "Source collar label removed",
-            "Kurta hem weights and lap clearance refined for the seated pose",
-            "Also used as the adaptable formal cut"
-          ],
-          "title": "Kurta and palazzo",
-          "url": "https://sketchfab.com/3d-models/kurta-and-palazzo-8f0e0e368fa9401ba93e5ae2f7703335"
-        },
-        {
-          "name": "Flatshoe plain 1",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "source": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html",
-          "sha256": "1167caada1054d687021ce199d78d87cd25fbcff8d0ad4aef5f6a070b6172b78",
-          "archive": "C:/dev/karm-assets/people/shoes02/clothes/elvs_flatshoe_plain1/elvs_basic_flatshoe2a.obj",
-          "modifications": [
-            "Reused from backed-up Ira and fitted to Amber’s ankles"
-          ],
-          "title": "Flatshoe plain 1",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
-        }
-      ],
-      "buildScript": "tools/people_amber.py",
-      "modifications": "CLO garment and palazzo fitted to Amber in metres and skinned. Mint colour, teal pants, block print and cotton weave. Source collar label removed. Kurta hem weights and lap clearance refined for the seated pose. Also used as the adaptable formal cut."
-    },
-    {
-      "path": "public/people/ira-formal-solid-colour.webp",
-      "shippedBytes": 370408,
-      "sha256": "d1391054f767b445ed8fda7e4c864692d5c316dbd56c7c4f41f161ebde63b5e3",
-      "name": "ira-formal-solid-colour",
-      "channel": "character map",
-      "person": "ira",
-      "source": "https://sketchfab.com/3d-models/3d-kurta-1746898247374f39a193dce82d9a00fb",
-      "authors": {
-        "UmarSajjad1208": "3D Kurta",
-        "virtualpandora": "Kurta and palazzo",
-        "Elvaerwyn": "Flatshoe plain 1"
-      },
-      "license": "CC-BY-4.0",
-      "attribution": true,
-      "redistribution": true,
-      "underlyingSources": [
-        {
-          "name": "3D Kurta",
-          "author": "UmarSajjad1208",
-          "outfit": "formal",
-          "archive": "C:/dev/karm-assets/people/ira-suit/3d-kurta.zip",
-          "source": "https://sketchfab.com/3d-models/3d-kurta-1746898247374f39a193dce82d9a00fb",
-          "license": "CC-BY-4.0",
-          "sha256": "3290b7031c5521212ec1bdcc0bdfa78bf3ea32727f7441a7c697ae3b4f1eebd3",
-          "modifications": [
-            "Olive and maroon colour, normal and roughness transferred to the fitted CLO cut and pleated dupatta",
-            "Dupatta fitted over the shoulder and chest, with hem weights and a lap correction for the seated pose",
-            "Dupatta recoloured mustard to match the final script (tools/chapter_one_props.py)"
-          ],
-          "title": "3D Kurta",
-          "url": "https://sketchfab.com/3d-models/3d-kurta-1746898247374f39a193dce82d9a00fb"
-        },
-        {
-          "name": "Kurta and palazzo",
-          "author": "virtualpandora",
-          "outfit": "casual",
-          "archive": "C:/dev/karm-assets/people/ira-suit/kurta_and_palazzo.glb",
-          "source": "https://sketchfab.com/3d-models/kurta-and-palazzo-8f0e0e368fa9401ba93e5ae2f7703335",
-          "license": "CC-BY-4.0",
-          "sha256": "5ea1cd4b49953f77a6a4812702a5bb4bad57aff9db71f232dbe60d94c56c8053",
-          "modifications": [
-            "CLO garment and palazzo fitted to Amber in metres and skinned",
-            "Mint colour, teal pants, block print and cotton weave",
-            "Source collar label removed",
-            "Kurta hem weights and lap clearance refined for the seated pose",
-            "Also used as the adaptable formal cut"
-          ],
-          "title": "Kurta and palazzo",
-          "url": "https://sketchfab.com/3d-models/kurta-and-palazzo-8f0e0e368fa9401ba93e5ae2f7703335"
-        },
-        {
-          "name": "Flatshoe plain 1",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "source": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html",
-          "sha256": "1167caada1054d687021ce199d78d87cd25fbcff8d0ad4aef5f6a070b6172b78",
-          "archive": "C:/dev/karm-assets/people/shoes02/clothes/elvs_flatshoe_plain1/elvs_basic_flatshoe2a.obj",
-          "modifications": [
-            "Reused from backed-up Ira and fitted to Amber’s ankles"
-          ],
-          "title": "Flatshoe plain 1",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
-        }
-      ],
-      "buildScript": "tools/people_amber.py",
-      "modifications": "Olive and maroon colour, normal and roughness transferred to the fitted CLO cut and pleated dupatta. Dupatta fitted over the shoulder and chest, with hem weights and a lap correction for the seated pose."
-    },
-    {
-      "path": "public/people/ira-formal-solid-normal.webp",
-      "shippedBytes": 217214,
-      "sha256": "63a0cb3d098f27073bd6c6796f4417e42c6b06f0751ee42f1b081ae4ee0414c0",
-      "name": "ira-formal-solid-normal",
-      "channel": "character map",
-      "person": "ira",
-      "source": "https://sketchfab.com/3d-models/3d-kurta-1746898247374f39a193dce82d9a00fb",
-      "authors": {
-        "UmarSajjad1208": "3D Kurta",
-        "virtualpandora": "Kurta and palazzo",
-        "Elvaerwyn": "Flatshoe plain 1"
-      },
-      "license": "CC-BY-4.0",
-      "attribution": true,
-      "redistribution": true,
-      "underlyingSources": [
-        {
-          "name": "3D Kurta",
-          "author": "UmarSajjad1208",
-          "outfit": "formal",
-          "archive": "C:/dev/karm-assets/people/ira-suit/3d-kurta.zip",
-          "source": "https://sketchfab.com/3d-models/3d-kurta-1746898247374f39a193dce82d9a00fb",
-          "license": "CC-BY-4.0",
-          "sha256": "3290b7031c5521212ec1bdcc0bdfa78bf3ea32727f7441a7c697ae3b4f1eebd3",
-          "modifications": [
-            "Olive and maroon colour, normal and roughness transferred to the fitted CLO cut and pleated dupatta",
-            "Dupatta fitted over the shoulder and chest, with hem weights and a lap correction for the seated pose"
-          ],
-          "title": "3D Kurta",
-          "url": "https://sketchfab.com/3d-models/3d-kurta-1746898247374f39a193dce82d9a00fb"
-        },
-        {
-          "name": "Kurta and palazzo",
-          "author": "virtualpandora",
-          "outfit": "casual",
-          "archive": "C:/dev/karm-assets/people/ira-suit/kurta_and_palazzo.glb",
-          "source": "https://sketchfab.com/3d-models/kurta-and-palazzo-8f0e0e368fa9401ba93e5ae2f7703335",
-          "license": "CC-BY-4.0",
-          "sha256": "5ea1cd4b49953f77a6a4812702a5bb4bad57aff9db71f232dbe60d94c56c8053",
-          "modifications": [
-            "CLO garment and palazzo fitted to Amber in metres and skinned",
-            "Mint colour, teal pants, block print and cotton weave",
-            "Source collar label removed",
-            "Kurta hem weights and lap clearance refined for the seated pose",
-            "Also used as the adaptable formal cut"
-          ],
-          "title": "Kurta and palazzo",
-          "url": "https://sketchfab.com/3d-models/kurta-and-palazzo-8f0e0e368fa9401ba93e5ae2f7703335"
-        },
-        {
-          "name": "Flatshoe plain 1",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "source": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html",
-          "sha256": "1167caada1054d687021ce199d78d87cd25fbcff8d0ad4aef5f6a070b6172b78",
-          "archive": "C:/dev/karm-assets/people/shoes02/clothes/elvs_flatshoe_plain1/elvs_basic_flatshoe2a.obj",
-          "modifications": [
-            "Reused from backed-up Ira and fitted to Amber’s ankles"
-          ],
-          "title": "Flatshoe plain 1",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
-        }
-      ],
-      "buildScript": "tools/people_amber.py",
-      "modifications": "Olive and maroon colour, normal and roughness transferred to the fitted CLO cut and pleated dupatta. Dupatta fitted over the shoulder and chest, with hem weights and a lap correction for the seated pose."
-    },
-    {
-      "path": "public/people/ira-formal-solid-surface.webp",
-      "shippedBytes": 53202,
-      "sha256": "813cb7c0c419d2f7780ee8b564f9f525c18c10d312de97965038c01446b0aea1",
-      "name": "ira-formal-solid-surface",
-      "channel": "character map",
-      "person": "ira",
-      "source": "https://sketchfab.com/3d-models/3d-kurta-1746898247374f39a193dce82d9a00fb",
-      "authors": {
-        "UmarSajjad1208": "3D Kurta",
-        "virtualpandora": "Kurta and palazzo",
-        "Elvaerwyn": "Flatshoe plain 1"
-      },
-      "license": "CC-BY-4.0",
-      "attribution": true,
-      "redistribution": true,
-      "underlyingSources": [
-        {
-          "name": "3D Kurta",
-          "author": "UmarSajjad1208",
-          "outfit": "formal",
-          "archive": "C:/dev/karm-assets/people/ira-suit/3d-kurta.zip",
-          "source": "https://sketchfab.com/3d-models/3d-kurta-1746898247374f39a193dce82d9a00fb",
-          "license": "CC-BY-4.0",
-          "sha256": "3290b7031c5521212ec1bdcc0bdfa78bf3ea32727f7441a7c697ae3b4f1eebd3",
-          "modifications": [
-            "Olive and maroon colour, normal and roughness transferred to the fitted CLO cut and pleated dupatta",
-            "Dupatta fitted over the shoulder and chest, with hem weights and a lap correction for the seated pose"
-          ],
-          "title": "3D Kurta",
-          "url": "https://sketchfab.com/3d-models/3d-kurta-1746898247374f39a193dce82d9a00fb"
-        },
-        {
-          "name": "Kurta and palazzo",
-          "author": "virtualpandora",
-          "outfit": "casual",
-          "archive": "C:/dev/karm-assets/people/ira-suit/kurta_and_palazzo.glb",
-          "source": "https://sketchfab.com/3d-models/kurta-and-palazzo-8f0e0e368fa9401ba93e5ae2f7703335",
-          "license": "CC-BY-4.0",
-          "sha256": "5ea1cd4b49953f77a6a4812702a5bb4bad57aff9db71f232dbe60d94c56c8053",
-          "modifications": [
-            "CLO garment and palazzo fitted to Amber in metres and skinned",
-            "Mint colour, teal pants, block print and cotton weave",
-            "Source collar label removed",
-            "Kurta hem weights and lap clearance refined for the seated pose",
-            "Also used as the adaptable formal cut"
-          ],
-          "title": "Kurta and palazzo",
-          "url": "https://sketchfab.com/3d-models/kurta-and-palazzo-8f0e0e368fa9401ba93e5ae2f7703335"
-        },
-        {
-          "name": "Flatshoe plain 1",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "source": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html",
-          "sha256": "1167caada1054d687021ce199d78d87cd25fbcff8d0ad4aef5f6a070b6172b78",
-          "archive": "C:/dev/karm-assets/people/shoes02/clothes/elvs_flatshoe_plain1/elvs_basic_flatshoe2a.obj",
-          "modifications": [
-            "Reused from backed-up Ira and fitted to Amber’s ankles"
-          ],
-          "title": "Flatshoe plain 1",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
-        }
-      ],
-      "buildScript": "tools/people_amber.py",
-      "modifications": "Olive and maroon colour, normal and roughness transferred to the fitted CLO cut and pleated dupatta. Dupatta fitted over the shoulder and chest, with hem weights and a lap correction for the seated pose."
     },
     {
       "path": "public/people/ira-father-face-colour.webp",
@@ -5100,7 +4307,7 @@
       "originalBytes": 1416775,
       "shippedBytes": 248637,
       "path": "public/ambience/road.ogg",
-      "modifications": "Trimmed 16–49 s from the public preview. High-pass at 52 Hz and four first-order low-pass passes at 660 Hz (two forward and two reverse). Downsampled to 24 kHz stereo, blended the tail into the head over 3 s and encoded to Ogg Vorbis.",
+      "modifications": "Trimmed 16\u201349 s from the public preview. High-pass at 52 Hz and four first-order low-pass passes at 660 Hz (two forward and two reverse). Downsampled to 24 kHz stereo, blended the tail into the head over 3 s and encoded to Ogg Vorbis.",
       "sha256": "650d568b377f41529d8e2a5b18bb392d24b2d05109c8ca1390a6939b292a7ad2",
       "sourceDurationSeconds": 150.485333,
       "durationSeconds": 30
@@ -5121,7 +4328,7 @@
       "originalBytes": 1516968,
       "shippedBytes": 177581,
       "path": "public/ambience/platform.ogg",
-      "modifications": "Trimmed 16–41 s from the public preview. High-pass at 52 Hz and four first-order low-pass passes at 420 Hz (two forward and two reverse). Downsampled to 24 kHz stereo, blended the tail into the head over 3 s and encoded to Ogg Vorbis.",
+      "modifications": "Trimmed 16\u201341 s from the public preview. High-pass at 52 Hz and four first-order low-pass passes at 420 Hz (two forward and two reverse). Downsampled to 24 kHz stereo, blended the tail into the head over 3 s and encoded to Ogg Vorbis.",
       "sha256": "c87305f33b474ff4ad7d5550b54815f8fb258f0596c896450d5b417ade50f37b",
       "sourceDurationSeconds": 69.472,
       "durationSeconds": 22
@@ -15475,7 +14682,7 @@
         },
         {
           "name": "Television 01",
-          "author": "Gabriel Radić",
+          "author": "Gabriel Radi\u0107",
           "license": "CC0 Public Domain",
           "url": "https://polyhaven.com/a/Television_01",
           "modifications": "Scaled, added weak reception to the glass and baked into night lighting",
@@ -15823,7 +15030,7 @@
         },
         {
           "name": "Television 01",
-          "author": "Gabriel Radić",
+          "author": "Gabriel Radi\u0107",
           "license": "CC0 Public Domain",
           "url": "https://polyhaven.com/a/Television_01",
           "modifications": "Scaled, added weak reception to the glass and baked into night lighting",
@@ -16171,7 +15378,7 @@
         },
         {
           "name": "Television 01",
-          "author": "Gabriel Radić",
+          "author": "Gabriel Radi\u0107",
           "license": "CC0 Public Domain",
           "url": "https://polyhaven.com/a/Television_01",
           "modifications": "Scaled, added weak reception to the glass and baked into night lighting",
@@ -16519,7 +15726,7 @@
         },
         {
           "name": "Television 01",
-          "author": "Gabriel Radić",
+          "author": "Gabriel Radi\u0107",
           "license": "CC0 Public Domain",
           "url": "https://polyhaven.com/a/Television_01",
           "modifications": "Scaled, added weak reception to the glass and baked into night lighting",
@@ -16867,7 +16074,7 @@
         },
         {
           "name": "Television 01",
-          "author": "Gabriel Radić",
+          "author": "Gabriel Radi\u0107",
           "license": "CC0 Public Domain",
           "url": "https://polyhaven.com/a/Television_01",
           "modifications": "Scaled, added weak reception to the glass and baked into night lighting",
@@ -17215,7 +16422,7 @@
         },
         {
           "name": "Television 01",
-          "author": "Gabriel Radić",
+          "author": "Gabriel Radi\u0107",
           "license": "CC0 Public Domain",
           "url": "https://polyhaven.com/a/Television_01",
           "modifications": "Scaled, added weak reception to the glass and baked into night lighting",
@@ -17563,7 +16770,7 @@
         },
         {
           "name": "Television 01",
-          "author": "Gabriel Radić",
+          "author": "Gabriel Radi\u0107",
           "license": "CC0 Public Domain",
           "url": "https://polyhaven.com/a/Television_01",
           "modifications": "Scaled, added weak reception to the glass and baked into night lighting",
@@ -17911,7 +17118,7 @@
         },
         {
           "name": "Television 01",
-          "author": "Gabriel Radić",
+          "author": "Gabriel Radi\u0107",
           "license": "CC0 Public Domain",
           "url": "https://polyhaven.com/a/Television_01",
           "modifications": "Scaled, added weak reception to the glass and baked into night lighting",
@@ -24702,7 +23909,7 @@
       "originalBytes": 1071112,
       "shippedBytes": 1071112,
       "resolution": "4096px",
-      "chapter": "01–08",
+      "chapter": "01\u201308",
       "path": "public/road-sidewalk.webp",
       "modifications": "none",
       "sha256": "b40900ced426e629d221ee7e7272a863ae781ab1eab56a62b2f47564674c04f6",
@@ -25118,7 +24325,7 @@
       "originalBytes": 384760,
       "shippedBytes": 384760,
       "resolution": "4096px",
-      "chapter": "01–08",
+      "chapter": "01\u201308",
       "path": "public/road-ground.webp",
       "modifications": "none",
       "sha256": "eca8833be176a61d997fee43c651f9cb919c45baae5f50a112d2cc43c804430c",
@@ -25534,7 +24741,7 @@
       "originalBytes": 1529530,
       "shippedBytes": 1529530,
       "resolution": "4096px",
-      "chapter": "01–08",
+      "chapter": "01\u201308",
       "path": "public/road-overhead.webp",
       "modifications": "none",
       "sha256": "aabee26fdbe12d7bc087e29644923838410e8b129007e86dc3d4d172c2917475",
@@ -25950,7 +25157,7 @@
       "originalBytes": 921958,
       "shippedBytes": 921958,
       "resolution": "4096px",
-      "chapter": "01–08",
+      "chapter": "01\u201308",
       "path": "public/road-fronts.webp",
       "modifications": "none",
       "sha256": "c46c3e0b0061d326994890c7e1d144c65696acfa575eb96c5605de8517d51f2c",
@@ -26366,7 +25573,7 @@
       "originalBytes": 850170,
       "shippedBytes": 850170,
       "resolution": "4096px",
-      "chapter": "01–08",
+      "chapter": "01\u201308",
       "path": "public/road-props.webp",
       "modifications": "none",
       "sha256": "811a5c6a393a8b67a1b15250f9a2d8f6182e1854fa8b20efa522babe93ab8004",
@@ -26782,7 +25989,7 @@
       "originalBytes": 373496,
       "shippedBytes": 373496,
       "resolution": "4096px",
-      "chapter": "01–08",
+      "chapter": "01\u201308",
       "path": "public/road-signs.webp",
       "modifications": "none",
       "sha256": "3a64536b51b9045cb8b4c3f99a1c2cb81f9061d9d70bf71b51170d267bbaf9d7",
@@ -27198,7 +26405,7 @@
       "originalBytes": 1199238,
       "shippedBytes": 1199238,
       "resolution": "4096px",
-      "chapter": "01–08",
+      "chapter": "01\u201308",
       "path": "public/road-skyline.webp",
       "modifications": "none",
       "sha256": "7764aee7e09cfbf648fd88104f8f52811f5d52e94190f2761007c71055965945",
@@ -27614,7 +26821,7 @@
       "originalBytes": 701108,
       "shippedBytes": 701108,
       "resolution": "4096px",
-      "chapter": "01–08",
+      "chapter": "01\u201308",
       "path": "public/road-vehicles.webp",
       "modifications": "none",
       "sha256": "3bad3dd48b1f9acd67523c11b9ab3e4dde0316b58c24dd5f07c2b00d0769886c",
@@ -42546,7 +41753,7 @@
       "originalBytes": 316612,
       "shippedBytes": 316612,
       "resolution": "2048px",
-      "chapter": "01–08",
+      "chapter": "01\u201308",
       "path": "public/road-night-sidewalk.webp",
       "modifications": "none",
       "sha256": "aef47a6d7b6cec00bc5bd34068a7780af046fbf87feb6f81d96e300d769d936a",
@@ -42962,7 +42169,7 @@
       "originalBytes": 130042,
       "shippedBytes": 130042,
       "resolution": "2048px",
-      "chapter": "01–08",
+      "chapter": "01\u201308",
       "path": "public/road-night-ground.webp",
       "modifications": "none",
       "sha256": "01afb9021f24546b5bbef4b69ad290a00d218fe405bd62e15e3d1c2798c404fa",
@@ -43378,7 +42585,7 @@
       "originalBytes": 678458,
       "shippedBytes": 678458,
       "resolution": "2048px",
-      "chapter": "01–08",
+      "chapter": "01\u201308",
       "path": "public/road-night-overhead.webp",
       "modifications": "none",
       "sha256": "449efdbe20110c36568cff72e7328efac291bf3ee544adad855988593548131d",
@@ -43794,7 +43001,7 @@
       "originalBytes": 347490,
       "shippedBytes": 347490,
       "resolution": "2048px",
-      "chapter": "01–08",
+      "chapter": "01\u201308",
       "path": "public/road-night-fronts.webp",
       "modifications": "none",
       "sha256": "aafdc97c8e5d6021e94faaf5ab5768d7ecd8481b5446ecc3742fd595b78bd7b7",
@@ -44210,7 +43417,7 @@
       "originalBytes": 441780,
       "shippedBytes": 441780,
       "resolution": "2048px",
-      "chapter": "01–08",
+      "chapter": "01\u201308",
       "path": "public/road-night-props.webp",
       "modifications": "none",
       "sha256": "2fc7349a3a7b2e07beefecc1b4422e072e83e46b7dc9c9a9ae576dd99218d8b3",
@@ -44626,7 +43833,7 @@
       "originalBytes": 247236,
       "shippedBytes": 247236,
       "resolution": "2048px",
-      "chapter": "01–08",
+      "chapter": "01\u201308",
       "path": "public/road-night-signs.webp",
       "modifications": "none",
       "sha256": "0a9ab4b2dc4bff42de0a40d4fe255b7ae8873ec5b2a6b10d367215c433b8a700",
@@ -45042,7 +44249,7 @@
       "originalBytes": 600906,
       "shippedBytes": 600906,
       "resolution": "2048px",
-      "chapter": "01–08",
+      "chapter": "01\u201308",
       "path": "public/road-night-skyline.webp",
       "modifications": "none",
       "sha256": "d372d853f40b01351dbe76b0bf9143a34c447a257e9626431e6546b1b9bf3389",
@@ -45458,7 +44665,7 @@
       "originalBytes": 309488,
       "shippedBytes": 309488,
       "resolution": "2048px",
-      "chapter": "01–08",
+      "chapter": "01\u201308",
       "path": "public/road-night-vehicles.webp",
       "modifications": "none",
       "sha256": "1c29adab02c2422061b7e103a5d3486e9c361d2e383922a7cf55ed33ef3c9ef7",
@@ -60708,7 +59915,7 @@
       "originalBytes": 117076,
       "shippedBytes": 117076,
       "resolution": "2048px",
-      "chapter": "01–08",
+      "chapter": "01\u201308",
       "path": "public/bend-ground.webp",
       "modifications": "none",
       "sha256": "a87cbe97e54dcc815b1d009a6cb9fb407dde98a60748295324fdc337fcfe92e8",
@@ -61124,7 +60331,7 @@
       "originalBytes": 415220,
       "shippedBytes": 415220,
       "resolution": "2048px",
-      "chapter": "01–08",
+      "chapter": "01\u201308",
       "path": "public/bend-shops.webp",
       "modifications": "none",
       "sha256": "f515175866edb00b61c8b72975fe7b00b76cef7916e83f22dd0ac8625d5a7fb7",
@@ -61540,7 +60747,7 @@
       "originalBytes": 538348,
       "shippedBytes": 538348,
       "resolution": "2048px",
-      "chapter": "01–08",
+      "chapter": "01\u201308",
       "path": "public/bend-kerbs.webp",
       "modifications": "none",
       "sha256": "6f83484a5150bfee15dc918eeffcd21ec46439c9923abb02d1a805a4d56f9219",
@@ -61956,7 +61163,7 @@
       "originalBytes": 554712,
       "shippedBytes": 554712,
       "resolution": "2048px",
-      "chapter": "01–08",
+      "chapter": "01\u201308",
       "path": "public/bend-goods.webp",
       "modifications": "none",
       "sha256": "3ef76fff9d58435531c622df389308bc23972d455ae0b52703a02f60accbbf0f",
@@ -62372,7 +61579,7 @@
       "originalBytes": 77076,
       "shippedBytes": 77076,
       "resolution": "2048px",
-      "chapter": "01–08",
+      "chapter": "01\u201308",
       "path": "public/bend-night-ground.webp",
       "modifications": "none",
       "sha256": "60c569b5a64d59afe2b7f073f6a9034b121ef590a13a7b07817cc28c726bd868",
@@ -62788,7 +61995,7 @@
       "originalBytes": 186646,
       "shippedBytes": 186646,
       "resolution": "2048px",
-      "chapter": "01–08",
+      "chapter": "01\u201308",
       "path": "public/bend-night-shops.webp",
       "modifications": "none",
       "sha256": "681e80e14ba6dd250d8e7fabd999f15aa53aa17621417d599d2dd8693dcf9d2c",
@@ -63204,7 +62411,7 @@
       "originalBytes": 445326,
       "shippedBytes": 445326,
       "resolution": "2048px",
-      "chapter": "01–08",
+      "chapter": "01\u201308",
       "path": "public/bend-night-kerbs.webp",
       "modifications": "none",
       "sha256": "36ae340d57e4adda4927e6f1d5643e44c03d56795e7b7323be3f58dc03c12a77",
@@ -63620,7 +62827,7 @@
       "originalBytes": 617796,
       "shippedBytes": 617796,
       "resolution": "2048px",
-      "chapter": "01–08",
+      "chapter": "01\u201308",
       "path": "public/bend-night-goods.webp",
       "modifications": "none",
       "sha256": "bdb1d3112c70eb3a9d70b2978ccff31fe1eac16e8022f590545b0f3f7b48b6c2",
@@ -64143,6 +63350,868 @@
       "path": "public/props/chai-table.glb",
       "shippedBytes": 845412,
       "sha256": "59de83b46830c5ebf7595f220d7e00ad5c30c2a8be75e3fad4b7c0f9f093cd85"
+    },
+    {
+      "name": "ira-face-colour",
+      "channel": "character map",
+      "person": "ira",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "CutOff3D": "CutOff3D Indian female skin (hands and feet)",
+        "Elvaerwyn": "Flat shoes pointy 1"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "CutOff3D Indian female skin (hands and feet)",
+          "author": "CutOff3D",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html"
+        },
+        {
+          "title": "Flat shoes pointy 1",
+          "author": "Elvaerwyn",
+          "license": "CC-BY-4.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 336394,
+      "resolution": "4096px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/ira-face-colour.webp",
+      "shippedBytes": 336394,
+      "sha256": "28626604911c35a0df47f4140c8fa1c68140b1cf76d04c5273fd3248b618ae91",
+      "companionFiles": [
+        {
+          "path": "public/people/ira.babylon",
+          "shippedBytes": 2601110,
+          "sha256": "07c8379437a3ad9bfd8cc4f877d2f638658d8812b9177a1793566c60eba32d03"
+        },
+        {
+          "path": "public/people/ira.bin",
+          "shippedBytes": 5189838,
+          "sha256": "e85648705ef985478e5dd20f346b7167a70d0087914c011d2a9cda282a63b3a4"
+        },
+        {
+          "path": "public/people/ira-formal.bin",
+          "shippedBytes": 1577568,
+          "sha256": "7a44eb7fa0e7eca628774d6b423d84d7c79ecbddef68e57963cd4c32aa78a7af"
+        },
+        {
+          "path": "public/people/ira-casual.bin",
+          "shippedBytes": 1373722,
+          "sha256": "95a9548322a8fb4fc596d365bffafecb104213c8051773c23c622d43a2ad9674"
+        }
+      ]
+    },
+    {
+      "name": "ira-face-normal",
+      "channel": "character map",
+      "person": "ira",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "CutOff3D": "CutOff3D Indian female skin (hands and feet)",
+        "Elvaerwyn": "Flat shoes pointy 1"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "CutOff3D Indian female skin (hands and feet)",
+          "author": "CutOff3D",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html"
+        },
+        {
+          "title": "Flat shoes pointy 1",
+          "author": "Elvaerwyn",
+          "license": "CC-BY-4.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 477534,
+      "resolution": "4096px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/ira-face-normal.webp",
+      "shippedBytes": 477534,
+      "sha256": "7b133c38aeae431875528fedb1c06db4bf985acb702bf4ea343d8b344eeb9a4d"
+    },
+    {
+      "name": "ira-face-surface",
+      "channel": "character map",
+      "person": "ira",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "CutOff3D": "CutOff3D Indian female skin (hands and feet)",
+        "Elvaerwyn": "Flat shoes pointy 1"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "CutOff3D Indian female skin (hands and feet)",
+          "author": "CutOff3D",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html"
+        },
+        {
+          "title": "Flat shoes pointy 1",
+          "author": "Elvaerwyn",
+          "license": "CC-BY-4.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 129018,
+      "resolution": "2048px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/ira-face-surface.webp",
+      "shippedBytes": 129018,
+      "sha256": "afeb4437ec0c018a23edab20ea3fad4fba0b701267a298943bc322b0617750f5"
+    },
+    {
+      "name": "ira-eyes-colour",
+      "channel": "character map",
+      "person": "ira",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "CutOff3D": "CutOff3D Indian female skin (hands and feet)",
+        "Elvaerwyn": "Flat shoes pointy 1"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "CutOff3D Indian female skin (hands and feet)",
+          "author": "CutOff3D",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html"
+        },
+        {
+          "title": "Flat shoes pointy 1",
+          "author": "Elvaerwyn",
+          "license": "CC-BY-4.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 12910,
+      "resolution": "1024px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/ira-eyes-colour.webp",
+      "shippedBytes": 12910,
+      "sha256": "18a1988f6e5fa72e9f35de0c5dcadf3cfad028182cbf9f3448b532de2e86ecd1"
+    },
+    {
+      "name": "ira-eyes-normal",
+      "channel": "character map",
+      "person": "ira",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "CutOff3D": "CutOff3D Indian female skin (hands and feet)",
+        "Elvaerwyn": "Flat shoes pointy 1"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "CutOff3D Indian female skin (hands and feet)",
+          "author": "CutOff3D",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html"
+        },
+        {
+          "title": "Flat shoes pointy 1",
+          "author": "Elvaerwyn",
+          "license": "CC-BY-4.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 2296,
+      "resolution": "1024px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/ira-eyes-normal.webp",
+      "shippedBytes": 2296,
+      "sha256": "5ae09ea82427e526474385205bacfa876fdf8fd8ba0ee239eea0f5c44b9df115"
+    },
+    {
+      "name": "ira-eyes-surface",
+      "channel": "character map",
+      "person": "ira",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "CutOff3D": "CutOff3D Indian female skin (hands and feet)",
+        "Elvaerwyn": "Flat shoes pointy 1"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "CutOff3D Indian female skin (hands and feet)",
+          "author": "CutOff3D",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html"
+        },
+        {
+          "title": "Flat shoes pointy 1",
+          "author": "Elvaerwyn",
+          "license": "CC-BY-4.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 5248,
+      "resolution": "1024px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/ira-eyes-surface.webp",
+      "shippedBytes": 5248,
+      "sha256": "c0765f389f7109a093a981c30c1e7691b43e38534020d00d2bd417b357b03cb1"
+    },
+    {
+      "name": "ira-strands-colour",
+      "channel": "character map",
+      "person": "ira",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "CutOff3D": "CutOff3D Indian female skin (hands and feet)",
+        "Elvaerwyn": "Flat shoes pointy 1"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "CutOff3D Indian female skin (hands and feet)",
+          "author": "CutOff3D",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html"
+        },
+        {
+          "title": "Flat shoes pointy 1",
+          "author": "Elvaerwyn",
+          "license": "CC-BY-4.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 387084,
+      "resolution": "2048px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/ira-strands-colour.webp",
+      "shippedBytes": 387084,
+      "sha256": "ff3047ca9fc4431dd77654773865ab4c77d5578e1a96e789328da18915f4bac8"
+    },
+    {
+      "name": "ira-strands-normal",
+      "channel": "character map",
+      "person": "ira",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "CutOff3D": "CutOff3D Indian female skin (hands and feet)",
+        "Elvaerwyn": "Flat shoes pointy 1"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "CutOff3D Indian female skin (hands and feet)",
+          "author": "CutOff3D",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html"
+        },
+        {
+          "title": "Flat shoes pointy 1",
+          "author": "Elvaerwyn",
+          "license": "CC-BY-4.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 268760,
+      "resolution": "2048px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/ira-strands-normal.webp",
+      "shippedBytes": 268760,
+      "sha256": "a0d833728ffb39692498c358e24ec866c49413b7d6223252bb004865fcd047c6"
+    },
+    {
+      "name": "ira-strands-surface",
+      "channel": "character map",
+      "person": "ira",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "CutOff3D": "CutOff3D Indian female skin (hands and feet)",
+        "Elvaerwyn": "Flat shoes pointy 1"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "CutOff3D Indian female skin (hands and feet)",
+          "author": "CutOff3D",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html"
+        },
+        {
+          "title": "Flat shoes pointy 1",
+          "author": "Elvaerwyn",
+          "license": "CC-BY-4.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 50508,
+      "resolution": "2048px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/ira-strands-surface.webp",
+      "shippedBytes": 50508,
+      "sha256": "66e1ea98567b93849b5c5e352e3da5267bf0603c8a613e859c697eb420039003"
+    },
+    {
+      "name": "ira-formal-solid-colour",
+      "channel": "character map",
+      "person": "ira",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "CutOff3D": "CutOff3D Indian female skin (hands and feet)",
+        "Elvaerwyn": "Flat shoes pointy 1"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "CutOff3D Indian female skin (hands and feet)",
+          "author": "CutOff3D",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html"
+        },
+        {
+          "title": "Flat shoes pointy 1",
+          "author": "Elvaerwyn",
+          "license": "CC-BY-4.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 1845138,
+      "resolution": "4096px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/ira-formal-solid-colour.webp",
+      "shippedBytes": 1845138,
+      "sha256": "c2c18cc1b2c5dae11d8ed5d782867a0ba84a6eb9e20a0d6d62877f1f0b57a7a5"
+    },
+    {
+      "name": "ira-formal-solid-normal",
+      "channel": "character map",
+      "person": "ira",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "CutOff3D": "CutOff3D Indian female skin (hands and feet)",
+        "Elvaerwyn": "Flat shoes pointy 1"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "CutOff3D Indian female skin (hands and feet)",
+          "author": "CutOff3D",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html"
+        },
+        {
+          "title": "Flat shoes pointy 1",
+          "author": "Elvaerwyn",
+          "license": "CC-BY-4.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 704788,
+      "resolution": "4096px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/ira-formal-solid-normal.webp",
+      "shippedBytes": 704788,
+      "sha256": "b7b235a2e33d559bafb79892e3c86bdb4c817f82c2ea080bda5dcd29d50b4700"
+    },
+    {
+      "name": "ira-formal-solid-surface",
+      "channel": "character map",
+      "person": "ira",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "CutOff3D": "CutOff3D Indian female skin (hands and feet)",
+        "Elvaerwyn": "Flat shoes pointy 1"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "CutOff3D Indian female skin (hands and feet)",
+          "author": "CutOff3D",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html"
+        },
+        {
+          "title": "Flat shoes pointy 1",
+          "author": "Elvaerwyn",
+          "license": "CC-BY-4.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 87538,
+      "resolution": "2048px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/ira-formal-solid-surface.webp",
+      "shippedBytes": 87538,
+      "sha256": "b5cb44faccd9a22e71589f0db7a97f13e5a8037c23947e3f9d9676b8b462289f"
+    },
+    {
+      "name": "ira-casual-solid-colour",
+      "channel": "character map",
+      "person": "ira",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "CutOff3D": "CutOff3D Indian female skin (hands and feet)",
+        "Elvaerwyn": "Flat shoes pointy 1"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "CutOff3D Indian female skin (hands and feet)",
+          "author": "CutOff3D",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html"
+        },
+        {
+          "title": "Flat shoes pointy 1",
+          "author": "Elvaerwyn",
+          "license": "CC-BY-4.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 1760496,
+      "resolution": "4096px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/ira-casual-solid-colour.webp",
+      "shippedBytes": 1760496,
+      "sha256": "ca900f1f77b88ae72b1c1f4171b10f39e880a71fe5be14f2352174984d8af9da"
+    },
+    {
+      "name": "ira-casual-solid-normal",
+      "channel": "character map",
+      "person": "ira",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "CutOff3D": "CutOff3D Indian female skin (hands and feet)",
+        "Elvaerwyn": "Flat shoes pointy 1"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "CutOff3D Indian female skin (hands and feet)",
+          "author": "CutOff3D",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html"
+        },
+        {
+          "title": "Flat shoes pointy 1",
+          "author": "Elvaerwyn",
+          "license": "CC-BY-4.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 641082,
+      "resolution": "4096px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/ira-casual-solid-normal.webp",
+      "shippedBytes": 641082,
+      "sha256": "f171e70148dbc266ecec4cb5726ffd5aa11f53abb93f1eafb584913ce0a3a96f"
+    },
+    {
+      "name": "ira-casual-solid-surface",
+      "channel": "character map",
+      "person": "ira",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "CutOff3D": "CutOff3D Indian female skin (hands and feet)",
+        "Elvaerwyn": "Flat shoes pointy 1"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "CutOff3D Indian female skin (hands and feet)",
+          "author": "CutOff3D",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html"
+        },
+        {
+          "title": "Flat shoes pointy 1",
+          "author": "Elvaerwyn",
+          "license": "CC-BY-4.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 74056,
+      "resolution": "2048px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/ira-casual-solid-surface.webp",
+      "shippedBytes": 74056,
+      "sha256": "753dded1ba94fe6a7a75b7c0c27c2ffa5e8a6059f5ca4e88d385a70ce31c3666"
     }
   ],
   "vehicleBakeInputs": {
@@ -65053,119 +65122,63 @@
       }
     },
     "ira": {
-      "source": "tools/people_amber.py",
+      "source": "tools/leads.py",
       "author": "Karm Kaand",
-      "license": "Maker's direct permission for use in this game, as stated by the user. Written copy not yet on file",
-      "redistribution": false,
-      "modifications": "Fitted Amber with two independently loaded outfits and a seated hem correction.",
+      "license": "CC-BY-4.0",
+      "redistribution": true,
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
       "underlyingSources": [
         {
-          "name": "Amber",
-          "source": "Direct from the maker, as stated by the user on 29 December 2026",
-          "archive": "C:/dev/karm-assets/people/Amber_Blender.rar",
-          "archiveBytes": 697681958,
-          "sha256": "bb2ee3fd46a0497b75e8dca58b0a8f0c3a8f17088ad872c67f40b8f082fe8585",
-          "license": "Maker's direct permission for use in this game, as stated by the user. Written copy not yet on file",
-          "matchingListing": {
-            "author": "Martinthedark-",
-            "url": "https://www.cgtrader.com/free-3d-models/character/woman/amber-free-high-poly-3d-model",
-            "license": "Editorial License (no AI)",
-            "commercialUse": false
-          },
-          "modifications": [
-            "CC rig exported with four-weight skinning and retargeted UAL clips",
-            "Modest wardrobe replaces source garments and occluded body geometry",
-            "Skin and sclera graded from the source maps, with original pore and iris detail retained",
-            "Brow roots baked and original fringe, bun and loose dark-brown hair cards retained",
-            "Packed game mesh and WebP material maps"
-          ],
-          "status": "Approved by the user for the game",
-          "note": "The archive's Windows download tag names cgtrader.com, where the public listing is Editorial. Keep the maker's written permission with the project before any public release.",
-          "title": "Amber",
-          "author": "Amber model maker",
-          "url": "Direct from the maker, as stated by the user on 29 December 2026"
-        },
-        {
-          "name": "3D Kurta",
-          "author": "UmarSajjad1208",
-          "outfit": "formal",
-          "archive": "C:/dev/karm-assets/people/ira-suit/3d-kurta.zip",
-          "source": "https://sketchfab.com/3d-models/3d-kurta-1746898247374f39a193dce82d9a00fb",
-          "license": "CC-BY-4.0",
-          "sha256": "3290b7031c5521212ec1bdcc0bdfa78bf3ea32727f7441a7c697ae3b4f1eebd3",
-          "modifications": [
-            "Olive and maroon colour, normal and roughness transferred to the fitted CLO cut and pleated dupatta",
-            "Dupatta fitted over the shoulder and chest, with hem weights and a lap correction for the seated pose"
-          ],
-          "title": "3D Kurta",
-          "url": "https://sketchfab.com/3d-models/3d-kurta-1746898247374f39a193dce82d9a00fb"
-        },
-        {
-          "name": "Kurta and palazzo",
-          "author": "virtualpandora",
-          "outfit": "casual",
-          "archive": "C:/dev/karm-assets/people/ira-suit/kurta_and_palazzo.glb",
-          "source": "https://sketchfab.com/3d-models/kurta-and-palazzo-8f0e0e368fa9401ba93e5ae2f7703335",
-          "license": "CC-BY-4.0",
-          "sha256": "5ea1cd4b49953f77a6a4812702a5bb4bad57aff9db71f232dbe60d94c56c8053",
-          "modifications": [
-            "CLO garment and palazzo fitted to Amber in metres and skinned",
-            "Mint colour, teal pants, block print and cotton weave",
-            "Source collar label removed",
-            "Kurta hem weights and lap clearance refined for the seated pose",
-            "Also used as the adaptable formal cut"
-          ],
-          "title": "Kurta and palazzo",
-          "url": "https://sketchfab.com/3d-models/kurta-and-palazzo-8f0e0e368fa9401ba93e5ae2f7703335"
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
         },
         {
           "title": "Universal Animation Library Standard",
-          "author": "Quaternius, with Gonzalo Furnier",
-          "source": "https://quaternius.itch.io/universal-animation-library",
+          "author": "Quaternius",
           "license": "CC0-1.0",
-          "licenseEvidence": "https://quaternius.itch.io/universal-animation-library",
-          "accessed": "2026-12-28",
-          "modifications": [
-            "Retargeted idle, forward walk, stand talking and sitting idle to Amber’s CC skeleton"
-          ],
-          "file": "standard.zip",
-          "sha256": "cc73fc4e495b82958207316596317a3f40b9fa38065bde1027937452da537724",
           "url": "https://quaternius.itch.io/universal-animation-library"
         },
         {
-          "name": "Flatshoe plain 1",
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "CutOff3D Indian female skin (hands and feet)",
+          "author": "CutOff3D",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins01.html"
+        },
+        {
+          "title": "Flat shoes pointy 1",
           "author": "Elvaerwyn",
           "license": "CC-BY-4.0",
-          "source": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html",
-          "sha256": "1167caada1054d687021ce199d78d87cd25fbcff8d0ad4aef5f6a070b6172b78",
-          "archive": "C:/dev/karm-assets/people/shoes02/clothes/elvs_flatshoe_plain1/elvs_basic_flatshoe2a.obj",
-          "modifications": [
-            "Reused from backed-up Ira and fitted to Amber’s ankles"
-          ],
-          "title": "Flatshoe plain 1",
           "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
         }
       ],
       "files": [
         {
-          "path": "public/people/ira-casual.bin",
-          "shippedBytes": 1173428,
-          "sha256": "01dfa6a171b62bdaca304d755865786481a2ba3a96fe406a7ef7cd18990e82c6"
-        },
-        {
-          "path": "public/people/ira-formal.bin",
-          "shippedBytes": 1169668,
-          "sha256": "50884c08b76d9bbb5ac27d721af6a3ac6928b81eda11b3813dd9e5f1041beaea"
-        },
-        {
           "path": "public/people/ira.babylon",
-          "shippedBytes": 810347,
-          "sha256": "901616b75b59bd126996dcd32381251d07760a0263e5b93f7a7d402bb5dac658"
+          "shippedBytes": 2601110,
+          "sha256": "07c8379437a3ad9bfd8cc4f877d2f638658d8812b9177a1793566c60eba32d03"
         },
         {
           "path": "public/people/ira.bin",
-          "shippedBytes": 6312652,
-          "sha256": "a8da17b5322bab11ff6bf0e8d23dac0c37ae95b7f1492a82fb6ffffde7fed1ca"
+          "shippedBytes": 5189838,
+          "sha256": "e85648705ef985478e5dd20f346b7167a70d0087914c011d2a9cda282a63b3a4"
+        },
+        {
+          "path": "public/people/ira-formal.bin",
+          "shippedBytes": 1577568,
+          "sha256": "7a44eb7fa0e7eca628774d6b423d84d7c79ecbddef68e57963cd4c32aa78a7af"
+        },
+        {
+          "path": "public/people/ira-casual.bin",
+          "shippedBytes": 1373722,
+          "sha256": "95a9548322a8fb4fc596d365bffafecb104213c8051773c23c622d43a2ad9674"
         }
       ]
     },

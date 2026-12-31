@@ -7,7 +7,7 @@
 | Who | Status | Next |
 |---|---|---|
 | Kabir | In game | Current face stays. Dido was tried four times and looked worse |
-| Ira | In game, new Amber model, two suits | Written permission from the maker |
+| Ira | In game, made by tools/leads.py, two outfits | Hair and skin in motion |
 | Ira's father | In game | Face still below target |
 | Chaiwala, uncle, invigilator, constable, gate guard | In game | |
 | Corrupt guard (junkyard), office guard, goons in the den | In game, armed | |
@@ -42,9 +42,9 @@ Queued: bazaar rebuild, better walls everywhere, effects everywhere. Library: 12
 
 ## 3. Ornaments and decoration
 
-Worn, in game: Ira's pearl earrings and watch; Kabir's glasses and earphones; her father's glasses. Library: Indian bangle, pearl necklace, hoop earrings, ring, more glasses, hats.
+Worn, in game: Kabir's glasses and earphones; her father's glasses. Library: Indian bangle, pearl necklace, hoop earrings, ring, more glasses, hats.
 
-Clothes. In game: Ira’s olive kurta with maroon dupatta (formal) and mint kurta with teal palazzo (casual), Kabir's navy tee, jeans and white shoes, police and watchman uniforms.
+Clothes. In game: Ira’s olive kurta with mustard dupatta (formal) and rust block-print kurta with jeans (casual), Kabir's navy tee, jeans and white shoes, police and watchman uniforms.
 
 In the places: rangoli, hanging prints, calendars and laundry in the lane; brass goblets and vases, carved elephant, horse statue, Warli dancer painting, lotus and garland, trophies, photo frames, curtains and cushions in Ira's house; pigeons, palms and washing on the roof; Hindi signs, wall adverts and exam posters everywhere.
 

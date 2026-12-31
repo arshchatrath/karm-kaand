@@ -464,7 +464,7 @@ export async function loadPerson(scene, name, {
       animation = scene.beginAnimation(skeleton, range.from, range.to, loop, clip === 'walk' ? pace : 1)
       for (const track of blended) track.enableBlending = true
       if (from || snap) animation.goToFrame(range.from + from * (range.to - range.from))
-      if (wardrobe) setMorph('seated-kurta', clip === 'sit' ? 1 : 0)
+      if (wardrobe) setMorph('seated-kurta', clip.startsWith('sit') ? 1 : 0)
       current = clip
     }
     if (frame !== undefined) {
@@ -512,7 +512,7 @@ export async function loadPerson(scene, name, {
           checkDrop()
         }
       }
-      if (updateFace && scene.animationsEnabled) updateFace(dt, gaze, speaking || current === 'talk' || current === 'habit')
+      if (updateFace && scene.animationsEnabled) updateFace(dt, gaze, speaking || ['talk', 'habit', 'sittalk'].includes(current))
     }
   })
   play('idle')
