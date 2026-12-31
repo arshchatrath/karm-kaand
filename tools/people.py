@@ -93,15 +93,15 @@ def labels(folder):
     strands.convert("RGBA").save(folder / "moustache.png")
 
 
-def encode(name):
+def encode(name, folder=OUT, *, keep_smaller=False):
     """Turn the baked PNG maps into the shipped WebP set."""
     from PIL import Image
 
     for key, size, quality in (("colour", 2048, 88), ("normal", 2048, 84), ("surface", 1024, 82)):
-        path = OUT / f"{name}-{key}.png"
+        path = folder / f"{name}-{key}.png"
         with Image.open(path) as image:
             image = image.convert("RGBA" if key == "colour" else "RGB")
-            if size != image.width:
+            if size != image.width and (not keep_smaller or size < image.width):
                 image = image.resize((size, size), Image.Resampling.LANCZOS)
             image.save(path.with_suffix(".webp"), quality=quality, method=5, exact=True)
         path.unlink()
@@ -238,6 +238,212 @@ def ship(people):
         draft.write_text(json.dumps(document, indent=2), encoding="utf-8")
         draft.replace(manifest)
     print(f"shipped {', '.join(people)}: {len(rows)} register rows")
+
+
+def read_main(name):
+    folder = OUT / name
+    model = folder / f"{name}.babylon"
+    binary = folder / f"{name}.bin"
+    data = json.loads(model.read_text(encoding="utf-8"))
+    [skeleton] = data["skeletons"]
+    assert 0 < len(skeleton["bones"]) <= 64
+    assert .6 < skeleton["metadata"]["walkSpeed"] < 1.8
+    assert {r["name"] for r in skeleton["ranges"]} == CLIPS
+    for clip in skeleton["ranges"]:
+        for bone in skeleton["bones"]:
+            keys = {k["frame"]: k["values"] for k in bone["animation"]["keys"]}
+            start, end = (keys[max(frame for frame in keys if frame <= clip[edge])] for edge in ("from", "to"))
+            assert max(abs(a - b) for a, b in zip(start, end)) < .002, (clip["name"], bone["name"])
+    files = [model, binary]
+    payload = binary.read_bytes()
+    count = 0
+    for mesh in data["meshes"]:
+        def field(key, fmt):
+            offset, length = mesh[key]
+            return struct.unpack_from(f"<{length}{fmt}", payload, offset)
+        positions = field("positions", "f")
+        vertices = len(positions) // 3
+        assert vertices > 0 and all(map(math.isfinite, positions))
+        indices = field("indices", "I")
+        assert len(indices) % 3 == 0 and max(indices) < vertices
+        assert len(field("normals", "f")) == vertices * 3
+        assert len(field("uvs", "f")) == vertices * 2
+        joints = field("matricesIndices", "B")
+        weights = field("matricesWeights", "f")
+        assert len(joints) == len(weights) == vertices * 4 and max(joints) < len(skeleton["bones"])
+        assert all(abs(sum(weights[i:i + 4]) - 1) < .001 for i in range(0, len(weights), 4))
+        for offset, length in mesh["morphs"].values():
+            assert length == vertices * 3 and 0 <= offset <= len(payload) - length * 2
+        count += len(indices) // 3
+        files.extend(folder / f"{name}-{mesh['name']}-{key}.webp" for key in MAPS)
+    size = sum(f.stat().st_size for f in files)
+    assert count <= 45000 and size <= 8_000_000, (count, size)
+    print(f"{name}: {count:,} triangles, {size:,} bytes, {len(skeleton['bones'])} bones, "
+          f"walks {skeleton['metadata']['walkSpeed']} m/s")
+    return files
+
+
+def look_main(name, folder, shipped=False):
+    """Use the existing Babylon review page with the close-up camera and main cast asset root."""
+    from PIL import Image
+    from playwright.sync_api import sync_playwright
+
+    folder.mkdir(parents=True, exist_ok=True)
+    asset_root = "/people/" if shipped else f"/qa/people/{name}/"
+    with file_lock("browser"):
+        server = subprocess.Popen(["node", "node_modules/vite/bin/vite.js", "--host", "127.0.0.1",
+                                   "--port", str(PORT), "--strictPort"], cwd=ROOT, stdout=subprocess.DEVNULL)
+        try:
+            url = f"http://127.0.0.1:{PORT}/people.html?bare"
+            for _ in range(60):
+                if server.poll() is not None:
+                    raise RuntimeError("Review server exited")
+                try:
+                    with urlopen(url, timeout=.5):
+                        break
+                except OSError:
+                    time.sleep(.25)
+            with sync_playwright() as playwright:
+                browser = playwright.chromium.launch(channel="msedge", headless=True,
+                                                      args=["--force_high_performance_gpu"])
+                try:
+                    page = browser.new_page(viewport={"width": 560, "height": 760})
+                    errors = []
+                    page.on("pageerror", lambda error: errors.append(str(error)))
+
+                    def closeup(route):
+                        response = route.fetch()
+                        source = response.text().replace(
+                            "for (const name of personNames)", f'for (const name of ["{name}"])'
+                        ).replace("assetRoot: '/qa/people/', softSkin", f"assetRoot: '{asset_root}', softSkin"
+                        ).replace("review.ready = true", "review.person = person; review.ready = true")
+                        route.fulfill(response=response, body=source)
+
+                    page.route("**/src/people-test.js*", closeup)
+                    page.goto(url, wait_until="domcontentloaded")
+                    page.wait_for_function("window.people?.ready || window.people?.error", timeout=60000)
+                    assert not page.evaluate("window.people.error"), page.evaluate("window.people.error")
+                    frames = []
+                    for label, view, tube, expression, clip, phase in (
+                        ("front", "face", False, "neutral", "idle", 0),
+                        ("quarter", "face-quarter", False, "half-smile", "idle", 0),
+                        ("profile", "face-side", False, "neutral", "idle", 0),
+                        ("tube", "face-quarter", True, "worried", "idle", 0),
+                        ("suspicious", "face", True, "suspicious", "idle", 0),
+                        ("walk", "quarter", False, "neutral", "walk", .36),
+                    ):
+                        page.evaluate("""async ([view, tube, expression, clip, phase, shipped]) => {
+                          const { lightMoods } = await import('/src/people.js')
+                          const { person, scene } = window.people
+                          await window.people.still(view, clip, phase)
+                          const close = view.startsWith('face')
+                          scene.getMeshByName('review floor').setEnabled(!close)
+                          if (close) scene.activeCamera.radius = shipped ? .435 : .48
+                          scene.clearColor.set(tube ? .135 : .195, tube ? .155 : .18, tube ? .18 : .165, 1)
+                          person.setLight(tube ? lightMoods.tube : lightMoods.sun)
+                          const sun = scene.lights.find(light => light.name === 'people sun')
+                          sun.direction.set(tube ? -.45 : -.89, tube ? -.73 : -.52, tube ? .71 : .47)
+                          sun.diffuse.set(1, tube ? 1 : .94, tube ? 1 : .84)
+                          const sky = scene.lights.find(light => light.name === 'people sky')
+                          sky.intensity = tube ? .70 : .43
+                          person.express(expression, .8)
+                          await scene.whenReadyAsync()
+                        }""", [view, tube, expression, clip, phase, shipped])
+                        page.wait_for_timeout(180)
+                        path = folder / f"{label}.jpg"
+                        path.write_bytes(page.screenshot(type="jpeg", quality=94))
+                        with Image.open(path) as frame:
+                            frames.append(frame.resize((280, 380), Image.Resampling.LANCZOS))
+                    sheet = Image.new("RGB", (3 * 280, 2 * 380))
+                    for i, frame in enumerate(frames):
+                        sheet.paste(frame, (i % 3 * 280, i // 3 * 380))
+                    sheet.save(folder / "sheet.jpg", quality=92)
+                    if shipped and name == "ira":
+                        walk = Image.new("RGB", (4 * 280, 380))
+                        for i, phase in enumerate((.02, .25, .50, .75)):
+                            page.evaluate("phase => window.people.still('quarter', 'walk', phase)", phase)
+                            page.wait_for_timeout(160)
+                            with Image.open(io.BytesIO(page.screenshot(type="jpeg", quality=94))) as frame:
+                                walk.paste(frame.resize((280, 380), Image.Resampling.LANCZOS), (i * 280, 0))
+                        walk.save(folder / "walk-sequence.jpg", quality=92)
+                        gaze = page.evaluate("""async () => {
+                          const { scene, person } = window.people
+                          const eye = person.skeleton.bones.find(bone => bone.name === 'eye_l')
+                          const origins = person.root.position
+                          const settle = () => new Promise(resolve => setTimeout(resolve, 220))
+                          scene.animationsEnabled = true
+                          person.lookAt(origins.clone().set(origins.x - 1, origins.y + 1.52, origins.z - 2))
+                          await settle()
+                          const first = eye.getRotationQuaternion().asArray()
+                          person.lookAt(origins.clone().set(origins.x + 1, origins.y + 1.52, origins.z - 2))
+                          await settle()
+                          const second = eye.getRotationQuaternion().asArray()
+                          return first.some((value, i) => Math.abs(value - second[i]) > .02)
+                        }""")
+                        assert gaze, "The eye pivot did not respond to a change in gaze"
+                    if name == "ira":
+                        present = page.evaluate("""() => [...new Set(window.people.scene.meshes.flatMap(mesh => {
+                          const manager = mesh.morphTargetManager
+                          return manager ? Array.from({ length: manager.numTargets }, (_, i) => manager.getTarget(i).name) : []
+                        }))]""")
+                        assert {"blink", "half-smile", "worried", "suspicious"} <= set(present), present
+                    assert not errors, errors
+                    print(f"{name}: {len(frames)} Babylon views in {folder.relative_to(ROOT)}")
+                finally:
+                    browser.close()
+        finally:
+            server.terminate()
+            server.wait(timeout=8)
+
+
+def run_main(name, script, sources):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("command", choices=("build", "look", "check", "ship"))
+    parser.add_argument("--round", default="draft")
+    parser.add_argument("--shipped", action="store_true")
+    args = parser.parse_args()
+    folder = OUT / name
+    folder.mkdir(parents=True, exist_ok=True)
+    if args.command == "build":
+        with tempfile.TemporaryDirectory() as temp:
+            labels(Path(temp))
+            blender(Path(script), SRC / "people", folder, temp, name)
+        for colour in folder.glob(f"{name}-*-colour.png"):
+            encode(colour.stem.removesuffix("-colour"), folder, keep_smaller=True)
+    elif args.command == "look":
+        look_main(name, folder / f"round-{args.round}", shipped=args.shipped)
+    else:
+        files = read_main(name)
+        if args.command == "check":
+            return
+        credits = [dict(title=t, author=a, license=l, url=u) for t, a, l, u in (*COMMON, *sources)]
+        rows = []
+        companions = []
+        with file_lock("asset-manifest"):
+            for file in files:
+                data = file.read_bytes()
+                target = PUBLIC / file.name
+                target.write_bytes(data)
+                record = dict(path=target.relative_to(ROOT).as_posix(), shippedBytes=len(data),
+                              sha256=hashlib.sha256(data).hexdigest())
+                if file.suffix != ".webp":
+                    companions.append(record)
+                    continue
+                rows.append(dict(**record, name=file.stem, channel="character map", person=name,
+                                 underlyingSources=credits, authors={s["author"]: s["title"] for s in credits
+                                                                     if "BY" in s["license"]},
+                                 license="CC-BY-4.0", attribution=True, redistribution=True,
+                                 source="tools/people.py", buildScript=f"tools/{Path(script).name}", originalBytes=len(data),
+                                 modifications="Fitted and reshaped for the fictional character, recoloured and baked; rig and motion retargeted."))
+            rows[0]["companionFiles"] = companions
+            manifest = ROOT / "docs" / "assets.json"
+            document = json.loads(manifest.read_text(encoding="utf-8"))
+            document["assets"] = [a for a in document["assets"] if a.get("person") != name] + rows
+            draft = manifest.with_suffix(".people.tmp")
+            draft.write_text(json.dumps(document, indent=2), encoding="utf-8")
+            draft.replace(manifest)
+        (OUT / f"CREDITS-{name}.txt").write_text(
+            "".join(f"{s['title']} | {s['author']} | {s['license']} | {s['url']}\n" for s in credits), encoding="utf-8")
 
 
 def main():

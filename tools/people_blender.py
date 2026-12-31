@@ -205,7 +205,7 @@ def diffuse_of(path):
     raise FileNotFoundError(f"diffuse for {path}")
 
 
-def surface(name, colour, roughness, normal=None, cut=False, folds=0, skin=False):
+def surface(name, colour, roughness, normal=None, cut=False, folds=0, skin=False, skin_detail=False):
     """One source material with switchable outputs for the four bakes."""
     material = bpy.data.materials.new(name)
     material["cut"] = cut
@@ -282,6 +282,14 @@ def surface(name, colour, roughness, normal=None, cut=False, folds=0, skin=False
         base = shaded(base, cover)
         rough = maths("ADD", maths("MULTIPLY", noise(35), .16), roughness - .08)
         height = maths("MULTIPLY", noise(420, detail=2), .12)
+        if skin_detail:
+            variation = maths("ADD", maths("MULTIPLY", noise(82, detail=2), .12), .93)
+            base = shaded(base, variation)
+            warmth = add("ShaderNodeMixRGB", blend_type="MULTIPLY")
+            link(maths("MULTIPLY", split.outputs[2], .64), warmth.inputs[0])
+            link(base, warmth.inputs[1])
+            warmth.inputs[2].default_value = (1.08, .86, .82, 1.)
+            base = warmth.outputs[0]
     bsdf = add("ShaderNodeBsdfPrincipled")
     last = None
     if normal:
@@ -308,6 +316,8 @@ def surface(name, colour, roughness, normal=None, cut=False, folds=0, skin=False
     cover = add("ShaderNodeCombineColor")
     cover.inputs[1].default_value = float(cut)
     cover.inputs[2].default_value = float(skin)
+    if skin and skin_detail:
+        link(maths("ADD", .46, maths("MULTIPLY", split.outputs[2], .54)), cover.inputs[2])
     if cut and alpha:
         link(alpha, cover.inputs[0])
     else:
@@ -724,7 +734,7 @@ BAG_TURN = np.array((1., 1., 1.))
 
 # Atlas -------------------------------------------------------------------------------------
 
-def bake(name, mesh, head_z):
+def bake(name, mesh, head_z, ao_samples=24):
     """Pack every part once, giving the face the most texels, then bake the maps."""
     import bmesh
     layer = mesh.data.uv_layers.new(name="atlas")
@@ -772,7 +782,7 @@ def bake(name, mesh, head_z):
     maps = {}
     for key, source, kind, samples in (("colour", "colour", "EMIT", 1), ("alpha", "alpha", "EMIT", 1),
                                        ("rough", "rough", "EMIT", 1), ("normal", "surface", "NORMAL", 1),
-                                       ("shade", "surface", "AO", 24)):
+                                       ("shade", "surface", "AO", ao_samples)):
         image = bpy.data.images.new(f"{name}-{key}", SIZE, SIZE, alpha=False, float_buffer=True)
         # Bakes are linear; only the colour map is encoded, once, below.
         image.colorspace_settings.name = "Non-Color"
@@ -840,6 +850,9 @@ FPS = 30
 def read_source(clips):
     """World matrices of every source bone, at rest and through each clip."""
     scene = bpy.context.scene
+    existing_objects = set(bpy.data.objects)
+    existing_actions = set(bpy.data.actions)
+    frame_before = scene.frame_current
     bpy.ops.import_scene.gltf(filepath=str(find("UAL1_Standard.glb", "ual")))
     rig = next(o for o in bpy.context.selected_objects if o.type == "ARMATURE")
     rig.animation_data_create()
@@ -857,10 +870,11 @@ def read_source(clips):
             scene.frame_set(frame)
             frames.append({b.name.lower(): rig.matrix_world @ b.matrix for b in rig.pose.bones})
         motion[clip] = frames
-    for obj in list(bpy.data.objects):
+    for obj in set(bpy.data.objects) - existing_objects:
         bpy.data.objects.remove(obj, do_unlink=True)
-    for action in list(bpy.data.actions):
+    for action in set(bpy.data.actions) - existing_actions:
         bpy.data.actions.remove(action)
+    scene.frame_set(frame_before)
     return rest, motion
 
 
@@ -1237,7 +1251,7 @@ def matrix_values(matrix):
     return [round(converted[row][column], 5) for column in range(4) for row in range(4)]
 
 
-def export_babylon(name, rig, mesh, poses, speed):
+def export_babylon(name, rig, mesh, poses, speed, parts=None):
     """Babylon's own format: the project does not ship the glTF loader."""
     base_place = rig.matrix_world.translation
     bones = list(rig.data.bones)
@@ -1263,16 +1277,27 @@ def export_babylon(name, rig, mesh, poses, speed):
                 or k["values"] != all_keys[i + 1]["values"]]
         bone["animation"] = dict(name=bone["name"], property="_matrix", framePerSecond=FPS,
                                  dataType=3, loopBehavior=1, keys=kept)
-    data = mesh.data
-    data.calc_loop_triangles()
-    groups = {group.index: indices[group.name] for group in mesh.vertex_groups if group.name in indices}
-    uv_data = data.uv_layers["atlas"].data
     native = []
-    turn = mesh.matrix_world.to_3x3()
-    for slot, title in enumerate(("solid", "strands")):
+    binary = bytearray()
+
+    def pack(values, dtype):
+        while len(binary) % 4:
+            binary.append(0)
+        offset = len(binary)
+        binary.extend(np.asarray(values, dtype=dtype).tobytes())
+        return [offset, len(values)]
+
+    sources = [(title, obj, None) for title, obj in parts.items()] if parts is not None else [
+        ("solid", mesh, 0), ("strands", mesh, 1)]
+    for title, mesh, slot in sources:
+        data = mesh.data
+        data.calc_loop_triangles()
+        groups = {group.index: indices[group.name] for group in mesh.vertex_groups if group.name in indices}
+        uv_data = data.uv_layers["atlas"].data
+        turn = mesh.matrix_world.to_3x3()
         positions, normals, uvs, faces, joints, weights, unique = [], [], [], [], [], [], {}
         for triangle in data.loop_triangles:
-            if triangle.material_index != slot:
+            if slot is not None and triangle.material_index != slot:
                 continue
             for loop in triangle.loops:
                 i = data.loops[loop].vertex_index
@@ -1291,14 +1316,55 @@ def export_babylon(name, rig, mesh, poses, speed):
                     weights.extend([round(w / total, 4) for w, _ in pulls] + [0] * (4 - len(pulls)))
                 faces.append(unique[key])
         if faces:
-            native.append(dict(name=title, id=title, position=list(AXES @ base_place), rotation=[0, 0, 0],
+            entry = dict(name=title, id=title, position=list(AXES @ base_place), rotation=[0, 0, 0],
                                scaling=[1, 1, 1], isVisible=True, isEnabled=True, positions=positions,
                                normals=normals, uvs=uvs, indices=faces, skeletonId=0, numBoneInfluencers=4,
-                               matricesIndices=joints, matricesIndicesExpanded=True, matricesWeights=weights))
+                               matricesIndices=joints, matricesIndicesExpanded=True, matricesWeights=weights)
+            if parts is not None:
+                for key, dtype in (("positions", "<f4"), ("normals", "<f4"), ("uvs", "<f4"),
+                                   ("indices", "<u4"), ("matricesIndices", "u1"), ("matricesWeights", "<f4")):
+                    entry[key] = pack(entry[key], dtype)
+                entry["morphs"] = {}
+                if data.shape_keys:
+                    basis, *shapes = data.shape_keys.key_blocks
+                    for shape in shapes:
+                        delta = [AXES.to_3x3() @ turn @ (shape.data[i].co - basis.data[i].co)
+                                 for i, *_ in unique]
+                        if any(d.length_squared > 1e-12 for d in delta):
+                            entry["morphs"][shape.name] = pack(
+                                [round(axis * 100000) for d in delta for axis in d], "<i2")
+            native.append(entry)
+    if parts is not None:
+        (OUT / f"{name}.bin").write_bytes(binary)
     (OUT / f"{name}.babylon").write_text(json.dumps(dict(
         meshes=native, skeletons=[dict(name=name, id=0, bones=stored, ranges=ranges,
                                        metadata=dict(walkSpeed=round(speed, 4)))]),
         separators=(",", ":")), encoding="utf-8")
+
+
+def export_person(name, rig, parts, poses, speed):
+    export_babylon(name, rig, None, poses, speed, parts)
+
+
+def face_bones(rig, left, right):
+    """Place the eye pivots using world-space centres, with neutral forward axes."""
+    activate(rig)
+    inverse = rig.matrix_world.inverted()
+    bpy.ops.object.mode_set(mode="EDIT")
+    bones = rig.data.edit_bones
+    head = bones["head"]
+    look = bones.new("look")
+    look.head, look.tail, look.roll = head.head, head.tail, head.roll
+    look.parent = head
+    for side, centre in (("l", left), ("r", right)):
+        eye = bones.new("eye_" + side)
+        eye.head = inverse @ Vector(centre)
+        eye.tail = eye.head + Vector((0, 0, .015))
+        eye.parent = look
+    bpy.ops.object.mode_set(mode="OBJECT")
+    for obj in bpy.data.objects:
+        if obj.type == "MESH" and obj.vertex_groups.get("head") and not obj.vertex_groups.get("look"):
+            obj.vertex_groups["head"].name = "look"
 
 
 def build(name):
@@ -1447,13 +1513,14 @@ def build(name):
         export_image_format="WEBP", export_image_quality=80)
 
 
-failed = []
-for name in names:
-    # Starts are expensive on the shared lock, so one person's fault must not cost the others.
-    try:
-        build(name)
-    except Exception:
-        traceback.print_exc()
-        failed.append(name)
-if failed:
-    raise SystemExit(f"failed: {', '.join(failed)}")
+if __name__ == "__main__":
+    failed = []
+    for name in names:
+        # Starts are expensive on the shared lock, so one person's fault must not cost the others.
+        try:
+            build(name)
+        except Exception:
+            traceback.print_exc()
+            failed.append(name)
+    if failed:
+        raise SystemExit(f"failed: {', '.join(failed)}")
