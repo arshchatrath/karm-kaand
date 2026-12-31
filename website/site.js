@@ -137,16 +137,12 @@ document.addEventListener('click', event => {
   if (event.target.closest('a[href^="#"]:not(.skip)')) play('click');
 });
 
-if ('IntersectionObserver' in window) {
-  const entrances = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('arrive');
-      entrances.unobserve(entry.target);
-    }
-  }, { threshold: .12 });
-  document.querySelectorAll('.reveal').forEach(element => entrances.observe(element));
-}
+// Smooth scrolling is slow to catch up with the Tab key, so a control off screen or under the bar is brought straight into view.
+document.addEventListener('focusin', ({ target }) => {
+  if (!target.matches(':focus-visible') || target.closest('.beat, .topbar, .skip, dialog')) return;
+  const box = target.getBoundingClientRect(), bar = document.querySelector('.topbar').offsetHeight;
+  if (box.top < bar || box.bottom > innerHeight) target.scrollIntoView({ behavior: 'instant', block: 'center' });
+});
 
 const reel = document.querySelector('#reel');
 const reelButton = document.querySelector('#open-reel');
@@ -293,6 +289,6 @@ cursorQuery.addEventListener?.('change', hideCursor);
 // The game sits on this same address, so its saves can be seen from here.
 try {
   if (JSON.parse(localStorage.getItem('karm-kaand:checkpoints'))?.entries?.length) {
-    document.querySelector('[data-play] span').textContent = 'Continue game';
+    for (const label of document.querySelectorAll('[data-play] span')) label.textContent = 'Continue game';
   }
 } catch { /* No storage: the button keeps saying Play now. */ }

@@ -28,7 +28,7 @@ body::after {
 [hidden] { display: none !important; }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; }
-a:focus-visible, button:focus-visible { outline: 2px dashed currentColor; outline-offset: 5px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--cream); outline-offset: 5px; }
 img { display: block; width: 100%; height: auto; }
 figure, p, h1, h2, h3 { margin: 0; }
 .shell { width: min(1260px, calc(100% - 100px)); margin-inline: auto; }
@@ -49,7 +49,7 @@ figure, p, h1, h2, h3 { margin: 0; }
 .topbar a { text-decoration: none; padding-block: 8px; }
 .topbar nav a { display: grid; min-height: 44px; align-items: center; }
 .topbar a:hover, .footer a:hover { color: var(--rust); }
-.mark { gap: 10px; }
+.mark { gap: 10px; white-space: nowrap; }
 .mark span { display: grid; place-items: center; width: 32px; height: 32px; border: 1px solid currentColor; color: var(--rust); font: 900 1.2rem var(--display); }
 .sound { border: 1px solid var(--rule); background: transparent; padding: 0 12px; min-height: 44px; }
 .sound:hover, .sound[aria-pressed="true"] { color: var(--rust); }
@@ -176,7 +176,6 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero-copy { animation: rise .8s var(--ease) both; }
-  .reveal.arrive { animation: rise .8s var(--ease) both; }
   .docket.stamped .score { animation: stamp .35s var(--ease); }
   .lightbox[open] { animation: rise .25s var(--ease) both; }
   @keyframes stamp { 35% { transform: scale(1.12) rotate(-4deg); } }

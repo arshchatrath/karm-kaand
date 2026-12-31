@@ -8,6 +8,7 @@
 .note p, .story-copy p { max-width: 40ch; font-size: clamp(1.1rem, 1.6vw, 1.32rem); line-height: 1.52; }
 .story { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: clamp(28px, 7vw, 110px); align-items: center; }
 .docket { color: #261b11; color-scheme: light; }
+.docket button:focus-visible { outline-color: #261b11; }
 .docket h3, .docket p { text-shadow: none; }
 .docket .score { font-size: clamp(4.4rem, 8vw, 6.6rem); }
 .hero .beat-in { align-content: end; padding-bottom: clamp(36px, 7vh, 80px); }
@@ -36,7 +37,8 @@
 }
 .locations { padding-top: clamp(104px, 9vw, 135px); }
 .keyart { padding-bottom: clamp(60px, 8vw, 120px); }
-.keyart img { border: 1px solid #ae895a; }
+.keyart .cta { margin-top: 28px; }
+.keyart img { display: block; border: 1px solid #ae895a; }
 
 @media (max-width: 800px), (max-aspect-ratio: 9/10) {
   .story { grid-template-columns: minmax(0, 1fr); align-content: end; gap: 18px; }

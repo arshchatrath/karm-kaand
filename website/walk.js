@@ -29,7 +29,7 @@
       if (box.top <= 0) goal = place(block.dataset.from) + (place(block.dataset.to) - place(block.dataset.from)) * Math.min(1, -box.top / length);
       const words = block.firstElementChild;
       if (!words) return;
-      const seen = Math.max(0, Math.min(1, 1 - box.top / view * 1.6, i === blocks.length - 1 ? 1 : box.bottom / view * 1.6 - .6));
+      const seen = Math.max(0, Math.min(1, 1.35 - box.top / view * 2.2, i === blocks.length - 1 ? 1 : box.bottom / view * 2.2 - .87));
       words.style.opacity = seen.toFixed(3);
       shade = Math.max(shade, seen);
     });

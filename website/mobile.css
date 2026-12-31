@@ -12,6 +12,13 @@ a, button { touch-action: manipulation; }
   .docket-head { letter-spacing: .02em; }
 }
 
+/* The big Play now button is on the same screen, so the bar gives its room to the rest. */
+@media (max-width: 900px) {
+  .topbar nav a[href="play/"] { display: none; }
+  .topbar nav:has(#player-account:not(:empty)) { flex-wrap: nowrap; }
+  .sound { white-space: nowrap; }
+}
+
 @media (max-width: 600px) {
   /* One row: badge, links, account, sound. Signed in, the account takes a second row. */
   .topbar { display: flex; flex-wrap: wrap; gap: 0 6px; padding: 6px 12px 12px; min-height: 0; }
@@ -30,7 +37,7 @@ a, button { touch-action: manipulation; }
   #player-account.signed { order: 9; width: 100%; justify-content: flex-end; margin-top: 6px; }
 }
 @media (max-width: 350px) {
-  .topbar nav a[href="#story"], .topbar nav a[href="play/"] { display: none; }
+  .topbar nav > a { display: none; }
   .topbar:has(.signed) nav a { margin-left: auto; }
   .hero h1 { font-size: 4.6rem; }
 }
