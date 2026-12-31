@@ -14208,6 +14208,246 @@
           }
         }
       ]
+    },
+    {
+      "name": "manu-colour",
+      "channel": "character map",
+      "person": "manu",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "Mindfront": "Aksel skin (normal map)",
+        "Elvaerwyn": "Male shirt untucked bd1, Jeans straight leg",
+        "MargaretToigo": "Basic tucked T-shirt",
+        "punkduck": "Running shoes 01",
+        "spamrakuen": "TBM glasses frames 01"
+      },
+      "source": "tools/studio_cast.py",
+      "buildScript": "tools/studio_cast_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "Aksel skin (normal map)",
+          "author": "Mindfront",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Male shirt untucked bd1",
+          "author": "Elvaerwyn",
+          "license": "CC-BY-4.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shirts02.html"
+        },
+        {
+          "title": "Basic tucked T-shirt",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shirts01.html"
+        },
+        {
+          "title": "Jeans straight leg",
+          "author": "Elvaerwyn",
+          "license": "CC-BY-4.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/pants02.html"
+        },
+        {
+          "title": "Running shoes 01",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        },
+        {
+          "title": "TBM glasses frames 01",
+          "author": "spamrakuen",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/glasses01.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 597730,
+      "resolution": "2048px",
+      "chapter": "",
+      "modifications": "Body shaped into an original fictional face, garments refitted and recoloured, hair cards drawn by the build script, all baked on one atlas; motion retargeted.",
+      "path": "public/people/manu-colour.webp",
+      "shippedBytes": 597730,
+      "sha256": "7ba1aa3a0c3df306052de1b1aaf107bd4ce16ec1f609ae10e63bb20db7be9194",
+      "companionFiles": [
+        {
+          "path": "public/people/manu.babylon",
+          "shippedBytes": 966197,
+          "sha256": "ec9305aa04c990bacd8312c453c023fee35af290712a052365593f2ddeed561f"
+        },
+        {
+          "path": "public/people/manu.bin",
+          "shippedBytes": 1233816,
+          "sha256": "0cc491861ed7226060bb690caad3a2e4a6447919290bddc178a33088d4e9bac8"
+        }
+      ]
+    },
+    {
+      "name": "manu-normal",
+      "channel": "character map",
+      "person": "manu",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "Mindfront": "Aksel skin (normal map)",
+        "Elvaerwyn": "Male shirt untucked bd1, Jeans straight leg",
+        "MargaretToigo": "Basic tucked T-shirt",
+        "punkduck": "Running shoes 01",
+        "spamrakuen": "TBM glasses frames 01"
+      },
+      "source": "tools/studio_cast.py",
+      "buildScript": "tools/studio_cast_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "Aksel skin (normal map)",
+          "author": "Mindfront",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Male shirt untucked bd1",
+          "author": "Elvaerwyn",
+          "license": "CC-BY-4.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shirts02.html"
+        },
+        {
+          "title": "Basic tucked T-shirt",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shirts01.html"
+        },
+        {
+          "title": "Jeans straight leg",
+          "author": "Elvaerwyn",
+          "license": "CC-BY-4.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/pants02.html"
+        },
+        {
+          "title": "Running shoes 01",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        },
+        {
+          "title": "TBM glasses frames 01",
+          "author": "spamrakuen",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/glasses01.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 295016,
+      "resolution": "2048px",
+      "chapter": "",
+      "modifications": "Body shaped into an original fictional face, garments refitted and recoloured, hair cards drawn by the build script, all baked on one atlas; motion retargeted.",
+      "path": "public/people/manu-normal.webp",
+      "shippedBytes": 295016,
+      "sha256": "f3dfde0e1e18aade1dfbccf5622e4a93d1cb33e4537dcf841163eed38c278d20"
+    },
+    {
+      "name": "manu-surface",
+      "channel": "character map",
+      "person": "manu",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "Mindfront": "Aksel skin (normal map)",
+        "Elvaerwyn": "Male shirt untucked bd1, Jeans straight leg",
+        "MargaretToigo": "Basic tucked T-shirt",
+        "punkduck": "Running shoes 01",
+        "spamrakuen": "TBM glasses frames 01"
+      },
+      "source": "tools/studio_cast.py",
+      "buildScript": "tools/studio_cast_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "Aksel skin (normal map)",
+          "author": "Mindfront",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Male shirt untucked bd1",
+          "author": "Elvaerwyn",
+          "license": "CC-BY-4.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shirts02.html"
+        },
+        {
+          "title": "Basic tucked T-shirt",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shirts01.html"
+        },
+        {
+          "title": "Jeans straight leg",
+          "author": "Elvaerwyn",
+          "license": "CC-BY-4.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/pants02.html"
+        },
+        {
+          "title": "Running shoes 01",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        },
+        {
+          "title": "TBM glasses frames 01",
+          "author": "spamrakuen",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/glasses01.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 72778,
+      "resolution": "1024px",
+      "chapter": "",
+      "modifications": "Body shaped into an original fictional face, garments refitted and recoloured, hair cards drawn by the build script, all baked on one atlas; motion retargeted.",
+      "path": "public/people/manu-surface.webp",
+      "shippedBytes": 72778,
+      "sha256": "c029336903bdda90ea20e8775a7ffcd68510de595006448daffdf06859fc359c"
     }
   ],
   "placeSources": {

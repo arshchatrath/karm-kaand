@@ -157,3 +157,25 @@ Changes: simplified, refitted, recoloured and baked together for this game.
 "Rusty House Satellite Dish" by TomasKiniulis, https://sketchfab.com/3d-models/929f056abe02416da19d7b1aa805d235
 Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
 Changes: resized, simplified, retinted and baked into light textures.
+
+Manu, prepared by tools/studio_cast.py
+
+"Aksel skin (normal map)" by Mindfront, https://static.makehumancommunity.org/assets/assetpacks/skins02.html
+Licence: CC0 1.0
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"Basic tucked T-shirt" by MargaretToigo, https://static.makehumancommunity.org/assets/assetpacks/shirts01.html
+Licence: CC0 1.0
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"Jeans straight leg" by Elvaerwyn, https://static.makehumancommunity.org/assets/assetpacks/pants02.html
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"Running shoes 01" by punkduck, https://static.makehumancommunity.org/assets/assetpacks/shoes02.html
+Licence: CC BY 3.0, http://creativecommons.org/licenses/by/3.0/
+Changes: simplified, refitted, recoloured and baked together for this game.
+
+"TBM glasses frames 01" by spamrakuen, https://static.makehumancommunity.org/assets/assetpacks/glasses01.html
+Licence: CC0 1.0
+Changes: simplified, refitted, recoloured and baked together for this game.
