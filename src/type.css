@@ -3,6 +3,9 @@
 @font-face { font-family: 'Yatra One'; font-weight: 400; font-display: swap; src: url('/fonts/YatraOne-Regular.ttf') format('truetype'); }
 @font-face { font-family: 'Hind'; font-weight: 400; font-display: swap; src: url('/fonts/Hind-Regular.ttf') format('truetype'); }
 @font-face { font-family: 'Hind'; font-weight: 600 700; font-display: swap; src: url('/fonts/Hind-SemiBold.ttf') format('truetype'); }
+/* Shivaraja (Pekotype, commercial licence; docs/fonts.json otherFamilies) for subheadings and options, as on the website.
+   It has one weight and no italic, so nothing is faked. */
+@font-face { font-family: 'Shivaraja'; font-weight: 400; font-display: swap; src: url('/fonts/Shivaraja.ttf') format('truetype'); }
 /* Kalam is for chalk on canvas: load it with document.fonts.load("48px Kalam"), no DOM text requests it. */
 @font-face { font-family: 'Kalam'; font-weight: 400; font-display: swap; src: url('/fonts/Kalam-Regular.ttf') format('truetype'); }
 
@@ -22,6 +25,13 @@ html #story-phone header p, html #story-phone .story-note { font-size: 14px; }
 html #story-phone button { font: 400 16px/1.45 'Hind', sans-serif; min-height: 44px; }
 html #story-phone b, html #story-prompt strong { font-weight: 600; }
 html #story-toast { font-weight: 600; text-align: center; }
+
+/* Subheadings and options in Shivaraja. */
+html body > header small, html #story-prompt small,
+html :is(#pause-menu, #ride-menu) span, html #story-phone button, html #ira-meet button {
+  font-family: 'Shivaraja', 'Hind', sans-serif; font-weight: 400; font-synthesis: none;
+}
+html body > header small { letter-spacing: 1.5px; }
 
 @media (max-width: 1000px) {
   html #story-toast { top: 132px; } /* clear of the title block */
