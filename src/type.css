@@ -26,12 +26,11 @@ html #story-phone button { font: 400 16px/1.45 'Hind', sans-serif; min-height: 4
 html #story-phone b, html #story-prompt strong { font-weight: 600; }
 html #story-toast { font-weight: 600; text-align: center; }
 
-/* Subheadings and options in Shivaraja. */
-html body > header small, html #story-prompt small,
+/* The chapter name, subheadings and options in Shivaraja. */
+html body > header h1, html #story-prompt small,
 html :is(#pause-menu, #ride-menu) span, html #story-phone button, html #ira-meet button {
   font-family: 'Shivaraja', 'Hind', sans-serif; font-weight: 400; font-synthesis: none;
 }
-html body > header small { letter-spacing: 1.5px; }
 
 @media (max-width: 1000px) {
   html #story-toast { top: 132px; } /* clear of the title block */
