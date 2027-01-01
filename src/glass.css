@@ -1,0 +1,63 @@
+/* Liquid glass: one look for every box that floats over the game. glass.js puts .glass on them.
+   Three layers, each a variable, so a variant changes one layer and keeps the others:
+   1. refract — the box bends the game behind it at its edges (#glass-lens) and frosts it.
+   2. tint    — a smoked amber body with warm and cool caustics that drift (glass.js moves --flow).
+   3. shine   — a bright rim, soft inner glints and a sheen that follows the pointer (--gx, --gy) and brightens on hover.
+   Colours, borders and entrance animations stay with each box's own stylesheet. */
+@property --glow { syntax: '<number>'; inherits: true; initial-value: 0; }
+@property --gx { syntax: '<percentage>'; inherits: true; initial-value: 28%; }
+@property --gy { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+@property --flow { syntax: '<percentage>'; inherits: true; initial-value: 0%; }
+
+.glass {
+  --glass-frost: blur(14px) saturate(170%) brightness(.74);
+  --glass-refract: var(--glass-frost);
+  --glass-tint:
+    radial-gradient(70% 120% at calc(0% + var(--flow)) 0%, rgb(255 184 82 / .24), transparent 68%),
+    radial-gradient(80% 120% at calc(100% - var(--flow)) 100%, rgb(108 190 214 / .2), transparent 70%),
+    radial-gradient(40% 60% at calc(55% + var(--flow) / 2) 50%, rgb(255 220 160 / .06), transparent 72%),
+    linear-gradient(180deg, rgb(36 25 14 / .42), rgb(22 15 8 / .62));
+  --glass-sheen-size: 150px;
+  --glass-shine:
+    radial-gradient(circle var(--glass-sheen-size) at var(--gx) var(--gy), rgb(255 250 235 / calc(.07 + .13 * var(--glow))), transparent 70%),
+    linear-gradient(168deg, rgb(255 250 235 / .2), rgb(255 250 235 / .04) 18%, transparent 42%, transparent 80%, rgb(160 220 240 / .07));
+  --glass-rim:
+    inset 0 1px 0 rgb(255 252 240 / calc(.6 + .3 * var(--glow))),
+    inset 1px 0 0 rgb(255 230 180 / .24),
+    inset -1px -1px 0 rgb(170 225 245 / .3),
+    inset 0 0 0 1px rgb(255 244 220 / .07),
+    inset 0 12px 18px -14px rgb(255 250 235 / .4),
+    inset 0 -10px 16px -12px rgb(160 220 240 / .22);
+  --glass-drop: 0 14px 34px rgb(10 5 0 / .32), 0 2px 6px rgb(10 5 0 / .22);
+
+  background: var(--glass-shine), var(--glass-tint) !important;
+  box-shadow: var(--glass-rim), var(--glass-drop) !important;
+  -webkit-backdrop-filter: var(--glass-frost) !important; backdrop-filter: var(--glass-refract) !important;
+  transition: --glow .35s ease, --gx .25s ease-out, --gy .25s ease-out, --flow .5s linear, border-color .18s, transform .18s;
+}
+@supports (backdrop-filter: url(#glass-lens)) {
+  .glass { --glass-refract: url(#glass-lens) var(--glass-frost); }
+}
+.glass:hover { --glow: 1; }
+
+/* Tall side panels: a wider, softer sheen and a lit inner edge on the open side. */
+.glass[data-glass="pane"] {
+  --glass-sheen-size: 280px;
+  --glass-tint:
+    radial-gradient(120% 60% at calc(0% + var(--flow)) 0%, rgb(255 184 82 / .22), transparent 62%),
+    radial-gradient(110% 55% at calc(100% - var(--flow)) 100%, rgb(108 190 214 / .18), transparent 64%),
+    linear-gradient(105deg, rgb(24 16 9 / .66), rgb(30 21 12 / .5));
+  --glass-rim: inset -1px 0 0 rgb(255 250 235 / calc(.42 + .2 * var(--glow))), inset -10px 0 22px rgb(255 232 190 / .08),
+    inset -3px 0 0 rgb(160 220 240 / .16), inset 0 1px 0 rgb(255 252 240 / .25);
+  --glass-drop: 20px 0 60px rgb(10 5 0 / .3);
+}
+.glass[data-glass="pane"]:hover { --glow: .5; }
+
+/* T (solid panels) and high contrast: the same boxes, opaque and flat. */
+body.solid-panels .glass {
+  background: #1a1209 !important; box-shadow: var(--glass-drop) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+@media (prefers-contrast: more), (forced-colors: active) {
+  .glass { background: #1a1209 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
