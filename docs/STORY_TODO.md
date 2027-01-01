@@ -1,12 +1,31 @@
 # Story to-do
 
-Made on 31 December 2026 from [SCRIPT.md](story/SCRIPT.md), the source of truth. Statuses come from reading the code, not from playing.
+Made on 31 December 2026 and last updated on 1 January 2027, from [SCRIPT.md](story/SCRIPT.md), the source of truth. Statuses come from reading the code, not from playing.
 
 - **Missing:** no code found.
 - **Captions only:** voice and text play, but the characters and camera do not act out the scene.
 - **Test:** code exists; play it and compare it with the script.
 
 Already done: all 99 spoken lines match the script word for word, and each has an audio file.
+
+## Next up (reported by the user, 1 January 2027)
+
+- [ ] **Front steps flicker.** In front of the coaching centre, the sloped edge piece on the shop steps, beside the green pillar, flickers as the camera moves. Likely cause, not checked yet: two faces lie in the same place (the slab's top on the landing, its foot on the pavement). Dark gaps also show under both ends. Find the piece, lift or trim it so no faces overlap, close the gaps, then compare pictures from a moving camera. (`tools/coaching_blender.py`, `tools/coaching_export.py`)
+- [ ] **User to check in the game:** the chai seller behind the Basti kirana counter, the view from Ira's windows without the old skyline, the splash opening and the faster push.
+- [ ] **User to decide:** hold the shot of Shamsher at the gate longer (it is easy to miss).
+
+## Done on 1 January 2027, not published
+
+- [x] **Splash opening.** Chapter 1 opens with a water splash instead of a fade, with its own sound. Any scene can use it through `film.splash()`. (`src/splash.js`)
+- [x] **Faster push.** Ira shoves the screen away in 5.6 s instead of 9.3 s. (`src/dream-push.js`)
+- [x] **One storyline.** Only SCRIPT.md is left. Manu's replies, the classroom and the old chapter 5 scenes are out of the level menu; the website's truth-or-lie choice is gone.
+- [x] **Ira climbs** onto the slab with a real climbing move.
+- [x] **Liquid glass** on every floating box. (`src/glass.css`, `src/glass.js`)
+- [x] **Shivaraja font, own cursors, amber scrollbar** on the left of the menus.
+- [x] **Blurry building** near Ira's house and the junkyard removed.
+- [x] **Basti kirana** uses the chai seller model.
+- [x] **Faster start.** The street downloads while the dream plays (already live).
+- [x] **Voices** for 51 city people and the Shak introduction (already live).
 
 ## 1. Ek Sach Do (Friday): built, waiting for the user's review
 
@@ -20,7 +39,7 @@ Already done: all 99 spoken lines match the script word for word, and each has a
 
 - [x] **Rooftop talk and climb.** Both talks are filmed with the sunset always in the shot. (`src/roof-film.js`)
 - [x] **Ira leads the way.** She walks across the roof and waits at the foot of the slab.
-- [x] **"Haath do".** Kabir reaches down, Ira steps up, and the sunset follows. She has no climbing animation, so she rises with a walking step.
+- [x] **"Haath do".** Kabir reaches down, Ira steps up, and the sunset follows. She climbs with a real climbing move.
 - [x] **Leaving for Ira's house.** The sunset cuts to his room, where he picks up his mock and red pen.
 - [x] **Daytime visit.** Filmed: Ira at the door, both at the dining table, Rao passes, the red circle, "Paper chhod jao". (`src/story-sets.js`, played by `src/story-film.js`, like every filmed scene below)
 - [x] **Shamsher seen from her door.** He walks in through the junkyard gate. The junkyard is streets away on the map, so it is a cut, and he does not touch a lock.
