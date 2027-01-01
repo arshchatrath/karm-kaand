@@ -109,6 +109,15 @@
       "sha256": "e74b750df582c608f35db467b711b2b60d2217618e85e60b72b42dfd00446cab"
     },
     {
+      "path": "assets/shivaraja.ttf",
+      "source": "https://www.1001fonts.com/shivaraja-font.html",
+      "author": "Pekotype",
+      "license": "Commercial licence from Pekotype",
+      "permission": "The user states they bought the commercial licence from Pekotype (1 January 2027). No copy of the licence is on file. The downloaded package carries the 1001Fonts personal-use EULA, which the bought licence replaces.",
+      "edits": "Renamed file. Outlines and format unchanged.",
+      "sha256": "b742211d3afc92a0b1bb55d2733b25d9ef0008c168024548ec8721925da83cad"
+    },
+    {
       "path": "assets/barlow-OFL.txt",
       "source": "https://github.com/google/fonts/blob/main/ofl/barlowcondensed/OFL.txt",
       "author": "The Barlow Project Authors, led by Jeremy Tribby",
