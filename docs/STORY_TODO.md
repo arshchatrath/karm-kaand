@@ -10,12 +10,12 @@ Already done: all 99 spoken lines match the script word for word, and each has a
 
 ## Next up (reported by the user, 1 January 2027)
 
-- [ ] **Front steps flicker.** In front of the coaching centre, the sloped edge piece on the shop steps, beside the green pillar, flickers as the camera moves. Likely cause, not checked yet: two faces lie in the same place (the slab's top on the landing, its foot on the pavement). Dark gaps also show under both ends. Find the piece, lift or trim it so no faces overlap, close the gaps, then compare pictures from a moving camera. (`tools/coaching_blender.py`, `tools/coaching_export.py`)
 - [ ] **User to check in the game:** the chai seller behind the Basti kirana counter, the view from Ira's windows without the old skyline, the splash opening and the faster push.
 - [ ] **User to decide:** hold the shot of Shamsher at the gate longer (it is easy to miss).
 
 ## Done on 1 and 2 January 2027
 
+- [x] **Front steps.** The lowest step no longer shares the pavement's plane, which was the flicker, and the kerb's missing faces are back. (`tools/fix_front_steps.py`)
 - [x] **Chapter 2 is open on the website.** It ends after the Sunday visit with “Chapter 3 is coming soon”. (`src/city-route.js`)
 - [x] **Chapter 5 in two parts.** “Final One” (from Shamsher's map to the exam office) and “Anjaam” (the last sequence), each with a card, a level menu entry and its name in the corner. (`src/chapters.js`, `src/story-sets.js`)
 - [x] **Gate at Ira's house.** Press E and it swings open; it shuts behind Kabir. (`src/swing-gate.js`)

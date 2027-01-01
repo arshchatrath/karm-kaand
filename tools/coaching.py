@@ -505,6 +505,8 @@ def ship(size, samples):
     """Bake the saved scene into public/exterior.* and record it."""
     ship_place("exterior", size, samples, blend=SRC / "coaching-building" / "coaching.blend",
                source="tools/coaching.py", chapter="01")
+    from fix_front_steps import fix
+    fix("exterior")
 
 
 def test_bake(folder, size, samples, market_size):
