@@ -18,6 +18,8 @@ Already done: all 99 spoken lines match the script word for word, and each has a
 
 - [x] **Splash opening.** Chapter 1 opens with a water splash instead of a fade, with its own sound. Any scene can use it through `film.splash()`. (`src/splash.js`)
 - [x] **Faster push.** Ira shoves the screen away in 5.6 s instead of 9.3 s. (`src/dream-push.js`)
+- [x] **Shak meter.** Its card splashes in over the street, and the card and the meter are glass. (`src/ira-meet.js`)
+- [x] **Ira's line before the first question** is now “Thoda sa. Chalo, ek kaam karte hain. Ek sach tum bolo, ek main?”, with a new voice take. (C050)
 - [x] **One storyline.** Only SCRIPT.md is left. Manu's replies, the classroom and the old chapter 5 scenes are out of the level menu; the website's truth-or-lie choice is gone.
 - [x] **Ira climbs** onto the slab with a real climbing move.
 - [x] **Liquid glass** on every floating box. (`src/glass.css`, `src/glass.js`)

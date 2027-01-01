@@ -71,7 +71,7 @@ This file is the source of truth for the game’s story, chapter order, dialogue
 **C040 · Kabir** — [a little too quickly] Screen pe dhoop pad rahi thi.  
 **C040a · Ira** — [low, amused] Achha? Dhoop ne kaan bhi laal kar diye?  
 **C040b · Kabir** — [caught, half a laugh] Itna pata chal raha hai?  
-**C050 · Ira** — [warm, a pause before the question] Thoda sa. Ek sach do, ek sach lo. Tum shuru karoge, ya main?
+**C050 · Ira** — [warm, a pause before the question] Thoda sa. Chalo, ek kaam karte hain. Ek sach tum bolo, ek main?
 
 **On-screen goal:** Date enjoy karo.
 

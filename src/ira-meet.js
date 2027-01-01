@@ -2,6 +2,7 @@ import { Vector3 } from '@babylonjs/core/Maths/math.vector.js'
 import { loadPerson } from './people.js'
 import { rememberMeeting } from './story.js'
 import './ira-meet.css'
+import { splashReveal } from './splash.js'
 import { createDateStage, TABLE } from './date-stage.js'
 
 import captions from './voiced-lines.json' with { type: 'json' }
@@ -295,7 +296,7 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
     clearTimeout(timer)
     skip?.()
     if (stage) {
-      if (intro.hidden) {
+      if (introduced) {
         closing = true
         await stage.close()
         closing = false
@@ -353,9 +354,9 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
         document.body.classList.add('on-date')
         if (!introduced) {
           heading.hidden = leave.hidden = lines.hidden = true
-          intro.hidden = false
           dialog.showModal()
-          begin.focus()
+          // The street goes dark and the meter's card splashes in over it.
+          splashReveal({ parent: dialog, seconds: 1.3, enter: 260, seed: 21, covered: () => { if (dialog.open) { intro.hidden = false; begin.focus() } } })
           return
         }
         dialog.showModal()

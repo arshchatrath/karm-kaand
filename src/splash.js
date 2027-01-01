@@ -112,20 +112,23 @@ function painter(canvas, cover, rim) {
 /**
  * Covers `parent` and splashes it open. Resolves once the picture is clear.
  * at: where it lands, as shares of the screen from the top left. cover, rim: colours from 0 to 1. seed: another splash shape.
+ * enter: milliseconds for the cover to close over a picture that is still showing. covered: called while nothing shows, to change what is behind.
  * Reduced motion, or a computer without WebGL 2, gets a plain fade of the same length.
  */
-export function splashReveal({ parent = document.body, seconds = 1.8, at = [.5, .5], cover = [0, 0, 0], rim = [1, .93, .78], seed = 7, sound = true } = {}) {
+export async function splashReveal({ parent = document.body, seconds = 1.8, at = [.5, .5], cover = [0, 0, 0], rim = [1, .93, .78], seed = 7, sound = true, enter = 0, covered } = {}) {
   const canvas = document.createElement('canvas')
   canvas.className = 'splash'
   canvas.setAttribute('aria-hidden', 'true')
   canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none'
   parent.append(canvas)
   const paint = matchMedia('(prefers-reduced-motion: reduce)').matches ? null : painter(canvas, cover, rim)
+  if (paint) paint.draw(0, { at, seed }, seconds)
+  else canvas.style.background = `rgb(${cover.map(n => n * 255)})`
+  if (enter) await canvas.animate({ opacity: [0, 1] }, enter).finished
+  covered?.()
   if (!paint) {
-    canvas.style.background = `rgb(${cover.map(n => n * 255)})`
     return canvas.animate({ opacity: [1, 0] }, { duration: seconds * 1000, fill: 'forwards' }).finished.then(() => canvas.remove())
   }
-  paint.draw(0, { at, seed }, seconds)
   return new Promise(done => {
     let t = 0, last
     const frame = now => {

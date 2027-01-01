@@ -1,20 +1,26 @@
-"""Ship the re-recorded Chai Point takes over the first ones, keeping every other voiced line."""
+"""Ship the re-recorded Chai Point takes over the first ones, keeping every other voiced line.
+
+Name some to ship only those: python tools/pack_date_rewrite.py C050
+"""
 import hashlib
 import json
 from pathlib import Path
 import subprocess
+import sys
 
 from place import ROOT, file_lock
 
 SOURCE = ROOT / "audio" / "gnani" / "chai-date-rewrite"
 
 
-def main():
+def main(only=()):
     manifest = json.loads((SOURCE / "manifest.json").read_text(encoding="utf-8"))
     captions_file, assets = ROOT / "src" / "voiced-lines.json", ROOT / "docs" / "assets.json"
     captions = json.loads(captions_file.read_text(encoding="utf-8"))
     rows = []
     for take in manifest["files"]:
+        if only and take["id"] not in only:
+            continue
         wav, out = SOURCE / take["filename"], ROOT / "public" / "dialogue" / f"{take['id']}.ogg"
         if hashlib.sha256(wav.read_bytes()).hexdigest() != take["sha256"]:
             raise ValueError(f"{take['id']}: the take differs from the manifest")
@@ -42,4 +48,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])

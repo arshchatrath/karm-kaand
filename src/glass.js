@@ -6,7 +6,7 @@ export const GLASS = [
   ['#story-prompt'], ['#story-toast'], ['#door-prompt'],
   ['#pause-trigger'], ['#city-guide-trigger'],
   ['#pause-menu', 'pane'], ['#ride-menu', 'pane'], ['#cast-menu', 'pane'],
-  ['#ira-meet section'], ['#ira-meet .date-shak']
+  ['#ira-meet section'], ['#ira-meet .date-shak'], ['#ira-meet .shak-intro > div']
 ]
 
 const live = new Set()
