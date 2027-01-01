@@ -200,3 +200,16 @@ html:has(dialog[open]) { overflow: hidden; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
+
+/* Shivaraja (Pekotype) for the subheadings and the options the site offers: the tagline, small headings, chapter tiles,
+   the play and reel buttons and choice buttons. It goes live once the licensed file is saved as assets/shivaraja.woff2
+   (or .ttf); until then each line keeps the font it had. Shivaraja has no italic, so none is faked. */
+@font-face {
+  font-family: Shivaraja;
+  src: url("assets/shivaraja.woff2") format("woff2"), url("assets/shivaraja.ttf") format("truetype");
+  font-display: swap;
+}
+:root { --sub: Shivaraja; }
+h3, .shot span { font-family: var(--sub), var(--display); }
+.tagline { font-family: var(--sub), Georgia, serif; font-synthesis: none; }
+.cta span, .reel-trigger, fieldset button, legend { font-family: var(--sub), var(--mono); }
