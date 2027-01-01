@@ -3,6 +3,7 @@ import { Vector3 } from '@babylonjs/core/Maths/math.vector.js'
 import { DefaultRenderingPipeline } from '@babylonjs/core/PostProcesses/RenderPipeline/Pipelines/defaultRenderingPipeline.js'
 import { DepthOfFieldEffectBlurLevel } from '@babylonjs/core/PostProcesses/depthOfFieldEffect.js'
 import './cinema.css'
+import { splashReveal } from './splash.js'
 
 const ease = t => t * t * (3 - 2 * t)
 const mix = (a, b, t) => a.map((n, i) => n + (b[i] - n) * t)
@@ -123,6 +124,12 @@ export function createCinema(scene, camera, { lens = camera, grade = false } = {
     bars(on) { bars.classList.toggle('on', on) },
     toBlack: (ms = 500) => fade(1, ms),
     fromBlack: (ms = 700) => fade(0, ms),
+    /** Opens the black with a splash of water instead of a fade. Takes the options of splashReveal(). */
+    splash(options) {
+      const open = splashReveal({ parent: bars, ...options }) // it covers the screen before the black goes
+      fade(0, 0)
+      return open
+    },
     dispose() {
       scene.onBeforeRenderObservable.remove(update)
       fine(false)

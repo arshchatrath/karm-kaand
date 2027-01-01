@@ -82506,6 +82506,32 @@
       "path": "public/dialogue/BAG001.ogg",
       "modifications": "Encoded to mono Opus at 40 kb/s",
       "sha256": "7e5515171653d37786dd297615fc6f705e45b4d60287bffebcaea69da1fb9a79"
+    },
+    {
+      "name": "splash",
+      "channel": "Audio",
+      "authors": {
+        "rubberduck": "Recording"
+      },
+      "source": "https://opengameart.org/content/100-cc0-sfx",
+      "url": "https://opengameart.org/sites/default/files/100-CC0-SFX_0.zip",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "sources": [
+        {
+          "file": "rubberduck-100/splash_01.ogg",
+          "source": "https://opengameart.org/content/100-cc0-sfx",
+          "author": "rubberduck",
+          "licence": "CC0-1.0",
+          "sha256": "8d48e8da680fbdfd3c885aa2f69d8e83ad16717bae43d178861d7af08d142849"
+        }
+      ],
+      "originalBytes": 27767,
+      "shippedBytes": 9217,
+      "path": "public/sound/cues/splash.ogg",
+      "modifications": "Trimmed to the first contact, layered and levelled",
+      "sha256": "0d088e897d20ec59d8df156ce4168c81be21f5f28f190a56fcaec79bdd5c9451"
     }
   ],
   "vehicleBakeInputs": {
@@ -84092,7 +84118,7 @@
   "surfaceTiles": {
     "path": "src/detail/surface-tiles.bin",
     "sha256": "ec9eccc31d5a2f834211c3aaf0a47b0b32b0fbd3b266742b3aac0c422ef557e3",
-    "layout": "14 × 256 × 256 RGBA8. Layers 0–10: normal XY, roughness, cavity AO. Layers 11–13: height, four materials per layer.",
+    "layout": "14 \u00d7 256 \u00d7 256 RGBA8. Layers 0\u201310: normal XY, roughness, cavity AO. Layers 11\u201313: height, four materials per layer.",
     "sources": [
       {
         "name": "Plastered Wall 04",

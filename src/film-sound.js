@@ -46,7 +46,7 @@ export function sounds() {
     heart() { tone(62, 38, .16, .4); setTimeout(() => tone(54, 34, .18, .28), 170) },
     tap() { noise(2600, .035, .06, 2) },
     step() { noise(300, .09, .07, .8) },
-    scrape() { noise(520, 1.5, .24, 2.5); tone(88, 67, 1.4, .05, 'sawtooth') },
+    scrape(seconds = .85) { noise(520, seconds, .24, 2.5); tone(88, 67, seconds, .05, 'sawtooth') },
     chair() { if (!foley('chair')) noise(520, .9, .16, 2.5) },
     glass() { foley('glass-down') },
     smash() { foley('smash'); noise(4200, .6, .2, .6); noise(900, .25, .2, .7); for (let i = 0; i < 7; i++) setTimeout(() => tone(2400 + Math.random() * 2600, 1800, .18, .05, 'triangle'), 40 + i * 55) },

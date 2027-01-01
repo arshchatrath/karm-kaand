@@ -383,10 +383,10 @@ export async function playDream(engine, canvas) {
   title.remove()
 
   // A1, A2: the fan, then the phone.
-  await pause(.7)
+  await pause(.5)
   sound.buzz()
-  await pause(1.1)
-  film.fromBlack(1600)
+  await pause(.7)
+  film.splash({ seconds: 1.9 })
   await pause(2.4)
   phone.open('chat', { ...PHONE_CONTACTS.manu, time: '7:12', date: 'Friday', editable: false, sendable: false, navigation: false })
   phone.showMessage(QUESTION)
@@ -603,10 +603,10 @@ export async function playDream(engine, canvas) {
     head.rotate(Vector3.Up(), -.85, Space.WORLD, skin) // her face turned further away
 
     HEAVE_STARTS.forEach((start, i) => once('heave ' + i, start, () => { sound.scrape(); film.kick(.03) }))
-    once('voice', GRIP + .6, () => { voice = say('D080', .45, 'Ladki') }) // her name would give the date away
+    once('voice', GRIP + .3, () => { voice = say('D080', .45, 'Ladki') }) // her name would give the date away
     once('look', HEAVE_STARTS[0] + .3, () => kabir.lookAt(new Vector3(-2.2, 1.5, spot - 2)))
     once('jolt', JOLT, () => { broken = breakSheet() })
-    once('slide', LET_GO, sound.scrape)
+    once('slide', LET_GO, () => sound.scrape(1.1))
     once('gone', BLACK, finish)
   }
   const show = () => stage.render()

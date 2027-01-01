@@ -1,9 +1,13 @@
-"""Cut the downloaded recordings (docs/SOUND_PLAN.md) into the game's ambience beds and effects."""
+"""Cut the downloaded recordings (docs/SOUND_PLAN.md) into the game's ambience beds and effects.
+
+Name some to pack only those: python tools/pack_sounds.py splash
+"""
 import hashlib
 import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 
 from place import ROOT, file_lock
 
@@ -29,6 +33,7 @@ CUES = {
     "glass-down": (-3, [(R + "dishes_01.ogg", .025, .7, 0, 0), ("rubberduck-100-2/sfx100v2_wood_hit_02.ogg", .005, .2, 0, -10)]),
     "phone-table": (-3, [(FS + "phone-on-wood.ogg", .09, .42, 0, 0)]),
     "smash": (-2, [("rubberduck-break/bfh1_wood_breaking_01.ogg", .015, .3, 0, 0), ("rubberduck-break/bfh1_glass_breaking_02.ogg", 0, .4, 0, 0), ("rubberduck-break/bfh1_glass_falling_01.ogg", .01, .4, 190, -5), ("rubberduck-break/bfh1_wood_falling_02.ogg", 0, .4, 520, -4)]),
+    "splash": (-3, [(R + "splash_01.ogg", 0, .7, 0, 0), (R + "splash_01.ogg", .02, .6, 190, -11)]),
     "copier": (-4, [(FS + "copy-machine.ogg", 1.5, 7.5, 0, 0)]),
     "rat": (-4, [(FS + "rat-squeak.ogg", .11, .9, 0, 0)]),
     "siren": (-6, [(FS + "distant-siren.ogg", 11, 6.5, 0, 0)]),
@@ -58,7 +63,7 @@ def pack(name, parts, out, graph, target, word, rate, stage):
            "-c:a", "libvorbis", "-q:a", rate, out)
 
 
-def main():
+def main(only=()):
     from tempfile import TemporaryDirectory
     sources = {row["file"]: row for row in json.loads((LIBRARY / "sources.json").read_text(encoding="utf-8"))["files"]}
     rows, credited = [], {}
@@ -66,6 +71,8 @@ def main():
         stage = Path(temp)
         made = []
         for name, (target, seconds, parts) in BEDS.items():
+            if only and name not in only:
+                continue
             fade = 2 if seconds > 9 else 1
             graph = ";".join(f"[{i}:a]aresample=48000,aformat=channel_layouts=mono,atrim={start}:{start + seconds + fade},asetpts=PTS-STARTPTS,{tone},volume={gain}dB[p{i}]"
                              for i, (_, start, gain, tone) in enumerate(parts))
@@ -77,6 +84,8 @@ def main():
             pack(name, parts, out, graph, target, "mean", 1, stage)
             made.append((name, parts, out, "Trimmed, filtered, layered, blended tail into head and levelled as a loop"))
         for name, (target, parts) in CUES.items():
+            if only and name not in only:
+                continue
             graph = ";".join(f"[{i}:a]aresample=48000,aformat=channel_layouts=mono,atrim={start}:{start + length},asetpts=PTS-STARTPTS,afade=t=out:st={length * .8:.3f}:d={length * .2:.3f},volume={gain}dB,adelay={delay}[p{i}]"
                              for i, (_, start, length, delay, gain) in enumerate(parts))
             graph += ";" + "".join(f"[p{i}]" for i in range(len(parts))) + f"amix=inputs={len(parts)}:normalize=0:duration=longest[out]"
@@ -116,4 +125,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1:])
