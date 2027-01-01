@@ -1,3 +1,4 @@
+import { offerChoices } from './choices.js'
 import { cueForCaption, line, playVoice, stopVoice } from './dialogue.js'
 import './story-fall.css'
 import { chapterTitle } from './chapters.js'
@@ -71,7 +72,7 @@ export function playFall(zip, finish, filmed = false) {
         reply.dataset.letter = ''
         return reply
       }))
-      actions.firstElementChild.focus()
+      offerChoices(actions)
       return
     }
     const [seconds, place, heading, words] = shots[index++]

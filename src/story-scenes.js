@@ -1,3 +1,4 @@
+import { offerChoices } from './choices.js'
 import { line, playVoice, stopVoice } from './dialogue.js'
 
 export const dream = ['D010', 'D020', 'D030', 'D040', 'D050', 'D060', 'D070', 'D080']
@@ -47,7 +48,7 @@ export function playScene({ title, cues, finish, choice, opening, cancel, choice
         button.onclick = () => complete(value)
         return button
       }))
-      dialog.querySelector('nav button')?.focus()
+      offerChoices(nav)
       if (choiceTimeout) timeout = setTimeout(() => complete(choiceTimeout.value), choiceTimeout.ms)
     } else complete()
   }

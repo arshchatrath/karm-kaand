@@ -8,3 +8,5 @@
   font: 700 15px/1 'Hind', 'Segoe UI', sans-serif; text-shadow: none;
 }
 html #story-phone .lettered [data-letter]::before { float: left; margin-top: 1px; background: #06695d; color: #fff; }
+/* The set itself holds the keyboard until a choice is picked (src/choices.js). */
+html .lettered:focus { outline: 0; }

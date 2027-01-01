@@ -1,4 +1,5 @@
 // Plays the filmed story scenes of chapters 2 to 5. src/story-sets.js says who stands where, what is said and from which camera.
+import { offerChoices } from './choices.js'
 import { Vector3 } from '@babylonjs/core/Maths/math.vector.js'
 import style from './ira-meet.css?inline'
 import './story-film.css'
@@ -285,7 +286,7 @@ export function createFilms(scene, view, { world, camera, floor, storage, sunDir
         replies.append(bar)
         timer = setTimeout(() => finish(other), seconds * 1000)
       }
-      replies.firstElementChild.focus()
+      offerChoices(replies)
     })
 
     let result = true, failed

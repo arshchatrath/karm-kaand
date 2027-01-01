@@ -1,3 +1,4 @@
+import { offerChoices } from './choices.js'
 import { Vector3 } from '@babylonjs/core/Maths/math.vector.js'
 import { loadPerson } from './people.js'
 import { rememberMeeting } from './story.js'
@@ -201,7 +202,7 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
         }
         replies.append(button)
       }
-      replies.firstElementChild.focus()
+      offerChoices(replies)
     }
     next.textContent = stage || failed ? 'Next' : i < script.length-1 ? 'Next' :
       'Sunday · Visit Ira'
