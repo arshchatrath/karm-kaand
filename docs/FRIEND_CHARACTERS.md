@@ -15,7 +15,7 @@ You are making characters for Karm-Kaand, a third-person satire set around a fic
 
 ## Read first
 
-`AGENTS.md`, `docs/STORY.md`, `docs/STORY_DRAFT.md`, `docs/VISUAL_BIBLE.md`, `docs/SOURCING.md`. Then run `npm ci`, `npm test` and `npm run dev`, and open `/people.html?person=guard` on the dev server. Tell me your plan and wait for my OK.
+`AGENTS.md`, `docs/story/SCRIPT.md`, `docs/VISUAL_BIBLE.md`, `docs/SOURCING.md`. Then run `npm ci`, `npm test` and `npm run dev`, and open `/people.html?person=guard` on the dev server. Tell me your plan and wait for my OK.
 
 ## What to make
 

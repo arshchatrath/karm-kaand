@@ -1,6 +1,6 @@
 # Post-demo implementation plan
 
-Build in this order: **environment → character development → interactions**. Work from [the TODO](TODO.md), [the city plan](CITY_PLAN.md), and [the story draft](STORY_DRAFT.md). Keep the all-levels demo playable between batches. Review places one at a time with the user before counting them as finished.
+Build in this order: **environment → character development → interactions**. Work from [the TODO](TODO.md), [the city plan](CITY_PLAN.md), and [the script](../story/SCRIPT.md). Keep the all-levels demo playable between batches. Review places one at a time with the user before counting them as finished.
 
 Use the [approved city map](reference/karm-kaand-city-map.png) from 30 December 2026 for street alignment and place locations. The [connected city plan](CONNECTED_CITY_PLAN.md) tracks measured geometry, phased connections and story access.
 

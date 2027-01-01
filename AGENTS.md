@@ -2,7 +2,7 @@
 
 Third-person satirical story game. Stack: Babylon.js, Vite, Electron, plain JavaScript (ES modules).
 
-Read only what the task needs: `docs/BRIEF.md` (master brief), `GAME_DESIGN.md` (systems, gates), `STORY.md`, `VISUAL_BIBLE.md`, `SOURCING.md`, `DEPLOYMENT.md`, `assets.json`.
+Read only what the task needs: `docs/BRIEF.md` (master brief), `GAME_DESIGN.md` (systems, gates), `docs/story/SCRIPT.md` (the only storyline), `VISUAL_BIBLE.md`, `SOURCING.md`, `DEPLOYMENT.md`, `assets.json`.
 
 ## Commands
 
@@ -27,4 +27,4 @@ Pushing `main` publishes https://kaand.live. Run the tests and `npm run site` fi
 - Saves are versioned JSON; bad or blocked storage must not crash.
 - Search before making any 3D element, material or animation. First the files the user already saved in `C:/dev/karm-assets` (list and pictures: `docs/LOCAL_LIBRARY.md`), then the web: Poly Haven, ambientCG (materials), Sketchfab, Fab, Mixamo (animation). Build it yourself only if nothing fits, and say what was searched. Accept only licences that allow a commercial game; skip NonCommercial, NoDerivatives, Editorial, Unreal-only and "no AI" items. The user decides what goes in the public repository.
 - Reuse before writing; no new dependency without a reason stated in the report.
-- Current gate is in `GAME_DESIGN.md`. On 28 December 2026 the user signed off on building the places, missions and background people in `docs/CITY_PLAN.md` and `docs/STORY_DRAFT.md`, using Sol workers. Anything outside those two files still needs explicit user sign-off, and the user reviews each place before it counts as finished.
+- Current gate is in `GAME_DESIGN.md`. On 28 December 2026 the user signed off on building the places, missions and background people in `docs/CITY_PLAN.md` and the story draft, using Sol workers. On 1 January 2027 the user made `docs/story/SCRIPT.md` (with the Chai Point rewrite) the only storyline; earlier story files were removed. Anything outside `CITY_PLAN.md` and `SCRIPT.md` still needs explicit user sign-off, and the user reviews each place before it counts as finished.

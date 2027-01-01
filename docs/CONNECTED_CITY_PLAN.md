@@ -152,7 +152,7 @@ Replace the current south-arm junkyard transfer with the barricaded end shown on
 
 ### Day, night and story
 
-The order follows [STORY_DRAFT.md](STORY_DRAFT.md), including the later swap: the guard meets Kabir in the junkyard, and the unfinished building is the den.
+The order follows [SCRIPT.md](story/SCRIPT.md): the guard meets Kabir in the junkyard, and the unfinished building is the den.
 
 | Story state | Streets | Gates |
 | --- | --- | --- |

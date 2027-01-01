@@ -6,7 +6,7 @@ Status words: idea, assets found, built, in game, approved.
 
 ## Places
 
-Chapters follow [STORY_DRAFT.md](STORY_DRAFT.md). The approved layout puts the Junkyard west of the Unfinished Building on Kabadi Road. The later story draft uses the Junkyard for the guard meetings and the Unfinished Building for the goons' den. Rows 6–8 below record the current build's earlier mission setup.
+Chapters follow [SCRIPT.md](story/SCRIPT.md). The approved layout puts the Junkyard west of the Unfinished Building on Kabadi Road. The later story draft uses the Junkyard for the guard meetings and the Unfinished Building for the goons' den. Rows 6–8 below record the current build's earlier mission setup.
 
 The city guide (M) lists thirteen destinations, counting the day and night versions of Kabir's lane separately. It shows progress through seven chapters and remains closed during active missions. The guide, autos, walking exits and direct links all check chapter progress. Finishing the office opens study night. Studying unlocks the exam hall. Finishing the exam scene opens the station and studio for exploration.
 

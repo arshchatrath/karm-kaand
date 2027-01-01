@@ -11,7 +11,7 @@ You are working with me on Karm-Kaand (working title "Project Margin"), a cinema
 ## Before you change anything
 
 1. Check `git status` and fetch the private GitHub repository. Start `character/kabir` from current `origin/main` if no Kabir branch exists. Preserve any existing branch or uncommitted work.
-2. Read `AGENTS.md`, `docs/PROGRESS.md`, `docs/GAME_DESIGN.md`, `docs/STORY_DRAFT.md`, `docs/VISUAL_BIBLE.md`, and `docs/SOURCING.md`. Run `npm ci`, `npm test`, `python -m pytest -q tests` and `npm run dev` (on Windows PowerShell use `npm.cmd`). Look at the classroom and `?scene=street`. Local Blender downloads are outside the repo, so work from the baked game files and report any missing local sources.
+2. Read `AGENTS.md`, `docs/PROGRESS.md`, `docs/GAME_DESIGN.md`, `docs/story/SCRIPT.md`, `docs/VISUAL_BIBLE.md`, and `docs/SOURCING.md`. Run `npm ci`, `npm test`, `python -m pytest -q tests` and `npm run dev` (on Windows PowerShell use `npm.cmd`). Look at the classroom and `?scene=street`. Local Blender downloads are outside the repo, so work from the baked game files and report any missing local sources.
 3. Tell me in a few lines what you understood, your plan and the files you will touch. Wait for my OK.
 
 `AGENTS.md` describes an orchestrator and workers. For this job you are the worker and I give the orders. Its rules on spending, sourcing, licences and fiction always apply.

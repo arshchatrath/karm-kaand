@@ -1,6 +1,6 @@
 # Build contract for parallel workers
 
-One orchestrator, several workers in one checkout. Read `AGENTS.md`, `CITY_PLAN.md` and `STORY_DRAFT.md` first. Do the work yourself, start no subagents, do not commit, push, buy, log in or upload. Touch only the files your task lists; report anything else. Never undo another worker's changes.
+One orchestrator, several workers in one checkout. Read `AGENTS.md`, `CITY_PLAN.md` and `story/SCRIPT.md` first. Do the work yourself, start no subagents, do not commit, push, buy, log in or upload. Touch only the files your task lists; report anything else. Never undo another worker's changes.
 
 **Authorisation:** the user has signed off on building beyond the classroom; see the dated sign-off at the end of `GAME_DESIGN.md`. That is the "explicit user sign-off" `AGENTS.md` asks for, so do not stop at the classroom gate.
 

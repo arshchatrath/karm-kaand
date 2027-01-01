@@ -813,7 +813,7 @@ At minimum, maintain:
 - `AGENTS.md` — Persistent development and orchestration instructions.
 - `README.md` — Project overview and setup.
 - `docs/GAME_DESIGN.md` — Gameplay systems and overall game design.
-- `docs/STORY.md` — Narrative, characters and chapter progression.
+- `docs/story/SCRIPT.md` — The only storyline: chapters, dialogue, choices and scene order.
 - `docs/VISUAL_BIBLE.md` — Art direction and visual acceptance criteria.
 - `docs/ARCHITECTURE.md` — Technical architecture.
 - `docs/ASSET_REGISTRY.md` — Asset sources and licensing.

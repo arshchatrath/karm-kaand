@@ -33,7 +33,7 @@ Bounced light is path traced in Blender Cycles and shipped as a lightmap (`publi
 - Street weak spots: no people, dark empty shops, plain sky.
 - New places: add an entry to `places` in `src/place.js` and ship `<prefix>.json`, `.bin` and `-*.webp` in the street's format.
 - Face study: removed on 28 December. It never entered the game; the last version is in commit 10c9a28.
-- Story and place order: [story draft](STORY_DRAFT.md), [city plan](CITY_PLAN.md).
+- Story and place order: [script](story/SCRIPT.md), [city plan](CITY_PLAN.md).
 - Working with a teammate: [prompt for their AI](TEAMMATE_PROMPT.md).
 
 ## Morning of 28 December 2026, 7:52 AM
