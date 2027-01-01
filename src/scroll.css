@@ -1,0 +1,19 @@
+/* One scrollbar for every panel in the game: a thin rounded amber bar in a faint glass track that thickens on hover.
+   Chromium (the desktop game and most browsers) draws it from the ::-webkit-scrollbar rules; other browsers get the colours.
+   The phone keeps its own (phone.css). */
+:root { --scroll-thumb: linear-gradient(180deg, #ffdf9e, #f0ae4e 55%, #c97a25); --scroll-edge: rgb(42 22 6 / .85); }
+:not(#story-phone, #story-phone *)::-webkit-scrollbar { width: 12px; height: 12px; }
+:not(#story-phone, #story-phone *)::-webkit-scrollbar-track {
+  margin: 14px 0; border-radius: 99px;
+  background: linear-gradient(90deg, transparent 4px, rgb(255 240 210 / .1) 4px 8px, transparent 8px);
+}
+:not(#story-phone, #story-phone *)::-webkit-scrollbar-thumb {
+  border-radius: 99px; border: 3px solid transparent; background: var(--scroll-thumb) padding-box;
+  box-shadow: inset 0 1px 0 rgb(255 250 235 / .7), inset 0 0 0 1px var(--scroll-edge);
+}
+:not(#story-phone, #story-phone *)::-webkit-scrollbar-thumb:hover { border-width: 2px; }
+:not(#story-phone, #story-phone *)::-webkit-scrollbar-thumb:active { background: linear-gradient(180deg, #fff0c8, #f7c26a) padding-box; }
+:not(#story-phone, #story-phone *)::-webkit-scrollbar-corner { background: transparent; }
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-width: thin; scrollbar-color: #f0ae4e rgb(255 240 210 / .1); }
+}

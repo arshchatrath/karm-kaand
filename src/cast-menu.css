@@ -67,7 +67,6 @@ body.solid-panels #cast-menu::backdrop { backdrop-filter: none; }
 #cast-menu .cast-roster {
   overflow: auto;
   overscroll-behavior: contain;
-  scrollbar-color: #86745d transparent;
   padding-right: 10px;
 }
 

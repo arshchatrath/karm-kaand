@@ -1,0 +1,16 @@
+/* The game's own cursors: an amber arrow, and a liquid drop for anything that can be pressed or dragged.
+   Files in public/cursors (drawn for this game). Each keeps the system cursor as its fallback. Vite rewrites /cursors/ under --base=./. */
+:root {
+  --cursor-arrow: url('/cursors/arrow.svg') 4 3, default;
+  --cursor-press: url('/cursors/press.svg') 16 16, pointer;
+  --cursor-grab: url('/cursors/grab.svg') 16 16, grab;
+  --cursor-grabbing: url('/cursors/grabbing.svg') 16 16, grabbing;
+}
+html, body, canvas { cursor: var(--cursor-arrow); }
+/* Stylesheets say `cursor: pointer` on what can be pressed; these rules give it the drop instead. */
+:is(a[href], button, summary, select, label[for], [role="button"], input:is([type="checkbox"], [type="radio"], [type="range"])):not(:disabled) { cursor: var(--cursor-press) !important; }
+:is(button, input, select):disabled { cursor: var(--cursor-arrow) !important; }
+#story-prompt, #pause-trigger, #city-guide-trigger { cursor: var(--cursor-press) !important; }
+#cast-menu canvas { cursor: var(--cursor-grab) !important; }
+#cast-menu canvas:active { cursor: var(--cursor-grabbing) !important; }
+input:is([type="text"], [type="search"], [type="email"]), textarea { cursor: text; }
