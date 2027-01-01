@@ -2,8 +2,8 @@ import { continueURL } from './checkpoints.js'
 import { webDemo } from './city-route.js'
 import { firebaseConfig } from '../website/firebase-config.js'
 
-// A static two-channel displacement map bends the background inward at the rim.
-// Flat centre and unfiltered foreground keep the dialogue legible.
+// A static two-channel displacement map bends the background like a drop of water: a wide rolled rim
+// and a slight swell across the middle. Only the backdrop bends; the text above it stays sharp.
 function prepareLens() {
   const canvas=document.createElement('canvas')
   const size=canvas.width=canvas.height=192
@@ -13,8 +13,8 @@ function prepareLens() {
     const x=(i%size+.5)*2/size-1
     const y=(Math.floor(i/size)+.5)*2/size-1
     const k=4*i
-    map.data[k]=128-116*x**13
-    map.data[k+1]=128-116*y**13
+    map.data[k]=128-100*x**7-16*x
+    map.data[k+1]=128-100*y**7-16*y
     map.data[k+3]=255
   }
   ctx.putImageData(map,0,0)

@@ -33,12 +33,17 @@ function follow(event) {
   box.style.setProperty('--gy', ((event.clientY - top) / height * 100).toFixed(1) + '%')
 }
 
-// Layer 2: the caustics drift slowly. Twice a second is enough; the stylesheet eases between steps.
+// Layer 2: the caustics drift. Twice a second is enough; the stylesheet eases between steps.
 function drift() {
-  const flow = (11 + 11 * Math.sin(performance.now() / 2100)).toFixed(1) + '%'
+  // Two slow waves out of step, so the light wanders rather than swinging back and forth.
+  const t = performance.now() / 1000
+  const flow = (18 + 18 * Math.sin(t / 1.3)).toFixed(1) + '%', swell = (12 * Math.sin(t / 1.9 + 1)).toFixed(1) + '%'
   for (const box of live) {
     if (!box.isConnected) live.delete(box)
-    else if (box.checkVisibility?.() ?? true) box.style.setProperty('--flow', flow)
+    else if (box.checkVisibility?.() ?? true) {
+      box.style.setProperty('--flow', flow)
+      box.style.setProperty('--swell', swell)
+    }
   }
 }
 
