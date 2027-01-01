@@ -14,8 +14,9 @@ Already done: all 99 spoken lines match the script word for word, and each has a
 - [ ] **User to check in the game:** the chai seller behind the Basti kirana counter, the view from Ira's windows without the old skyline, the splash opening and the faster push.
 - [ ] **User to decide:** hold the shot of Shamsher at the gate longer (it is easy to miss).
 
-## Done on 1 and 2 January 2027, not published
+## Done on 1 and 2 January 2027
 
+- [x] **Chapter 2 is open on the website.** It ends after the Sunday visit with “Chapter 3 is coming soon”. (`src/city-route.js`)
 - [x] **Chapter 5 in two parts.** “Final One” (from Shamsher's map to the exam office) and “Anjaam” (the last sequence), each with a card, a level menu entry and its name in the corner. (`src/chapters.js`, `src/story-sets.js`)
 - [x] **Gate at Ira's house.** Press E and it swings open; it shuts behind Kabir. (`src/swing-gate.js`)
 - [x] **“A few hours later”** card in the Sunday visit, opening with the splash. (`src/story-film.js`)

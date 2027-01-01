@@ -596,7 +596,12 @@ async function start() {
       label: 'Talk to Ira', reach: 2.1, point: () => pointAt(atDoor),
       available: () => phase === 'day' && !journey.visited && !missionDone('house') && Boolean(world.loaded.get('house')),
       run() {
-        const finish = () => { remember('visited'); storyCut() }
+        const finish = () => {
+          remember('visited')
+          // The website's last chapter ends here, in the dark the film leaves behind.
+          if (webDemo) mountEndTitle('CHAPTER 3 IS COMING SOON').addEventListener('close', storyCut, { once: true })
+          else storyCut()
+        }
         show('houseVisit', finish, () => playScene({ title: 'Sunday afternoon', cues: houseVisit, finish }))
       }
     })

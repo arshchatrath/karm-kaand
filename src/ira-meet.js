@@ -12,8 +12,6 @@ import { LANDING } from './rooftop-landing.js'
 import { line, loadVoices, playVoice, stopVoice } from './dialogue.js'
 import { mountPhone } from './phone-mount.js'
 import { foley } from './foley.js'
-import { webDemo } from './city-route.js'
-import { mountEndTitle } from './epilogue.js'
 
 const voiced = (id, expression) => {
   const { speaker, text } = line(id)
@@ -313,7 +311,6 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
         if (crossing) cross()
       }
     }
-    if (stage && completed && webDemo) mountEndTitle('CHAPTER 2 IS COMING SOON')
     if (shak === SHAK_LIMIT) {
       i = shak = 0
       answer = undefined

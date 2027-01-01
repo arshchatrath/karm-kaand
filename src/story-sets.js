@@ -99,7 +99,7 @@ export function storySets(scene) {
       }, then: stage => stage.wait(1.2) },
     ]
   }
-  houseVisit.end = { at: [-2.95, -8.04], yaw: Math.PI } // on the pavement outside her door
+  houseVisit.end = { at: [-2.95, -8.04], yaw: Math.PI / 2 } // outside her door, looking along the pavement: facing the road would put the camera in the gateway
   houseVisit.shots.gate = { at: [-2.6, 1.7, -3.4], to: [-2.5, 1.65, -3.8], look: [.1, 1.25, -10], fov: .5, seconds: 7 }
 
   // ---------------------------------------------------------------- Chapter 3

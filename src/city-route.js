@@ -47,7 +47,8 @@ export function saveJourney(storage, journey) {
 // The public web build stops after chapter 2. tools/site.mjs sets the flag; the desktop and dev builds have no limit.
 // To publish more chapters, take their places out of afterDemo and move the ending in cityRoute.
 export const webDemo = import.meta.env?.VITE_DEMO === '1'
-const afterDemo = ['rooftop', 'house', 'junkyard', 'site', 'office', 'basti-night', 'hall', 'platform', 'studio']
+const DEMO_CHAPTERS = 2 // index.html caps its title card at the same number
+const afterDemo = ['junkyard', 'site', 'office', 'basti-night', 'hall', 'platform', 'studio']
 
 // All routes use this single unlock list, including scene links and walking exits.
 // A completed mission from an earlier build still unlocks visits to that place.
@@ -72,7 +73,7 @@ export function chapterAccess(state, done) {
 }
 
 export function stageNumber(state, done) {
-  if (state.demo) return 1
+  if (state.demo) return Math.min(DEMO_CHAPTERS, stageNumber({ ...state, demo: false }, done))
   if (state.deal || done('office')) return 5
   // Outside the joined city (world=0) the house mission comes before the deal, so it is not the fourth chapter.
   if (state.micOffer || state.oneWorld && done('house')) return 4
@@ -93,7 +94,7 @@ export function cityRoute(name, state, done) {
     return { id, label, note: locked ? access[id] : why ?? note, locked, ...mark && { mark } }
   })
   const beat = (next, objective, action, mode = 'travel') => ({ next, objective, action, mode, destinations, chapter, chapterCount: CHAPTERS.length, part: chapterPart(chapter, done('office')) })
-  if (state.demo && (['rooftop', 'house'].includes(state.ira) || state.visited || done('house') || done('site') || done('office'))) return beat(null, 'To be continued. Chapter 2 is coming soon.', 'Keep exploring', 'stay')
+  if (state.demo && (state.visited || done('house') || done('site') || done('office'))) return beat(null, 'To be continued. Chapter 3 is coming soon.', 'Keep exploring', 'stay')
   if (done('office')) {
     // The mission ends out on the street with the copy; the night at the desk follows as the film.
     if (state.oneWorld && name === 'office' && !state.examOver && !state.studied)

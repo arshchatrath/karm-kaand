@@ -93,6 +93,7 @@ if (['basti', 'street', 'road', 'junkyard'].includes(asked)) {
   } catch {}
 }
 if (line === 'Morning batch' && new URLSearchParams(location.search).get('via') === 'street:6') line = 'Evening batch'
+if ('%VITE_DEMO%' === '1' && chapter > 2) title = chapters[chapter = 2] // the website stops after chapter 2, see src/city-route.js
 if (parts[chapter]) { // the second part starts once the exam office is done
   let over = false
   try { over = JSON.parse(localStorage.getItem('margin.mission.office'))?.done } catch {}
