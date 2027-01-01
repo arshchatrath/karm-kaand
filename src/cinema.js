@@ -72,6 +72,7 @@ export function createCinema(scene, camera, { lens = camera, grade = false } = {
     pipeline,
     get active() { return Boolean(current) },
     shot(next) {
+      scene.filmRunning = true // player.js leaves its own picture alone until then
       current = next
       time = 0
       soften(soft && next.blur !== false)
@@ -82,6 +83,7 @@ export function createCinema(scene, camera, { lens = camera, grade = false } = {
       current = { ...next, at: mix(current.at, next.at, t), look: mix(current.look, next.look, t), fov: current.fov + (next.fov - current.fov) * t }
     },
     release() {
+      scene.filmRunning = false
       current = null
       soften(false)
     },

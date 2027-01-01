@@ -151,6 +151,17 @@ export function along(walk, distance) {
   return [x + (u - x) * part, z + (v - z) * part]
 }
 
+/** Colour and strength of the lamp over someone. */
+export function lightPerson(root, light) {
+  const strength = Math.max(...light), colour = Color3.FromArray(light).scale(1 / strength)
+  for (const { material } of root.getChildMeshes()) {
+    if (!material || !('directIntensity' in material)) continue // the contact shadow
+    // A roof hides the sky, so there is little of it left to shine on hair.
+    Object.assign(material, { directIntensity: strength, environmentIntensity: strength * .3, albedoColor: colour })
+    if (material.name === 'strands') material.specularIntensity = .3
+  }
+}
+
 /** Follow the authored round, rechecking the next leg against nearby people and scenery. */
 function stroll(scene, person, walk, light, box, player, bounds, obstacles) {
   let index = 1, wait = 0, walking = false
@@ -229,15 +240,7 @@ export async function installCast(scene, name, { guests = [], live, walk: bounds
     if (closed || scene.isDisposed) return person.dispose()
     const materials = root.getChildMeshes().map(mesh => mesh.material)
     if (part.dye) new Dye(materials.find(material => material?.name === 'solid'), part.dye, SHIRTS[part.person])
-    if (part.light) {
-      const strength = Math.max(...part.light), colour = Color3.FromArray(part.light).scale(1 / strength)
-      for (const material of materials) {
-        if (!('directIntensity' in material)) continue // the contact shadow
-        // A roof hides the sky, so there is little of it left to shine on hair.
-        Object.assign(material, { directIntensity: strength, environmentIntensity: strength * .3, albedoColor: colour })
-        if (material.name === 'strands') material.specularIntensity = .3
-      }
-    }
+    if (part.light) lightPerson(root, part.light)
     const unlit = light?.follow(root, { shadow: false }) // people draw their own shadow
     const box = [x, z, BODY, BODY]
     if (part.obstacle !== false) obstacles.push(box)

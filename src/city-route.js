@@ -26,7 +26,7 @@ export function loadJourney(storage) {
   try { data = JSON.parse(storage.getItem(journeyKey)) } catch { /* unavailable or invalid */ }
   const old = Object.fromEntries(['job','deal'].map(k => [k, data?.v === 1 && data[k] === true]))
   if (data?.v !== 1) return old
-  for (const key of ['dream', 'visited', 'micOffer']) if (data[key] === true) old[key] = true
+  for (const key of ['dream', 'packed', 'visited', 'micOffer']) if (data[key] === true) old[key] = true
   if (data.zip === 'open' || data.zip === 'closed') old.zip = data.zip
   return old
 }

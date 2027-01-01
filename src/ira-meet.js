@@ -68,7 +68,8 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
     for (const person of [actor,kabir]) floor.follow(person.root,{shadow:false})
     film = createRoofFilm(scene,scene.activeCamera,actor,kabir)
   }
-  place.obstacles.push(roofDay ? [x,z,.4,.4] : [x,z,2.5,.8])
+  const body = roofDay ? [x,z,.4,.4] : [x,z,2.5,.8]
+  place.obstacles.push(body)
   const dialog = document.createElement('dialog')
   dialog.id = 'ira-meet'
   dialog.setAttribute('aria-label', roofDay ? 'On the coaching rooftop' : 'First date with Ira')
@@ -190,7 +191,25 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
     next.textContent = stage || failed ? 'Next' : i < script.length-1 ? 'Next' :
       'Sunday · Visit Ira'
   }
-  let completed = false, rooftopFloor = 0
+  let completed = false, rooftopFloor = 0, crossing = false, helped = false
+  // Across the open roof to the foot of the slab, where she waits for his hand.
+  const WAIT = [-2.75, 4.15]
+  const cross = () => {
+    crossing = false
+    const path = [[-5.4, .6], WAIT].map(([a, b]) => new Vector3(a, 0, b))
+    actor.lookAt(null)
+    actor.moveTo(path[0])
+    const walk = scene.onBeforeRenderObservable.add(() => {
+      const { x: a, z: b } = actor.root.position
+      x = body[0] = a; z = body[1] = b
+      if (dialog.open) return scene.onBeforeRenderObservable.remove(walk)
+      if (Math.hypot(a - path[0].x, b - path[0].z) > .05) return
+      position = path.shift()
+      if (path.length) return actor.moveTo(path[0])
+      scene.onBeforeRenderObservable.remove(walk)
+      actor.root.rotation.y = Math.PI
+    })
+  }
   const finish = async () => {
     if (stage) {
       lines.hidden = true
@@ -232,9 +251,7 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
     if (roofDay && params.get('world') !== '0' && i === 2) {
       i++
       rooftopFloor = 1
-      ;[x, z] = LANDING.stand.ira
-      position = new Vector3(x, LANDING.y, z)
-      actor.root.position.copyFrom(position)
+      crossing = true
       return dialog.close()
     }
     if (!answer || answer.advances) i++
@@ -267,6 +284,7 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
       else {
         actor.root.position.copyFrom(position)
         actor.play('idle')
+        if (crossing) cross()
       }
     }
     if (stage && completed && webDemo) mountEndTitle('CHAPTER 2 IS COMING SOON')
@@ -280,6 +298,7 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
     camera.fov = saved[2]
     camera.attachControl(document.querySelector('canvas'),true)
     document.body.classList.remove('on-date')
+    if (roofDay && completed) meeting.after?.()
   }
   dialog.onkeydown = e => {
     if (e.code === 'Escape' || e.code === 'Tab') return
@@ -291,12 +310,13 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
       if (!lines.hidden && !lost) (e.code === 'ArrowLeft' ? back : next).click()
     }
   }
-  return {
+  const meeting = {
     /** Her father's job lands: the stall goes quiet around it. */
     get hush() { return dialog.open && answer?.beats[beat]?.[4] === 'C062' },
     get at() { return [x,z] },
     get floor() { return rooftopFloor },
-    label: stage && 'Table par baitho',
+    get task() { return rooftopFloor && !completed ? 'Ira ke saath tanki wali chhat par chadho, phir usse haath do.' : undefined },
+    get label() { return stage ? 'Table par baitho' : rooftopFloor ? 'Haath do' : undefined },
     open: () => dialog.open || closing,
     get available() { return !completed },
     start() {
@@ -311,7 +331,9 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
       document.body.classList.add('on-date')
       lines.hidden = true
       dialog.showModal()
-      film.open(rooftopFloor ? 'slab' : 'floor').then(() => {
+      const hand = rooftopFloor && !helped ? film.help() : Promise.resolve()
+      helped ||= Boolean(rooftopFloor)
+      hand.then(() => film.open(rooftopFloor ? 'slab' : 'floor')).then(() => {
         if (!dialog.open) return
         lines.hidden = false
         draw()
@@ -319,4 +341,5 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
       })
     }
   }
+  return meeting
 }

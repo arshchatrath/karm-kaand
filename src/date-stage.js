@@ -43,7 +43,7 @@ export function shotFor({ cue, who, choosing = false, step }) {
   return who === 'Ira' ? 'ira' : 'kabir'
 }
 
-function phone(scene, name) {
+export function phone(scene, name) {
   const root = new TransformNode(name, scene)
   const body = CreateBox(name, { width: .072, height: .008, depth: .15 }, scene)
   body.parent = root
@@ -87,7 +87,7 @@ function phone(scene, name) {
   return { root, show }
 }
 
-function chai(scene) {
+export function chai(scene) {
   const glass = CreateLathe('chai glass', { shape: [[0, .004], [.022, .004], [.024, .03], [.031, .088], [.0295, .088], [.0225, .031], [0, .01]].map(([x, y]) => new Vector3(x, y, 0)), tessellation: 20, sideOrientation: 2 }, scene)
   const clear = glass.material = new PBRMaterial('chai glass', scene)
   clear.albedoColor = new Color3(.85, .9, .88)

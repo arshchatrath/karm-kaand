@@ -78,6 +78,15 @@ if (asked === 'house') {
     }
   } catch {}
 }
+// The lane and the roads between places belong to whichever chapter the story has reached.
+if (['basti', 'street', 'road'].includes(asked)) {
+  try {
+    const journey = JSON.parse(localStorage.getItem('karm-kaand:journey'))
+    const reached = journey?.deal ? 5 : journey?.micOffer ? 4 : journey?.visited ? 3 :
+      JSON.parse(localStorage.getItem('karm-kaand:ira'))?.stage === 'roof' ? 2 : 1
+    if (reached > chapter) title = chapters[chapter = reached]
+  } catch {}
+}
 if (line === 'Morning batch' && new URLSearchParams(location.search).get('via') === 'street:6') line = 'Evening batch'
 document.title = `Project Margin | ${title} \u00b7 ${line}`
 const titleCard = `<small>0${chapter} &nbsp; / &nbsp; ${line}</small><h1>${title.replace('&', '&amp;')}</h1>`

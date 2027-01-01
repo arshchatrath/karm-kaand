@@ -12,7 +12,8 @@ const shots = [
   [2, null, 'On speaker', 'END020'],
 ]
 
-export function playFall(zip, finish) {
+/** filmed: story-film.js has already shown everything up to his reply, so only the title and the last message are left. */
+export function playFall(zip, finish, filmed = false) {
   if (document.querySelector('dialog[open]')) return false
   const dialog = document.createElement('dialog')
   dialog.id = 'story-fall'
@@ -76,6 +77,6 @@ export function playFall(zip, finish) {
   }
   document.body.append(dialog)
   dialog.showModal()
-  draw()
+  if (filmed) { image.hidden = true; endTitle() } else draw()
   return true
 }

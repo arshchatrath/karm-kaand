@@ -34,7 +34,7 @@ function valid(key, data) {
   if (key === story) return ['truth', 'lie', 'draft', null].includes(data.choice)
   if (key === ira) return ['met', 'roof'].includes(data.stage)
   if (key === call) return true
-  if (key === journey) return ['deal','job','dream','visited','micOffer'].every(k => data[k] === undefined || typeof data[k] === 'boolean') &&
+  if (key === journey) return ['deal','job','dream','packed','visited','micOffer'].every(k => data[k] === undefined || typeof data[k] === 'boolean') &&
     (data.zip === undefined || ['open','closed'].includes(data.zip))
   return key === exam && !!data.steps && typeof data.steps === 'object' && !Array.isArray(data.steps) &&
     Object.entries(data.steps).every(([k, n]) => bounded(n, k === 'hall' ? 8 : k === 'basti-night' ? 11 : epilogue[k]?.lines?.length ?? -1))
@@ -68,7 +68,7 @@ function describe(scene, key, data) {
   if (key === story) return value.choice ? 'Manu · Mock result' : 'Morning batch'
   if (key === ira) return value.stage === 'met' ? 'Chai with Ira' : 'Sunday invitation'
   if (key === call) return 'The guard’s call'
-  if (key === journey) return value.deal ? 'The guard’s plan' : 'The guard’s offer'
+  if (key === journey) return value.deal ? 'The guard’s plan' : value.packed && !value.visited ? 'Mock paper aur red pen' : 'The guard’s offer'
   if (key === exam) return places[scene] + ' · ' + value.steps[scene]
   if (missions.includes(key)) return places[key.slice('margin.mission.'.length)] + (value.done ? ' · Complete' :
     ' · ' + value.progress + '/' + totals[scene] + (value.checkpoint < 0 ? '' : ' · Point ' + (value.checkpoint + 1)))

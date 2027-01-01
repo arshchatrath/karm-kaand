@@ -1,6 +1,7 @@
 // The rooftop talks are filmed. The low sun is always in the picture, wherever the player stood or looked.
 import { Vector3 } from '@babylonjs/core/Maths/math.vector.js'
 import { createCinema } from './cinema.js'
+import { foley } from './foley.js'
 import { LANDING, ROOF } from './rooftop-landing.js'
 
 const SUN = [Math.sin(LANDING.facing), Math.cos(LANDING.facing)]
@@ -22,6 +23,41 @@ export function createRoofFilm(scene, view, ira, kabir) {
     kabir.speak(heard && speaker === 'Kabir')
   })
   return {
+    /** He is up on the slab. He reaches down, she takes his hand and steps up beside him. */
+    async help() {
+      film ??= createCinema(scene, view)
+      await film.toBlack(300)
+      film.bars(true)
+      const [x, z] = LANDING.foot, up = LANDING.y
+      kabir.root.position.set(x + .1, up, 5.3)
+      kabir.root.rotation.y = 0
+      ira.root.position.set(x, 0, 4.25)
+      ira.root.rotation.y = Math.PI
+      for (const person of [kabir, ira]) { person.root.setEnabled(true); person.play('idle') }
+      kabir.play('crouch')
+      spot = { eyes: 1.4 }
+      kabir.lookAt(eyes(ira)); ira.lookAt(eyes(kabir))
+      film.shot({ at: [-5.9, 2.1, 2], to: [-5.6, 2.2, 2.3], look: [-2, 1.6, 4.75], lookTo: [-2, 1.85, 4.95], fov: .66, seconds: 3.4 })
+      await new Promise(done => setTimeout(done, 550))
+      await film.fromBlack(450)
+      kabir.play('interact')
+      foley('knock')
+      let t = 0
+      await new Promise(done => {
+        const climb = scene.onBeforeRenderObservable.add(() => {
+          t = Math.min(1, t + scene.getEngine().getDeltaTime() / 1500)
+          const rise = Math.min(1, t * 1.5), on = Math.max(0, (t - .35) / .65), ease = n => n * n * (3 - 2 * n)
+          ira.root.position.set(x - .25 * ease(on), up * ease(rise), 4.25 + .6 * ease(on))
+          if (t < 1) return
+          scene.onBeforeRenderObservable.remove(climb)
+          done()
+        })
+        ira.play('walk')
+      })
+      ira.play('idle')
+      kabir.play('idle')
+      await new Promise(done => setTimeout(done, 500))
+    },
     async open(where) {
       film ??= createCinema(scene, view)
       await film.toBlack(300)

@@ -116,7 +116,8 @@ export async function mountPlayer({scene,anchor,view,place,motor,laundry,meeting
       view.fov=.53
       return
     }
-    const talking=meeting?.open()
+    const talking=meeting?.open() || scene.filming
+    if(talking && !scene.filmRunning) return // the picture stays as it is until the film has faded it out
     home=Boolean(atHome?.(x,z) && !m.floor)
     scene.indoors=home // beacon.js drops its light shaft in his room
     const show=actor && perspective && !talking && !home && !residentDoor?.busy()

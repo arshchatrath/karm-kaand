@@ -1,0 +1,19 @@
+/* Filmed story scenes: the words come from ira-meet.css, this adds the camera flash, full-screen cards and the hold button. */
+body:has(#story-film[open]) > :is(header,footer,#pause-trigger,#story-prompt,#minimap,#stage-goal,#stage-save,#city-guide-trigger) { visibility: hidden }
+#story-film .film-flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none }
+#story-film .film-flash.on { animation: film-flash .55s ease-out }
+@keyframes film-flash { from { opacity: .95 } to { opacity: 0 } }
+#story-film .film-card { position: absolute; inset: 11vh 0; display: grid; place-items: center; pointer-events: none }
+#story-film .film-card canvas { max-height: 100%; max-width: 100% }
+#story-film .film-hold { position: relative; overflow: hidden; justify-content: center; text-align: center !important }
+#story-film .film-hold i { position: absolute; inset: 0 auto 0 0; width: 0; background: #ffcd82; opacity: .45 }
+#story-film .film-hold span { position: relative; width: 100% }
+#story-film .film-timer { display: block; height: 5px; border-radius: 3px; background: #ffcd82; transform-origin: left; animation: film-timer linear forwards }
+@keyframes film-timer { to { transform: scaleX(0) } }
+#story-film .film-news { position: absolute; left: 0; right: 0; bottom: 0; padding: 16px 32px; background: #a3161c; color: #fff; font: 600 clamp(26px, 3.6vw, 54px)/1.15 Hind, 'Segoe UI', sans-serif; text-align: left }
+#story-film .film-news b { display: inline-block; margin-right: 18px; padding: 2px 12px; background: #fff; color: #a3161c; font: inherit }
+#story-film .film-poster { display: grid; justify-items: center; color: #fff3da; font: 600 5vh/1.1 Hind, 'Segoe UI', sans-serif }
+#story-film .film-poster small { position: static; max-width: none; color: inherit; font: inherit }
+#story-film .film-poster i { width: 42vh; height: 42vh; margin: 2vh; border-radius: 50%; background: radial-gradient(circle at 50% 38%, #3a1c14 23%, transparent 23.5%), radial-gradient(ellipse at 50% 100%, #3a1c14 45%, transparent 45.5%), #f4c04e }
+#story-film .film-poster b { color: inherit; font: 400 9vh/1.1 'Yatra One', serif }
+#story-film .film-poster strong { color: #ffd667; font-size: 13vh }

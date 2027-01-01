@@ -62,6 +62,9 @@ import { casts, installCast, missionCastLoader } from './cast.js'
 import { installWorld, outdoorPlace } from './world.js'
 import { autoStop, cityRide, dismountAuto, hasCityRide, rideRoute } from './world-ride.js'
 import { installWorldMission } from './world-mission.js'
+import { createFilms } from './story-film.js'
+import { storySets } from './story-sets.js'
+import { mock, redPen, sheet } from './film-props.js'
 import { bagVoice, handoff, houseVisit, mapTalk, newDeal, offer, playScene } from './story-scenes.js'
 import { joins, movePeople, mover } from './joins.js'
 import { installTraffic, loadAutoDriver } from './traffic.js'
@@ -443,6 +446,7 @@ async function start() {
   const refreshRoute = () => {
     route=getRoute()
     if (pinned) route = { ...route, next: pinned, objective: 'Walk to ' + placeName(pinned), mode: 'travel' }
+    if (meeting?.task) route = { ...route, objective: meeting.task }
     document.body.dataset.nextPlace = route.next ?? ''
   }
   const remember = step => {
@@ -463,7 +467,7 @@ async function start() {
   if (guardOffer) guardOffer.hidden=true
   let guide
   const modal = () => leaving || riding || residentDoor?.busy() || phoneOpen() || auto.isOpen() || meeting?.open() ||
-    talk.open || guardOpen() || guide?.isOpen() || Boolean(document.querySelector('dialog[open]'))
+    talk.open || scene.filming || guardOpen() || guide?.isOpen() || Boolean(document.querySelector('dialog[open]'))
   // The unfinished building has one doorway serving two stairs.
   const cameUp = params.get('via') === 'junkyard:1'
   const down = () => unlocked('junkyard') && (cameUp || route.next === 'junkyard')
@@ -510,18 +514,21 @@ async function start() {
     })
   }
   if (meeting) interactions.add({
-    label: meeting.label || 'Talk to Ira', reach: 1.7, available: () => meeting.available && (meeting.floor ?? 0) === motor.state.floor,
+    get label() { return meeting.label || 'Talk to Ira' }, reach: 1.7, available: () => meeting.available && (meeting.floor ?? 0) === motor.state.floor,
     point: () => meeting.floor ? [meeting.at[0], LANDING.y + 1.45, meeting.at[1]] : pointAt(meeting.at), run: () => meeting.start(),
   })
-  // Up on the slab beside her, the sunset plays by itself.
-  if (meeting) {
-    const watch = scene.onBeforeRenderObservable.add(() => {
-      if (!meeting.floor || motor.state.floor !== meeting.floor || motor.busy || modal()) return
-      scene.onBeforeRenderObservable.remove(watch)
-      meeting.start()
-    })
+  // The sunset ends in his room the next day, with the mock paper and the pen on the desk.
+  const room = mover(joins.street)
+  if (meeting && oneWorld) meeting.after = () => {
+    if (demo) return
+    const url = new URL(travelURL(location.href, 'basti'))
+    for (const key of ['meet', 'via', 'resume', 'level']) url.searchParams.delete(key)
+    const [x, z] = room.flat(-.45, 2.75)
+    url.searchParams.set('after-scene', [x, z, room.yaw(.3)].map(n => n.toFixed(3)).join(','))
+    leaving = true
+    location.replace(url.href)
   }
-  let storyGuard
+  let storyGuard, playEnding, nextFilm
   if (guardOffer) interactions.add({
     label: 'Talk to the guard', reach: 1.7, point: () => pointAt(guardAt),
     available: () => route.mode === 'guard',
@@ -533,42 +540,78 @@ async function start() {
     },
   })
   if (world) {
-    const insideHouse = world.move('house').flat(-.72, 1.45)
+    const films = createFilms(scene, view, { world, camera, floor, storage, sunDirection: sun && V.FromArray(sun.to) })
+    const sets = storySets(scene)
+    /** The filmed scene, or its words alone if something in it will not load. */
+    const show = async (name, finish, plain, options) => {
+      let shown
+      try { shown = await films.play(sets[name], options) } catch { return plain() }
+      if (shown) finish(shown)
+    }
+    playEnding = finish => show('fall', () => playFall(journey.zip, finish, true), () => playFall(journey.zip, finish))
+    // The next scene's people load while he is still walking there.
+    const ready = new Set()
+    nextFilm = () => {
+      const name = route.mode === 'guard' ? missionDone('house') ? 'mapTalk' : missionDone('site') ? journey.zip ? 'newDeal' : 'handoff' : 'offer' :
+        phase === 'day' && !journey.visited && near(atDoor, 24) ? 'houseVisit' : null
+      if (!name || ready.has(name) || name !== 'houseVisit' && here() !== 'junkyard') return
+      ready.add(name)
+      films.prepare(sets[name])
+    }
+    const atDoor = world.move('house').flat(-2.6, -2.9)
+    if (phase === 'day' && !demo && !journey.visited && !journey.packed && !missionDone('house') && initial.ira === 'house') {
+      const desk = ([x, y, z]) => V.FromArray(room.point([x, y, z]))
+      const paper = sheet(scene, 'mock on the desk', [.215, .3], [512, 714], mock(), .17), pen = redPen(scene)
+      paper.position = desk([.02, .824, 4.2]); paper.rotation.y = room.yaw(.12)
+      pen.position = desk([.19, .832, 4.17]); pen.rotation.y = room.yaw(.4)
+      interactions.add({
+        label: 'Mock paper aur red pen uthao', reach: 1.9, point: () => { const [x, z] = room.flat(-.25, 3.02); return [x, floor.at(x, z).height + 1.3, z] },
+        available: () => !journey.packed,
+        run() {
+          foley('paper')
+          gesture = { clip: 'pickup', until: performance.now() + 900 }
+          paper.dispose(false, true); pen.dispose(false, true)
+          remember('packed')
+        }
+      })
+    }
     const shamsher = world.move('junkyard').flat(...guardAt)
     interactions.add({
-      label: 'Sit with Ira', reach: 1.3, point: () => pointAt(insideHouse),
-      available: () => here() === 'house' && !journey.visited && !missionDone('house'),
+      label: 'Talk to Ira', reach: 2.1, point: () => pointAt(atDoor),
+      available: () => phase === 'day' && !journey.visited && !missionDone('house') && Boolean(world.loaded.get('house')),
       run() {
-        playScene({ title: 'Sunday afternoon', cues: houseVisit, finish: () => {
-          remember('visited')
-          storyCut()
-        } })
+        const finish = () => { remember('visited'); storyCut() }
+        show('houseVisit', finish, () => playScene({ title: 'Sunday afternoon', cues: houseVisit, finish }))
       }
     })
-    const talkAgain = () => playScene({
-      title: 'Shamsher changes the deal', cues: newDeal, finish() {
+    const talkAgain = photo => {
+      const finish = () => {
         remember('micOffer')
         const url = new URL(travelURL(location.href, 'house'))
         for (const key of ['resume', 'after-scene', 'level']) url.searchParams.delete(key)
         location.replace(url.href)
       }
-    })
+      show('newDeal', finish, () => playScene({ title: 'Shamsher changes the deal', cues: newDeal, finish }), { photo })
+    }
     interactions.add({
       label: 'Talk to Shamsher', reach: 1.8, point: () => pointAt(shamsher),
       available: () => here() === 'junkyard' && route.mode === 'guard',
       run() {
         if (missionDone('house')) {
-          playScene({ title: 'The map', cues: mapTalk, finish: () => { remember('deal'); storyCut() } })
+          const finish = () => { remember('deal'); storyCut() }
+          show('mapTalk', finish, () => playScene({ title: 'The map', cues: mapTalk, finish }))
         } else if (missionDone('site')) {
           if (journey.zip) return talkAgain()
-          playScene({ title: 'The handoff', cues: handoff, finish: () => playScene({
+          const keep = (zip, photo) => { journey.zip = zip; saveJourney(storage, journey); talkAgain(photo) }
+          show('handoff', ({ value, photo }) => keep(value, photo), () => playScene({ title: 'The handoff', cues: handoff, finish: () => playScene({
             title: 'What is in the bag', cues: bagVoice,
             choice: [['Zip khuli chhodo', 'open'], ['Zip band karo', 'closed']],
             choiceTimeout: { value: 'closed', ms: 5000 },
-            finish(zip) { journey.zip = zip; saveJourney(storage, journey); talkAgain() }
-          }) })
+            finish: zip => keep(zip)
+          }) }))
         } else {
-          playScene({ title: 'Shamsher’s offer', cues: offer, finish: () => { remember('job'); storyCut() } })
+          const finish = () => { remember('job'); storyCut() }
+          show('offer', finish, () => playScene({ title: 'Shamsher’s offer', cues: offer, finish }))
         }
       }
     })
@@ -604,10 +647,12 @@ async function start() {
   }).catch(error => { console.warn('Mission left out:', error); return null })
   let region, enteringMission, ending = false
   function updateWorldStory() {
-    if (!world) return
+    if (!world || scene.filming) return
+    nextFilm()
     const current = here()
     if (!ending && current !== 'office' && missionDone('office') && !readExam().examOver && !modal()) {
-      ending = playFall(journey.zip, () => {
+      ending = true
+      playEnding(() => {
         saveStep(storage, 'basti-night', scripts['basti-night'].lines.length)
         saveStep(storage, 'hall', scripts.hall.lines.length)
         for (const [beat, scene] of Object.entries(epilogue)) saveStep(storage, beat, scene.lines.length)
@@ -673,10 +718,8 @@ async function start() {
         ({ ...person, home: id, castIndex })), move)
       const people = residents(part.id, part.forward)
       if (part.id === 'house' && phase === 'day' && !journey.micOffer && !missionDone('house')) {
-        people.push(...movePeople([
-          { person: 'ira', at: [.98, 1.32], facing: [-.72, 1.45], talk: false, obstacle: false },
-          { person: 'ira-father', at: [-2.5, .32], facing: [-.72, 1.45], talk: false, obstacle: false }
-        ], part.forward))
+        // She waits at her door. The scene itself brings its own people.
+        people.push(...movePeople([{ person: 'ira', at: [-2.6, -2.9], facing: [-2.95, -6], talk: false, obstacle: false }], part.forward))
       }
       if (part.join) {
         const nested = mover(part.join)
@@ -867,13 +910,13 @@ async function start() {
         muted = paused()
         ambience.setPaused(muted)
       }
-      ambience.setLevel(meeting?.hush ? .25 : 1)
+      ambience.setLevel(scene.filming && scene.filmHush ? .06 : meeting?.hush ? .25 : 1)
       ambience.setPlace(riding ? 'auto' : meeting?.open() && here() === 'street' ? 'chai' : bedFor(here(), {
         night: phase === 'night' || name === 'basti-night', floor: floorHere(), roof: coachingTitle(floorHere()) === 'Roof landing' }))
       if (quiet || motor.busy) writePrompt('')
       else if (!mission || mission.complete) writePrompt(fallbackPrompt())
       if(morning?.isConnected) morning.hidden=!readingReach()
-      world?.tick(camera.position.x, camera.position.z, motor.state.floor)
+      if (!scene.filming) world?.tick(camera.position.x, camera.position.z, motor.state.floor)
       updateWorldStory()
       syncWorldCast()
       const level = floors || place.floors ? floorHere() : 0
