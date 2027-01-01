@@ -3,6 +3,7 @@
 import { chai, phone } from './date-stage.js'
 import { book, booklet, opening, phoneBody, copied, microphone, mock, plan, redPen, sheet } from './film-props.js'
 import { loadProp } from './props.js'
+import { textureProp } from './scan-tiles.js'
 
 const YARD = [.64, .39, .18] // the yard's own lamp on people, as in cast.js
 const DEN = [.95, .68, .42]
@@ -11,31 +12,35 @@ const shamsher = { person: 'corrupt-guard', light: YARD }
 const lit = (node, [r, g, b]) => {
   for (const { material } of node.getChildMeshes()) {
     if (!material) continue
+    // The grain of a scanned surface is grey, so the colour still comes from the material.
     if (material.albedoTexture) material.emissiveTexture = material.albedoTexture
-    const colour = material.albedoTexture ? { r: 1, g: 1, b: 1 } : material.albedoColor
+    const colour = material.albedoColor
     material.emissiveColor.set(colour.r * r, colour.g * g, colour.b * b)
   }
   return node
 }
-const LAMP = [.62, .43, .25]
+const CUP = [.2, .14, .08]
 const wrote = (stage, seconds, draw) => { let t = 0; const stop = stage.each(dt => { t = Math.min(1, t + dt / seconds); draw(t); if (t === 1) stop() }) }
 const later = (stage, seconds, act) => { let t = 0; const stop = stage.each(dt => { if ((t += dt) >= seconds) { stop(); act() } }) }
 
 export function storySets(scene) {
-  const paper = (name, draw, glow) => sheet(scene, name, [.215, .3], [512, 714], draw, glow)
-  const turned = (draw, glow) => sheet(scene, 'plan', [.44, .33], [800, 600], draw, glow)
+  const paper = (name, draw, glow) => sheet(scene, name, [.215, .3], [512, 714], draw, glow, true)
+  const turned = (draw, glow) => sheet(scene, 'plan', [.44, .33], [800, 600], draw, glow, true)
 
   // ---------------------------------------------------------------- Chapter 2
   const houseVisit = {
     title: 'Sunday afternoon', when: 'SUNDAY  /  IRA’S HOUSE', place: 'house', also: ['junkyard', 'road'],
+    lamps: { key: [1, .88, .7], rim: [1, .9, .74], keyPower: 3, rimPower: 2.1, sky: 1 },
+    look: { exposure: .9, contrast: 1.06, highlightsHue: 36, highlightsDensity: 12, shadowsHue: 200, shadowsDensity: 14, vignette: .9 },
+    air: [{ kind: 'dust', at: [1.6, 1.5, -1.4], box: [6, 2.4, 5], count: 130, colour: [1, .9, .7], alpha: .5 }],
     cast: { Kabir: { person: 'kabir' }, Ira: { person: 'ira', outfit: 'casual' }, Rao: { person: 'ira-father' }, Shamsher: { person: 'corrupt-guard' } },
     shots: {
       door: { at: [-2.5, 1.62, -6.7], to: [-2.58, 1.58, -6.1], look: [-2.94, 1.38, -3], fov: .62, seconds: 4, blur: false },
       table: { at: [-.35, 1.55, -2.85], to: [-.2, 1.52, -2.7], look: [2.5, 1.12, -1.4], fov: .78, seconds: 9 },
       rao: { at: [2.45, 1.5, -.5], look: [4.45, 1.48, 1.25], fov: .52, fovTo: .46, seconds: 6 },
       circle: { at: [2.5, 1.4, -1.2], to: [2.5, 1.32, -1.24], look: [2.5, .8, -1.5], fov: .42, seconds: 5 },
-      ask: { at: [1.95, 1.34, -2.5], look: [2.76, 1.1, -1.17], fov: .5, fovTo: .43, seconds: 7 },
-      pen: { at: [2.72, 1.36, -1.75], look: [1.2, 1.56, -1.75], fov: .5, fovTo: .46, seconds: 5 },
+      ask: { at: [1.95, 1.34, -2.5], look: [2.76, 1.1, -1.17], fov: .5, fovTo: .43, seconds: 7, key: 2.4 },
+      pen: { at: [2.72, 1.36, -1.75], look: [1.2, 1.56, -1.75], fov: .5, fovTo: .46, seconds: 5, key: 1.7 },
       porch: { at: [-.9, 1.6, -9.5], to: [-1.1, 1.58, -9.3], look: [-3, 1.3, -7.4], fov: .62, seconds: 5, alone: true },
     },
     build(stage) {
@@ -43,9 +48,9 @@ export function storySets(scene) {
       pen.scaling.setAll(.75)
       stage.set(pen, [2.66, .822, -1.5], .5)
       stage.set(book(scene), [2.5, .783, -1.5], .1)
-      stage.mine = stage.set(paper('Kabir mock', mock(), .17), [2.5, .803, -1.5], Math.PI + .1)
+      stage.mine = stage.set(paper('Kabir mock', mock(), .66), [2.5, .803, -1.5], Math.PI + .1)
       stage.set(book(scene, '#37505a'), [1.98, .783, -2.14], -.1)
-      stage.set(paper('Ira mock', mock(), .17), [1.98, .803, -2.14], -.1)
+      stage.set(paper('Ira mock', mock(), .66), [1.98, .803, -2.14], -.1)
     },
     beats: [
       { shot: 'door', hold: 3.4, before(stage) {
@@ -93,6 +98,11 @@ export function storySets(scene) {
   const S = [-1.75, -3.55], K = [-1.2, -4.95]
   const offer = {
     title: 'Shamsher’s offer', when: 'SUNDAY EVENING  /  JUNKYARD', place: 'junkyard',
+    lamps: { key: [1, .66, .36], rim: [1, .5, .24], keyPower: 3.4, rimPower: 3.4, sky: .7 },
+    look: { contrast: 1.1, highlightsHue: 28, highlightsDensity: 30, shadowsHue: 212, shadowsDensity: 30, vignette: 1.3 },
+    air: [
+      { kind: 'dust', at: [-1.5, 1.4, -4.5], box: [8, 2.6, 8], count: 340, colour: [1, .66, .36], alpha: .6 }
+    ],
     cast: { Kabir: { person: 'kabir', bag: true, light: [.72, .5, .32] }, Shamsher: shamsher },
     shots: {
       wide: { at: [-3.9, 1.75, -.7], to: [-3.7, 1.65, -1.2], look: [-.9, 1.2, -6.2], fov: .8, seconds: 6, blur: false },
@@ -137,6 +147,12 @@ export function storySets(scene) {
   }
   const handoff = {
     title: 'The handoff', when: 'SUNDAY NIGHT  /  JUNKYARD', place: 'junkyard',
+    lamps: { key: [1, .7, .42], rim: [.5, .68, 1], keyPower: 2.9, rimPower: 3, sky: .6 },
+    look: { contrast: 1.1, highlightsHue: 30, highlightsDensity: 24, shadowsHue: 205, shadowsDensity: 34, vignette: 1.5 },
+    air: [
+      { kind: 'smoke', at: [-3.2, 1.5, 1.1], box: [3.4, 1.7, 2.4], count: 16, colour: [.42, .27, .14], alpha: .14 },
+      { kind: 'dust', at: [-3.9, 1.5, 0], box: [6, 2.4, 7], count: 220, colour: [1, .66, .36], alpha: .55 }
+    ],
     cast: { Kabir: { person: 'kabir', light: DEN }, Shamsher: shamsher, Nakul: { person: 'manu', light: [.9, .66, .45] } },
     shots: {
       arrive: { at: [-1.1, 1.65, -3.5], to: [-1.3, 1.6, -3.2], look: [-3.9, 1, -.9], fov: .72, seconds: 7 },
@@ -151,9 +167,11 @@ export function storySets(scene) {
     },
     async build(stage) {
       stage.bag = await loadProp(scene, { name: 'film bag', file: 'junkyard-bag.glb', at: [0, 0, 0] })
-      lit(stage.bag, [1.5, 1.05, .62])
+      await textureProp(stage.bag)
+      lit(stage.bag, [.8, .56, .34])
       stage.cart = await loadProp(scene, { name: 'film cart', file: 'junkyard-handcart.glb', at: [0, 0, 0] })
-      lit(stage.cart, LAMP)
+      await textureProp(stage.cart)
+      lit(stage.cart, [.3, .2, .12])
       stage.slit = stage.set(opening(scene), [X, .985, 2.95])
       stage.slit.setEnabled(false)
       stage.handset = phone(scene, 'Shamsher phone').root
@@ -211,6 +229,12 @@ export function storySets(scene) {
   const T = [-3.15, -1.1]
   const newDeal = {
     title: 'Shamsher changes the deal', when: 'SUNDAY NIGHT  /  JUNKYARD', place: 'junkyard',
+    lamps: { key: [1, .7, .42], rim: [.5, .68, 1], keyPower: 2.9, rimPower: 3, sky: .6 },
+    look: { contrast: 1.1, highlightsHue: 30, highlightsDensity: 24, shadowsHue: 205, shadowsDensity: 34, vignette: 1.5 },
+    air: [
+      { kind: 'smoke', at: [-3.2, 1.5, 1.1], box: [3.4, 1.7, 2.4], count: 16, colour: [.42, .27, .14], alpha: .14 },
+      { kind: 'dust', at: [-3.9, 1.5, 0], box: [6, 2.4, 7], count: 220, colour: [1, .66, .36], alpha: .55 }
+    ],
     cast: { Kabir: { person: 'kabir', light: DEN }, Shamsher: shamsher },
     shots: {
       wide: { at: [-.9, 1.65, -3.6], to: [-1.1, 1.6, -3.3], look: [-3.5, 1.15, -.3], fov: .68, seconds: 7 },
@@ -223,7 +247,7 @@ export function storySets(scene) {
     async build(stage) {
       const table = await loadProp(scene, { name: 'yard table', file: 'props/chai-table.glb', at: [0, 0, 0] })
       for (const mesh of table.getChildMeshes()) if (mesh.name.endsWith('chair')) mesh.setEnabled(false); else mesh.material.albedoColor.set(.42, .34, .26)
-      lit(table, [.4, .28, .17])
+      lit(table, [.25, .17, .1])
       stage.set(table, [T[0], 0, T[1]])
       stage.mic = stage.set(microphone(scene), [-3.02, .815, -1.16], .3)
       stage.mic.setEnabled(false)
@@ -232,7 +256,7 @@ export function storySets(scene) {
         c.fillStyle = '#0c0a09'; c.fillRect(0, 0, w, h)
         if (shown) c.drawImage(shown, 0, 30, 640, 298, 0, 0, w, h)
         else { c.fillStyle = '#c98a4a'; c.fillRect(190, 30, 260, 268); c.fillStyle = '#1b1210'; c.beginPath(); c.arc(300, 110, 28, 0, 7); c.fill(); c.fillRect(268, 140, 66, 158); c.fillRect(330, 210, 110, 60) }
-      }, .13), [-3.15, 1.3, -.9865])
+      }, .62), [-3.15, 1.3, -.9865])
       stage.picture.rotation.x = -Math.PI / 2
       phoneBody(scene, stage.picture)
       stage.picture.setEnabled(false)
@@ -266,21 +290,28 @@ export function storySets(scene) {
   const M = [-4.05, 4.75], TOP = .795
   const mapTalk = {
     title: 'The map', when: 'SUNDAY NIGHT  /  SHAMSHER’S ROOM', place: 'junkyard',
+    lamps: { key: [1, .7, .42], rim: [.5, .68, 1], keyPower: 3.4, rimPower: 3, sky: .7, side: -1 },
+    look: { contrast: 1.1, highlightsHue: 30, highlightsDensity: 24, shadowsHue: 205, shadowsDensity: 34, vignette: 1.5 },
+    air: [
+      { kind: 'smoke', at: [-3.9, 1.35, 5], box: [3, 1.3, 2.4], count: 16, colour: [.46, .3, .16], alpha: .17 },
+      { kind: 'steam', at: [-3.85, .89, 4.98], box: [.03, .3, .03], count: 14, colour: [.2, .15, .1], alpha: .1 },
+      { kind: 'dust', at: [-4, 1.6, 4.4], box: [5, 1.8, 4.4], count: 150, colour: [1, .68, .38], alpha: .55 }
+    ],
     cast: { Kabir: { person: 'kabir', light: DEN }, Shamsher: { person: 'corrupt-guard', light: [.8, .55, .32] } },
     shots: {
       wide: { at: [-6.7, 1.6, 2.5], to: [-6.5, 1.55, 2.7], look: [-4, 1.05, 4.7], fov: .76, seconds: 8 },
       sham: { at: [-4.5, 1.58, 3.15], to: [-4.45, 1.56, 3.3], look: [-3.95, 1.42, 6], fov: .5, seconds: 9 },
-      kabir: { at: [-3.4, 1.58, 5.9], to: [-3.45, 1.56, 5.75], look: [-4.15, 1.42, 3.35], fov: .5, seconds: 9 },
+      kabir: { at: [-3.4, 1.58, 5.9], to: [-3.45, 1.56, 5.75], look: [-4.15, 1.42, 3.35], fov: .5, seconds: 9, key: 1.7 },
       cups: { at: [-4.45, 1.3, 3.95], look: [-4.12, .82, 4.72], fov: .6, fovTo: .54, seconds: 5 },
       map: { at: [-4.05, 1.42, 4.28], to: [-4.05, 1.3, 4.4], look: [-4.05, .78, 4.66], fov: .5, seconds: 12 },
       phone: { at: [-3.95, 1.25, 4.2], look: [-3.74, .8, 4.6], fov: .42, seconds: 5 },
     },
     build(stage) {
-      stage.cups = [stage.set(lit(chai(scene), LAMP), [-4.4, TOP, 5.02]), stage.set(lit(chai(scene), LAMP), [-3.85, TOP, 4.98])]
-      stage.map = stage.set(turned(plan, .15), [M[0], TOP + .004, 4.66])
+      stage.cups = [stage.set(lit(chai(scene), CUP), [-4.4, TOP, 5.02]), stage.set(lit(chai(scene), CUP), [-3.85, TOP, 4.98])]
+      stage.map = stage.set(turned(plan, .6), [M[0], TOP + .004, 4.66])
       stage.map.scaling.set(.34, 1, .5)
       const face = phone(scene, 'Shamsher phone').root
-      stage.set(lit(face, [3, 2.2, 1.5]), [-3.72, TOP + .006, 4.62], .4).rotation.z = Math.PI
+      stage.set(lit(face, [1.3, 1, .7]), [-3.72, TOP + .006, 4.62], .4).rotation.z = Math.PI
     },
     beats: [
       { shot: 'wide', hold: 2.6, before(stage) {
@@ -326,6 +357,12 @@ export function storySets(scene) {
   }
   const fall = {
     title: 'The fall', when: 'TUESDAY  /  BEFORE DAWN', place: 'basti', also: ['hall', 'studio', 'house', 'road'], locked: true, stay: true,
+    lamps: { key: [1, .84, .66], rim: [.5, .7, 1], keyPower: 2.5, rimPower: 2.8, sky: .65 },
+    look: { contrast: 1.09, globalSaturation: -4, highlightsHue: 36, highlightsDensity: 12, shadowsHue: 214, shadowsDensity: 32, vignette: 1.5 },
+    air: [
+      { kind: 'dust', at: [0, 1.5, 3.2], box: [4, 2, 3], count: 90, colour: [1, .8, .55], alpha: .5 },
+      { kind: 'dust', place: 'hall', at: [-1.1, 1.6, 2], box: [6, 2.4, 6], count: 150, colour: [1, .9, .7], alpha: .5 }
+    ],
     cast: { Kabir: { person: 'kabir' }, Anchor: { person: 'anchor' }, Rao: { person: 'ira-father' }, Police: { person: 'constable' } },
     shots: {
       room: { at: [-1.55, 1.5, 2.25], to: [-1.35, 1.42, 2.5], look: [.1, .98, 4.15], fov: .72, seconds: 5 },
@@ -337,23 +374,23 @@ export function storySets(scene) {
       arrest: { at: [-.6, 1.55, -12.2], to: [-.9, 1.5, -11.8], look: [-2.8, 1.35, -7.6], fov: .6, seconds: 8, alone: true },
       note: { at: [-2.55, 1.58, -5.6], to: [-2.7, 1.55, -4.7], look: [-2.9, 1.5, -3.5], fov: .5, seconds: 5 },
       words: { at: [-2.88, 1.52, -4.25], to: [-2.88, 1.5, -4.05], look: [-2.88, 1.5, -3.5], fov: .5, seconds: 5 },
-      door: { at: [-2.45, 1.6, -3.95], to: [-2.5, 1.58, -4.05], look: [-3, 1.5, -5.3], fov: .5, fovTo: .42, seconds: 12, alone: true },
+      door: { at: [-2.45, 1.6, -3.95], to: [-2.5, 1.58, -4.05], look: [-3, 1.5, -5.3], fov: .5, fovTo: .42, seconds: 12, alone: true, key: 1.4 },
     },
     build(stage) {
-      stage.copy = stage.set(paper('the copy', copied, .16), [.05, .824, 4.2])
-      stage.old = stage.set(paper('his mock', mock({ circle: 1 }), .16), [.31, .822, 4.25], .25)
+      stage.copy = stage.set(paper('the copy', copied, .6), [.05, .824, 4.2])
+      stage.old = stage.set(paper('his mock', mock({ circle: 1 }), .58), [.31, .822, 4.25], .25)
       stage.set(redPen(scene), [-.1, .832, 4.17], .3)
       stage.place = 'hall'
-      stage.answer = stage.set(paper('exam booklet', booklet(0), .16), [-1.03, .793, 1.79])
+      stage.answer = stage.set(paper('exam booklet', booklet(0), .68), [-1.03, .793, 1.79])
       stage.answer.scaling.setAll(1.2)
       stage.place = 'house'
-      stage.note = stage.set(paper('repaired mock', mock({ circle: 1, note: 'Tumhe aata tha.', torn: true }), .13), [-2.88, 1.5, -3.515])
+      stage.note = stage.set(paper('repaired mock', mock({ circle: 1, note: 'Tumhe aata tha.', torn: true }), .5), [-2.88, 1.5, -3.515])
       stage.note.rotation.x = -Math.PI / 2
       stage.mic = stage.set(microphone(scene), [-2.7, 1.52, -3.522])
       stage.mic.rotation.x = -Math.PI / 2
       stage.place = 'basti'
       stage.handset = phone(scene, 'Kabir phone').root
-      stage.screen = sheet(scene, 'result', [.066, .142], [500, 1076], result(0), .17)
+      stage.screen = sheet(scene, 'result', [.066, .142], [500, 1076], result(0), .55)
       for (const who of ['Anchor', 'Rao', 'Police']) stage.hide(who)
     },
     beats: [

@@ -10,10 +10,11 @@ import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData'
 import { VertexBuffer } from '@babylonjs/core/Buffers/buffer'
 import { CreateBox } from '@babylonjs/core/Meshes/Builders/boxBuilder'
 import { ShaderMaterial } from '@babylonjs/core/Materials/shaderMaterial'
-import { RawTexture } from '@babylonjs/core/Materials/Textures/rawTexture'
 import { MirrorTexture } from '@babylonjs/core/Materials/Textures/mirrorTexture'
 import { Texture } from '@babylonjs/core/Materials/Textures/texture'
-import { bakedShader, bumpPixels, characterShadow, noiseHeight, skyShader } from './atmosphere'
+import { bakedShader, bumpPixels, noiseHeight, skyShader } from './atmosphere'
+import { peopleShadow, pickLight } from './people-shadow.js'
+import { loadTiles, readTile, tile, tileSize } from './scan-tiles.js'
 import { cameraClearance } from './chase-camera'
 import { floorLight, liveLight } from './live-light'
 import { installMotes } from './motes'
@@ -22,9 +23,8 @@ import { restoreVijayStairs, vijayStairHeight } from './vijay-stairs.js'
 import { coachingBounds, extendCoachingStreet } from './coaching-interior.js'
 import { extendCoachingStairs, openStairBounds, stairFloors } from './coaching-stairs.js'
 import { eastBendWalk, extendEastBend, openEastBend } from './east-bend.js'
-import { decodeExterior, readEffects, surfaceKinds, swayWeights } from './place'
+import { decodeExterior, readEffects, swayWeights } from './place'
 import { lightFromSky, loadSky, skyTurn } from './sky'
-import { createTerrain } from './terrain'
 import { extendStationRoad, openStationBounds, stationLight } from './station-kabadi.js'
 import { houseLightZones } from './house-story.js'
 import { sections } from './world-layout.js'
@@ -33,6 +33,7 @@ import { extendUpperLane, extendUpperStreet, kabadiSeam, openUpperLaneBounds, up
 
 const base = import.meta.env.BASE_URL
 const NOON = [0, -1, 0]
+const REACH = 20 // metres from which the city's puddles hold a reflection
 
 // Stone chips in tar: each pixel is lit by where it sits on its nearest chip. Wraps at the edges, averages to mid grey.
 export function grainPixels(size = 256, cells = 30) {
@@ -77,52 +78,16 @@ async function bakedData(id) {
   return decodeExterior(metadata, buffer)
 }
 
-function tile(scene, pixels, size) {
-  const texture = RawTexture.CreateRGBATexture(pixels, size, size, scene, true, false, Texture.TRILINEAR_SAMPLINGMODE)
-  texture.wrapU = texture.wrapV = Texture.WRAP_ADDRESSMODE
-  texture.anisotropicFilteringLevel = 8
-  return texture
-}
-
 const surfaceTiles = {
   tar: () => bumpPixels(Float32Array.from({ length: 256 * 256 }, ((chips, _, i) => chips[i * 4] / 255).bind(null, grainPixels())), 256, .8),
   plaster: () => bumpPixels(noiseHeight(256, [[4, 5, .3], [11, 9, .3], [31, 29, .2], [83, 80, .2]]), 256, 3),
   metal: () => bumpPixels(noiseHeight(256, [[3, 3, .55], [7, 6, .35], [90, 90, .1]]), 256, 3)
 }
 
-const [detailPackUrl] = Object.values(import.meta.glob('../qa/graphics/baked-detail.bin', {
-  eager: true, import: 'default', query: '?url'
-}))
-const detailTileSize = 256
-const detailLayerBytes = detailTileSize ** 2 * 4
-let detailLoading
-
-function loadDetailPack() {
-  if (!detailPackUrl) return null
-  detailLoading ??= fetch(detailPackUrl).then(async response => {
-    if (!response.ok) throw new Error(response.status)
-    const data = new Uint8Array(await response.arrayBuffer())
-    const layers = surfaceKinds.length + Math.ceil(surfaceKinds.length / 4)
-    if (data.length !== layers * detailLayerBytes) throw new Error('unexpected byte count')
-    return data
-  }).catch(error => {
-    console.warn('Could not load baked surface tiles:', error)
-    detailLoading = undefined
-    return null
-  })
-  return detailLoading
-}
-
 function scanTiles(scene, data, kind) {
-  const index = surfaceKinds.indexOf(kind)
-  const offset = index * detailLayerBytes
-  const heightOffset = (surfaceKinds.length + Math.floor(index / 4)) * detailLayerBytes + index % 4
-  const relief = new Uint8Array(detailLayerBytes)
-  for (let i = 0; i < relief.length; i += 4) relief[i] = data[heightOffset + i]
-  return {
-    bumps: tile(scene, data.subarray(offset, offset + detailLayerBytes), detailTileSize),
-    relief: tile(scene, relief, detailTileSize)
-  }
+  const { slopes, height } = readTile(data, kind), relief = new Uint8Array(slopes.length)
+  height.forEach((h, i) => { relief[i * 4] = h })
+  return { bumps: tile(scene, slopes, tileSize), relief: tile(scene, relief, tileSize) }
 }
 
 // Mains tubes stutter in short bursts, bulbs only breathe. 1 is full light.
@@ -243,34 +208,24 @@ export async function installBakedPlace(scene, prefix, effects, cinema = true, {
 
   if (section && nativePrefix === 'exterior') openWorldStreet(data)
 
-  function shadowGround() {
-    if (moved?.to === 'basti') return (x, z) => upperLaneHeight(x, z) ?? moved.at[1] + vijayStairHeight(moved.at[0] - x)
-    if (moved) return () => moved.at[1]
-    return createTerrain(nativePrefix === 'exterior' ? 'street' : nativePrefix, data).heightAt
-  }
-  // The host's shadow rays use its own geometry. Cache player rays only after the guest is attached.
-  const clearance = cinema && good.sun && cameraClearance(join ? { ...data } : data)
-  const heightAt = clearance && shadowGround()
-  const shadow = clearance && characterShadow(sun, heightAt, data.obstacles, clearance)
-  const shadowFoot = shadow && new Vector4(0, 0, 0, 0)
-  const shadowCast = shadow && new Vector4(0, 0, 0, 0)
-  if (shadow) {
-    const shadows = [shadow]
-    // Sample after the player updates and before the mirror and main camera draw.
-    observe(scene.onBeforeCameraRenderObservable, () => {
-      const floor = nativePrefix === 'exterior' && (scene.metadata?.terrain?.currentFloor ?? 0) < (data.floors?.length ?? 0) ? scene.metadata.terrain.currentFloor : 0
-      shadows[floor] ??= characterShadow(sun, (x,z) => heightAt(x,z,floor), data.floors[floor].obstacles, clearance)
-      const kabir = scene.getTransformNodeByName('Kabir')
-      const actor = kabir && placement ? {
-        isEnabled: () => kabir.isEnabled(),
-        getAbsolutePosition: () => Vector3.FromArray(placement.localPoint(kabir.getAbsolutePosition().asArray()))
-      } : kabir
-      const cast = shadows[floor].at(actor)
-      if (cast) {
-        shadowFoot.set(...cast.foot)
-        shadowCast.set(...cast.cast)
-      } else shadowFoot.w = 0
-    })
+  const cast = cinema ? peopleShadow(scene) : null
+  if (cast) {
+    // Shadows are thrown in world metres, and a joined place answers for its own floor.
+    const point = placement ? placement.point : at => at, aim = placement ? placement.aim : to => to
+    const local = placement ? (x, z) => { const [a, , b] = placement.localPoint([x, 0, z]); return [a, b] } : (x, z) => [x, z]
+    const clearance = good.sun && cameraClearance({ ...data })
+    const light = {
+      sun: good.sun && { ...good.sun, to: aim(good.sun.to) }, lamps: (lamps ?? []).map(lamp => point(lamp.at)),
+      open: (at, to) => {
+        const a = placement ? placement.localPoint(at) : at, [x, y, z] = good.sun.to, far = 9 / Math.hypot(x, y, z)
+        return clearance(...a, -x * far, -y * far, -z * far) >= 1
+      }
+    }
+    const [x0, x1, z0, z1] = moved ? data.walk : join?.lit ?? data.walk
+    own(cast.add({
+      holds: (x, z) => { const [a, b] = local(x, z); return moved?.inside ? moved.inside(a, b) : a >= x0 && a <= x1 && b >= z0 && b <= z1 },
+      pick: at => pickLight(light, at)
+    }))
   }
 
   const turn = sky ? skyTurn(sky.mood, sun.to) : 0
@@ -316,7 +271,7 @@ export async function installBakedPlace(scene, prefix, effects, cinema = true, {
     })
   }
 
-  let mirror
+  let mirror, mirrorOn = section ? 0 : 1
   const rough = water?.roughness > .3
   if (water) {
     const engine = scene.getEngine()
@@ -326,11 +281,14 @@ export async function installBakedPlace(scene, prefix, effects, cinema = true, {
     own(mirror)
     mirror.mirrorPlane = new Plane(0, -1, 0, water.height + (section?.at[1] ?? 0))
     mirror.renderParticles = false
+    // Everything stands above the floor, so nothing needs cutting at it. A cutting plane would make the
+    // graphics driver build a second version of every person's material, a freeze of seconds.
+    mirror.onBeforeRenderObservable.add(() => { scene.clipPlane = null })
     mirror.renderList = []
   }
 
   let grain
-  const packedDetail = surfaces && await loadDetailPack()
+  const packedDetail = surfaces && await loadTiles()
   const tiles = new Map()
   const moving = [], turning = []
   const renderParts = data.parts.slice()
@@ -346,6 +304,7 @@ export async function installBakedPlace(scene, prefix, effects, cinema = true, {
   }
   for (const part of renderParts) {
     if (part.hidden) continue // only the camera feels it
+    if (section && part.name === 'neighbours') continue // towers without backs, made to be seen from this street alone
     if (part.name === 'sky' && (section || photo && !sky.dome)) continue // the photograph is sharper than its bake on a dome
     const mesh = own(new Mesh(part.name, scene))
     if (root) mesh.parent = root
@@ -362,19 +321,19 @@ export async function installBakedPlace(scene, prefix, effects, cinema = true, {
     const pools = water?.part === part.name ? water.pools : null
     const zones = sway?.filter(zone => zone.part === part.name)
     const fan = good.fans?.find(fan => fan.part === part.name)
-    const receivesShadow = shadow && part.name !== 'sky' && !fan && !zones?.length
+    const receivesShadow = cast && part.name !== 'sky' && part.name !== 'skyline' && !fan && !zones?.length
     if (zones?.length) mesh.setVerticesBuffer(new VertexBuffer(scene.getEngine(), swayWeights(part.positions, zones), 'sway', false, false, 1))
     const bouncePart = bounce && part.name !== 'sky' && part.name !== 'skyline'
     const sweepPart = sweep && !['sky', 'skyline'].includes(part.name)
     const defines = [...airDefines, part.tint && '#define BAKED_TINT', sweepPart && '#define HOUSE_SWEEP', detail && '#define GRAIN', surface && '#define SURFACE', surface && packedDetail && '#define SCAN_TILE', areas && '#define GLOSS ' + areas.length,
-      pools && '#define POOLS ' + pools.length, bouncePart && '#define BOUNCE', zones?.length && '#define SWAY', receivesShadow && '#define KABIR_SHADOW',
+      pools && '#define POOLS ' + pools.length, bouncePart && '#define BOUNCE', zones?.length && '#define SWAY', receivesShadow && '#define CAST',
       part.cuts && '#define CUTS ' + part.cuts.length].filter(Boolean)
     const material = new ShaderMaterial(part.name, scene, bakedShader, {
       attributes: ['position', 'uv', ...(zones?.length ? ['sway'] : [])],
-      uniforms: ['worldViewProjection', 'gain', 'time', 'metres', 'strength', 'fade', 'bumpShape', 'sunColour', 'skyTurn', 'glossAreas', 'screen', 'pools', 'wetness', 'mirrorHeight', 'cutLow', 'cutHigh', 'bounce', ...airUniforms,
-        ...(part.tint ? ['bakedTint'] : []),
+      uniforms: ['worldViewProjection', 'gain', 'time', 'metres', 'strength', 'fade', 'bumpShape', 'sunColour', 'skyTurn', 'glossAreas', 'screen', 'pools', 'wetness', 'mirrorHeight', 'mirrorOn', 'cutLow', 'cutHigh', 'bounce', ...airUniforms,
+        ...(receivesShadow ? ['castMatrix', 'castShape', 'castWay'] : []), ...(part.tint ? ['bakedTint'] : []),
         ...(sweepPart ? ['beamHeight', 'beamOffset', 'beamZones', 'beamAt', 'beamAim'] : [])],
-      samplers: ['baked', ...(detail ? ['grain'] : []), ...(surface ? ['bumps'] : []), ...(surface && packedDetail ? ['relief'] : []), ...(areas ? ['sky'] : []), ...(pools ? ['mirror'] : [])],
+      samplers: ['baked', ...(detail ? ['grain'] : []), ...(surface ? ['bumps'] : []), ...(surface && packedDetail ? ['relief'] : []), ...(areas ? ['sky'] : []), ...(pools ? ['mirror'] : []), ...(receivesShadow ? ['castMap'] : [])],
       defines
     })
     own(material)
@@ -397,9 +356,7 @@ export async function installBakedPlace(scene, prefix, effects, cinema = true, {
       material.setArray3('cutHigh', part.cuts.flatMap(cut => cut.slice(3)))
     }
     if (receivesShadow) {
-      material.setVector4('shadowFoot', shadowFoot)
-      material.setVector4('shadowCast', shadowCast)
-      material.setFloat('shadowLength', shadow.length)
+      material.onBindObservable.add(() => cast.bind(material.getEffect(), root))
     }
     if (detail) {
       grain ??= own(tile(scene, grainPixels(), 256))
@@ -411,7 +368,7 @@ export async function installBakedPlace(scene, prefix, effects, cinema = true, {
         const fallback = surfaceTiles[surface.kind] ?? surfaceTiles.plaster
         tiles.set(surface.kind, packedDetail
           ? scanTiles(scene, packedDetail, surface.kind)
-          : { bumps: tile(scene, fallback(), detailTileSize) })
+          : { bumps: tile(scene, fallback(), tileSize) })
         const { bumps, relief } = tiles.get(surface.kind)
         own(bumps)
         if (relief) own(relief)
@@ -435,6 +392,7 @@ export async function installBakedPlace(scene, prefix, effects, cinema = true, {
       material.onBindObservable.add(() => {
         const engine = scene.getEngine()
         material.getEffect().setFloat2('screen', engine.getRenderWidth(), engine.getRenderHeight())
+        material.getEffect().setFloat('mirrorOn', mirrorOn)
       })
     } else mirror?.renderList.push(mesh)
     if (zones?.length) moving.push(material)
@@ -474,7 +432,12 @@ export async function installBakedPlace(scene, prefix, effects, cinema = true, {
   // The mote shader uses world coordinates directly, bypassing the section root.
   const clouds = motes && placement ? moveEffects({ motes }, placement, section.at[1]).motes : motes
   const moveMotes = clouds ? installMotes(scene, clouds, clock, own) : null
-  const pools = water?.pools.map(([x, z, w, d]) => new BoundingBox(new Vector3(x - w, water.height - .02, z - d), new Vector3(x + w, water.height + .02, z + d)))
+  const lift = section?.at[1] ?? 0
+  const pools = water?.pools.map(([x, z, w, d]) => {
+    const corners = [[x - w, 0, z - d], [x + w, 0, z + d]].map(at => placement ? placement.point(at) : at)
+    const edge = (k, pick) => pick(corners[0][k], corners[1][k])
+    return new BoundingBox(new Vector3(edge(0, Math.min), water.height + lift - .02, edge(2, Math.min)), new Vector3(edge(0, Math.max), water.height + lift + .02, edge(2, Math.max)))
+  })
   const tick = () => {
     clock.still = still.matches
     const passed = clock.still ? 0 : Math.min(.05, scene.getEngine().getDeltaTime() / 1000)
@@ -499,11 +462,31 @@ export async function installBakedPlace(scene, prefix, effects, cinema = true, {
   observe(scene.onBeforeRenderObservable, tick)
   if (mirror) {
     // The second drawing of the place is paid for only while some water is in view.
+    // In the city that also means close by, and the water dries out of sight before its mirror stops.
+    const still = mirror.renderList
+    let frame = 0
     observe(scene.onBeforeRenderObservable, () => {
-      const seen = !section && pools.some(box => scene.activeCamera?.isInFrustum(box))
+      const camera = scene.activeCamera, eye = camera?.globalPosition
+      let near = Infinity
+      for (const box of pools) if (camera?.isInFrustum(box)) {
+        const dx = Math.max(box.minimumWorld.x - eye.x, 0, eye.x - box.maximumWorld.x), dz = Math.max(box.minimumWorld.z - eye.z, 0, eye.z - box.maximumWorld.z)
+        near = Math.min(near, Math.hypot(dx, dz))
+      }
+      if (section) mirrorOn = Math.max(0, Math.min(1, (REACH - near) / 6))
+      const seen = section ? mirrorOn > 0 : near < Infinity
       const at = scene.customRenderTargets.indexOf(mirror)
       if (seen && at < 0) scene.customRenderTargets.push(mirror)
       else if (!seen && at >= 0) scene.customRenderTargets.splice(at, 1)
+      if (!section || !seen || frame++ % 15) return
+      const people = scene.rootNodes.filter(root => root instanceof TransformNode && !root.name.endsWith(' geometry') && root.isEnabled() &&
+        Math.hypot(root.position.x - eye.x, root.position.z - eye.z) < 12)
+        .flatMap(root => root.getChildMeshes()).filter(mesh => !/shadow|strands/.test(mesh.name) && mesh.isVisible)
+      const sky = scene.getMeshByName('street-sky')
+      mirror.renderList = [...still, ...(sky && !still.includes(sky) ? [sky] : []), ...people]
+    })
+    cleanup.push(() => {
+      const at = scene.customRenderTargets.indexOf(mirror)
+      if (at >= 0) scene.customRenderTargets.splice(at, 1)
     })
   }
 

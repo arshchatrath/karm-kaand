@@ -27,7 +27,7 @@ export function createCinema(scene, camera, { lens = camera, grade = false } = {
   bars.innerHTML = '<i></i><i></i><b></b>'
   document.body.append(bars)
   const black = bars.querySelector('b')
-  let pipeline, current, time = 0, shake = 0
+  let pipeline, current, time = 0, shake = 0, cut = false
   const soft = scene.metadata?.highPolyPeople !== false
   // With its own grade off, the pipeline hands tone mapping back to the materials each time it is rebuilt.
   // The place already grades on this lens, so that would do it twice and wash everything out.
@@ -41,12 +41,40 @@ export function createCinema(scene, camera, { lens = camera, grade = false } = {
   const soften = on => {
     if (!pipeline) return
     pipeline.depthOfFieldEnabled = on
-    if (!grade) process.applyByPostProcess = graded
+    if (!grade) {
+      // The lens: lamps bleed a little, edges are crisp, and the picture has the grain of film.
+      const filming = Boolean(current)
+      pipeline.bloomEnabled = pipeline.sharpenEnabled = pipeline.grainEnabled = filming
+      if (filming) {
+        pipeline.bloomThreshold = .8
+        pipeline.bloomWeight = .24
+        pipeline.bloomKernel = 72
+        pipeline.bloomScale = .5
+        pipeline.sharpen.edgeAmount = .24
+        pipeline.grain.intensity = 4.5
+        pipeline.grain.animated = true
+      }
+      process.applyByPostProcess = graded
+    }
+  }
+  // Filmed shots are drawn finer than the game: every pixel of a scaled screen, or a quarter more on a plain one.
+  const engine = scene.getEngine()
+  let plain, slow = 0
+  const fine = on => {
+    if (on && soft && plain === undefined && slow < 90) {
+      plain = engine.getHardwareScalingLevel()
+      if (plain === 1) engine.setHardwareScalingLevel(1 / Math.min(1.6, Math.max(1.25, devicePixelRatio || 1)))
+    } else if (!on && plain !== undefined) {
+      engine.setHardwareScalingLevel(plain)
+      plain = undefined
+    }
   }
   const update = scene.onBeforeRenderObservable.add(() => {
     if (!current) return
     const dt = Math.min(.05, scene.getEngine().getDeltaTime() / 1000)
     time += dt
+    // A computer that cannot keep up gets its frames back first.
+    if (plain !== undefined && time > 1 && (slow = dt > 1 / 32 ? slow + 1 : Math.max(0, slow - 2)) >= 90) fine(false)
     const { at, look, fov, focus } = frameShot(current, still() ? 0 : time)
     // Slow drift of a camera on a shoulder: sines that never line up.
     const sway = still() ? 0 : (current.sway ?? .006) + shake
@@ -57,9 +85,10 @@ export function createCinema(scene, camera, { lens = camera, grade = false } = {
     camera.fov = fov
     if (pipeline?.depthOfFieldEnabled) {
       const dof = pipeline.depthOfField
-      dof.focusDistance += ((current.focus ?? focus) * 1000 - dof.focusDistance) * (time < .05 ? 1 : 1 - Math.exp(-dt * 5))
+      dof.focusDistance += ((current.focus ?? focus) * 1000 - dof.focusDistance) * (cut ? 1 : 1 - Math.exp(-dt * 5))
+      cut = false
       dof.focalLength = 12 / Math.tan(fov / 2)
-      dof.fStop = current.fstop ?? 2.2
+      dof.fStop = current.fstop ?? 2.8
     }
   })
   const fade = (to, ms) => new Promise(done => {
@@ -75,6 +104,8 @@ export function createCinema(scene, camera, { lens = camera, grade = false } = {
       scene.filmRunning = true // player.js leaves its own picture alone until then
       current = next
       time = 0
+      cut = true // the first frame is already in focus, however slow the computer
+      fine(true)
       soften(soft && next.blur !== false)
     },
     /** Eases the running shot towards new values, for a camera that walks with someone. */
@@ -86,6 +117,7 @@ export function createCinema(scene, camera, { lens = camera, grade = false } = {
       scene.filmRunning = false
       current = null
       soften(false)
+      fine(false)
     },
     kick(amount) { shake = amount },
     bars(on) { bars.classList.toggle('on', on) },
@@ -93,6 +125,7 @@ export function createCinema(scene, camera, { lens = camera, grade = false } = {
     fromBlack: (ms = 700) => fade(0, ms),
     dispose() {
       scene.onBeforeRenderObservable.remove(update)
+      fine(false)
       pipeline?.dispose()
       bars.remove()
     },

@@ -1,6 +1,6 @@
-import { ShaderMaterial } from '@babylonjs/core/Materials/shaderMaterial'
-import { Mesh } from '@babylonjs/core/Meshes/mesh'
-import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData'
+import { ShaderMaterial } from '@babylonjs/core/Materials/shaderMaterial.js'
+import { Mesh } from '@babylonjs/core/Meshes/mesh.js'
+import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData.js'
 
 // Particles as a pure function of seed and time, all in the vertex shader (as in air.js). They run on the GPU
 // everywhere WebGL2 does, so there is no buffer to simulate and no CPU fallback to keep in step.
@@ -16,6 +16,9 @@ uniform vec3 box;
 uniform float time;
 varying vec2 corner;
 varying vec2 look;
+#ifdef SMOKE
+varying vec3 puff;
+#endif
 void main() {
   vec3 s = position;
   corner = vec2(mod(uv.x, 2.), floor(uv.x / 2.)) * 2. - 1.;
@@ -41,6 +44,22 @@ void main() {
   size = mix(.02, .13, age) * (.7 + .6 * uv.y);
   alpha = sin(3.1416 * sqrt(age));
 #endif
+#ifdef SMOKE
+  // Puffs swell as they climb, lean with the wind and thin out.
+  float age = fract(s.x + time * .085 * (.75 + .5 * s.y));
+  vec3 p = at + vec3((s.y - .5) * box.x, age * box.y, (s.z - .5) * box.z);
+  p.xz += vec2(.42, .2) * box.y * age * age + sin(vec2(3.1, 2.3) * age * 2. + s.zy * 6.28 + time * .22) * .22 * age;
+  size = mix(.1, .5, sqrt(age)) * (.75 + .5 * uv.y) * clamp(box.y / 2.2, .2, 1.6);
+  alpha = smoothstep(0., .14, age) * pow(1. - age, 1.35);
+  puff = vec3(s.yz * 40., age * 1.6 + time * .05);
+#endif
+#ifdef EMBERS
+  float age = fract(s.x + time * .3 * (.6 + .8 * s.y));
+  vec3 p = at + vec3((s.y - .5) * box.x, age * box.y, (s.z - .5) * box.z);
+  p.xz += sin(vec2(7., 5.) * age + s.zy * 6.28 + time * .9) * .16 * age + vec2(.3, .14) * box.y * age * age;
+  size = .0035 + .005 * uv.y * (1. - age);
+  alpha = (1. - age) * (.55 + .45 * sin(time * (14. + 9. * s.z) + s.y * 50.));
+#endif
 #ifndef LITTER
   vec4 eyeSpace = view * vec4(p, 1.);
 #else
@@ -64,6 +83,10 @@ void main() {
 #if defined(DUST) || defined(INSECTS)
   alpha *= smoothstep(.25, .8, eyeSpace.z) * (1. - smoothstep(6., 11., eyeSpace.z));
 #endif
+#ifdef SMOKE
+  // A puff in the face would be a grey sheet.
+  alpha *= smoothstep(.7, 2.2, eyeSpace.z);
+#endif
   look.y = alpha;
   gl_Position = projection * eyeSpace;
 }`
@@ -72,6 +95,15 @@ precision highp float;
 varying vec2 corner;
 varying vec2 look;
 uniform vec4 tint;
+#ifdef SMOKE
+varying vec3 puff;
+float speck(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float cloud(vec2 p) {
+  vec2 i = floor(p), f = fract(p);
+  f = f * f * (3. - 2. * f);
+  return mix(mix(speck(i), speck(i + vec2(1., 0.)), f.x), mix(speck(i + vec2(0., 1.)), speck(i + 1.), f.x), f.y);
+}
+#endif
 void main() {
   float r = dot(corner, corner);
 #ifdef LITTER
@@ -82,6 +114,14 @@ void main() {
 #else
   float a = max(1. - r, 0.);
   a = a * a * look.y * tint.a;
+#ifdef SMOKE
+  vec2 q = corner * 1.5 + puff.xy + vec2(0., -puff.z);
+  float n = cloud(q) * .5 + cloud(q * 2.3 + 7.) * .3 + cloud(q * 4.9 + 3.) * .2;
+  a *= smoothstep(.22, .78, n) * 1.5;
+  // Lit from above, darker underneath.
+  gl_FragColor = vec4(tint.rgb * (.72 + .36 * corner.y + .3 * (n - .5)) * a, a);
+  return;
+#endif
 #ifdef STEAM
   gl_FragColor = vec4(tint.rgb * a, a);
 #else

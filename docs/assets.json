@@ -66492,5 +66492,108 @@
       "modifications": "Cropped a 520 \u00d7 1024 portrait from the archived lane scene for the lock-screen wallpaper and encoded it as WebP.",
       "sha256": "e21be984ad6e8cf9da0d56e39bde24ebfd478a194c50e575b5472b8a82c22af4"
     }
-  ]
+  ],
+  "surfaceTiles": {
+    "path": "src/detail/surface-tiles.bin",
+    "sha256": "ec9eccc31d5a2f834211c3aaf0a47b0b32b0fbd3b266742b3aac0c422ef557e3",
+    "layout": "14 × 256 × 256 RGBA8. Layers 0–10: normal XY, roughness, cavity AO. Layers 11–13: height, four materials per layer.",
+    "sources": [
+      {
+        "name": "Plastered Wall 04",
+        "author": "Rob Tuytel",
+        "license": "CC0 Public Domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "url": "https://polyhaven.com/a/plastered_wall_04",
+        "kind": "plaster",
+        "edits": "Downsampled linear maps, integrated periodic height from GL normals, derived cavity AO"
+      },
+      {
+        "name": "Red Brick 03",
+        "author": "Rob Tuytel",
+        "license": "CC0 Public Domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "url": "https://polyhaven.com/a/red_brick_03",
+        "kind": "brick",
+        "edits": "Downsampled linear maps, integrated periodic height from GL normals, derived cavity AO"
+      },
+      {
+        "name": "Concrete Floor Damaged 01",
+        "author": "Rob Tuytel",
+        "license": "CC0 Public Domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "url": "https://polyhaven.com/a/concrete_floor_damaged_01",
+        "kind": "concrete",
+        "edits": "Downsampled linear maps, integrated periodic height from GL normals, derived cavity AO"
+      },
+      {
+        "name": "Rusty Painted Metal",
+        "author": "Amal Kumar",
+        "license": "CC0 Public Domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "url": "https://polyhaven.com/a/rusty_painted_metal",
+        "kind": "metal",
+        "edits": "Downsampled linear maps, integrated periodic height from GL normals, derived cavity AO"
+      },
+      {
+        "name": "Worn Corrugated Iron",
+        "author": "Jenelle van Heerden, Dimitrios Savva",
+        "license": "CC0 Public Domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "url": "https://polyhaven.com/a/worn_corrugated_iron",
+        "kind": "sheet",
+        "edits": "Downsampled linear maps, integrated periodic height from GL normals, derived cavity AO"
+      },
+      {
+        "name": "Plywood",
+        "author": "Rob Tuytel",
+        "license": "CC0 Public Domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "url": "https://polyhaven.com/a/plywood",
+        "kind": "wood",
+        "edits": "Downsampled linear maps, integrated periodic height from GL normals, derived cavity AO"
+      },
+      {
+        "name": "Cotton Jersey",
+        "author": "colormass, Rico Cilliers",
+        "license": "CC0 Public Domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "url": "https://polyhaven.com/a/cotton_jersey",
+        "kind": "cloth",
+        "edits": "Downsampled linear maps, integrated periodic height from GL normals, derived cavity AO"
+      },
+      {
+        "name": "Granite Tile",
+        "author": "Charlotte Baglioni",
+        "license": "CC0 Public Domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "url": "https://polyhaven.com/a/granite_tile",
+        "kind": "tile",
+        "edits": "Downsampled linear maps, integrated periodic height from GL normals, derived cavity AO"
+      },
+      {
+        "name": "Asphalt 02",
+        "author": "Rob Tuytel",
+        "license": "CC0 Public Domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "url": "https://polyhaven.com/a/asphalt_02",
+        "kind": "tar",
+        "edits": "Downsampled linear maps, integrated periodic height from GL normals, derived cavity AO"
+      },
+      {
+        "name": "Damp Sand",
+        "author": "eye-candy.xyz",
+        "license": "CC0 Public Domain",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "url": "https://polyhaven.com/a/damp_sand",
+        "kind": "soil",
+        "edits": "Downsampled linear maps, integrated periodic height from GL normals, derived cavity AO"
+      },
+      {
+        "source": "Project material constants for flat glass",
+        "kind": "glass",
+        "edits": "Flat normal and height, low constant roughness, full ambient visibility"
+      }
+    ],
+    "use": "Bumps, roughness, occlusion and grain on the baked places and on loose props (src/scan-tiles.js)"
+  }
 }

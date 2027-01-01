@@ -1,7 +1,6 @@
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { characterShadow } from '../src/atmosphere.js'
 import { cameraClearance } from '../src/chase-camera.js'
 import { coachingBounds, extendCoachingStreet } from '../src/coaching-interior.js'
 import { classroomDoors, extendCoachingStairs, openStairBounds, roofDoor, stairFloors } from '../src/coaching-stairs.js'
@@ -134,7 +133,7 @@ test('a manual jump across mid-flight lands on the correct tread in either direc
   }
 })
 
-test('the clearance grid and shadow projection see the upper door landings', () => {
+test('the clearance grid sees the upper door landings', () => {
   const data = street(null)
   const bytes = readFileSync(new URL('../public/exterior.bin',import.meta.url))
   data.parts = decodeExterior(read('exterior'), bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength)).parts
@@ -147,10 +146,6 @@ test('the clearance grid and shadow projection see the upper door landings', () 
     // The boom leaves 13 cm between the camera and the slab.
     assert.ok(Math.abs(ray(x,y+1,z,0,-2,0)*2-.87) < .001)
     assert.ok(ray(x,y+1,z,0,5,0) < 1)
-    const {currentFloor,heightAt,levels} = motor.terrain
-    const shadow = characterShadow(places.street.effects.sun,(u,v) => heightAt(u,v,currentFloor),levels.obstaclesAt(currentFloor),ray)
-    const cast = shadow.at({isEnabled:()=>true,getAbsolutePosition:()=>({x,y,z})})
-    assert.deepEqual(cast.foot.slice(0,3),[x,y,z])
   }
 })
 

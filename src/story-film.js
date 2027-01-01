@@ -6,6 +6,7 @@ import { createCinema } from './cinema.js'
 import { lightPerson } from './cast.js'
 import { line, loadVoices, playVoice, stopVoice } from './dialogue.js'
 import { sounds } from './film-sound.js'
+import { filmAir, filmGrade, filmLamps } from './film-look.js'
 import { foley } from './foley.js'
 import { awayFromHome } from './home-actions.js'
 import { joins, mover } from './joins.js'
@@ -68,7 +69,7 @@ export function createFilms(scene, view, { world, camera, floor, storage, sunDir
     dialog.querySelector('small').textContent = set.when ?? ''
     leave.hidden = Boolean(set.locked)
     const saved = [camera.position.clone(), camera.rotation.clone(), camera.fov]
-    let left = false, alone = false, skip, voice, speaker, place = set.place, frame = placeFrame(place), tickers = new Set(), hidden = new Set(), phone
+    let left = false, alone = false, skip, voice, speaker, place = set.place, frame = placeFrame(place), tickers = new Set(), hidden = new Set(), phone, lamps, undress = []
     const made = [], actors = {}
     const wait = seconds => new Promise(done => {
       if (left) return done()
@@ -105,6 +106,10 @@ export function createFilms(scene, view, { world, camera, floor, storage, sunDir
         node.position.fromArray(frame.to(at))
         node.rotation.y = frame.yaw(yaw)
         node.setEnabled(true)
+        if (!node.metadata?.castShadow) {
+          node.metadata = { ...node.metadata, film: true, castShadow: true }
+          lamps?.add(node)
+        }
         return node
       },
       each(step) { tickers.add(step); return () => tickers.delete(step) },
@@ -147,6 +152,7 @@ export function createFilms(scene, view, { world, camera, floor, storage, sunDir
         const wide = { ...shot, at: frame.to(shot.at), look: frame.to(shot.look) }
         for (const key of ['to', 'lookTo']) if (shot[key]) wide[key] = frame.to(shot[key])
         alone = Boolean(shot.alone)
+        lamps?.aim(wide.at, wide.look, shot.side, shot.key)
         film.shot(wide)
       },
       flash() { flash.classList.remove('on'); flash.offsetWidth; flash.classList.add('on') },
@@ -281,6 +287,15 @@ export function createFilms(scene, view, { world, camera, floor, storage, sunDir
       await film.toBlack(350)
       film.bars(true)
       Object.assign(actors, await loading)
+      if (scene.metadata?.highPolyPeople !== false) {
+        lamps = filmLamps(scene, set.lamps)
+        for (const actor of Object.values(actors)) lamps.add(actor.root)
+        undress.push(() => lamps.dispose(), filmGrade(scene, set.look))
+        if (set.air) undress.push(filmAir(scene, set.air.map(({ place: where = place, ...cloud }) => {
+          const there = placeFrame(where)
+          return { ...cloud, at: there.to(cloud.at), box: there.move.size(cloud.box) }
+        })))
+      }
       await set.build?.(stage)
       let first = true, shot
       for (const beat of set.beats) {
@@ -340,6 +355,7 @@ export function createFilms(scene, view, { world, camera, floor, storage, sunDir
     await film?.toBlack(set.locked ? 700 : 400)
     scene.onBeforeRenderObservable.remove(tick)
     for (const actor of Object.values(actors)) { actor.walking?.(); actor.now = undefined; actor.speak(false); actor.express('neutral'); actor.root.setEnabled(false) }
+    for (const undo of undress) undo()
     for (const node of made) node.dispose(false, true)
     for (const root of hidden) if (!root.isDisposed()) root.setEnabled(true)
     phone?.dispose()

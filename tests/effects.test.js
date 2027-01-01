@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
@@ -15,10 +16,10 @@ test('every effect a place asks for is well formed and names real parts', () => 
 })
 
 test('the scan tile pack matches the runtime material classes and layer layout', () => {
-  if (!existsSync(new URL('../qa/graphics/baked-detail.bin', import.meta.url))) return
-  const manifest = JSON.parse(read('qa/graphics/assets-fragment.json'))
+  const manifest = JSON.parse(read('src/detail/surface-tiles.json'))
   assert.deepEqual(manifest.sources.map(source => source.kind), surfaceKinds)
-  const pack = readFileSync(new URL('../qa/graphics/baked-detail.bin', import.meta.url))
+  const pack = readFileSync(new URL('../src/detail/surface-tiles.bin', import.meta.url))
+  assert.equal(createHash('sha256').update(pack).digest('hex'), manifest.sha256)
   assert.equal(pack.length, (surfaceKinds.length + Math.ceil(surfaceKinds.length / 4)) * 256 * 256 * 4)
 })
 

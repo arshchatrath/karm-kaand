@@ -157,7 +157,8 @@ export function lightPerson(root, light) {
   for (const { material } of root.getChildMeshes()) {
     if (!material || !('directIntensity' in material)) continue // the contact shadow
     // A roof hides the sky, so there is little of it left to shine on hair.
-    Object.assign(material, { directIntensity: strength, environmentIntensity: strength * .3, albedoColor: colour })
+    Object.assign(material, { directIntensity: strength, environmentIntensity: strength * .3 })
+    if (material.albedoTexture) material.albedoColor = colour // black frames without a picture stay black
     if (material.name === 'strands') material.specularIntensity = .3
   }
 }

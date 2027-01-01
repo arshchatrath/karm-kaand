@@ -1,0 +1,142 @@
+{
+  "asset": "src/detail/surface-tiles.bin",
+  "sha256": "ec9eccc31d5a2f834211c3aaf0a47b0b32b0fbd3b266742b3aac0c422ef557e3",
+  "layout": "14 × 256 × 256 RGBA8. Layers 0–10: normal XY, roughness, cavity AO. Layers 11–13: height, four materials per layer.",
+  "sources": [
+    {
+      "name": "Plastered Wall 04",
+      "author": "Rob Tuytel",
+      "license": "CC0 Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://polyhaven.com/a/plastered_wall_04",
+      "kind": "plaster",
+      "inputs": {
+        "plastered_wall_04_nor_gl.jpg": "904f6ca0b569754502675b8891b5d6aad1d8a07f938e8a43cf385170a21a12dc",
+        "plastered_wall_04_Rough.jpg": "37302048eb2e60be2a73a7f803965097681e652b80b93d6d701cfc7fabc1e0a7"
+      },
+      "edits": "Downsampled linear maps, integrated periodic height from GL normals, derived cavity AO"
+    },
+    {
+      "name": "Red Brick 03",
+      "author": "Rob Tuytel",
+      "license": "CC0 Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://polyhaven.com/a/red_brick_03",
+      "kind": "brick",
+      "inputs": {
+        "red_brick_03_nor_gl.jpg": "9bfd45e24720d851017c1e1678b70219c72239b2ac6b25e11d57d458bdab8503",
+        "red_brick_03_Rough.jpg": "cd865623c1422926848024e877103e9dfe857b2ca8221fce49264b74c9ff48b1"
+      },
+      "edits": "Downsampled linear maps, integrated periodic height from GL normals, derived cavity AO"
+    },
+    {
+      "name": "Concrete Floor Damaged 01",
+      "author": "Rob Tuytel",
+      "license": "CC0 Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://polyhaven.com/a/concrete_floor_damaged_01",
+      "kind": "concrete",
+      "inputs": {
+        "concrete_floor_damaged_01_nor_gl.jpg": "5a3e4bdd6a5837b139931e10bfb8dbbb477003a79f24fd0bf2df944f42318c10",
+        "concrete_floor_damaged_01_Rough.jpg": "2b92a4d144b624e6cf1e852dd773e5c063a39842e61b312474676eac15fb215f"
+      },
+      "edits": "Downsampled linear maps, integrated periodic height from GL normals, derived cavity AO"
+    },
+    {
+      "name": "Rusty Painted Metal",
+      "author": "Amal Kumar",
+      "license": "CC0 Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://polyhaven.com/a/rusty_painted_metal",
+      "kind": "metal",
+      "inputs": {
+        "rusty_painted_metal_nor_gl.jpg": "f3372e2f60517df2d0e02c1472eb24071d95182d771c30b7ecd8e1b5142768bb",
+        "rusty_painted_metal_Rough.jpg": "2d1c355c793c5886ef9dcecfc06da354e30218a84a9fe28de37741d2f2ed5aaa"
+      },
+      "edits": "Downsampled linear maps, integrated periodic height from GL normals, derived cavity AO"
+    },
+    {
+      "name": "Worn Corrugated Iron",
+      "author": "Jenelle van Heerden, Dimitrios Savva",
+      "license": "CC0 Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://polyhaven.com/a/worn_corrugated_iron",
+      "kind": "sheet",
+      "inputs": {
+        "worn_corrugated_iron_nor_gl.jpg": "e3972aa29ba1443f44f51a0fd5e5ca178cdbaf0b24b1af93d9e71c7b81c34d95",
+        "worn_corrugated_iron_Rough.jpg": "aad215f1b076f763e2d239b5312a80d9fee3d2f4b39768abec8bb1b667e9e86c"
+      },
+      "edits": "Downsampled linear maps, integrated periodic height from GL normals, derived cavity AO"
+    },
+    {
+      "name": "Plywood",
+      "author": "Rob Tuytel",
+      "license": "CC0 Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://polyhaven.com/a/plywood",
+      "kind": "wood",
+      "inputs": {
+        "plywood_nor_gl.jpg": "a0d8459eb2586435790225440319586775c9b7dff8441062e077501fd0811e53",
+        "plywood_Rough.jpg": "c4600551fa90bf1222de07b5d92e09456501f0449a4f315c203770bfcbd97aaf"
+      },
+      "edits": "Downsampled linear maps, integrated periodic height from GL normals, derived cavity AO"
+    },
+    {
+      "name": "Cotton Jersey",
+      "author": "colormass, Rico Cilliers",
+      "license": "CC0 Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://polyhaven.com/a/cotton_jersey",
+      "kind": "cloth",
+      "inputs": {
+        "cotton_jersey_nor_gl.jpg": "9b79709806511b62567fb007ff61009c3b194bb0d0821fbaee3faf1b2bff0318",
+        "cotton_jersey_Rough.jpg": "89bed18f5c3f03fc7b4c2382446891629716278e521e06e8b7f6c8f02dd22590"
+      },
+      "edits": "Downsampled linear maps, integrated periodic height from GL normals, derived cavity AO"
+    },
+    {
+      "name": "Granite Tile",
+      "author": "Charlotte Baglioni",
+      "license": "CC0 Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://polyhaven.com/a/granite_tile",
+      "kind": "tile",
+      "inputs": {
+        "granite_tile_nor_gl.jpg": "53a80f10b8a8b38ac6551e4a838d1ef77602e74858dfb2364f96be5450c3bc11",
+        "granite_tile_Rough.jpg": "cc05cf72ced0fdad6c6adb9d87c5b8cfc7afff7b045035974622378b38a558be"
+      },
+      "edits": "Downsampled linear maps, integrated periodic height from GL normals, derived cavity AO"
+    },
+    {
+      "name": "Asphalt 02",
+      "author": "Rob Tuytel",
+      "license": "CC0 Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://polyhaven.com/a/asphalt_02",
+      "kind": "tar",
+      "inputs": {
+        "asphalt_02_nor_gl.jpg": "ffe49db71a0fd34c1e259625df66a302a237597d6ef655307987ec4e45bc6f21",
+        "asphalt_02_Rough.jpg": "b9a516b61b7040a9245ac206642d5f767ad9589a0169c4a1668221429e8a998c"
+      },
+      "edits": "Downsampled linear maps, integrated periodic height from GL normals, derived cavity AO"
+    },
+    {
+      "name": "Damp Sand",
+      "author": "eye-candy.xyz",
+      "license": "CC0 Public Domain",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://polyhaven.com/a/damp_sand",
+      "kind": "soil",
+      "inputs": {
+        "damp_sand_nor_gl.jpg": "1bda846d2361eeba2938700e68771711a29880299da61733bd2bcdd7af83c1f4",
+        "damp_sand_Rough.jpg": "217dd5daf900b43dcdaef837f926a0be4cd9f8e2895953cf92a9ae7578c0f5dd"
+      },
+      "edits": "Downsampled linear maps, integrated periodic height from GL normals, derived cavity AO"
+    },
+    {
+      "kind": "glass",
+      "source": "Project material constants for flat glass",
+      "edits": "Flat normal and height, low constant roughness, full ambient visibility"
+    }
+  ]
+}

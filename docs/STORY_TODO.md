@@ -78,3 +78,11 @@ Already done: all 99 spoken lines match the script word for word, and each has a
 ## After release (not in the script)
 
 Charpai sitting, extra passer-by behaviour, the railway platform, and more junkyard rust.
+
+## Film look (1 Jan 2027, on branch `chapters-2-to-5`, not published)
+
+- Filmed scenes have key and rim light, a grade, bloom, grain, sharpening and a finer picture: `src/film-look.js`, `src/cinema.js`. Values per scene are `lamps`, `look` and `air` in `src/story-sets.js`.
+- People throw real, soft shadows on the baked places: `src/people-shadow.js`.
+- The city's puddles mirror again within 20 m; smoke, embers and steam are new kinds of `motes` in `place.js`.
+- Scanned surface tiles (Poly Haven, CC0) now ship in `src/detail/`, so the website gets them too: `src/scan-tiles.js`.
+- No screen-space occlusion: the baked light already holds it, and it cost most of a frame on a laptop.

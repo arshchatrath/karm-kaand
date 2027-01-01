@@ -130,6 +130,8 @@ export const places = {
         { kind: 'dust', at: [0, 1.6, 0], box: [24, 3, 20], count: 900, colour: [1, .6, .3] },
         { kind: 'insects', at: [-2.55, 3.05, -5.3], box: [.9, .7, .9], count: 14, colour: [1.6, 1, .5] },
         { kind: 'insects', at: [-3.69, 2.45, 5.28], box: [.8, .6, .8], count: 10, colour: [1.6, 1, .5] },
+        { kind: 'smoke', at: [4.2, .9, -8.6], box: [1, 4.6, 1], count: 26, colour: [.34, .24, .2], alpha: .42 },
+        { kind: 'embers', at: [4.2, 1, -8.6], box: [1, 2.4, 1], count: 34, colour: [6, 2.1, .5] },
         { kind: 'litter', at: [0, .01, -5], box: [18, .15, 9], count: 14, colour: [.6, .45, .35] }
       ],
       adapt: 2.2,
@@ -194,6 +196,7 @@ export const places = {
         { kind: 'dust', at: [-5, 1.7, 0], box: [13, 3, 2.4], count: 320, colour: [1, .75, .45] },
         { kind: 'dust', at: [2.4, 1.7, 5], box: [3, 3, 7], count: 120, colour: [1, .75, .45] },
         { kind: 'insects', at: [-7.16, 2.15, 1.95], box: [.6, .5, .6], count: 8, colour: [1.2, .8, .4] },
+        { kind: 'steam', at: [-7.1, 1.2, 1.15], box: [.16, .55, .16], count: 22, colour: [.5, .42, .34], alpha: .16 }, // the tea pot
         { kind: 'litter', at: [-5, .01, 0], box: [12, .12, 1.6], count: 8, colour: [1, .9, .75] }
       ],
       sway: lane.sway,
@@ -441,7 +444,7 @@ const effectFields = {
     { kind: oneOf(...surfaceKinds), metres: number(.05, 10), depth: number(0, 2), gloss: number(0, 1), fade: number(1, 80) },
     { areas: list(patch, 8) })),
   water: shape({ part: word, height: number(-10, 50), pools: list(patch, 8) }, { roughness: number(0, 1), strength: number(0, 1), ripple: number(0, .02), cool: flag, edge: number(.002, 1) }),
-  motes: list(shape({ kind: oneOf('dust', 'insects', 'litter', 'steam'), at: point, box: extent, count: v => Number.isSafeInteger(v) && v > 0 && v <= 2000, colour }, { alpha: number(0, 1) }), 10),
+  motes: list(shape({ kind: oneOf('dust', 'insects', 'litter', 'steam', 'smoke', 'embers'), at: point, box: extent, count: v => Number.isSafeInteger(v) && v > 0 && v <= 2000, colour }, { alpha: number(0, 1) }), 10),
   sway: list(v => shape({ part: word, from: point, to: point, hold: oneOf('top', 'bottom', 'ends', 'edges'), amount: number(0, .5) })(v) && between(v.from, v.to), 16),
   fans: list(shape({ part: word, pivot: point, radiansPerSecond: number(-30, 30) }), 8),
   adapt: number(1, 3),

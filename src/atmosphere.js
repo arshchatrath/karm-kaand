@@ -28,7 +28,9 @@ vec3 throughAir(vec3 c, vec3 ray, float far) {
   float path = exp(-max(eye.y - hazeHeight.x, 0.) / hazeHeight.y) * (abs(x) < .001 ? far : (1. - exp(-x)) / rise) * max(1. - hazeHeight.z / far, 0.);
   float fog = 1. - exp(-hazeColour.a * max(path, 0.));
   float facing = max(dot(ray, toSun), 0.);
-  c = mix(c, hazeColour.rgb + hazeSun * (pow(facing, 6.) * .7 + pow(facing, 40.) * .6), fog);
+  // Blue is scattered out of a far view before red, and the air glows round the sun: a wide lobe and a tight one.
+  vec3 lost = 1. - pow(vec3(max(1. - fog, 1e-4)), vec3(.82, 1., 1.26));
+  c = mix(c, hazeColour.rgb + hazeSun * (pow(facing, 3.) * .28 + pow(facing, 9.) * .5 + pow(facing, 48.) * .75), lost);
 #endif
 #ifdef LAMPS
   for (int i = 0; i < LAMPS; i++) {
@@ -144,26 +146,39 @@ uniform float mirrorHeight;
 uniform vec2 screen;
 uniform vec4 pools[POOLS];
 uniform vec4 wetness;
+uniform float mirrorOn;
 #endif
-#ifdef KABIR_SHADOW
-uniform vec4 shadowFoot;
-uniform vec4 shadowCast;
-uniform float shadowLength;
-float kabirShadow() {
-  if (shadowFoot.w <= 0.) return 0.;
-  vec3 face = cross(dFdx(place), dFdy(place));
-  float floorMask = smoothstep(.86, .98, abs(face.y) / max(length(face), 1e-12));
-  floorMask *= 1. - smoothstep(.025, .075, abs(place.y - shadowFoot.y));
-  vec2 offset = place.xz - shadowFoot.xz;
-  float along = dot(offset, shadowCast.xy);
-  float side = dot(offset, vec2(-shadowCast.y, shadowCast.x));
-  if (floorMask <= 0. || along <= shadowCast.z || along >= shadowCast.w || abs(side) >= .30) return 0.;
-  float progress = clamp(along / shadowLength, 0., 1.);
-  float edge = smoothstep(shadowCast.z, shadowCast.z + .09, along) *
-    (1. - smoothstep(shadowCast.w - .09, shadowCast.w, along));
-  float distanceToCast = length(vec2(along - clamp(along, .08, shadowLength), side));
-  float shape = 1. - smoothstep(mix(.16, .065, progress), mix(.30, .24, progress), distanceToCast);
-  return shadowFoot.w * floorMask * edge * shape;
+#ifdef CAST
+uniform sampler2D castMap;
+uniform mat4 castMatrix;
+uniform vec4 castShape;
+uniform vec3 castWay;
+// People as seen from the light. The further the one who blocks it, the wider and softer the edge.
+float castShadow(vec3 ray) {
+  if (castShape.x <= .005) return 0.;
+  vec4 q = castMatrix * vec4(place, 1.);
+  vec3 at = q.xyz * .5 + .5;
+  vec2 rim = smoothstep(vec2(0.), vec2(.06), at.xy) * smoothstep(vec2(0.), vec2(.06), 1. - at.xy);
+  if (rim.x * rim.y <= 0. || at.z >= 1.) return 0.;
+  vec3 face = normalize(cross(dFdx(place), dFdy(place)) + vec3(0., 1e-9, 0.));
+  if (dot(face, ray) > 0.) face = -face;
+  float facing = smoothstep(.02, .3, dot(face, -castWay));
+  if (facing <= 0.) return 0.;
+  float turn = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) * 6.2832;
+  float blockers = 0., depth = 0.;
+  for (int i = 0; i < 8; i++) {
+    float a = float(i) * 2.39996 + turn;
+    float d = textureLod(castMap, at.xy + vec2(cos(a), sin(a)) * sqrt((float(i) + .5) / 8.) * 15. * castShape.y, 0.).r;
+    if (d < at.z - .0012) { blockers += 1.; depth += d; }
+  }
+  if (blockers < .5) return 0.;
+  float spread = clamp((at.z - depth / blockers) * castShape.w * castShape.z, 1.3, 15.) * castShape.y;
+  float shade = 0.;
+  for (int i = 0; i < 14; i++) {
+    float a = float(i) * 2.39996 + turn;
+    shade += step(textureLod(castMap, at.xy + vec2(cos(a), sin(a)) * sqrt((float(i) + .5) / 14.) * spread, 0.).r, at.z - .0012);
+  }
+  return shade / 14. * castShape.x * facing * rim.x * rim.y;
 }
 #endif
 #ifdef CUTS
@@ -198,6 +213,7 @@ void main() {
   wet *= smoothstep(.93, .995, abs(plane.y) / max(length(plane), 1e-12));
   wet *= 1. - smoothstep(.016, .052, abs(place.y - mirrorHeight));
   if (wetness.w > 0.) wet *= smoothstep(-wetness.w, -wetness.w * .15, c.b - c.r);
+  wet *= mirrorOn;
 #endif
 #ifdef GRAIN
   vec2 grainCoord = (place.xz + place.y) / metres;
@@ -251,9 +267,10 @@ void main() {
   linear += min(textureCubeLodEXT(sky, back, 1. + rough * 5.).rgb * skyTurn.z, vec3(2.)) * fresnel * bumpShape.z * polished * smoothstep(0., .22, light);
 #endif
 #endif
-#ifdef KABIR_SHADOW
-  float litFloor = smoothstep(.025, .32, dot(linear, vec3(.2126, .7152, .0722)));
-  linear *= 1. - kabirShadow() * litFloor;
+#ifdef CAST
+  // Floors already dark in the bake have no light left to lose. What stays in a shadow is the cool light of the sky.
+  float litFloor = smoothstep(.012, .22, dot(linear, vec3(.2126, .7152, .0722)));
+  linear *= 1. - castShadow(ray) * litFloor * vec3(1., .96, .88);
 #endif
 #ifdef LAMPS
   float lost = 0.;
@@ -340,48 +357,6 @@ void main() {
 #endif
   gl_FragColor = vec4(throughAir(c, ray, 600.), 1.);
 }`
-}
-
-// Keep the whole width of the penumbra on Kabir's side of collision walls.
-const SHADOW_RADIUS = .30
-export function characterShadow(sun, heightAt, obstacles, clearance) {
-  const [dx, dy, dz] = sun.to
-  const across = Math.hypot(dx, dz)
-  if (dy >= 0 || across < .001) return null
-  const ux = dx / across, uz = dz / across
-  const length = Math.max(.08, Math.min(4, 1.62 * across / -dy))
-  const strength = Math.min(.42, .32 * Math.max(...sun.colour))
-  if (!strength) return null
-
-  function at(node) {
-    if (!node?.isEnabled()) return null
-    const { x, y, z } = node.getAbsolutePosition()
-    const floor = heightAt(x, z)
-    const opacity = strength * Math.max(0, 1 - Math.abs(y - floor) / .12)
-    if (!opacity) return null
-    let start = -SHADOW_RADIUS, stop = length + SHADOW_RADIUS
-    for (const [cx, cz, width, depth] of obstacles) {
-      const left = cx - x - width / 2 - SHADOW_RADIUS, right = cx - x + width / 2 + SHADOW_RADIUS
-      const back = cz - z - depth / 2 - SHADOW_RADIUS, front = cz - z + depth / 2 + SHADOW_RADIUS
-      if ((!ux && (left > 0 || right < 0)) || (!uz && (back > 0 || front < 0))) continue
-      const near = Math.max(ux ? Math.min(left / ux, right / ux) : -Infinity, uz ? Math.min(back / uz, front / uz) : -Infinity)
-      const far = Math.min(ux ? Math.max(left / ux, right / ux) : Infinity, uz ? Math.max(back / uz, front / uz) : Infinity)
-      if (near > far) continue
-      if (near <= 0 && far >= 0) return null
-      if (near > 0) stop = Math.min(stop, near)
-      else start = Math.max(start, far)
-    }
-    // The baked triangles also cover walls that the player cannot reach.
-    for (const side of [0, -SHADOW_RADIUS, SHADOW_RADIUS]) {
-      const sx = x - uz * side, sz = z + ux * side, sy = floor + .06
-      if (side && clearance(x, sy, z, sx - x, 0, sz - z) < 1) return null
-      stop *= clearance(sx, sy, sz, ux * stop, 0, uz * stop)
-      start *= clearance(sx, sy, sz, ux * start, 0, uz * start)
-    }
-    if (stop - start < .18) return null
-    return { foot: [x, floor, z, opacity], cast: [ux, uz, start, stop] }
-  }
-  return { length, at }
 }
 
 // Height, slope and roughness of a small tile. Wraps at the edges. R height, GB slope around .5, A roughness.

@@ -561,7 +561,7 @@ async function start() {
     const atDoor = world.move('house').flat(-2.6, -2.9)
     if (phase === 'day' && !demo && !journey.visited && !journey.packed && !missionDone('house') && initial.ira === 'house') {
       const desk = ([x, y, z]) => V.FromArray(room.point([x, y, z]))
-      const paper = sheet(scene, 'mock on the desk', [.215, .3], [512, 714], mock(), .17), pen = redPen(scene)
+      const paper = sheet(scene, 'mock on the desk', [.215, .3], [512, 714], mock(), .6, true), pen = redPen(scene)
       paper.position = desk([.02, .824, 4.2]); paper.rotation.y = room.yaw(.12)
       pen.position = desk([.19, .832, 4.17]); pen.rotation.y = room.yaw(.4)
       interactions.add({
