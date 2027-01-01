@@ -43,6 +43,7 @@ TRAVERSAL = {
     "hardland": "Hard Landing",
     "roll": "Run To Rolling",
     "cover": "Crouch Turn Left 90",
+    "climbtop": "Climbing To Top",  # Ira onto the roof; only asked for with --clips
 }
 CAST_CLIPS = ("hardland", "cover")
 GRIPS = ("pickup", "push", "fix", "punch")  # these keep the library's closed hands
@@ -276,6 +277,11 @@ def traversal_stage(tracks, floor):
             track["impact"] = impact
             shifts[:, 1] = -base - path[:, 1]
             shifts[:, (0, 2)] = -hips[:, (0, 2)]
+        elif clip == "climbtop":
+            # Root motion carries her up and over; the pose stays on the spot, standing on the floor it started from.
+            path = hips - hips[0]
+            shifts = -path
+            shifts[:, 1] -= ankles[0]
         elif clip == "roll":
             path = hips - hips[0]
             path[:, 1] = 0
@@ -300,12 +306,15 @@ def main():
     parser.add_argument("person", type=Path)
     parser.add_argument("--out", type=Path)
     parser.add_argument("--cast", action="store_true", help="Append only cover and hardland, leaving all other clips intact")
+    parser.add_argument("--clips", nargs="+", help="Append only these Mixamo clips, leaving all other clips intact")
     parser.add_argument("--mixamo", type=Path, default=MIXAMO, help="Folder of sampled FBXs from tools/mixamo_read.py")
     args = parser.parse_args()
     path = args.person if args.person.suffix else Path("public/people") / f"{args.person}.babylon"
     doc = json.loads(path.read_text(encoding="utf-8"))
     [skeleton] = doc["skeletons"]
-    clips = CAST_CLIPS if args.cast else tuple(TRAVERSAL)
+    if args.clips:
+        args.cast = True
+    clips = tuple(args.clips) if args.clips else CAST_CLIPS if args.cast else tuple(c for c in TRAVERSAL if c != "climbtop")
     # Remove only our ranges and keys. Other clips may have been appended since the last run.
     replaced = [r for r in skeleton["ranges"] if r["name"] in clips or (not args.cast and r["name"] in MOVES)]
     skeleton["ranges"] = [r for r in skeleton["ranges"] if r not in replaced]
@@ -341,7 +350,7 @@ def main():
         append(retarget(skeleton["bones"], Source(UAL)))
         metadata["moves"] = speeds
     tracks = metadata.setdefault("traversal", {})
-    floor = -next(mesh for mesh in doc["meshes"] if mesh["name"] == "solid")["position"][1]
+    floor = -next(mesh for mesh in doc["meshes"] if mesh["name"] in ("solid", "face"))["position"][1]
     for clip in clips:
         source = MixamoSource(args.mixamo / f"clip-{TRAVERSAL[clip]}.npz")
         append(retarget(skeleton["bones"], source, {clip: ([(clip, 0, 1)], 1, 1, False)},

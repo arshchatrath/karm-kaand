@@ -6,6 +6,7 @@ import { LANDING, ROOF } from './rooftop-landing.js'
 
 const SUN = [Math.sin(LANDING.facing), Math.cos(LANDING.facing)]
 const FACE_SUN = Math.atan2(-SUN[0], -SUN[1]) // people face -z at yaw 0
+const CLIMB_RISE = .8 // the clip climbs about 1.3 m, the slab is 1.06 m
 
 export function createRoofFilm(scene, view, ira, kabir) {
   let film, spot, running, voice, speaker
@@ -29,7 +30,7 @@ export function createRoofFilm(scene, view, ira, kabir) {
       await film.toBlack(300)
       film.bars(true)
       const [x, z] = LANDING.foot, up = LANDING.y
-      kabir.root.position.set(x + .1, up, 5.3)
+      kabir.root.position.set(x - .5, up, 6.05) // back from the edge, out of her way and out of the camera's line to her
       kabir.root.rotation.y = 0
       ira.root.position.set(x, 0, 4.25)
       ira.root.rotation.y = Math.PI
@@ -43,16 +44,25 @@ export function createRoofFilm(scene, view, ira, kabir) {
       kabir.play('interact')
       foley('knock')
       let t = 0
+      // Mixamo's "Climbing To Top" carries her root up and over; its ledge is higher than this slab, so the rise is scaled down.
+      const track = ira.skeleton?.metadata?.traversal?.climbtop
       await new Promise(done => {
         const climb = scene.onBeforeRenderObservable.add(() => {
-          t = Math.min(1, t + scene.getEngine().getDeltaTime() / 1500)
-          const rise = Math.min(1, t * 1.5), on = Math.max(0, (t - .35) / .65), ease = n => n * n * (3 - 2 * n)
-          ira.root.position.set(x - .25 * ease(on), up * ease(rise), 4.25 + .6 * ease(on))
+          if (track) {
+            t = Math.min(1, t + scene.getEngine().getDeltaTime() / (track.seconds * 1000))
+            const at = t * (track.path.length - 1), i = Math.min(track.path.length - 2, Math.floor(at)), f = at - i
+            const [px, py, pz] = [0, 1, 2].map(k => track.path[i][k] + (track.path[i + 1][k] - track.path[i][k]) * f)
+            ira.root.position.set(x + .2 - px, py * CLIMB_RISE, 4.6 - pz) // she faces +z, the clip's forward is -z
+          } else {
+            t = Math.min(1, t + scene.getEngine().getDeltaTime() / 1500)
+            const rise = Math.min(1, t * 1.5), on = Math.max(0, (t - .35) / .65), ease = n => n * n * (3 - 2 * n)
+            ira.root.position.set(x - .25 * ease(on), up * ease(rise), 4.25 + .6 * ease(on))
+          }
           if (t < 1) return
           scene.onBeforeRenderObservable.remove(climb)
           done()
         })
-        ira.play('walk')
+        ira.play(track ? 'climbtop' : 'walk')
       })
       ira.play('idle')
       kabir.play('idle')

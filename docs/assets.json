@@ -62063,8 +62063,8 @@
       "companionFiles": [
         {
           "path": "public/people/ira.babylon",
-          "shippedBytes": 2601110,
-          "sha256": "07c8379437a3ad9bfd8cc4f877d2f638658d8812b9177a1793566c60eba32d03"
+          "shippedBytes": 3318107,
+          "sha256": "df498101c1392fb6149f180d4a573ea923a67373a429a0688434d968e37e28e4"
         },
         {
           "path": "public/people/ira.bin",
@@ -83412,6 +83412,18 @@
       "author": "Karm Kaand",
       "license": "CC-BY-4.0",
       "redistribution": true,
+      "carriedMotion": {
+        "clips": [
+          "climbtop"
+        ],
+        "source": "https://www.mixamo.com",
+        "title": "Climbing To Top",
+        "author": "Adobe Mixamo",
+        "license": "Mixamo royalty-free",
+        "redistribution": false,
+        "permission": "The contributor downloaded it from Mixamo and states they have permission to use Mixamo (1 January 2027). No written copy on file.",
+        "modifications": "Sampled at 30 fps by tools/mixamo_read.py and retargeted onto Ira's skeleton by tools/player_moves.py --clips climbtop. A rebuild by tools/leads.py drops it; run that command again after one. The roof scene scales its rise to the 1.06 m slab."
+      },
       "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
       "underlyingSources": [
         {
@@ -83448,8 +83460,8 @@
       "files": [
         {
           "path": "public/people/ira.babylon",
-          "shippedBytes": 2601110,
-          "sha256": "07c8379437a3ad9bfd8cc4f877d2f638658d8812b9177a1793566c60eba32d03"
+          "shippedBytes": 3318107,
+          "sha256": "df498101c1392fb6149f180d4a573ea923a67373a429a0688434d968e37e28e4"
         },
         {
           "path": "public/people/ira.bin",
