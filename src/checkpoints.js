@@ -65,7 +65,7 @@ function relocate(entry) {
 
 function describe(scene, key, data) {
   const value = data[key]
-  if (key === story) return value.choice ? 'Manu · Mock result' : 'Morning batch'
+  if (key === story) return value.choice ? 'Friday morning' : 'Morning batch'
   if (key === ira) return value.stage === 'met' ? 'Chai with Ira' : 'Sunday invitation'
   if (key === call) return 'The guard’s call'
   if (key === journey) return value.deal ? 'The guard’s plan' : value.packed && !value.visited ? 'Mock paper aur red pen' : 'The guard’s offer'

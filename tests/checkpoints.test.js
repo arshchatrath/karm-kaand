@@ -72,7 +72,7 @@ test('manual saves survive auto rotation and new game keeps settings and history
   s.setItem('margin.panels','solid')
   s.setItem('karm-kaand:life','{"v":1}')
   for(let i=0;i<10;i++) assert.ok(cp.save())
-  for(let i=0;i<57;i++) saveChoice(cp.storage,i%2?'lie':'truth')
+  for(let i=0;i<57;i++) saveChoice(cp.storage,i%2?'draft':null)
   assert.equal(cp.list().length,56)
   assert.equal(cp.list().filter(x=>x.manual).length,8)
   assert.ok(cp.newGame())
@@ -89,7 +89,7 @@ test('rejects corrupt and untrusted saves, blocked storage, and rolls back quota
   assert.deepEqual(cp.list(),[])
   assert.equal(cp.restore('missing'),false)
   assert.equal(setup(null).save(),false)
-  saveChoice(cp.storage,'truth')
+  saveChoice(cp.storage,'draft')
   const entry=cp.list()[0]
   assert.equal(cp.importSave({...entry,data:{'margin.panels':'wrong'}}),false)
   assert.equal(cp.importSave({...entry,scene:'invalid'}),false)
@@ -97,7 +97,7 @@ test('rejects corrupt and untrusted saves, blocked storage, and rolls back quota
   const write=s.setItem
   s.setItem=(k,v)=>{ if(k===HISTORY) throw Error('quota'); write(k,v) }
   assert.equal(cp.newGame(),false)
-  assert.equal(JSON.parse(s.getItem('karm-kaand:story')).choice,'truth')
+  assert.equal(JSON.parse(s.getItem('karm-kaand:story')).choice,'draft')
 })
 test('Google cloud slot is explicit and scoped to the authenticated UID',async()=>{
   let value

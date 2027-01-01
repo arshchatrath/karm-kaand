@@ -45,7 +45,6 @@ export function mountObjective({name, camera, exits, guardAt, studyAt, meeting, 
         else if (mode === 'read' || mode === 'walk') point=studyAt()
         else if (mode==='match') task.textContent='Open your phone (P) and read Ira’s match.'
         else if (mode==='call') task.textContent='Open Ira’s message (P) and call the guard.'
-        else if (mode==='manu') task.textContent='Reply to Manu on your phone (P).'
       } else if (next) {
         const exit=exits.find(e=>e.to===next || e.after?.office===next)
           ?? exits.find(e=>e.to==='road' && ['house','office','site','junkyard','hall','platform','studio'].includes(next))

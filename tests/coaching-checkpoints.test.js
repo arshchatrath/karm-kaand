@@ -78,7 +78,7 @@ test('Room B keeps its progress label, and old B saves keep the label they were 
   const storage = device()
   const room = open(storage, 'classroom', {room:'B'})
   room.storage.setItem('karm-kaand:story', JSON.stringify({v:1, choice:'truth'}))
-  assert.equal(room.list()[0].label, 'Room B · Evening batch · Manu · Mock result')
+  assert.equal(room.list()[0].label, 'Room B · Evening batch · Friday morning')
   const old = {...room.list()[0], id:'old', label:'Morning batch'}
   storage.setItem(HISTORY, JSON.stringify({v:1, entries:[old]}))
   assert.deepEqual(room.list(), [old])

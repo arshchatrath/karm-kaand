@@ -128,7 +128,7 @@ test('the celebration, news, and late call play in order from an old exam save',
   const { shown, press } = page(t, storage)
   const opts = { missionDone: office, storage }
   assert.equal(mountExamMorning({ ...opts, name: 'results' }), null)
-  saveStep(storage, 'hall', 8)
+  saveStep(storage, 'hall', 7)
   assert.equal(epilogueBeat(storage), 'results')
   assert.equal(mountExamMorning({ ...opts, name: 'call' }), null)
   for (const [name, { lines }] of Object.entries(epilogue)) {

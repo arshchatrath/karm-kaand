@@ -4,7 +4,7 @@ import { travelURL, webDemo } from './city-route.js'
 // Starting saves from qa/demo.html, in the same story order.
 const json = JSON.stringify
 const done = progress => json({ version: 1, progress, checkpoint: -1, done: true })
-const chose = { 'karm-kaand:story': json({ v: 1, choice: 'truth' }) }
+const chose = { 'karm-kaand:story': json({ v: 1, choice: 'draft' }) }
 const met = { ...chose, 'karm-kaand:ira': json({ v: 1, stage: 'met' }) }
 const roof = { ...met, 'karm-kaand:ira': json({ v: 1, stage: 'roof' }) }
 const trip = (job, more) => ({ 'karm-kaand:journey': json({ v: 1, visited: true, job, deal: false, ...more }) })
@@ -13,13 +13,9 @@ const called = { ...roof, ...trip(false), 'karm-kaand:guard-call': json({ v: 1 }
 const job = { ...called, ...trip(true) }
 const yard = { ...job, 'margin.mission.site': done(3) }
 const deal = { ...yard, 'margin.mission.house': done(5), ...trip(true, { micOffer: true, deal: true }) }
-const office = { ...deal, 'margin.mission.office': done(6) }
-const studied = { ...office, 'karm-kaand:exam-morning': json({ v: 1, steps: { 'basti-night': 11 } }) }
-const end = { ...office, 'karm-kaand:exam-morning': json({ v: 1, steps: { 'basti-night': 11, hall: 8 } }) }
 
 export const levels = [
   [1, 'dream', 'Friday morning: the dream', {}, 'classroom'],
-  [1, 'classroom', 'Classroom', {}, 'classroom'],
   [1, 'street', 'Coaching street', chose, 'street'],
   [1, 'first-date', 'First date', chose, 'street', true],
   [2, 'rooftop', 'Rooftop meeting', met, 'rooftop'],
@@ -32,15 +28,10 @@ export const levels = [
     ...roof, 'margin.mission.site': done(3), ...trip(true, { micOffer: true })
   }, 'house'],
   [5, 'office', 'Mission: Exam office', deal, 'office'],
-  [5, 'basti-night', 'Study night', office, 'basti-night'],
-  [5, 'hall', 'Exam morning', studied, 'hall'],
-  [5, 'road', 'Station Road', end, 'road'],
-  [5, 'platform', 'Railway platform', end, 'platform'],
-  [5, 'studio', 'News studio', end, 'studio']
 ].map(([chapter, id, label, save, scene, meeting = false]) => ({ chapter, id, label, save, scene, meeting }))
 
 const backupKey = 'karm-kaand:level-backup'
-const keys = [...Object.keys(end), 'margin.mission.junkyard', HISTORY]
+const keys = [...Object.keys(deal), 'margin.mission.office', 'karm-kaand:exam-morning', 'margin.mission.junkyard', HISTORY]
 // Earlier versions omitted these mission keys from the story backup.
 const legacyKeys = ['margin.mission.site', 'margin.mission.junkyard']
 const entryPath = url => url.pathname.replace(/\/index\.html$/, '/')

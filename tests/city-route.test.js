@@ -7,9 +7,8 @@ test('the guide connects the phone, meetings, three missions and exam in order',
   const state = {}
   const finished = new Set()
   const route = (name='street') => cityRoute(name,state,id => finished.has(id))
-  assert.equal(route().next,'classroom')
-  assert.equal(route('classroom').mode,'manu')
-  state.choice = 'lie'
+  assert.equal(route().mode,'match')
+  state.choice = 'draft'
   assert.equal(route().mode,'match')
   state.ira = 'rooftop'
   assert.equal(route().mode,'date')

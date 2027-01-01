@@ -163,7 +163,7 @@ async function start() {
   const oneWorld = params.get('world') !== '0'
   const initial = {...journey,...readExam(),choice:loadChoice(device),ira:iraDestination(device).scene,guardCalled:loadGuardCall(device),oneWorld,demo:webDemo}
   // Joined places are one scene: asking for the guest opens the host with the player standing in the guest's part.
-  // Older saves could reach the day without answering Manu. In the script his message is never answered.
+  // In the script Manu's message is never answered; older saves that skipped the dream read the same.
   if (!initial.choice && journey.dream && saveChoice(device, 'draft')) initial.choice = 'draft'
   const { access, join: legacyJoin, gates, daylight } = cityAccess(asked, initial, missionDone, demo)
   const connected = oneWorld && Boolean(outdoorPlace(asked))
@@ -437,9 +437,6 @@ async function start() {
       ...journey, ...phoneOpen.progress(), ...readExam(), oneWorld, demo: webDemo, meeting: Boolean(meeting?.available),
       reading: Boolean(morning?.isConnected && readingReach())
     }, missionDone)
-    if (variant === 'B' && route.mode === 'manu') {
-      return { ...route, mode: 'travel', objective: 'Return to Classroom A to reply to Manu.', action: 'Go to Classroom A' }
-    }
     return route
   }
   let pinned
@@ -765,7 +762,6 @@ async function start() {
         return morning.querySelector('button').focus()
       }
       if (mode === 'guard' && name === 'junkyard') return guardOffer?.click()
-      if (mode === 'manu' && name === 'classroom') return phoneOpen.open('chat')
       if (mode === 'call' && name === 'street') return phoneOpen.open('ira')
       if (mode === 'match' && ['street','classroom','rooftop'].includes(name)) return phoneOpen.open('ira')
       if (mode === 'date' && !world) return location.replace(travelURL(location.href, next, true))

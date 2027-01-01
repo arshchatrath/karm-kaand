@@ -14,11 +14,6 @@ export const scripts = {
     title: 'Exam 9 baje',
     lines: [
       ['2:04 AM', 'Kabir', 'Poora exam paper. Mere room mein. Haath ab tak thande hain.', 'Darwaaze pe kaun hai?'],
-      ['2:06 AM', 'Manu, darwaaze ke bahar', 'Kabir? Light on hai teri. Khol na yaar, neend nahi aa rahi.', 'Copy gadde ke neeche daalo'],
-      ['2:07 AM', 'Manu', 'Itni der? Aur tu haanf kyun raha hai, bhai?', 'Baat taalo'],
-      ['2:07 AM', 'Kabir', 'Kuch nahi yaar. Rotation revise kar raha tha. Saans phool jaati hai.', 'Darwaaza aadha hi kholo'],
-      ['2:08 AM', 'Manu', 'Koi important question mile toh mujhe bhi bata dena. Dono saath clear karenge, yaad hai na?', 'Nazar churao'],
-      ['2:08 AM', 'Kabir', 'Haan. Pakka. Ab so ja, Manu.', 'Phone dekho'],
       ['2:15 AM', 'Ira, message', 'Kal koi mistake ho jaaye toh tension mat lena. Baad mein saath baith ke dekhenge.', 'Phone ulta rakh do'],
       ['2:16 AM', 'Kabir', 'Kal galti nahi hogi, Ira. Wahi toh dikkat hai.', 'Padhna shuru karo'],
       ['3:20 AM', 'Kabir', 'Answers yaad ho rahe hain. Samajh kuch nahi aa raha.', 'Agla panna'],
@@ -29,7 +24,6 @@ export const scripts = {
   hall: {
     title: 'Exam morning',
     lines: [
-      ['8:56 AM', 'Manu', 'Manu sees Kabir and gives him a thumbs up.', 'Andar chalo'],
       ['8:56 AM', 'Invigilator', 'Bag aur phone bahar. Admit card desk par.', 'Seat 15 dhoondho'],
       ['8:58 AM', 'Ira', 'Ira reads the question twice, then stops to think.', 'Paper seedha rakho'],
       ['8:59 AM', 'Invigilator', 'Bell bajne tak paper band rakhiye.', 'Ghanti ka intezaar karo'],

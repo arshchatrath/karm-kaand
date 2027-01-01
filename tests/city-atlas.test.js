@@ -81,7 +81,7 @@ const expected = { dream: first, classroom: first, street: first, 'first-date': 
   hall: morning, road: all, platform: all, studio: all }
 
 test('all five chapters draw one city map and lock it by their own saved progress', () => {
-  assert.equal(levels.length, 17)
+  assert.equal(levels.length, 11)
   assert.deepEqual([...new Set(levels.map(level => level.chapter))], [1, 2, 3, 4, 5])
   const before = JSON.stringify(levels)
   const layout = spots.map(({ key, x, y }) => [key, x, y])
@@ -116,19 +116,12 @@ test('the guard sequence moves the next marker between the yard, the den and the
   assert.deepEqual(next('site', 'junkyard'), ['site'])
   assert.deepEqual(next('guard-second', 'site'), ['junkyard'])
   assert.deepEqual(next('office', 'junkyard'), ['office'])
-  assert.deepEqual(next('basti-night', 'office'), ['basti-night'])
-  assert.deepEqual(next('hall', 'basti-night'), ['hall'])
 })
 
-test('the home point shows the player and the study night together, only once the office is done', () => {
+test('the home point shows the player at home before the office is done', () => {
   const marker = (id, here) => find(atlasMarkers(play(levels.find(level => level.id === id)).route(here), here), 'home')
   const early = marker('office', 'basti')
   assert.deepEqual([early.id, early.current, early.next, early.travel], ['basti', true, false, false])
-  const both = marker('basti-night', 'basti')
-  assert.deepEqual([both.id, both.current, both.next, both.travel], ['basti-night', true, true, true])
-  assert.equal(both.reason, 'You are here. Next stop. Travel here')
-  const inside = marker('basti-night', 'basti-night')
-  assert.deepEqual([inside.id, inside.current, inside.travel], ['basti-night', true, false])
 })
 
 test('joined scenes report the district the player is standing in', () => {

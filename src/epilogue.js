@@ -7,7 +7,6 @@ export const epilogue = {
       ['Results day', 'Margin wale sir', 'Pehle din se pata tha. Admission form gawah hai!', 'Take the garland', [-8, -19]],
       ['Results day', 'Doosre sir', 'Hamara hai! Hamare cooler se paani piya tha!', 'Take another garland', [-5, -17]],
       ['Results day', 'Aunty', 'Beta, banner apna hai? Selfie mein usko bhi lo.', 'Pose for the photo', [-2, -15]],
-      ['Results day', 'Manu', 'Marks poochhe the. Reply nahi aaya. Poster se pata chala.', 'Keep walking', [2, -14]],
       ['Phone', 'Papa', 'Scooter ka bura nahi lag raha. Kamaaya hai tune.', 'Hear the sirens', [5, -14]]
     ]
   },

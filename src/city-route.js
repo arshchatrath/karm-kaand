@@ -134,7 +134,7 @@ export function cityRoute(name, state, done) {
   if (state.ira === 'rooftop') return beat('rooftop', state.oneWorld ? 'Kal shaam Margin ki chhat par Ira se milo. Apna mock paper le jaana.' : 'Ira is waiting by the two chairs.', 'Meet Ira on the roof', 'date')
   if (state.meeting || state.oneWorld && state.choice) return beat('street', state.oneWorld ? 'Shaam 5 baje Chai Point par Ira se milo.' : 'Find Ira at Chai Point.', 'Find Ira', 'walk')
   if (state.choice) return beat('street', 'You matched with Ira. Read her message before meeting for chai.', name === 'basti' ? 'Return to the street' : 'Open Hinge', 'match')
-  return beat('classroom', 'Manu wants to know your mock score.', name === 'classroom' ? 'Reply to Manu' : 'Return to class', 'manu')
+  return beat('street', 'Phone dekho. Ira ka message aaya hai.', 'Open Hinge', 'match')
 }
 
 export function travelURL(href, destination, meeting = false) {

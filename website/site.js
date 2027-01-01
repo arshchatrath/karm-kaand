@@ -59,25 +59,6 @@ soundButton.addEventListener('click', () => {
   }
 });
 
-const choices = document.querySelector('#choices');
-const replies = {
-  truth: '“Yaar, 180 mein se 38. Mood off hai.” Manu offers to go through Kabir’s mistakes over chai.',
-  lie: '“Mock mast gaya, bhai. Around 142.” Manu asks Kabir to teach him Rotation.'
-};
-choices.hidden = false;
-choices.addEventListener('click', event => {
-  const decision = event.target.closest('[data-answer]');
-  if (!decision) return;
-  for (const button of choices.querySelectorAll('button')) {
-    button.setAttribute('aria-pressed', String(button === decision));
-  }
-  document.querySelector('#reply').textContent = replies[decision.dataset.answer];
-  const docket = choices.closest('.docket');
-  docket.classList.remove('stamped');
-  requestAnimationFrame(() => requestAnimationFrame(() => docket.classList.add('stamped')));
-  play('stamp');
-});
-
 const gallery = [...document.querySelectorAll('.shot')];
 const dialog = document.querySelector('#lightbox');
 const shotImage = document.querySelector('#shot-image');
@@ -237,7 +218,7 @@ function hideCursor() {
 }
 // A named pointer, as if the cast were on the page too: the arrow stays under the hand, the name tag swings after it.
 const tag = cursor.querySelector('b');
-const people = { story: 'Manu', bench: 'Ira', office: 'Guard' };
+const people = { bench: 'Ira', office: 'Guard' };
 const swing = { x: 0, y: 0, vx: 0, vy: 0 };
 let cursorTime = 0;
 function name() {

@@ -29,8 +29,9 @@ function store(save = {}) {
 test('each level uses a valid starting save and the production chapter gates admit it', t => {
   const done = new Set(['house', 'site', 'office'])
   const sceneIds = [...new Set(levels.map(level => level.scene))].sort()
-  assert.deepEqual(sceneIds, cityRoute('street', {}, id => done.has(id)).destinations.map(place => place.id).sort())
-  assert.equal(levels.length, 17)
+  const places = cityRoute('street', {}, id => done.has(id)).destinations.map(place => place.id)
+  assert.ok(sceneIds.every(id => places.includes(id)), sceneIds.join())
+  assert.equal(levels.length, 11)
   assert.equal(new Set(levels.map(level => level.id)).size, levels.length)
   const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage')
   t.after(() => {

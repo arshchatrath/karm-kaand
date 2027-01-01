@@ -1,4 +1,4 @@
-// Kabir's phone: Manu's mock-score conversation, Ira's match and the guard's call.
+// Kabir's phone: Manu's unanswered mock-score text (the script never has Kabir reply), Ira's match and the guard's call.
 import { missionDone } from './place.js'
 
 export const STORAGE_KEY = 'karm-kaand:story'
@@ -9,21 +9,6 @@ const IRA_MEET = { scene: 'street', label: 'Ira se chai pe milo' }
 const IRA_ROOFTOP = { scene: 'rooftop', label: 'Ira se rooftop pe milo' }
 const IRA_HOUSE = { scene: 'house', label: 'Ira ke ghar jao' }
 
-export const CHOICES = {
-  truth: {
-    label: 'Sach bata de',
-    message: 'Yaar, 180 mein se 38. Sabke saath achha hota hai. Mere saath jo hota hai, achhe ke liye hota hai. Yahi bol ke khud ko samjha raha hoon.',
-    reply: 'Manu: 38? Bhai, ek mock se kya decide hoga? Shaam ko chai pe paper dekhte hain, ek ek mistake. Akele mat baith.',
-    aura: '+50 Aura · Sach bolne ki himmat'
-  },
-  lie: {
-    label: 'Jhooth bol de',
-    message: 'Mock mast gaya, bhai. Around 142.',
-    reply: 'Manu: Waah, topper! Kal Rotation samjha dena phir. Pakka?',
-    aura: '−30 Aura · Ab Rotation bhi padhana padega'
-  }
-}
-
 export const HINGE = [
   ['Kabir', 'Chai pe chalein? Marks ki baat nahi karenge.'],
   ['Ira', 'Done. Paanch baje, photocopy shop ke paas Chai Point.'],
@@ -31,13 +16,15 @@ export const HINGE = [
   ['Ira', 'Jo sabse zyada nervous dikhega, usse poochh lungi.'],
 ]
 export const QUESTION = 'Oye Kabir, mock ka result aa gaya na? Kitne marks aaye?'
-// draft: the dream left "38" typed but unsent, so Manu's message stays unanswered.
-const isChoice = c => c === 'draft' || typeof c === 'string' && Object.hasOwn(CHOICES, c)
+// draft: the dream left "38" typed but unsent, so Manu's message stays unanswered. It is the only state.
+// Saves from the older storyline, where Kabir answered him, read as the same unsent draft.
+const OLD_REPLIES = ['truth', 'lie']
+const isChoice = c => c === 'draft'
 
 export function loadChoice(storage) {
   try {
     const saved = JSON.parse(storage.getItem(STORAGE_KEY))
-    return saved?.v === VERSION && isChoice(saved.choice) ? saved.choice : null
+    return saved?.v === VERSION && (isChoice(saved.choice) || OLD_REPLIES.includes(saved.choice)) ? 'draft' : null
   } catch {
     return null
   }
@@ -106,7 +93,6 @@ const icon = (d, box = '0 0 24 24') => `<svg viewBox="${box}" aria-hidden="true"
 const BACK = icon('<path d="M20 12H5m6-7-7 7 7 7"/>')
 const CROSS = icon('<path d="m6 6 12 12M18 6 6 18"/>')
 const CHAT = icon('<path d="M4 5h16v11H10l-4 4v-4H4z"/><path d="M8 9h8M8 12h5"/>')
-const TICKS = icon('<path d="m1 6 3.5 3.5L11 2M7.5 8.5l1 1L15 2"/>', '0 0 16 11')
 const STATUS = `<div class="phone-status" aria-hidden="true"><span>9:47</span><i></i><span>
   ${icon('<path d="M0 8h3v4H0zM5 5.5h3V12H5zM10 3h3v9h-3zM15 0h3v12h-3z"/>', '0 0 18 12')}
   ${icon('<path d="M8.5 12 6 9.1a3.8 3.8 0 0 1 5 0zM4.7 7.6 3.3 6a7.8 7.8 0 0 1 10.4 0l-1.4 1.6a5.7 5.7 0 0 0-7.6 0zM2 4.5.6 2.9a12 12 0 0 1 15.8 0L15 4.5a9.9 9.9 0 0 0-13 0z"/>', '0 0 17 12')}
@@ -142,17 +128,11 @@ export function mountStory({ objective = true, storage, onDestination } = {}) {
           <div class="story-thread" aria-live="polite">
             <p class="phone-date">Aaj</p>
             ${bubble('class="story-in"', 'Manu', QUESTION, '9:45 AM')}
-            <p class="story-note">Asli score: <b>38 / 180</b></p>
-            ${bubble('class="story-out" hidden', 'Kabir', '', '9:47 AM', TICKS)}
-            ${bubble('id="story-reply" class="story-in" hidden', 'Manu', '', '9:47 AM')}
+            <p class="story-note">Draft, not sent: <b>38</b></p>
           </div>
           <div class="story-actions lettered">
-            <p id="story-ask">Manu ko kya bologe?</p>
-            ${Object.entries(CHOICES).map(([id, c]) =>
-              `<button type="button" data-choice="${id}" data-letter><b>${c.label}</b><span>${c.message}</span></button>`).join('')}
             <button id="story-ira-match" type="button" data-go="ira" hidden><b>Hinge</b><span>Ira se match hua!</span></button>
             <button id="story-ira-message" type="button" data-go="ira" hidden><b>Ira</b><span></span></button>
-            <button id="story-replay" type="button" hidden>Phir se choose karo</button>
           </div>
         </section>
         <section class="phone-view phone-home" data-view="home" aria-label="Phone home" hidden>
@@ -240,18 +220,9 @@ export function mountStory({ objective = true, storage, onDestination } = {}) {
   }
 
   const render = () => {
-    const picked = CHOICES[choice], draft = choice === 'draft'
-    $('#story-prompt strong').textContent = draft ? 'Phone kholo' : picked ? 'Manu ka jawab padho' : 'Manu ko mock score batao'
-    for (const el of phone.querySelectorAll('[data-choice]')) el.hidden = !!choice
-    $('#story-replay').hidden = !picked
+    $('#story-prompt strong').textContent = 'Phone kholo'
     $('#story-ira-match').hidden = !choice
-    for (const [el, text] of [[phone.querySelector('.story-out'), picked?.message], [$('#story-reply'), picked?.reply]]) {
-      el.hidden = !picked
-      el.querySelector('.phone-text').textContent = text?.replace(/^Manu: /, '') ?? ''
-    }
-    $('#story-ask').hidden = !!choice
-    $('.phone-app em').hidden = !!picked
-    $('#phone-last').textContent = picked?.reply.replace(/^Manu: /, '') ?? QUESTION
+    $('#phone-last').textContent = QUESTION
     thread.scrollTop = thread.scrollHeight
   }
 
@@ -285,6 +256,8 @@ export function mountStory({ objective = true, storage, onDestination } = {}) {
   // The first open with a new message shows Ira. Later opens return to Manu.
   const toggle = view => {
     if (phone.open) return phone.close()
+    // Reading Manu's text and leaving it unanswered is all the script asks; Ira's match follows.
+    if (!choice) { saveChoice(storage, 'draft'); choice = 'draft'; render() }
     show(view === 'ira' || (!openedHandoff && guardHandoffAvailable()) ? 'ira' : 'chat')
     phone.showModal()
     phone.focus() // not the back button, so a stray Enter or Space does nothing
@@ -329,24 +302,6 @@ export function mountStory({ objective = true, storage, onDestination } = {}) {
       scrollToIraUpdate()
       return
     }
-    const id = e.target.closest('[data-choice]')?.dataset.choice
-    if (!id || choice) return
-    choice = id
-    saveChoice(storage, choice)
-    render()
-    hideToast()
-    toast.textContent = CHOICES[id].aura
-    toast.dataset.tone = id
-    toast.showPopover()
-    timer = setTimeout(hideToast, 3600)
-    $('#story-replay').focus()
-  })
-  $('#story-replay').addEventListener('click', () => {
-    choice = null
-    saveChoice(storage, choice)
-    hideToast()
-    render()
-    phone.querySelector('[data-choice]').focus()
   })
   addEventListener('keydown', e => {
     if (e.code !== 'KeyP' || e.repeat || e.ctrlKey || e.metaKey || e.altKey) return

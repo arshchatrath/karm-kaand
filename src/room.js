@@ -460,7 +460,7 @@ function drawOutside(g, w, h) {
 /* Years of bored students: pen, compass point, tea rings. White is untouched wood (multiply blend). */
 const DESK_COLS = 2, DESK_ROWS = 4, DESK_PX = [1024, 288]
 const deskCell = i => [i % DESK_COLS / DESK_COLS, (i >> 1) / DESK_ROWS, (i % DESK_COLS + 1) / DESK_COLS, ((i >> 1) + 1) / DESK_ROWS]
-const DOODLES = ['KABIR', 'पढ़ ले भाई', 'R + S', '38/180', 'LAST BENCH', 'बोर हो गया', 'AIR 1 ?', 'F = ma', 'MANU', 'chai?', 'सो रहा हूँ', '2 + 2 = 5', 'HELP', 'topper = darpok', 'Sunday kab hai', 'लास्ट बेंच गैंग']
+const DOODLES = ['KABIR', 'पढ़ ले भाई', 'R + S', '38/180', 'LAST BENCH', 'बोर हो गया', 'AIR 1 ?', 'F = ma', 'chai?', 'सो रहा हूँ', '2 + 2 = 5', 'HELP', 'topper = darpok', 'Sunday kab hai', 'लास्ट बेंच गैंग']
 function drawScribbles(g, w, h) {
   g.fillStyle = '#fff'
   g.fillRect(0, 0, w, h)
