@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { CHAPTERS } from '../src/chapters.js'
+import { CHAPTERS, PARTS } from '../src/chapters.js'
 import { arrivalSpawn, canWalk, decodeExterior, leadsTo, isOpen, nearestExit, places, ridesFrom, sceneName } from '../src/place.js'
 import { along, casts } from '../src/cast.js'
 import { readGlb } from '../src/props.js'
@@ -174,6 +174,7 @@ test('every place can be reached, and shows its own chapter from the story while
   const chapters = words('chapters'), scenes = words('scenes')
   // One title card name for each chapter in the script's table.
   assert.deepEqual(Object.values(chapters), CHAPTERS)
+  assert.deepEqual(words('parts'), PARTS)
   assert.equal(file('docs/story/SCRIPT.md').toString().match(/^\| \d\. /gm).length, CHAPTERS.length)
   for (const [name, place] of Object.entries(places)) {
     const doors = Object.values(places).some(({ exits }) => exits.some(exit => [exit.to, ...Object.values(exit.after ?? {})].includes(name)))

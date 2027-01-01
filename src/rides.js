@@ -3,7 +3,7 @@ import { isOpen, leadsTo, missionDone, places, ridesFrom } from './place.js'
 const nearby = [
   { to: 'classroom', label: 'Classroom', note: 'Inside the coaching centre' },
   { to: 'rooftop', label: 'Rooftop', note: 'Above the coaching centre' },
-  { to: 'basti', label: 'Basti lane', note: 'Past the main road' }
+  { to: 'basti', label: 'The Journey', note: 'Past the main road' }
 ]
 
 /** Street autos also serve places reachable on foot from the street. */

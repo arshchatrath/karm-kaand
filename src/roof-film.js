@@ -5,7 +5,8 @@ import { foley } from './foley.js'
 import { LANDING, ROOF } from './rooftop-landing.js'
 
 const SUN = [Math.sin(LANDING.facing), Math.cos(LANDING.facing)]
-const FACE_SUN = Math.atan2(-SUN[0], -SUN[1]) // people face -z at yaw 0
+/** The yaw that turns someone on the roof towards the low sun. */
+export const FACE_SUN = Math.atan2(-SUN[0], -SUN[1]) // people face -z at yaw 0
 const CLIMB_RISE = .8 // the clip climbs about 1.3 m, the slab is 1.06 m
 
 export function createRoofFilm(scene, view, ira, kabir) {

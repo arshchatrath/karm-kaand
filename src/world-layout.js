@@ -69,6 +69,8 @@ export const houseNight = {
   wall: { x: 62.30, z: 10.34, axis: 'x', top: .94, near: .09, far: .09 },
   window: { x: windowX, z: windowZ, axis: 'z', top: .9575, near: .155, far: .155 }
 }
+// The iron gate between the two walls in front of her door. It swings in, flat against the left wall.
+export const houseGate = { name: 'house gate', file: 'props/house-gate.glb', at: [48.515, .107, -1.05], yaw: 0, width: .97, swing: -1.53 }
 const { lane, court, wall } = houseNight
 export const houseYardWalls = [
   [wall.x - wall.near, wall.x + wall.far, court[2], court[3], wall.top],

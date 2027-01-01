@@ -95,7 +95,7 @@ test('E is offered at every upstairs door through the real walls, and only on it
 })
 
 test('E is offered at every upstairs door in the joined city, which numbers its floors differently', async t => {
-  const server = await createServer({ configFile: false, server: { middlewareMode: true, hmr: false }, logLevel: 'error' })
+  const server = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true, entries: [] }, server: { middlewareMode: true, hmr: false, watch: null }, logLevel: 'error' })
   t.after(() => server.close())
   const { cityHeights, floorFor, indexOf } = await server.ssrLoadModule('/src/world.js')
   // The city's terrain over Coaching Street alone, as world.js builds it.
@@ -136,7 +136,7 @@ test('both classroom returns open on a clear shoulder view, and turning to the d
 })
 
 test('both classroom entries stand clear of the desks with an open view, and E leaves', async () => {
-  const server = await createServer({ configFile: false, server: { middlewareMode: true, hmr: false }, logLevel: 'error' })
+  const server = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true, entries: [] }, server: { middlewareMode: true, hmr: false, watch: null }, logLevel: 'error' })
   const walk = [-4.62, 4.62, -5.62, 5.62] // installClassroom in src/main.js
   const boards = [[4.74, 1.42, 3.72]]
   try {

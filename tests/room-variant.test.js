@@ -26,7 +26,7 @@ export async function build(load, variant) {
 }
 
 test('room B keeps room A geometry and changes only words and paint', async () => {
-  const server = await createServer({ configFile: false, server: { middlewareMode: true, hmr: false }, logLevel: 'error' })
+  const server = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true, entries: [] }, server: { middlewareMode: true, hmr: false, watch: null }, logLevel: 'error' })
   try {
     const load = id => server.ssrLoadModule(id)
     const a = await build(load), b = await build(load, 'B')

@@ -178,7 +178,7 @@ This file is the source of truth for the game’s story, chapter order, dialogue
 
 ### Sunday afternoon · Ira’s house
 
-*Cut to Kabir’s room. His mock and a red pen are on the desk. He picks them up. Return control so the player can walk to Ira’s house.*
+*Cut to Kabir’s room. His mock and a red pen are on the desk. He picks them up. Return control so the player can walk to Ira’s house. An iron gate stands shut in front of her door. The player opens it (**Gate kholo**) and walks in.*
 
 **Objective:** Ira ke ghar jao. Mock paper aur red pen le jaana.
 
@@ -187,7 +187,7 @@ This file is the source of truth for the game’s story, chapter order, dialogue
 **IH010 · Ira** — [warmly] Papa, yeh Kabir hai. Hum mock dekh rahe hain.  
 **IH020 · Rao** — [friendly] Achha hai. Jahaan atko, mujhe bula lena.
 
-*Cut to Ira circling a line on Kabir’s paper. He reaches for it as he gets up to leave. She keeps a finger on the page.*
+*Black. **A few hours later.** A splash opens on Ira circling a line on Kabir’s paper. He reaches for it as he gets up to leave. She keeps a finger on the page.*
 
 **IH030 · Ira** — [lightly teasing] Ruko. Abhi aadha hi check hua hai. Paper chhod jao.  
 **IH040 · Kabir** — [amused] Pen bhi?  
@@ -195,7 +195,12 @@ This file is the source of truth for the game’s story, chapter order, dialogue
 
 *Ira walks him to the door. A man in dark glasses crosses the lane and unlocks a small room just inside the junkyard gate.*
 
-**IH060 · Ira** — [offhand] Woh dekho. Shamsher. Kal bataaya tha na?
+**IH060 · Ira** — [offhand] Woh dekho. Shamsher. Kal bataaya tha na?  
+**IH065 · Ira** — [lowering her voice] Papa se suna hai, yeh kaafi galat kaam bhi karta hai. Poochhti hoon, toh batate nahi.
+
+*Close on Kabir, still looking at the junkyard. We hear him think.*
+
+**IH070 · Kabir** — [to himself, interested] Galat kaam?
 
 *Ira goes inside. Kabir takes a step toward home, then looks back at the junkyard. Return control. The player walks across to Shamsher.*
 
@@ -222,8 +227,10 @@ This file is the source of truth for the game’s story, chapter order, dialogue
 
 *Hold on Kabir. For a second he looks relieved that he doesn’t have to explain himself.*
 
-**JY040 · Kabir** — [low, getting it out quickly] Sir, Sanjeevani office ka naksha chahiye.  
-**JY070 · Shamsher** — [evenly] Adhoori building mein Bajrangi ka bag hai. Woh le aa. Naksha tera.  
+**JY040 · Kabir** — [low, careful] Sir… exam mein kuch madad ho sakti hai kya?  
+**JY070 · Shamsher** — [evenly, listing it] Naksha, printing machine, paper kahan rakha hota hai… sab bata dunga. Bas ek kaam kar de.  
+**JY080 · Kabir** — [too quickly] Kya?  
+**JY090 · Shamsher** — [evenly] Adhoori building mein Bajrangi ka bag pada hai. Woh le aa.  
 **JY100 · Kabir** — [wary] Bag mein kya hai?  
 **JY110 · Shamsher** — [deadpan] Imaandaari. Kilo ke hisaab se deta hoon.
 
@@ -340,7 +347,9 @@ This file is the source of truth for the game’s story, chapter order, dialogue
 
 ## 5. Wahi Sawaal
 
-### Monday night into Tuesday · Sanjeevani exam office
+*The chapter has two parts. **Final One** starts when Kabir has planted the mic and Shamsher has given him the map. **Anjaam** starts when he leaves the exam office with the copy, and plays the last sequence. Each opens with its name on black, then the picture splashes in.*
+
+### Final One · Monday night into Tuesday · Sanjeevani exam office
 
 *Fade to Monday night in Kabir’s room. The map is on his desk. Return control. The player travels to the exam office and completes the four steps. Each guard’s vision is a pale lit patch that turns with the guard’s gaze, using the same rule as the goons at the unfinished building. If Kabir enters a lit patch and is caught, show **KAAND HO GAYA** and restart from the last checkpoint.*
 
@@ -351,7 +360,7 @@ This file is the source of truth for the game’s story, chapter order, dialogue
 
 *Just after Kabir puts the original back, Rao walks in to check the paper. Kabir ducks out of sight. Show a white sleeve, a pen on the register, and **M. Rao · 1:10 a.m.** This is the only signature. Give control back when Rao leaves. The mission clears when Kabir reaches the street with the copy.*
 
-### Tuesday to Wednesday · The fall
+### Anjaam · Tuesday to Wednesday · The fall
 
 *Run the montage in roughly thirty seconds, with a hold for the final choice. The question paper is real. Rao had nothing to do with the leak. The extra photocopy exposes it, and his signature makes him the suspect.*
 

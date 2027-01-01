@@ -1,6 +1,6 @@
 ﻿import { places, isOpen } from './place.js'
 import { epilogue } from './epilogue.js'
-import { CHAPTERS } from './chapters.js'
+import { CHAPTERS, chapterPart } from './chapters.js'
 
 const stops = [
   ['classroom', 'Classroom', 'Morning batch · Mock results'],
@@ -92,7 +92,7 @@ export function cityRoute(name, state, done) {
     const [mark, why] = !locked && marks[id] || []
     return { id, label, note: locked ? access[id] : why ?? note, locked, ...mark && { mark } }
   })
-  const beat = (next, objective, action, mode = 'travel') => ({ next, objective, action, mode, destinations, chapter, chapterCount: CHAPTERS.length })
+  const beat = (next, objective, action, mode = 'travel') => ({ next, objective, action, mode, destinations, chapter, chapterCount: CHAPTERS.length, part: chapterPart(chapter, done('office')) })
   if (state.demo && (['rooftop', 'house'].includes(state.ira) || state.visited || done('house') || done('site') || done('office'))) return beat(null, 'To be continued. Chapter 2 is coming soon.', 'Keep exploring', 'stay')
   if (done('office')) {
     // The mission ends out on the street with the copy; the night at the desk follows as the film.

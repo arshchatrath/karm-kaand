@@ -19,7 +19,7 @@ export const levels = [
   [1, 'street', 'Coaching street', chose, 'street'],
   [1, 'first-date', 'First date', chose, 'street', true],
   [2, 'rooftop', 'Rooftop meeting', met, 'rooftop'],
-  [2, 'basti', 'Basti Lane', roof, 'basti'],
+  [2, 'basti', 'The Journey', roof, 'basti'],
   [2, 'house', 'Ira’s house: Sunday visit', roof, 'house'],
   [3, 'guard-first', 'The guard, first meeting', called, 'junkyard'],
   [3, 'site', 'Mission: Bajrangi den', job, 'site'],
@@ -27,7 +27,8 @@ export const levels = [
   [4, 'house-night', 'Mission: Ira’s house at night', {
     ...roof, 'margin.mission.site': done(3), ...trip(true, { micOffer: true })
   }, 'house'],
-  [5, 'office', 'Mission: Exam office', deal, 'office'],
+  [5, 'office', 'Final One: the exam office', deal, 'office'],
+  [5, 'fall', 'Anjaam: the last sequence', { ...deal, 'margin.mission.office': done(6) }, 'basti'],
 ].map(([chapter, id, label, save, scene, meeting = false]) => ({ chapter, id, label, save, scene, meeting }))
 
 const backupKey = 'karm-kaand:level-backup'

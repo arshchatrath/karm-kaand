@@ -1,5 +1,6 @@
 // The filmed scenes of chapters 2 to 5: who stands where, each camera, each line. Words and directions: docs/story/SCRIPT.md.
 // Every position is in the place's own metres, [x, z] on the floor or [x, y, z] in the air. src/story-film.js plays them.
+import { PARTS } from './chapters.js'
 import { chai, phone } from './date-stage.js'
 import { book, booklet, opening, phoneBody, copied, microphone, mock, plan, redPen, sheet } from './film-props.js'
 import { loadProp } from './props.js'
@@ -41,6 +42,7 @@ export function storySets(scene) {
       circle: { at: [2.5, 1.4, -1.2], to: [2.5, 1.32, -1.24], look: [2.5, .8, -1.5], fov: .42, seconds: 5 },
       ask: { at: [1.95, 1.34, -2.5], look: [2.76, 1.1, -1.17], fov: .5, fovTo: .43, seconds: 7, key: 2.4 },
       pen: { at: [2.72, 1.36, -1.75], look: [1.2, 1.56, -1.75], fov: .5, fovTo: .46, seconds: 5, key: 1.7 },
+      think: { at: [-3.95, 1.56, -9.1], look: [-3.3, 1.5, -7.6], fov: .46, fovTo: .36, seconds: 5, alone: true },
       porch: { at: [-.9, 1.6, -9.5], to: [-1.1, 1.58, -9.3], look: [-3, 1.3, -7.4], fov: .62, seconds: 5, alone: true },
     },
     build(stage) {
@@ -68,7 +70,7 @@ export function storySets(scene) {
         stage.walk('Rao', [4.4, 1.2], { speed: .9, face: [2.6, -1.4] })
       } },
       { shot: 'rao', cue: 'IH020', after(stage) { stage.walk('Rao', [5.35, 1.75], { speed: .95 }) } },
-      { shot: 'circle', hold: 3, look: { Ira: [2.5, .8, -1.5], Kabir: [2.5, .8, -1.5] }, before(stage) {
+      { shot: 'circle', title: 'A few hours later', when: 'SUNDAY EVENING  /  IRA’S HOUSE', hold: 4, look: { Ira: [2.5, .8, -1.5], Kabir: [2.5, .8, -1.5] }, before(stage) {
         stage.hide('Rao')
         stage.foley('paper')
         wrote(stage, 1.5, t => {
@@ -88,7 +90,13 @@ export function storySets(scene) {
       { shot: 'gate', cue: 'IH060', place: 'junkyard', who: 'Ira', when: '', before(stage) {
         stage.put('Shamsher', [1.7, -13], [.2, -10])
         stage.walk('Shamsher', [-.5, -7.2], { speed: 1.25, face: [-2, -3] })
-      }, then: stage => stage.wait(1) },
+      } },
+      { shot: 'gate', cue: 'IH065', who: 'Ira' },
+      // His own thought: his lips stay still (no `who` among the cast).
+      { shot: 'think', cue: 'IH070', place: 'house', who: 'thought', name: 'Kabir · mann mein', look: { Kabir: [-5, 1.5, -14] }, before(stage) {
+        stage.hide('Shamsher'); stage.hide('Ira')
+        stage.put('Kabir', [-3.3, -7.6], [-4.5, -14])
+      }, then: stage => stage.wait(1.2) },
     ]
   }
   houseVisit.end = { at: [-2.95, -8.04], yaw: Math.PI } // on the pavement outside her door
@@ -127,7 +135,9 @@ export function storySets(scene) {
       { shot: 'sham', cue: 'JY037' },
       { shot: 'near', hold: 1.8, look: { Kabir: 'Shamsher' } },
       { shot: 'near', cue: 'JY040' },
-      { shot: 'face', cue: 'JY070' },
+      { shot: 'sham', cue: 'JY070' },
+      { shot: 'near', cue: 'JY080' },
+      { shot: 'face', cue: 'JY090' },
       { shot: 'kabir', cue: 'JY100' },
       { shot: 'face', cue: 'JY110' },
       { shot: 'near', hold: 2, before(stage) { stage.actors.Kabir.express('half-smile', .7); later(stage, 1.1, () => stage.actors.Kabir.express('neutral')) } },
@@ -339,6 +349,7 @@ export function storySets(scene) {
         stage.foley('paper'); stage.set(stage.map, [-4.1, 1.02, 4.3], .2)
         wrote(stage, 1.2, t => stage.map.scaling.set(1 - .66 * t, 1, 1 - .5 * t))
       } },
+      { title: PARTS[5][0], over: 'Chapter 5', when: '' },
     ]
   }
 
@@ -394,7 +405,7 @@ export function storySets(scene) {
       for (const who of ['Anchor', 'Rao', 'Police']) stage.hide(who)
     },
     beats: [
-      { shot: 'room', hold: 3, before(stage) {
+      { shot: 'room', title: PARTS[5][1], over: 'Chapter 5', hold: 3, before(stage) {
         stage.put('Kabir', [.06, 3.68], [.06, 6], 'sit'); stage.look('Kabir', [.05, .82, 4.2])
         stage.foley('paper')
       }, then(stage) { wrote(stage, 6, t => { stage.card.hidden = false; stage.card.style.cssText = `inset:0;background:rgb(40 92 190 / ${t * .2})` }) }, loose: true },

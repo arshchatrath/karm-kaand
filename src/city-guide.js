@@ -140,11 +140,11 @@ export function mountCityGuide({ name, getRoute, go, busy, getLocation = () => n
 
   function render() {
     const route = getRoute()
-    const { objective: summary, action, next, destinations, chapter, chapterCount = CHAPTERS.length } = route
+    const { objective: summary, action, next, destinations, chapter, part, chapterCount = CHAPTERS.length } = route
     const location = here()
     const viewOnly = Boolean(readOnly())
     const finished = !next && chapter === chapterCount
-    progress.textContent = finished ? 'All chapters cleared' : 'Chapter 0' + chapter + ' · ' + chapterTitle(chapter) + ' / Current objective'
+    progress.textContent = finished ? 'All chapters cleared' : 'Chapter 0' + chapter + ' · ' + chapterTitle(chapter) + (part ? ' · ' + part : '') + ' / Current objective'
     chapters.replaceChildren(...Array.from({length:chapterCount}, (_, index) => {
       const row = document.createElement('li')
       const number = index + 1

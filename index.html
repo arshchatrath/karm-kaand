@@ -43,6 +43,7 @@ html.stairs body>header{display:none}
 <script>
 // Words for the player before any script has loaded. tests/street.test.js keeps them in step with src/place.js and src/chapters.js.
 const chapters = { 1: 'Swipe & Score', 2: "Dad's Home?", 3: 'Just a Bag', 4: "Night at Ira's", 5: 'Earned It!' }
+const parts = { 5: ['Final One', 'Anjaam'] }
 // Place: what is loading, its chapter, the line over the title, and the chapter it moves on to once another place's mission is done.
 const scenes = {
   classroom: ['classroom', 1, 'Morning batch'],
@@ -83,7 +84,7 @@ if (asked === 'house') {
   } catch {}
 }
 // The lane and the roads between places belong to whichever chapter the story has reached.
-if (['basti', 'street', 'road'].includes(asked)) {
+if (['basti', 'street', 'road', 'junkyard'].includes(asked)) {
   try {
     const journey = JSON.parse(localStorage.getItem('karm-kaand:journey'))
     const reached = journey?.deal ? 5 : journey?.micOffer ? 4 : journey?.visited ? 3 :
@@ -92,6 +93,11 @@ if (['basti', 'street', 'road'].includes(asked)) {
   } catch {}
 }
 if (line === 'Morning batch' && new URLSearchParams(location.search).get('via') === 'street:6') line = 'Evening batch'
+if (parts[chapter]) { // the second part starts once the exam office is done
+  let over = false
+  try { over = JSON.parse(localStorage.getItem('margin.mission.office'))?.done } catch {}
+  line = parts[chapter][Number(Boolean(over))]
+}
 document.title = `Project Margin | ${title} \u00b7 ${line}`
 const titleCard = `<small>0${chapter} &nbsp; / &nbsp; ${line}</small><h1>${title.replace('&', '&amp;')}</h1>`
 // Catches a script that fails to load and any error thrown before the room is ready.

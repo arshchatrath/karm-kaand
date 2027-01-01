@@ -77,11 +77,11 @@ const night = [...desk, 'basti-night']
 const morning = [...night, 'hall']
 const all = [...morning, 'platform', 'studio']
 const expected = { dream: first, classroom: first, street: first, 'first-date': first, rooftop: afterDate, basti: home, house: home,
-  'guard-first': yard, site: den, 'guard-second': den, 'house-night': den, office: desk, 'basti-night': night,
+  'guard-first': yard, site: den, 'guard-second': den, 'house-night': den, office: desk, fall: night, 'basti-night': night,
   hall: morning, road: all, platform: all, studio: all }
 
 test('all five chapters draw one city map and lock it by their own saved progress', () => {
-  assert.equal(levels.length, 11)
+  assert.equal(levels.length, 12)
   assert.deepEqual([...new Set(levels.map(level => level.chapter))], [1, 2, 3, 4, 5])
   const before = JSON.stringify(levels)
   const layout = spots.map(({ key, x, y }) => [key, x, y])

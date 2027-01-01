@@ -60,11 +60,13 @@ import { addDoors } from './doors.js'
 import { addSwitches, createSwitchClick } from './switches.js'
 import { casts, installCast, missionCastLoader } from './cast.js'
 import { installWorld, outdoorPlace } from './world.js'
+import { houseGate } from './world-layout.js'
 import { autoStop, cityRide, dismountAuto, hasCityRide, rideRoute } from './world-ride.js'
 import { installWorldMission } from './world-mission.js'
 import { createFilms } from './story-film.js'
 import { storySets } from './story-sets.js'
 import { mock, redPen, sheet } from './film-props.js'
+import { createSwingGate } from './swing-gate.js'
 import { bagVoice, handoff, houseVisit, mapTalk, newDeal, offer, playScene } from './story-scenes.js'
 import { joins, movePeople, mover } from './joins.js'
 import { installTraffic, loadAutoDriver } from './traffic.js'
@@ -558,6 +560,21 @@ async function start() {
       films.prepare(sets[name])
     }
     const atDoor = world.move('house').flat(-2.6, -2.9)
+    if (world.loaded && unlocked('house')) {
+      let gate, asked = false
+      const arrive = scene.onBeforeRenderObservable.add(() => {
+        if (asked || Math.hypot(camera.position.x - houseGate.at[0], camera.position.z - houseGate.at[2]) > 60) return
+        asked = true
+        scene.onBeforeRenderObservable.remove(arrive)
+        createSwingGate(scene, houseGate, { floor, sun, barriers: world.barriers, held: () => scene.filming,
+          where: () => [camera.position.x, camera.position.z] }).then(made => { gate = made })
+      })
+      interactions.add({
+        label: 'Gate kholo', reach: 1.7, point: () => pointAt(gate.middle),
+        available: () => Boolean(gate?.shut) && floorHere() === 0,
+        run: () => gate.open()
+      })
+    }
     if (phase === 'day' && !demo && !journey.visited && !journey.packed && !missionDone('house') && initial.ira === 'house') {
       const desk = ([x, y, z]) => V.FromArray(room.point([x, y, z]))
       const paper = sheet(scene, 'mock on the desk', [.215, .3], [512, 714], mock(), .6, true), pen = redPen(scene)

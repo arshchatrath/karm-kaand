@@ -7,7 +7,7 @@ import { createDateStage, TABLE } from './date-stage.js'
 
 import captions from './voiced-lines.json' with { type: 'json' }
 import { awayFromHome } from './home-actions.js'
-import { createRoofFilm } from './roof-film.js'
+import { createRoofFilm, FACE_SUN } from './roof-film.js'
 import { LANDING } from './rooftop-landing.js'
 import { line, loadVoices, playVoice, stopVoice } from './dialogue.js'
 import { mountPhone } from './phone-mount.js'
@@ -54,7 +54,7 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
   const actor = stage?.ira ?? await loadPerson(scene,'ira',{
     iraOutfit: 'casual',
     brightness: 1.65, terrain: {}, // she sits over the slab's edge; no terrain means no fall
-    position, yaw: Math.atan2(-1.7,-.22),
+    position, yaw: FACE_SUN, // she is already watching the sunset when he comes up
     assetRoot: import.meta.env.BASE_URL + 'people/',
     sunDirection: Vector3.FromArray(place.effects.sun.to)
   })

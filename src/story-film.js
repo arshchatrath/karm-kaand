@@ -318,17 +318,32 @@ export function createFilms(scene, view, { world, camera, floor, storage, sunDir
           if (beat.place) stage.place = beat.place
           shot = undefined
         }
-        const fresh = first || beat.fade || shot === undefined
+        const fresh = first || beat.fade || beat.title || shot === undefined
         if (beat.when !== undefined) dialog.querySelector('small').textContent = beat.when
         voice = null
         stopVoice()
         lines.hidden = true
+        if (beat.title) { // time passes: words on black, and the next picture splashes in
+          if (!first) await film.toBlack(450)
+          shot = undefined
+          card.hidden = false
+          card.style.cssText = 'inset:0'
+          card.innerHTML = '<p class="film-later" role="status"><small></small><span></span></p>'
+          card.querySelector('small').textContent = beat.over ?? ''
+          card.querySelector('span').textContent = beat.title
+          await wait(2.1)
+          if (!beat.shot) continue // the last words of a scene: they stay until the next page takes over
+        }
         const before = beat.before?.(stage)
         if (beat.shot && beat.shot !== shot) stage.cut(set.shots[shot = beat.shot])
         await before
         if (fresh) {
           await sleep(550) // clips ease into each other; let them settle in the dark
-          film.fromBlack(first ? 700 : 350)
+          if (beat.title) {
+            card.hidden = true
+            card.replaceChildren()
+            film.splash({ seconds: 1.5, seed: 12 })
+          } else film.fromBlack(first ? 700 : 350)
           first = false
         }
         const row = beat.cue ? line(beat.cue) : null

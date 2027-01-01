@@ -176,7 +176,10 @@ export async function installWorld(scene, asked, phase, access, cinema) {
       return forFloor(Number(floor)) && sectionFloor(forFloor(Number(floor)), indexOf(Number(floor)))
     }
   })
+  // Things that open and shut, like the gate at Ira's house (swing-gate.js). Each says whether it stops someone at x, z.
+  const barriers = []
   function clear(floor, x, z) {
+    if (!floor && barriers.some(stops => stops(x, z))) return false
     if (!floor && nightHouse) {
       if (houseYardWalls.some((wall, index) => within(x, z, wall, index === 0 ? .38 : .27))) return false
       const [a, b] = moves.house.local(x, z)
@@ -264,6 +267,7 @@ export async function installWorld(scene, asked, phase, access, cinema) {
       ...(has('site') && has('junkyard') ? [flat(yardPassage)] : [])]
   }
   return {
+    barriers,
     ...first, spawn, terrain, cameraClearance: obstruction, live: async () => ({ at: lightAt, follow }),
     getLocation, loaded, move: id => moves[outdoorPlace(id)], floorFor,
     destination: id => marks[id],

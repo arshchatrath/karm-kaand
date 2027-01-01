@@ -33584,11 +33584,11 @@
       "license": "release rights unconfirmed",
       "attribution": true,
       "redistribution": false,
-      "originalBytes": 134444,
-      "shippedBytes": 13758,
+      "originalBytes": 172878,
+      "shippedBytes": 16750,
       "path": "public/dialogue/JY040.ogg",
       "modifications": "Encoded to mono Opus at 40 kb/s",
-      "sha256": "f48f4946d622495f45ac9a9b62728a0b46b0caa67b6d11c55a5050b7ef3fd65f"
+      "sha256": "d980d062afc26b479ad2f09065e3753e7a6b72e2648b9236ff882da4a49fa676"
     },
     {
       "name": "JY070",
@@ -33601,11 +33601,11 @@
       "license": "release rights unconfirmed",
       "attribution": true,
       "redistribution": false,
-      "originalBytes": 161324,
-      "shippedBytes": 16459,
+      "originalBytes": 265038,
+      "shippedBytes": 25300,
       "path": "public/dialogue/JY070.ogg",
       "modifications": "Encoded to mono Opus at 40 kb/s",
-      "sha256": "10b75d47dc7c21ac7aa4b8fdea66d30469dd488f79a00a85e41bac21a030b4b3"
+      "sha256": "fb16d6ed4ef41a774e7b0c33816d7f5224255532cee229035e3a6c07209dd8e0"
     },
     {
       "name": "JY100",
@@ -82532,6 +82532,134 @@
       "path": "public/sound/cues/splash.ogg",
       "modifications": "Trimmed to the first contact, layered and levelled",
       "sha256": "0d088e897d20ec59d8df156ce4168c81be21f5f28f190a56fcaec79bdd5c9451"
+    },
+    {
+      "name": "gate",
+      "channel": "Audio",
+      "authors": {
+        "rubberduck": "Recording"
+      },
+      "source": "https://opengameart.org/content/100-cc0-sfx",
+      "url": "https://opengameart.org/sites/default/files/100-CC0-SFX_0.zip",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "sources": [
+        {
+          "file": "rubberduck-100/key_open_02.ogg",
+          "source": "https://opengameart.org/content/100-cc0-sfx",
+          "author": "rubberduck",
+          "licence": "CC0-1.0",
+          "sha256": "d1bdc1f001837e370902bf332bf3c08eef16bb9356d0c41e8ea1670fca76fa72"
+        },
+        {
+          "file": "rubberduck-wood/wood_squeak_01.ogg",
+          "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+          "author": "rubberduck",
+          "licence": "CC0-1.0",
+          "sha256": "c6c90e02993b2e044937f344351b417aeff6841aa4cd683f208d85ececf23392"
+        },
+        {
+          "file": "rubberduck-100/metal_06.ogg",
+          "source": "https://opengameart.org/content/100-cc0-sfx",
+          "author": "rubberduck",
+          "licence": "CC0-1.0",
+          "sha256": "5409b5a3a21e800b9dbfafe1ab0dfb219a53eca2a0654fa932ff04b4b5d4371b"
+        }
+      ],
+      "originalBytes": 69560,
+      "shippedBytes": 12889,
+      "path": "public/sound/cues/gate.ogg",
+      "modifications": "Trimmed to the first contact, layered and levelled",
+      "sha256": "5885a8b96d674eb1e5347575d9815b73f6c53d7449d7d115008d8993bb23a98e"
+    },
+    {
+      "name": "House gate",
+      "channel": "model",
+      "authors": {
+        "Josh Dean": "Model"
+      },
+      "source": "https://polyhaven.com/a/large_iron_gate",
+      "url": "https://polyhaven.com/a/large_iron_gate",
+      "buildScript": "tools/house_gate_blender.py",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "originalBytes": 978949,
+      "sourceSha256": "973f9f7b7e968a5b22bcf07aac03312af5b74bac125750c887934ee30d986c8f",
+      "shippedBytes": 354024,
+      "resolution": "512",
+      "path": "public/props/house-gate.glb",
+      "sha256": "a2559ac3703275e7d6f59d783435919ffb6a0816f662043204193b5df4f8c9fc",
+      "modifications": "One leaf kept, resized to a house gate and simplified"
+    },
+    {
+      "name": "IH065",
+      "channel": "dialogue",
+      "source": "https://docs.gnani.ai/api/TTS/tts-inference",
+      "authors": {
+        "Voice": "Gnani Timbre v3.0",
+        "Script": "Karm Kaand"
+      },
+      "license": "release rights unconfirmed",
+      "attribution": true,
+      "redistribution": false,
+      "originalBytes": 249678,
+      "shippedBytes": 23684,
+      "path": "public/dialogue/IH065.ogg",
+      "modifications": "Encoded to mono Opus at 40 kb/s",
+      "sha256": "c947f2a7dd0fa70daa9620ce47098ed06c84585b1b51dd34e4ffc64ab94d5084"
+    },
+    {
+      "name": "IH070",
+      "channel": "dialogue",
+      "source": "https://docs.gnani.ai/api/TTS/tts-inference",
+      "authors": {
+        "Voice": "Gnani Timbre v3.0",
+        "Script": "Karm Kaand"
+      },
+      "license": "release rights unconfirmed",
+      "attribution": true,
+      "redistribution": false,
+      "originalBytes": 46158,
+      "shippedBytes": 4326,
+      "path": "public/dialogue/IH070.ogg",
+      "modifications": "Encoded to mono Opus at 40 kb/s",
+      "sha256": "79aaa9e67a36d9b11efd811d4c96663bcce70ebf94e31daab747cc0edda6d770"
+    },
+    {
+      "name": "JY080",
+      "channel": "dialogue",
+      "source": "https://docs.gnani.ai/api/TTS/tts-inference",
+      "authors": {
+        "Voice": "Gnani Timbre v3.0",
+        "Script": "Karm Kaand"
+      },
+      "license": "release rights unconfirmed",
+      "attribution": true,
+      "redistribution": false,
+      "originalBytes": 38478,
+      "shippedBytes": 3278,
+      "path": "public/dialogue/JY080.ogg",
+      "modifications": "Encoded to mono Opus at 40 kb/s",
+      "sha256": "0b3135db0c6eec81970f6e9ad5a9f3ffe19cf71e8d951fe9340eb8914198ef95"
+    },
+    {
+      "name": "JY090",
+      "channel": "dialogue",
+      "source": "https://docs.gnani.ai/api/TTS/tts-inference",
+      "authors": {
+        "Voice": "Gnani Timbre v3.0",
+        "Script": "Karm Kaand"
+      },
+      "license": "release rights unconfirmed",
+      "attribution": true,
+      "redistribution": false,
+      "originalBytes": 138318,
+      "shippedBytes": 14222,
+      "path": "public/dialogue/JY090.ogg",
+      "modifications": "Encoded to mono Opus at 40 kb/s",
+      "sha256": "2705ddec6d3e9a72b81175720d7f515016898f451be6f5b8947062709b94dc16"
     }
   ],
   "vehicleBakeInputs": {

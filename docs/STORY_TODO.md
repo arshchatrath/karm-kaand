@@ -14,8 +14,14 @@ Already done: all 99 spoken lines match the script word for word, and each has a
 - [ ] **User to check in the game:** the chai seller behind the Basti kirana counter, the view from Ira's windows without the old skyline, the splash opening and the faster push.
 - [ ] **User to decide:** hold the shot of Shamsher at the gate longer (it is easy to miss).
 
-## Done on 1 January 2027, not published
+## Done on 1 and 2 January 2027, not published
 
+- [x] **Chapter 5 in two parts.** “Final One” (from Shamsher's map to the exam office) and “Anjaam” (the last sequence), each with a card, a level menu entry and its name in the corner. (`src/chapters.js`, `src/story-sets.js`)
+- [x] **Gate at Ira's house.** Press E and it swings open; it shuts behind Kabir. (`src/swing-gate.js`)
+- [x] **“A few hours later”** card in the Sunday visit, opening with the splash. (`src/story-film.js`)
+- [x] **New lines with voices.** Ira on Shamsher's “galat kaam”, Kabir's thought, and Kabir asking Shamsher for help. (IH065, IH070, JY040, JY070 to JY090)
+- [x] **Basti Lane is now The Journey** in the level menu and rides.
+- [x] **Ira faces the sun** on the terrace until Kabir comes to talk.
 - [x] **Splash opening.** Chapter 1 opens with a water splash instead of a fade, with its own sound. Any scene can use it through `film.splash()`. (`src/splash.js`)
 - [x] **Faster push.** Ira shoves the screen away in 5.6 s instead of 9.3 s. (`src/dream-push.js`)
 - [x] **Shak meter.** Its card splashes in over the street, and the card and the meter are glass. (`src/ira-meet.js`)

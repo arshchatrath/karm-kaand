@@ -34,6 +34,7 @@ CUES = {
     "phone-table": (-3, [(FS + "phone-on-wood.ogg", .09, .42, 0, 0)]),
     "smash": (-2, [("rubberduck-break/bfh1_wood_breaking_01.ogg", .015, .3, 0, 0), ("rubberduck-break/bfh1_glass_breaking_02.ogg", 0, .4, 0, 0), ("rubberduck-break/bfh1_glass_falling_01.ogg", .01, .4, 190, -5), ("rubberduck-break/bfh1_wood_falling_02.ogg", 0, .4, 520, -4)]),
     "splash": (-3, [(R + "splash_01.ogg", 0, .7, 0, 0), (R + "splash_01.ogg", .02, .6, 190, -11)]),
+    "gate": (-4, [(R + "key_open_02.ogg", 0, .35, 0, -4), ("rubberduck-wood/wood_squeak_01.ogg", .015, .5, 240, -7), (R + "metal_06.ogg", 0, .5, 900, -9)]),
     "copier": (-4, [(FS + "copy-machine.ogg", 1.5, 7.5, 0, 0)]),
     "rat": (-4, [(FS + "rat-squeak.ogg", .11, .9, 0, 0)]),
     "siren": (-6, [(FS + "distant-siren.ogg", 11, 6.5, 0, 0)]),

@@ -1,8 +1,8 @@
 import { line, playVoice, stopVoice } from './dialogue.js'
 
 export const dream = ['D010', 'D020', 'D030', 'D040', 'D050', 'D060', 'D070', 'D080']
-export const houseVisit = ['IH010', 'IH020', 'IH030', 'IH040', 'IH050', 'IH060']
-export const offer = ['JY010', 'JY020', 'JY030', 'JY035', 'JY036', 'JY037', 'JY040', 'JY070', 'JY100', 'JY110', 'JY115']
+export const houseVisit = ['IH010', 'IH020', 'IH030', 'IH040', 'IH050', 'IH060', 'IH065', 'IH070']
+export const offer = ['JY010', 'JY020', 'JY030', 'JY035', 'JY036', 'JY037', 'JY040', 'JY070', 'JY080', 'JY090', 'JY100', 'JY110', 'JY115']
 export const handoff = ['JY210', 'JY220']
 export const bagVoice = ['BG010', 'BG020', 'BG030', 'BG040', 'BG050']
 export const newDeal = ['JY230', 'JY240', 'JY250', 'JY260', 'JY270', 'JY280', 'JY290', 'JY300']

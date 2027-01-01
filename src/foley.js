@@ -1,7 +1,7 @@
 // Recorded effects, cut by tools/pack_sounds.py. Volumes are linear, against dialogue at about -18 dB.
 export const cues = {
   knock: .3, 'door-open': .2, 'door-close': .26, chair: .24, 'glass-down': .16, 'phone-table': .22,
-  smash: .5, splash: .4, copier: .22, rat: .12, siren: .2, drawer: .2, zip: .22, paper: .16, caught: .45, click: .05, goal: .08,
+  smash: .5, splash: .4, gate: .26, copier: .22, rat: .12, siren: .2, drawer: .2, zip: .22, paper: .16, caught: .45, click: .05, goal: .08,
 }
 const buffers = new Map()
 let audio, enabled = true

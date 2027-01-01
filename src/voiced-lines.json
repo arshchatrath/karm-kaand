@@ -269,11 +269,11 @@
   },
   "JY040": {
     "speaker": "Kabir",
-    "text": "Sir, Sanjeevani office ka naksha chahiye."
+    "text": "Sir… exam mein kuch madad ho sakti hai kya?"
   },
   "JY070": {
     "speaker": "Shamsher",
-    "text": "Adhoori building mein Bajrangi ka bag hai. Woh le aa. Naksha tera."
+    "text": "Naksha, printing machine, paper kahan rakha hota hai… sab bata dunga. Bas ek kaam kar de."
   },
   "JY100": {
     "speaker": "Kabir",
@@ -5071,5 +5071,21 @@
     "speaker": "Nakul",
     "text": "Shamsher ke paas mat le jaana. Please.",
     "seconds": 2.886
+  },
+  "IH065": {
+    "speaker": "Ira",
+    "text": "Papa se suna hai, yeh kaafi galat kaam bhi karta hai. Poochhti hoon, toh batate nahi."
+  },
+  "IH070": {
+    "speaker": "Kabir",
+    "text": "Galat kaam?"
+  },
+  "JY080": {
+    "speaker": "Kabir",
+    "text": "Kya?"
+  },
+  "JY090": {
+    "speaker": "Shamsher",
+    "text": "Adhoori building mein Bajrangi ka bag pada hai. Woh le aa."
   }
 }
