@@ -62,7 +62,7 @@ function play(entry) {
   const finished = id => loadStep(storage, id) === scripts[id].lines.length
   const state = { ...loadJourney(storage), studied: finished('basti-night'), examOver: finished('hall'),
     endBeat: epilogueBeat(storage), choice: loadChoice(storage), ira: iraDestination(storage).scene,
-    guardCalled: loadGuardCall(storage) }
+    guardCalled: loadGuardCall(storage), oneWorld: true }
   return { state, data, route: (name = entry.scene) => cityRoute(name, state, missionDone) }
 }
 
@@ -80,9 +80,9 @@ const expected = { dream: first, classroom: first, street: first, 'first-date': 
   'guard-first': yard, site: den, 'guard-second': den, 'house-night': den, office: desk, 'basti-night': night,
   hall: morning, road: all, platform: all, studio: all }
 
-test('all seven chapters draw one city map and lock it by their own saved progress', () => {
+test('all five chapters draw one city map and lock it by their own saved progress', () => {
   assert.equal(levels.length, 17)
-  assert.deepEqual([...new Set(levels.map(level => level.chapter))], [1, 2, 3, 4, 5, 6, 7])
+  assert.deepEqual([...new Set(levels.map(level => level.chapter))], [1, 2, 3, 4, 5])
   const before = JSON.stringify(levels)
   const layout = spots.map(({ key, x, y }) => [key, x, y])
   for (const entry of levels) {

@@ -51,9 +51,10 @@ export function atlasMarkers({ destinations, next, missionPlace }, here, readOnl
     const locked = !current && Boolean(place.locked)
     const isNext = Boolean(active || ahead)
     const onward = readOnly ? 'Travel is off during a mission' : isNext ? 'Next stop. Travel here' : 'Travel here'
-    const reason = active ? 'Current mission objective' : locked ? 'Locked. ' + place.note : !current ? onward
+    const why = active ? 'Current mission objective' : locked ? 'Locked. ' + place.note : !current ? onward
       : isNext ? 'You are here. ' + onward : 'You are here'
-    return [{ ...spot, id: place.id, label: place.label, reason, current, locked, next: isNext,
+    const reason = place.mark ? why + '. ' + place.note : why
+    return [{ ...spot, id: place.id, label: place.label, reason, current, locked, next: isNext, mark: place.mark,
       travel: canTravel({ destinations }, place.id, here, readOnly) }]
   })
 }

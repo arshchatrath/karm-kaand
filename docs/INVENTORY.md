@@ -6,9 +6,9 @@
 
 | Who | Status | Next |
 |---|---|---|
-| Kabir | In game | Current face stays. Dido was tried four times and looked worse |
+| Kabir | In game, made by tools/leads.py | Needs the loader change described in his pull request |
 | Ira | In game, made by tools/leads.py, two outfits | Hair and skin in motion |
-| Ira's father | In game | Face still below target |
+| Ira's father | In game | Downloaded model, used as supplied (1 January 2027) |
 | Chaiwala, uncle, invigilator, constable, gate guard | In game | |
 | Corrupt guard (junkyard), office guard, goons in the den | In game, armed | |
 | Evening student, morning student, student with headphones | In game | |
@@ -42,7 +42,7 @@ Queued: bazaar rebuild, better walls everywhere, effects everywhere. Library: 12
 
 ## 3. Ornaments and decoration
 
-Worn, in game: Kabir's glasses and earphones; her father's glasses. Library: Indian bangle, pearl necklace, hoop earrings, ring, more glasses, hats.
+Worn, in game: Kabir's glasses and earphones. Library: Indian bangle, pearl necklace, hoop earrings, ring, more glasses, hats.
 
 Clothes. In game: Ira’s olive kurta with mustard dupatta (formal) and rust block-print kurta with jeans (casual), Kabir's navy tee, jeans and white shoes, police and watchman uniforms.
 

@@ -128,6 +128,15 @@ export function createRoadTraffic(obstacles) {
   }
 }
 
+/** Waits for the textures and shaders of these meshes, but never for more than `limit` ms.
+ * Babylon's forceCompilationAsync is not enough: for PBR it does not wait for textures. */
+export async function drawable(meshes, limit = 10000) {
+  const until = performance.now() + limit
+  while (performance.now() < until && !meshes.every(mesh => mesh.isDisposed() || mesh.isReady(true))) {
+    await new Promise(done => setTimeout(done, 16))
+  }
+}
+
 /** Install after the player has been placed and the cast has joined the obstacle list. */
 export async function installTraffic(scene, name, place, player, ride, driver) {
   if (name !== 'road' || scene.isDisposed) return null
@@ -219,6 +228,16 @@ export async function installTraffic(scene, name, place, player, ride, driver) {
       pivot.computeWorldMatrix(true) // the floor shadow reads the new pose in the same frame
     }
     setPose()
+    // Nobody takes a seat until the auto and its driver can be drawn, or they ride along on thin air.
+    if (ride) {
+      pivot.setEnabled(false)
+      await drawable([...container.meshes, ...driver?.root.getChildMeshes() ?? []])
+      if (scene.isDisposed) {
+        dispose()
+        return null
+      }
+      pivot.setEnabled(true)
+    }
     const passengerSeat = ride && new TransformNode('auto passenger seat', scene)
     if (passengerSeat) {
       passengerSeat.parent = pivot

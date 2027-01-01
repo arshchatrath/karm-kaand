@@ -38,7 +38,7 @@ You are working with me on Karm-Kaand (working title "Project Margin"), a cinema
 - Accept only licences that allow a commercial game. Reject NonCommercial, NoDerivatives, Editorial, Unreal-only, "no AI" and ripped game content. Read the licence on the asset's own page. If it is unclear, ask me.
 - Spend nothing without my approval.
 - Keep raw downloads outside the repository, in `C:/dev/karm-assets/<name>/` with a `source.json` like those `tools/fetch_sketchfab.py` writes. Commit only the finished game file.
-- Raw Fab and Mixamo files never go into git. If a finished file contains Fab or Mixamo content, the repository must stay private.
+- The user decides what goes in the public repository.
 - Record every shipped file in `docs/assets.json` with source, author, licence, edits and SHA-256, in the format already there. Add required credits to `public/CREDITS.txt`. `tools/props.py` rewrites the CC BY rows and the credits file, so tell my teammate about any you add.
 
 ## Fiction

@@ -560,7 +560,8 @@ def values(matrices):
     return np.round(np.swapaxes(AXES @ matrices @ AXES, -1, -2).reshape(*matrices.shape[:-2], 16), 4)
 
 
-def export(name, d, uv, clips, speed):
+def export(name, d, uv, clips, speed, titles=("solid", "strands")):
+    """Part titles are labels, except that "solid" takes whatever no other title names. d["morphs"]: title -> expression -> move of every vertex."""
     parents = d["parents"]
     local = lambda m: np.stack([m[..., b, :, :] if up < 0 else np.linalg.inv(m[..., up, :, :]) @ m[..., b, :, :] for b, up in enumerate(parents)], -3)
     rest = np.round(np.swapaxes(AXES @ local(d["rest"]) @ AXES, -1, -2).reshape(-1, 16), 6)
@@ -584,8 +585,9 @@ def export(name, d, uv, clips, speed):
         offset = len(binary)
         binary.extend(np.asarray(array, dtype=dtype).tobytes())
         return [offset, int(np.size(array))]
-    for title, own in (("solid", d["label"] != "hair"), ("strands", d["label"] == "hair")):
-        faces = d["F"][own]
+    named = ["hair" if t == "strands" else t for t in titles if t != "solid"]
+    for title in titles:
+        faces = d["F"][~np.isin(d["label"], named) if title == "solid" else d["label"] == ("hair" if title == "strands" else title)]
         if not len(faces):
             continue
         verts, back = np.unique(faces, return_inverse=True)
@@ -593,7 +595,8 @@ def export(name, d, uv, clips, speed):
             name=title, id=title, position=[0, 0, 0], rotation=[0, 0, 0], scaling=[1, 1, 1], isVisible=True, isEnabled=True,
             positions=pack(d["P"][verts][:, [0, 2, 1]], "<f4"), normals=pack(d["N"][verts][:, [0, 2, 1]], "<f4"), uvs=pack(uv[verts], "<f4"),
             indices=pack(back, "<u4"), skeletonId=0, numBoneInfluencers=4, matricesIndices=pack(d["J"][verts], "u1"),
-            matricesIndicesExpanded=True, matricesWeights=pack(d["W"][verts], "<f4"), morphs={}))
+            matricesIndicesExpanded=True, matricesWeights=pack(d["W"][verts], "<f4"),
+            morphs={key: pack(np.round(move[verts][:, [0, 2, 1]] * 1e5), "<i2") for key, move in d.get("morphs", {}).get(title, {}).items()}))
     (OUT / f"{name}.bin").write_bytes(binary)
     (OUT / f"{name}.babylon").write_text(json.dumps(dict(meshes=meshes, skeletons=[dict(
         name=name, id=0, bones=bones, ranges=ranges, metadata=dict(walkSpeed=round(speed, 4)))]), separators=(",", ":")), encoding="utf-8")

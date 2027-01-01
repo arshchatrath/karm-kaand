@@ -1,0 +1,11 @@
+#save-choice { box-sizing: border-box; width: min(440px, calc(100% - 24px)); max-height: calc(100dvh - 24px); padding: 24px; overflow: auto; border: 1px solid #bf9e6e; border-radius: 12px; background: #1a1209; color: #fff3dd; font: 1rem/1.45 Hind, system-ui, sans-serif; }
+#save-choice::backdrop { background: rgb(11 10 7 / .85); }
+#save-choice h2 { margin: 0 0 6px; font-size: 1.4rem; line-height: 1.2; }
+#save-choice p { margin: 0 0 16px; color: #e6cda4; font-size: .9rem; }
+#save-choice nav { display: grid; gap: 10px; }
+#save-choice button { min-height: 48px; padding: 9px 14px; border: 1px solid #97805f; border-radius: 8px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+#save-choice button:hover, #save-choice button:focus-visible { border-color: #f7c26a; outline: 2px solid #f7c26a; outline-offset: 1px; }
+#save-choice nav button { display: flex; align-items: center; gap: 4px; }
+#save-choice span { display: grid; }
+#save-choice small { color: #e6cda4; }
+#save-choice .save-later { margin-top: 14px; text-align: center; width: 100%; }

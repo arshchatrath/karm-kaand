@@ -13,7 +13,9 @@ const outlines = [-60, 190, -78, 75]
 const surface = { walk: outlines, obstacles: [], y: 0 }
 const ids = Object.keys(sections)
 const baseFor = id => 1 + ids.indexOf(id) * 16
-const floorFor = (id, floor) => floor > 0 ? baseFor(id) + floor : 0
+// The city numbers every place's floors in one list: sixteen slots each, 0 for the ground.
+export const floorFor = (id, floor) => floor > 0 ? baseFor(id) + floor : 0
+export const indexOf = floor => (floor - 1) % 16
 const moves = Object.fromEntries(ids.map(id => [id, mover(sections[id])]))
 const road = moves.road
 export const outdoorPlace = id => id === 'basti' || id === 'basti-night' ? 'street' : id === 'platform' ? 'road' : Object.hasOwn(sections, id) ? id : null
@@ -37,7 +39,7 @@ function sectionFloor(place, index) {
     holes: f.holes?.map(forward.box), obstacles: f.obstacles?.map(forward.box) }
 }
 
-function cityHeights(location, passage, forFloor, indexOf, floorOf, houseClimb) {
+export function cityHeights(location, passage, forFloor, indexOf, floorOf, houseClimb) {
   const partAt = (x, z, floor) => floor ? forFloor(floor) : location(x, z)
   const moveAction = (part, action) => {
     if (!action) return null
@@ -167,7 +169,6 @@ export async function installWorld(scene, asked, phase, access, cinema) {
     }
   }
   const forFloor = floor => loaded.get(ids[Math.floor((floor - 1) / 16)])
-  const indexOf = floor => (floor - 1) % 16
   const floorOf = (place, floor) => floorFor(place.id, floor)
   const floors = new Proxy([surface], {
     get(target, floor) {

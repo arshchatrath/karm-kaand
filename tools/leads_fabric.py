@@ -29,6 +29,13 @@ LOOKS = {
                    trim=dict(colour=(.86, .77, .64), neck=.006, cuff=.007, hem=.007), motif=(.046, (.88, .79, .66), "leaf")),
         pants=dict(colour=(.170, .235, .345), weave="twill", thread=.00110, rough=.84, sheen=.05, stitch=(.62, .40, .17), faded=.5),
         shoes=dict(colour=(.30, .165, .085), rough=.50)),
+    "kabir-plain": dict(
+        neck=(.03, .11),  # below the stubble
+        kurta=dict(colour=(.132, .146, .190), fold=2.1, weave="jersey", thread=.00125, rough=.90, sheen=.06, stitch=(.140, .152, .192), rib=.019, uneven=.6),
+        pants=dict(colour=(.165, .212, .295), weft=.20, fold=1.6, weave="twill", thread=.00100, rough=.86, sheen=.05, stitch=(.60, .40, .19), faded=.75, worn=(.70, .49),
+                   pockets=(.098, .945, .070, .150)),
+        # detail: how strongly the source picture's own shading shows; blank: spots of its sheet to wipe clean (left, top, right, bottom).
+        shoes=dict(colour=(.80, .795, .775), rough=.60, detail=1., blank=((.345, .49, .405, .63), (.560, .49, .620, .63)))),
 }
 
 
@@ -57,6 +64,11 @@ def threads(kind, a, b, pitch, seed):
     x, y = warp - i - .5, weft - j - .5
     round_a = np.sqrt(np.clip(1 - (x / (.50 + wide * .5 * slub_a).clip(.3, .75)) ** 2, 0, 1))
     round_b = np.sqrt(np.clip(1 - (y / (.50 + wide * .5 * slub_b).clip(.3, .75)) ** 2, 0, 1))
+    if kind == "jersey":
+        # Knit: columns of little Vs, no crossing yarns.
+        lean = weft - np.abs(x) * 1.1
+        height = np.sqrt(np.clip(1 - (np.abs(np.abs(x) - .25) / .25) ** 2, 0, 1)) * (.72 + .28 * np.cos(2 * np.pi * lean))
+        return height.astype(np.float32), (.6 * slub_a).astype(np.float32), np.ones_like(i, dtype=bool)
     if kind == "twill":
         over = ((i + j) % 3 != 0)
     else:
@@ -144,7 +156,9 @@ def paint(data, face_map, skin_map, shoe_map, name, outfit, out, size):
         image = spread(image, seen)
         mine = tags == title
         rows = np.nonzero(mine)[0]
-        own = np.array([t for t in rows if seen_centre(light_uv[t], half, y0, x0, seen)])
+        # The lining borrows a corner of the same sheet, but faces the other way.
+        own = np.array([t for t in rows if seen_centre(light_uv[t], half, y0, x0, seen, image, data["light_n"][t].mean(0),
+                                                           data["light_p"][t].mean(0)[2] if title == "pants" else None)])
         about = np.concatenate([data["light_n"][own], np.repeat(frame[0][own][:, None], 3, 1), np.repeat(frame[1][own][:, None], 3, 1)], -1)
         base, on = raster((light_uv[own] * half - (x0, y0)) / max(seen.shape), about.astype(np.float32), max(seen.shape))
         base, on = base[:seen.shape[0], :seen.shape[1]], on[:seen.shape[0], :seen.shape[1]]
@@ -153,7 +167,7 @@ def paint(data, face_map, skin_map, shoe_map, name, outfit, out, size):
         t, b = unit(t - n * (t * n).sum(-1, keepdims=True)), unit(b - n * (b * n).sum(-1, keepdims=True))
         fine = unit(ndimage.gaussian_filter(image[..., :3], (1.2, 1.2, 0)))
         local = np.stack([(fine * t).sum(-1), (fine * b).sum(-1), (fine * n).sum(-1).clip(.25)], -1)
-        local = unit(local * np.array([1.25, 1.25, 1]))
+        local = unit(local * np.array([look.get("fold", 1.25)] * 2 + [1]))
         bend[box] = np.where(blank[..., None], local, bend[box])
 
         # Everything woven or sewn, at full size.
@@ -172,10 +186,11 @@ def paint(data, face_map, skin_map, shoe_map, name, outfit, out, size):
         dye = np.array(look["colour"], dtype=np.float32) * np.ones((*want, 1), dtype=np.float32)
         if look["weave"] == "twill":
             pale = np.array([.52, .56, .62])
-            share = np.where(over, 0, .38) + .10 * tint.clip(-1, 1)
+            share = np.where(over, 0, look.get("weft", .38)) + .10 * tint.clip(-1, 1)
             # Rubbed knees and thighs.
             z = c
-            worn = np.exp(-((z - .62) / .16) ** 2) * .55 + np.exp(-((z - .43) / .06) ** 2) * .30
+            thigh, knee = look.get("worn", (.62, .43))
+            worn = np.exp(-((z - thigh) / .16) ** 2) * .55 + np.exp(-((z - knee) / .06) ** 2) * .30
             share = share + look.get("faded", 0) * worn * (.7 + .3 * grain(want, 60, seed + 3)) * smooth(0, .6, np.exp(-((np.abs(a) - .11) / .06) ** 2))
             dye = dye + (pale - dye) * np.clip(share, 0, .75)[..., None]
         ao = up(image[..., 3]).clip(0, 1)
@@ -209,6 +224,8 @@ def paint(data, face_map, skin_map, shoe_map, name, outfit, out, size):
             dye += (np.array(paint_, dtype=np.float32) - dye) * (print_ * .82)[..., None]
         if "placket" in look:
             placket(look, a, c, side, float(data["neck"][1]), high_, dye, tone, r, data, title)
+        if "pockets" in look:
+            pockets(look, a, c, side, high_, dye, tone)
         view = mask
         colour[big] = np.where(view[..., None], dye * tone[..., None].clip(.45, 1.5), colour[big])
         height[big] = np.where(view, high_, height[big])
@@ -228,7 +245,7 @@ def paint(data, face_map, skin_map, shoe_map, name, outfit, out, size):
             height[area], shade[area], rough[area] = yarn * lift, .62, look["rough"]
             filled[area] = True
 
-    skin(data, face_map, skin_map, colour, height, shade, rough, through, filled, size)
+    skin(data, face_map, skin_map, colour, height, shade, rough, through, filled, size, looks.get("neck", (.16, .30)))
     leather(data, shoe_map, looks["shoes"], colour, height, shade, rough, filled, size)
 
     colour = spread(colour, filled)
@@ -244,9 +261,11 @@ def paint(data, face_map, skin_map, shoe_map, name, outfit, out, size):
     print(f"{name} {outfit}: cloth maps {size}px, {metre / 1000:.2f} px/mm")
 
 
-def seen_centre(spots, half, y0, x0, seen):
+def seen_centre(spots, half, y0, x0, seen, fine, normal, z):
     x, y = (spots.mean(0) * half - (x0, y0)).astype(int)
-    return 0 <= y < seen.shape[0] and 0 <= x < seen.shape[1] and seen[y, x]
+    if not (0 <= y < seen.shape[0] and 0 <= x < seen.shape[1] and seen[y, x] and fine[y, x, :3] @ normal > 0):
+        return False
+    return z is None or abs(z - fine[y, x, 5]) < .2  # a trouser pattern is drawn at its own height
 
 
 def edges_for_bands(data, title):
@@ -312,6 +331,13 @@ def sew(kind, look, title, gap, run, height, dye, tone, rough, ao):
             height[line] += .00022
         tone *= 1 + .05 * np.exp(-(gap / .0012) ** 2)
         rough += .02 * np.exp(-(gap / .002) ** 2)
+    if kind == "neck" and "rib" in look:
+        # A knitted band: fine ribs across it and a sunken seam where it joins.
+        band = gap < look["rib"]
+        height += np.where(band, .00030 + .00022 * np.cos(run / .0021 * 2 * np.pi), 0)
+        tone *= np.where(band, 1 + .07 * np.cos(run / .0021 * 2 * np.pi), 1)
+        height -= .0006 * np.exp(-((gap - look["rib"]) / .0009) ** 2)
+        tone *= 1 - .20 * np.exp(-((gap - look["rib"]) / .0011) ** 2)
     if braid:
         at = {"neck": .0065, "cuff": .010, "hem": .013, "slit": .008}[kind]
         half = braid / 2 * (.6 if kind == "slit" else 1)
@@ -326,6 +352,22 @@ def sew(kind, look, title, gap, run, height, dye, tone, rough, ao):
         twist = .5 + .5 * np.sin((run + gap * 1.2) / .0011 * 2 * np.pi)
         height += cover * (.00030 + .00012 * twist)
         rough -= cover * .16
+
+
+def pockets(look, a, c, side, height, dye, tone):
+    """Two patch pockets on the back of the jeans, sewn on with a double line."""
+    middle, top, half, tall = look["pockets"]
+    x, down = np.abs(np.abs(a) - middle), top - c
+    point = tall - .020 * smooth(0, half, x)
+    inside = np.minimum(np.minimum(half - .006 * down / tall - x, down), point - down)
+    back = side > .5
+    height += np.where(back, .00055 * smooth(-.0004, .0006, inside), 0)
+    tone *= np.where(back, 1 - .22 * np.exp(-(np.minimum(inside, 0) / .0016) ** 2) * (inside < .0004), 1)
+    dash = ((a + c) / .0033) % 1 < .66
+    for at in (.0028, .0088):
+        line = back & (np.abs(inside - at) < .00045) & dash
+        dye[line] = look["stitch"]
+        height[line] += .00025
 
 
 def placket(look, a, c, side, neck_z, height, dye, tone, rough, data, title):
@@ -377,14 +419,14 @@ def region(data, key, size, low=0):
     return box, wide, spread(image[box], seen[box])
 
 
-def skin(data, face_map, skin_map, colour, height, shade, rough, through, filled, size):
+def skin(data, face_map, skin_map, colour, height, shade, rough, through, filled, size, neck):
     """Hands, forearms and feet in the tone of the painted face."""
     box, wide, uv = region(data, "skin", size)
     photo = load(skin_map)
     face = load(face_map)
     h, w = face.shape[:2]
     # Neck and jaw give the tone: the forehead is darker and the cheeks redder than hands.
-    tone = np.median(face[int(h * .16):int(h * .30), int(w * .30):int(w * .50)].reshape(-1, 3), 0)
+    tone = np.median(face[int(h * neck[0]):int(h * neck[1]), int(w * .30):int(w * .50)].reshape(-1, 3), 0)
     found = sample(photo, uv)
     middle = np.median(found[wide], 0)
     soft = np.stack([ndimage.gaussian_filter(found[..., k], 40 * size / 4096) for k in range(3)], -1)
@@ -402,12 +444,18 @@ def skin(data, face_map, skin_map, colour, height, shade, rough, through, filled
 
 def leather(data, shoe_map, look, colour, height, shade, rough, filled, size):
     box, wide, uv = region(data, "shoe", size)
-    photo = sample(load(shoe_map), uv)
-    grey = photo.mean(-1)
+    sheet = load(shoe_map)
+    h, w = sheet.shape[:2]
+    for left, top, right, bottom in look.get("blank", ()):
+        spot = np.s_[int((1 - bottom) * h):int((1 - top) * h), int(left * w):int(right * w)]
+        sheet[spot] = np.median(sheet[spot].reshape(-1, 3), 0)
+    photo = sample(sheet, uv)
+    # The brightest channel leaves coloured print on white leather invisible.
+    grey = photo.max(-1) if "detail" in look else photo.mean(-1)
     grey = grey / max(np.median(grey[wide]), .05)
     pores = grain(wide.shape, 4, 81, 2)
     creases = np.abs(grain(wide.shape, 26, 82, 2))
-    colour[box] = np.where(wide[..., None], np.array(look["colour"]) * (grey.clip(.7, 1.3) ** .25 * (1 + .05 * pores - .10 * smooth(.12, 0, creases)))[..., None], colour[box])
+    colour[box] = np.where(wide[..., None], np.array(look["colour"]) * (grey.clip(.7, 1.3) ** .25 if "detail" not in look else grey.clip(.12, 1.12) ** look["detail"])[..., None] * ( (1 + .05 * pores - .10 * smooth(.12, 0, creases)))[..., None], colour[box])
     height[box] = np.where(wide, .00004 * pores - .00010 * smooth(.14, 0, creases), height[box])
     rough[box] = np.where(wide, look["rough"] + .06 * pores + .10 * smooth(.14, 0, creases), rough[box])
     shade[box] = np.where(wide, .95, shade[box])

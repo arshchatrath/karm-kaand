@@ -7,11 +7,12 @@ const done = progress => json({ version: 1, progress, checkpoint: -1, done: true
 const chose = { 'karm-kaand:story': json({ v: 1, choice: 'truth' }) }
 const met = { ...chose, 'karm-kaand:ira': json({ v: 1, stage: 'met' }) }
 const roof = { ...met, 'karm-kaand:ira': json({ v: 1, stage: 'roof' }) }
-const house = { ...roof, 'margin.mission.house': done(5) }
-const called = { ...house, 'karm-kaand:guard-call': json({ v: 1 }) }
-const job = { ...called, 'karm-kaand:journey': json({ v: 1, job: true, deal: false }) }
+const trip = (job, more) => ({ 'karm-kaand:journey': json({ v: 1, visited: true, job, deal: false, ...more }) })
+// After the Sunday visit come Shamsher's offer, the bag, and then the mic in Ira's house.
+const called = { ...roof, ...trip(false), 'karm-kaand:guard-call': json({ v: 1 }) }
+const job = { ...called, ...trip(true) }
 const yard = { ...job, 'margin.mission.site': done(3) }
-const deal = { ...yard, 'karm-kaand:journey': json({ v: 1, job: true, deal: true }) }
+const deal = { ...yard, 'margin.mission.house': done(5), ...trip(true, { micOffer: true, deal: true }) }
 const office = { ...deal, 'margin.mission.office': done(6) }
 const studied = { ...office, 'karm-kaand:exam-morning': json({ v: 1, steps: { 'basti-night': 11 } }) }
 const end = { ...office, 'karm-kaand:exam-morning': json({ v: 1, steps: { 'basti-night': 11, hall: 8 } }) }
@@ -25,18 +26,17 @@ export const levels = [
   [2, 'basti', 'Basti Lane', roof, 'basti'],
   [2, 'house', 'Ira’s house: Sunday visit', roof, 'house'],
   [3, 'guard-first', 'The guard, first meeting', called, 'junkyard'],
-  [4, 'site', 'Mission: Bajrangi den', job, 'site'],
-  [5, 'guard-second', 'The guard, second meeting', yard, 'junkyard'],
-  [5, 'house-night', 'Mission: Ira’s house at night', {
-    ...roof, 'margin.mission.site': done(3),
-    'karm-kaand:journey': json({ v: 1, visited: true, job: true, micOffer: true })
+  [3, 'site', 'Mission: Bajrangi den', job, 'site'],
+  [3, 'guard-second', 'The guard, second meeting', yard, 'junkyard'],
+  [4, 'house-night', 'Mission: Ira’s house at night', {
+    ...roof, 'margin.mission.site': done(3), ...trip(true, { micOffer: true })
   }, 'house'],
-  [6, 'office', 'Mission: Exam office', deal, 'office'],
-  [7, 'basti-night', 'Study night', office, 'basti-night'],
-  [7, 'hall', 'Exam morning', studied, 'hall'],
-  [7, 'road', 'Station Road', end, 'road'],
-  [7, 'platform', 'Railway platform', end, 'platform'],
-  [7, 'studio', 'News studio', end, 'studio']
+  [5, 'office', 'Mission: Exam office', deal, 'office'],
+  [5, 'basti-night', 'Study night', office, 'basti-night'],
+  [5, 'hall', 'Exam morning', studied, 'hall'],
+  [5, 'road', 'Station Road', end, 'road'],
+  [5, 'platform', 'Railway platform', end, 'platform'],
+  [5, 'studio', 'News studio', end, 'studio']
 ].map(([chapter, id, label, save, scene, meeting = false]) => ({ chapter, id, label, save, scene, meeting }))
 
 const backupKey = 'karm-kaand:level-backup'

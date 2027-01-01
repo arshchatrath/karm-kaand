@@ -14,7 +14,7 @@ Already done: all 99 spoken lines match the script word for word, and each has a
 - [x] **Hinge chat.** The player taps to send. Ends outside the PG with the Chai Point objective.
 - [x] **Chai Point date.** Eleven camera setups, three reply rounds, Shak meter, Mummy's call or text, both phones, Kabir's smile. (`src/date-stage.js`, `src/ira-meet.js`)
 - [x] **Failed date.** Ira leaves, KAAND HO GAYA, retry at the table.
-- [ ] **Small gaps.** Stall noise does not dip on Kabir's confession, he does not turn his cup, and his lips do not move.
+- [ ] **Small gaps.** Kabir does not turn his cup on the date, and his lips do not move.
 
 ## 2. Kal Shaam Chhat Pe (Saturday and Sunday)
 
@@ -49,9 +49,20 @@ Already done: all 99 spoken lines match the script word for word, and each has a
 ## Across the game
 
 - [x] **Auto ride.** Kabir rides inside on the back seat and gets out beside the auto.
-- [ ] Change the chapter menu from the old 7 chapters to the script's 5.
-- [ ] Match every objective, hint and map marker to the script.
-- [ ] The aunt faces the camera when she opens the door.
+- [x] **New Kabir: backpack.** It goes through his body and shows on his chest. Fit it to his back and give it straps.
+- [ ] **New Kabir: looks.** Eyelids sit low (sleepy), lips look glossy, hair looks like wire up close, standing pose is stiff.
+- [ ] **New Kabir: finish the change.** Run the tests, check climb, cover, auto ride and missions, then commit.
+- [ ] **Sign in to save (website).** Only signed-in players keep progress; guests start from the first scene on every new visit, but can still move between places while playing. Save to the account automatically. Keep old device saves and hand them over on first sign-in. Desktop stays offline and saves as now.
+- [x] **Dream phone looks fake.** Use a real phone model: `C:/dev/karm-assets/people/phone/phone.glb` (CC0, only 182 triangles); if it looks too plain up close, get a better free-licensed one online. Slim bezel, front camera, side buttons, glass shine, status bar, contact photo, message time and an on-screen keyboard while typing. Move it off the subtitle, which it hides. Add a buzz and key taps (follow the six sound rules). Check the other phone screens too.
+- [x] **Mummy's SMS on a phone.** At the Chai Point date it shows only as a subtitle. Show Kabir's phone with its home screen open and the message dropping in as a notification, large enough to read, with a buzz. Use the same phone design as the dream.
+- [x] **Introduce the Shak meter.** Before the first reply, tell the player what it is and to keep it from getting high. Make the bar fill in colour, red when high.
+- [x] **Label choices A, B, C.** Every set of options, in every scene, so players can see they are choices.
+- [x] **Passer-by called "chai seller".** The man walking on Coaching Street (`src/cast.js`, no `role`) falls back to `street:shopkeeper` in `src/talk.js`. Give walkers their own name and lines; check walkers in other places too.
+- [x] **Roof door gives no prompt.** Standing on the marker at the roof landing, "E  Step onto the roof" does not show (`src/coaching-access.js`, `src/interact.js`). Reproduce it; also make the door look like a door rather than a flat orange panel.
+- [x] Change the chapter menu from the old 7 chapters to the script's 5.
+- [x] Match every objective, hint and map marker to the script.
+- [x] **Door knock aunt.** The view shows only a dark shape. Replace the resident with the saree women the user picked: [yellow](https://sketchfab.com/3d-models/sareewoman-c28105203127478b8e26ad0474083367) and [brown](https://sketchfab.com/3d-models/sareewoman-6d66837e03944a749ed9316c4e60a9cc) (both CC Attribution; lower the arms, cut the triangle count, credit the author), facing Kabir with her face in frame. The third pick (Nodeaxis) is tagged NoAI, which AGENTS.md says to skip.
+- [x] **Door knock screen.** The Leave button sits on top of the Menu button, and the controls hint shows through the dialogue box.
 - [ ] Final Kabir, Ira, Rao, Shamsher, Nakul, Bajrangi's goons, and Papa's voice scene.
 - [ ] Check the exam office, exam hall and news studio after the street backdrop change.
 - [ ] Play the whole story from start to finish on a new save.
@@ -62,6 +73,7 @@ Already done: all 99 spoken lines match the script word for word, and each has a
 - [ ] Check the speed of each place, starting with the exam office.
 - [ ] Confirm the rights to the voice clips, and file the written permission for Ira's model.
 - [ ] Turn off the open chapter menu in the desktop build (`src/levels.js`).
+- [ ] Decide whether the web game still stops after chapter 2.
 
 ## After release (not in the script)
 

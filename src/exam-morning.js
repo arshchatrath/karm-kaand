@@ -80,9 +80,9 @@ export function mountExamMorning({ name, missionDone, storage, inReach = () => t
   card.open = true
   card.innerHTML = `<summary></summary>
     <div aria-live="polite" aria-atomic="true"><small></small><b></b><p lang="hi-Latn"></p></div>
-    <button type="button" aria-keyshortcuts="N"><kbd aria-hidden="true">N</kbd><span lang="hi-Latn"></span></button>
-    <button type="button" class="scene-alternate" hidden></button>
-    <button type="button" class="scene-third" hidden></button>`
+    <button type="button" aria-keyshortcuts="N" data-letter><kbd aria-hidden="true">N</kbd><span lang="hi-Latn"></span></button>
+    <button type="button" class="scene-alternate" data-letter hidden></button>
+    <button type="button" class="scene-third" data-letter hidden></button>`
   const $ = selector => card.querySelector(selector)
   const alternate = $('.scene-alternate')
   const third = $('.scene-third')
@@ -92,7 +92,11 @@ export function mountExamMorning({ name, missionDone, storage, inReach = () => t
     $('small').textContent = when
     $('b').textContent = who
     $('p').textContent = words
-    $('span').textContent = Array.isArray(action) ? action[0] : action
+    const choosing = Array.isArray(action)
+    $('span').textContent = choosing ? action[0] : action
+    // Several ways to answer are lettered; the single "next" button keeps its N key.
+    card.className = choosing ? 'lettered' : ''
+    $('kbd').hidden = choosing
     for (const [i, button] of [alternate, third].entries()) {
       const label = Array.isArray(action) ? action[i + 1] : undefined
       button.hidden = !label

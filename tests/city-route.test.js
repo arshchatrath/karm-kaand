@@ -74,14 +74,13 @@ test('meeting saves are versioned, tolerate corrupt data and cannot turn arbitra
   assert.deepEqual(loadJourney(null),empty)
 })
 
-test('the web build stops after chapter 2 and keeps later places locked, even with a later save', () => {
-  const later = ['junkyard', 'site', 'office', 'basti-night', 'hall', 'platform', 'studio']
-  const fresh = { oneWorld: true, demo: true, choice: 'draft', ira: 'house' }
-  assert.equal(chapterAccess(fresh, () => false).house, true)
-  assert.equal(cityRoute('street', fresh, () => false).next, 'house')
-  for (const [state, done] of [[{ ...fresh, visited: true }, () => false], [{ ...fresh, visited: true, job: true, deal: true, examOver: true }, () => true]]) {
+test('the web build stops after chapter 1 and keeps later places locked, even with a later save', () => {
+  const later = ['rooftop', 'house', 'junkyard', 'site', 'office', 'basti-night', 'hall', 'platform', 'studio']
+  const fresh = { oneWorld: true, demo: true, choice: 'draft', ira: 'street' }
+  assert.equal(cityRoute('street', fresh, () => false).next, 'street')
+  for (const [state, done] of [[{ ...fresh, ira: 'rooftop' }, () => false], [{ ...fresh, ira: 'house', visited: true }, () => false], [{ ...fresh, visited: true, job: true, deal: true, examOver: true }, () => true]]) {
     const access = chapterAccess(state, done), route = cityRoute('street', state, done)
-    for (const id of later) assert.equal(access[id], 'Coming soon')
-    assert.deepEqual([route.next, route.mode, route.chapter], [null, 'stay', 2])
+    for (const id of later) assert.equal(access[id], 'Locked · Coming soon')
+    assert.deepEqual([route.next, route.mode, route.chapter], [null, 'stay', 1])
   }
 })

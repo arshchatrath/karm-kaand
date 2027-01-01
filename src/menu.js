@@ -1,6 +1,7 @@
 import { mountCheckpointMenu } from './checkpoint-menu.js'
 import { createLevelSession, currentLevel, levels, levelsEnabled } from './levels.js'
 import './checkpoint-menu.css'
+import { chapterTitle } from './chapters.js'
 
 // Pause and settings. Settings are driven through the game's own G, T and P keys.
 const tap = code => { for (const type of ['keydown', 'keyup']) dispatchEvent(new KeyboardEvent(type, { code, bubbles: true })) }
@@ -18,7 +19,7 @@ function levelPanel(current) {
     <p class="checkpoint-status" role="status"></p>
     ${[...chapters].map(chapter => `
       <section aria-labelledby="level-chapter-${chapter}">
-        <h3 id="level-chapter-${chapter}">Chapter ${chapter}</h3>
+        <h3 id="level-chapter-${chapter}">Chapter ${chapter} · ${chapterTitle(chapter)}</h3>
         ${levels.filter(entry => entry.chapter === chapter)
           .map(entry => button(entry.id, entry.label, '', entry === current)).join('')}
       </section>`).join('')}

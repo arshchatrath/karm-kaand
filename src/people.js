@@ -25,7 +25,9 @@ export const personNames = ['guard', 'shopkeeper', 'student-phone', 'student-str
 export const studioCast = ['manu', 'corrupt-guard', 'office-guard', 'goon-boss', 'goon-hoodie', 'goon-yard',
   'student-evening', 'student-morning', 'student-headphones', 'anchor',
   'chaiwala', 'uncle', 'constable', 'gate-guard', 'invigilator']
-export const mainCast = ['ira', 'ira-father']
+export const mainCast = ['ira', 'ira-father', 'kabir']
+const leads = ['ira', 'kabir']  // made by tools/leads.py: finished maps, own light version, no refining
+const finished = [...leads, 'ira-father']  // models that arrive with all their detail
 export const lightMoods = {
   sun: { level: 1, colour: new Color3(1, .94, .85) },
   tube: { level: .48, colour: new Color3(.79, .92, .96) },
@@ -35,14 +37,14 @@ const packedFields = {
   indices: Uint32Array, matricesIndices: Uint8Array, matricesWeights: Float32Array,
 }
 
-async function loadMain(scene, path, refine, iraOutfit) {
+async function loadMain(scene, path, refine, iraOutfit, lead) {
   const responses = await Promise.all(['.babylon', '.bin'].map(ext => fetch(path + ext)))
   if (responses.some(response => !response.ok)) throw new Error('Missing main cast files for ' + path)
   const [data, binary] = await Promise.all([responses[0].json(), responses[1].arrayBuffer()])
   const wardrobe = iraOutfit && data.wardrobe ? iraOutfit : null
   if (wardrobe && !Object.hasOwn(data.wardrobe, wardrobe)) throw new RangeError('Unknown Ira outfit ' + wardrobe)
   const unpack = (mesh, buffer) => {
-    if (wardrobe && scene.metadata?.highPolyPeople === false && mesh.baseIndices) mesh.indices = mesh.baseIndices
+    if (lead && scene.metadata?.highPolyPeople === false && mesh.baseIndices) mesh.indices = mesh.baseIndices
     for (const [field, Type] of Object.entries(packedFields)) mesh[field] = Array.from(new Type(buffer, ...mesh[field]))
   }
   for (const mesh of data.meshes) unpack(mesh, binary)
@@ -59,7 +61,7 @@ async function loadMain(scene, path, refine, iraOutfit) {
   const container = await LoadAssetContainerAsync('data:' + JSON.stringify(data), scene, { pluginExtension: '.babylon' })
   const morphs = new Map()
   for (const mesh of container.meshes) {
-    const refineTarget = wardrobe ? null : refine?.(mesh)
+    const refineTarget = lead ? null : refine?.(mesh)
     const entry = data.meshes.find(item => item.id === mesh.id)
     if (!entry || !Object.keys(entry.morphs).length) continue
     const manager = new MorphTargetManager(scene)
@@ -140,7 +142,7 @@ function joinLights(scene, meshes, sunDirection, brightness, close = false, port
       }
     }
   }
-  return () => {
+  const leave = () => {
     shadow?.dispose()
     for (const light of [sky, sun]) {
       light.includedOnlyMeshes = light.includedOnlyMeshes.filter(mesh => !meshes.includes(mesh))
@@ -150,6 +152,15 @@ function joinLights(scene, meshes, sunDirection, brightness, close = false, port
     sun.dispose()
     if (!individual) lightsByScene.delete(scene)
   }
+  // Something put on them later is lit with the rest of them.
+  const add = mesh => {
+    meshes.push(mesh)
+    for (const light of [sky, sun]) light.includedOnlyMeshes = [...light.includedOnlyMeshes, mesh]
+    if (!shadow) return
+    mesh.receiveShadows = true
+    shadow.addShadowCaster(mesh, false)
+  }
+  return { add, leave }
 }
 
 const accessoryFinish = {
@@ -159,7 +170,7 @@ const accessoryFinish = {
   moustache: [[.022,.013,.008], .68]
 }
 
-function dress(scene, container, path, softSkin, close, police, wardrobe) {
+function dress(scene, container, path, softSkin, close, police, wardrobe, lead) {
   const load = (key, gamma, embedded) => {
     const prefix = police && key === 'colour' ? path.replace(/guard$/, 'police') : path
     const texture = new Texture(embedded ?? `${prefix}-${key}.webp`, scene, false, true, Texture.TRILINEAR_SAMPLINGMODE)
@@ -167,6 +178,7 @@ function dress(scene, container, path, softSkin, close, police, wardrobe) {
     texture.anisotropicFilteringLevel = 4
     return texture
   }
+  const calm = lead || path.endsWith('ira-father') // their own pictures already hold the red of the skin
   const textures = []
   const loadMaps = prefix => ['colour', 'normal', 'surface'].map((key, i) => {
     const texture = load(prefix + key, i === 0)
@@ -224,8 +236,8 @@ function dress(scene, container, path, softSkin, close, police, wardrobe) {
     material.useAmbientOcclusionFromMetallicTextureRed = true
     material.backFaceCulling = !strands
     if (mesh.name === 'face') {
-      material.specularIntensity = wardrobe ? .30 : .25
-      material.bumpTexture.level = wardrobe ? .94 : .68
+      material.specularIntensity = lead ? .30 : .25
+      material.bumpTexture.level = lead ? .94 : .68
     }
     if (revisedKabir && mesh.name === 'solid') material.specularIntensity = .50
     if (strands && close) {
@@ -237,9 +249,9 @@ function dress(scene, container, path, softSkin, close, police, wardrobe) {
     if (mesh.name === 'eyes') {
       material.indexOfRefraction = 1.38
       material.clearCoat.isEnabled = true
-      material.clearCoat.roughness = wardrobe ? .11 : .085
-      material.specularIntensity = wardrobe ? .36 : .8
-      if (wardrobe) {
+      material.clearCoat.roughness = lead ? .11 : .085
+      material.specularIntensity = lead ? .36 : .8
+      if (lead) {
         material.clearCoat.intensity = .28
         material.bumpTexture.level = .24
       } else {
@@ -257,8 +269,8 @@ function dress(scene, container, path, softSkin, close, police, wardrobe) {
       skin.useGltfStyleTextures = false
       skin.minimumThickness = .35
       skin.maximumThickness = .35
-      skin.translucencyIntensity = wardrobe ? .14 : revisedKabir ? .23 : close ? .29 : .21
-      skin.tintColor = wardrobe ? new Color3(.70, .45, .40) : new Color3(.80, .27, .17)
+      skin.translucencyIntensity = calm ? .14 : revisedKabir ? .23 : close ? .29 : .21
+      skin.tintColor = calm ? new Color3(.70, .45, .40) : new Color3(.80, .27, .17)
       skin.diffusionDistance = new Color3(1, .35, .2)
     }
     if (strands) {
@@ -267,13 +279,19 @@ function dress(scene, container, path, softSkin, close, police, wardrobe) {
       material.useAlphaFromAlbedoTexture = true
       material.transparencyMode = PBRMaterial.PBRMATERIAL_ALPHATESTANDBLEND
       material.alphaCutOff = close ? .32 : .45
-      if (wardrobe) {
+      if (lead) {
         material.transparencyMode = PBRMaterial.PBRMATERIAL_ALPHATEST
         material.alphaCutOff = .27
         material.anisotropy.isEnabled = true
         material.anisotropy.intensity = .44
         material.anisotropy.direction.set(0, 1)
         material.twoSidedLighting = true
+        // His short curls catch the sun at every turn; strong highlights read as bits of wire.
+        if (path.endsWith('kabir')) {
+          material.specularIntensity = .16
+          material.anisotropy.intensity = .18
+          material.sheen.intensity = .5
+        }
       }
     } else if (mesh.name === 'glass') {
       material.alpha = .13
@@ -366,9 +384,9 @@ export async function loadPerson(scene, name, {
   if (!close && !protagonist && !studio && !personNames.includes(name)) throw new RangeError('Unknown person ' + name)
   const path = assetRoot + name
   const detailed = portrait && scene.metadata?.portraitDetail
-  const refine = scene.metadata?.highPolyPeople && !studio ? (detailed ? refinePortrait : refinePerson) : null
+  const refine = scene.metadata?.highPolyPeople && !studio && !finished.includes(name) ? (detailed ? refinePortrait : refinePerson) : null
   const { container, morphs, wardrobe } = close || protagonist || studio
-    ? await loadMain(scene, path, refine, name === 'ira' ? iraOutfit : undefined) : {
+    ? await loadMain(scene, path, refine, name === 'ira' ? iraOutfit : undefined, leads.includes(name)) : {
     container: await LoadAssetContainerAsync(path + '.babylon', scene),
     morphs: new Map(),
   }
@@ -379,7 +397,7 @@ export async function loadPerson(scene, name, {
     container.dispose()
     throw new Error('Missing character asset or animation for ' + name)
   }
-  const outfit = dress(scene, container, path, softSkin, close, police && name === 'guard', wardrobe)
+  const outfit = dress(scene, container, path, softSkin, close, police && name === 'guard', wardrobe, leads.includes(name))
   try {
     await outfit.ready
   } catch (error) {
@@ -404,12 +422,15 @@ export async function loadPerson(scene, name, {
   for (const node of container.rootNodes) node.parent = root
   const groom = scene.metadata?.highPolyPeople && !studio && addFibres(scene, skeleton,
     container.meshes.find(mesh => mesh.name === 'strands'))
-  const lit = groom ? [...container.meshes, groom] : container.meshes
-  const iraPortrait = wardrobe && scene.metadata?.highPolyPeople === undefined
-  const leaveLights = joinLights(scene, lit, sunDirection, brightness, close, portraitLighting || iraPortrait)
+  const lit = groom ? [...container.meshes, groom] : [...container.meshes]
+  const worn = []
+  let direct = 1
+  const iraPortrait = leads.includes(name) && scene.metadata?.highPolyPeople === undefined
+  const lights = joinLights(scene, lit, sunDirection, brightness, close, portraitLighting || iraPortrait)
   const disposeShadow = shadow ? contactShadow(scene, root) : () => {}
   const litFrom = new Vector3(Infinity, 0, 0)
   function setLight({ level = 1, colour = Color3.White() } = {}) {
+    direct = level
     for (const mesh of lit) {
       mesh.material.directIntensity = level
       const finish = accessoryFinish[mesh.name]
@@ -464,7 +485,7 @@ export async function loadPerson(scene, name, {
       animation = scene.beginAnimation(skeleton, range.from, range.to, loop, clip === 'walk' ? pace : 1)
       for (const track of blended) track.enableBlending = true
       if (from || snap) animation.goToFrame(range.from + from * (range.to - range.from))
-      if (wardrobe) setMorph('seated-kurta', clip.startsWith('sit') ? 1 : 0)
+      if (leads.includes(name)) setMorph('seated-kurta', clip.startsWith('sit') ? 1 : 0)
       current = clip
     }
     if (frame !== undefined) {
@@ -529,6 +550,18 @@ export async function loadPerson(scene, name, {
     skeleton,
     setLight,
     play,
+    /** Puts on a mesh skinned to this skeleton, made in the same space as the body. */
+    wear(mesh) {
+      const body = container.meshes.find(item => item.name === 'solid')
+      mesh.parent = body.parent
+      mesh.position.copyFrom(body.position)
+      mesh.skeleton = skeleton
+      mesh.numBoneInfluencers = 4
+      mesh.alwaysSelectAsActiveMesh = true
+      mesh.material.directIntensity = direct
+      lights.add(mesh)
+      worn.push(mesh)
+    },
     express(name, amount = 1) {
       for (const key of morphs.keys()) {
         if (!['blink', 'lids-down', 'seated-kurta'].includes(key)) setMorph(key, key === name ? Math.max(0, Math.min(1, amount)) : 0)
@@ -565,8 +598,9 @@ export async function loadPerson(scene, name, {
       disposed = true
       scene.onBeforeRenderObservable.remove(tick)
       animation?.stop()
-      leaveLights()
+      lights.leave()
       disposeShadow()
+      for (const mesh of worn) mesh.dispose(false, true)
       for (const node of container.rootNodes) node.parent = null
       container.removeAllFromScene()
       container.dispose()

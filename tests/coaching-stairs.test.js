@@ -160,9 +160,10 @@ test('ground bounds open only the stairwell, with and without the lane', () => {
 })
 
 test('the stair costs little and stays on loaded textures', () => {
-  assert.equal(stairs.length, 6)
+  assert.equal(stairs.length, 7)
   for (const part of stairs) {
-    assert.ok(shipped.has(part.texture) || part.texture === 'coaching-wall.webp', part.name)
+    // The paint and the door picture are files of their own (tools/coaching_wall.py, tools/stair_door.py).
+    assert.ok(shipped.has(part.texture) || ['coaching-wall.webp', 'stairs-door.webp'].includes(part.texture), part.name)
     assert.ok(part.indices.length && part.indices.every(i => i * 3 < part.positions.length), part.name)
     assert.ok(part.positions.every(Number.isFinite) && part.uvs.every(n => n >= 0 && n <= 1), part.name)
   }

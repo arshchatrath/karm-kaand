@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Project Margin | The Backbencher · Classroom study</title>
+<title>Project Margin | Swipe &amp; Score · Classroom study</title>
 <link rel="stylesheet" href="./src/story.css">
 <style>
 body{margin:0;background:#171610;color:ivory;font:14px 'Segoe UI',sans-serif}
@@ -35,24 +35,25 @@ html.stairs body>header{display:none}
 <link rel="stylesheet" href="./src/type.css">
 <link rel="stylesheet" href="./src/menu.css">
 <link rel="stylesheet" href="./src/phone.css">
+<link rel="stylesheet" href="./src/choices.css">
 <script>
-// Words for the player before any script has loaded. tests/street.test.js keeps them in step with src/place.js and docs/STORY_DRAFT.md.
-const chapters = { 1: 'The Backbencher', 2: 'Love, Lies & Attendance', 3: 'Everybody Has a Price', 4: 'Dirty Money', 5: 'The Deal', 6: 'Operation AIR 1', 7: 'The Morning After' }
+// Words for the player before any script has loaded. tests/street.test.js keeps them in step with src/place.js and src/chapters.js.
+const chapters = { 1: 'Swipe & Score', 2: "Dad's Home?", 3: 'Just a Bag', 4: "Night at Ira's", 5: 'Earned It!' }
 // Place: what is loading, its chapter, the line over the title, and the chapter it moves on to once another place's mission is done.
 const scenes = {
   classroom: ['classroom', 1, 'Morning batch'],
-  street: ['street', 1, 'Coaching street'],
-  basti: ['lane', 1, 'The way home', { office: 7 }],
-  'basti-night': ['lane', 7, 'The night before the exam'],
+  street: ['street', 1, 'Coaching street', { office: 5 }],
+  basti: ['lane', 1, 'The way home', { office: 5 }],
+  'basti-night': ['lane', 5, 'The night before the exam'],
   rooftop: ['rooftop', 2, 'After class'],
-  house: ['house', 2, 'Tea with the family'],
-  site: ['building', 4, 'Bajrangi den'],
-  junkyard: ['junkyard', 3, 'Behind the rail sheds', { site: 5 }],
-  office: ['office', 6, 'Night shift'],
-  hall: ['exam hall', 7, 'Exam morning'],
-  road: ['Station Road', 1, 'The crossing', { house: 3, site: 5, office: 7 }],
-  platform: ['railway platform', 7, 'Chandreep Road'],
-  studio: ['news studio', 7, 'Darpan Samachar']
+  house: ['house', 2, 'Tea with the family', { office: 5 }],
+  site: ['building', 3, 'Bajrangi den'],
+  junkyard: ['junkyard', 3, 'Behind the rail sheds', { house: 4 }],
+  office: ['office', 5, 'Night shift'],
+  hall: ['exam hall', 5, 'Exam morning'],
+  road: ['Station Road', 1, 'The crossing', { site: 3, house: 4, office: 5 }],
+  platform: ['railway platform', 5, 'Chandreep Road'],
+  studio: ['news studio', 5, 'Darpan Samachar']
 }
 const asked = new URLSearchParams(location.search).get('scene')
 // Taking the stairs keeps the screen dark instead of showing a card. Only for this one load.
@@ -72,7 +73,7 @@ if (asked === 'house') {
     const journey = JSON.parse(localStorage.getItem('karm-kaand:journey'))
     if (journey?.micOffer && !JSON.parse(localStorage.getItem('margin.mission.house'))?.done) {
       chapter = 4
-      title = 'Aaj Raat'
+      title = chapters[4]
       line = 'Sunday night'
     }
   } catch {}

@@ -75,8 +75,8 @@ for (const name of [...mainCast, ...personNames]) {
       const raw = original.find(v => v.name === mesh.name) ?? wardrobe.casual
       const count = mesh.getTotalVertices()
       const base = mainCast.includes(name) ? raw.indices[1] : raw.indices.length
-      // A person with a wardrobe ships at full detail and is not refined again.
-      const refinable = !wardrobe && ['face','eyes','solid'].includes(mesh.name)
+      // The main cast ships at full detail and is not refined again.
+      const refinable = !['ira','kabir','ira-father'].includes(name) && ['face','eyes','solid'].includes(mesh.name)
       const factor = !refinable ? 1 : mainCast.includes(name) ? 16 : 4
       assert.equal(indices.length, base * factor, mesh.name + ' triangle count')
       assert.equal(mesh.subMeshes.reduce((n,m)=>n+m.indexCount,0),indices.length)

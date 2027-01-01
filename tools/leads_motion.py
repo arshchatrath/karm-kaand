@@ -9,7 +9,7 @@ from mathutils import Matrix, Quaternion, Vector
 import numpy as np
 
 import people_blender as base
-from people_blender import Puppet, hang, loosen, plant, resample, smooth
+from people_blender import Puppet, hand_axes, hang, loosen, plant, resample, smooth
 
 SIDE, FRONT, UP = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1))
 SEAT = .45
@@ -66,7 +66,7 @@ def stand(puppet, t, cast, arms="lr"):
     now = {n: m.copy() for n, m in puppet.rest.items()}
     sway = math.sin(math.tau * t)
     hips = now["pelvis"].copy()
-    hips.translation += Vector((.020 + .006 * sway, .006 + .003 * sway, -.012))
+    hips.translation += Vector((.020 + .006 * sway, .006 + .003 * sway, cast.get("sink", -.012)))
     puppet.move(now, "pelvis", hips)
     turn(puppet, now, "pelvis", FRONT, 2.4 + .3 * sway)
     turn(puppet, now, "spine_01", FRONT, -2.4)
@@ -129,9 +129,26 @@ def pinch(puppet, now, t):
     turn(puppet, now, "head", SIDE, 5 * raised - 2 * push)
     turn(puppet, now, "clavicle_r", FRONT, 5 * raised)
     head = now["head"]
-    goal = head @ (puppet.rest["head"].inverted() @ (puppet.rest["head"].translation + Vector((-.060, -.185, -.012 + .006 * push))))
+    in_head = lambda spot: head @ (puppet.rest["head"].inverted() @ (puppet.rest["head"].translation + Vector(spot)))
+    bridge = in_head((-.004, -.130, .032 + .006 * push))
+    aim = Vector((-.55, -.05, -1)), Vector((.55, .50, .67)), Vector((.30, .88, -.35))
+    # Put the fingertip, not the wrist, on the bridge.
+    last = puppet.rig.data.bones["index_03_r"]
+    tip = puppet.rest["index_03_r"].inverted() @ (puppet.rig.matrix_world @ last.tail_local)
+    goal = in_head((-.090, -.200, -.090))
+    for _ in range(4):
+        trial = {bone: place.copy() for bone, place in now.items()}
+        bring(puppet, trial, "r", goal, *aim, 1)
+        goal = goal + bridge - trial["index_03_r"] @ tip
     goal += Vector((-.05, -.08, 0)) * math.sin(math.pi * raised)
-    bring(puppet, now, "r", goal, Vector((-.55, -.05, -1)), Vector((.42, .30, .86)), Vector((.35, .92, -.10)), raised)
+    bring(puppet, now, "r", goal, *aim, raised)
+    # Only the first finger reaches the bridge; the others fold away.
+    for finger, bend in (("middle", 34), ("ring", 46), ("pinky", 50)):
+        for joint, share in (("01", 1), ("02", 1.35), ("03", .7)):
+            bone = f"{finger}_{joint}_r"
+            along = now[bone].to_3x3() @ puppet.rest[bone].to_3x3().inverted() @ (puppet.rest[f"{finger}_02_r"].translation - puppet.rest[f"{finger}_01_r"].translation)
+            palm = now["hand_r"].to_3x3() @ puppet.rest["hand_r"].to_3x3().inverted() @ hand_axes(puppet.rig, "r")["palm"]
+            turn(puppet, now, bone, along.cross(palm).normalized(), bend * share * raised)
 
 
 def scratch(puppet, now, t):

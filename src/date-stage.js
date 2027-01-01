@@ -32,15 +32,14 @@ export const SHOTS = {
   fail: { at: [-2.2, 1.7, -6.6], to: [-2.6, 1.9, -7.8], look: [.2, 1, 0], fov: .56, seconds: 8, blur: false },
 }
 const CLOSE = { C050: 'closeIra', C062: 'closeIra', C074: 'closeIra', C140: 'closeIra', C040: 'closeKabir', C150: 'closeKabir',
-  C080: 'closeKabir', C081: 'closeKabir', C082: 'closeKabir', C083: 'closeKabir', C093: 'two', C094: 'two', C010: 'reveal', C097: 'closeIra' }
+  C080: 'closeKabir', C081: 'closeKabir', C082: 'closeKabir', C083: 'closeKabir', C061b: 'closeKabir', C085: 'closeKabir', C068: 'closeIra', C086: 'closeIra', C077: 'two', C078: 'two', C093: 'two', C094: 'two', C010: 'reveal', C097: 'closeIra' }
 
 /** Which shot a beat of the script is seen in. */
-export function shotFor({ cue, who, choosing = false, step = 0 }) {
+export function shotFor({ cue, who, choosing = false, step }) {
   if (cue && CLOSE[cue]) return CLOSE[cue]
   if (who.startsWith('Margin')) return 'phones'
-  if (who === 'Phone') return 'phone'
-  if (who.startsWith('Mummy')) return 'closeKabir'
-  if (choosing) return step === 8 ? 'two' : 'kabir'
+  if (who === 'Phone' || who.startsWith('Mummy')) return 'phone' // her calls are voiced and sit in CLOSE; this is the text
+  if (choosing) return step === 'round 3' ? 'two' : 'kabir'
   return who === 'Ira' ? 'ira' : 'kabir'
 }
 
@@ -149,7 +148,7 @@ export async function createDateStage(scene, view, place, floor) {
   }
 
   const sound = sounds()
-  let film, running, active = false, voice, hidden = new Set(), walk
+  let film, running, active = false, voice, speaker, hidden = new Set(), walk
   // Passers-by keep off the set, and out of the lens.
   const clear = () => {
     for (const root of scene.rootNodes) {
@@ -171,7 +170,9 @@ export async function createDateStage(scene, view, place, floor) {
     if (!active) return
     clear()
     walk?.(Math.min(.05, scene.getEngine().getDeltaTime() / 1000))
-    ira.speak(voice && !voice.paused && !voice.ended)
+    const heard = Boolean(voice && !voice.paused && !voice.ended)
+    ira.speak(heard && speaker === 'Ira')
+    kabir.speak(heard && speaker === 'Kabir')
   })
   // Clips ease into each other, so a person needs a moment in the dark to reach the chair.
   const settle = () => new Promise(done => setTimeout(done, 550))
@@ -226,7 +227,7 @@ export async function createDateStage(scene, view, place, floor) {
     },
     sitDown() {
       walk = undefined
-      sound.scrape()
+      sound.chair()
       seat(ira, 1)
       stage.look()
     },
@@ -237,22 +238,21 @@ export async function createDateStage(scene, view, place, floor) {
     /** One beat: who is on screen, and whose voice moves her lips. */
     show(beat, clip) {
       const name = shotFor(beat)
-      voice = beat.who === 'Ira' ? clip : null
+      voice = clip
+      speaker = beat.who
       stage.look()
+      phones[0].root.setEnabled(name !== 'phone') // he has picked it up: ira-meet.js shows the handset itself
       if (name === 'phone' || name === 'phones') {
         phones[0].root.rotation.z = 0
         const phoneAt = point(-.24, TOP, -.08)
-        if (name === 'phone') phones[0].show('Mummy', 'calling', true)
+        if (beat.who === 'Phone') phones[0].show('Mummy', 'calling', true)
+        else if (name === 'phone') phones[0].show('Mummy', beat.words)
         else {
           for (const each of phones) each.show(beat.who, beat.words)
           ira.lookAt(point(.2, TOP, -.1))
         }
         kabir.lookAt(phoneAt)
-        sound.buzz()
-      }
-      if (beat.who.startsWith('Mummy') && !beat.cue) {
-        phones[0].show('Mummy', beat.words)
-        kabir.lookAt(point(-.24, TOP, -.08))
+        if (name === 'phones') sound.buzz() // the handset on screen makes its own sound
       }
       cut(name)
     },
@@ -263,7 +263,7 @@ export async function createDateStage(scene, view, place, floor) {
       ira.root.rotation.y = -Math.PI / 2
       ira.lookAt(null)
       ira.play('walk')
-      sound.scrape()
+      sound.chair()
       walk = dt => { ira.root.position.x += dt * 1.05 }
       kabir.lookAt(point(3, 1.3, -.8))
       cut('smile')
@@ -278,7 +278,8 @@ export async function createDateStage(scene, view, place, floor) {
       ira.root.rotation.y = -Math.PI / 2
       ira.lookAt(null)
       ira.play('walk')
-      sound.scrape()
+      sound.glass()
+      setTimeout(sound.chair, 420)
       walk = dt => { ira.root.position.x += dt * 1.2 }
       kabir.lookAt(point(-.3, TOP, .1))
       cut('fail')

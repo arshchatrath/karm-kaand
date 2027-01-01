@@ -1,3 +1,5 @@
+import { guardChatter } from './npc-lines.js'
+
 const gap = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1])
 const tricks = [
   { name: 'Blink the lights', at: [8.5, 8.4], cue: 'lights' },
@@ -121,7 +123,12 @@ export function officeWorldStory(level) {
     objectiveReady(goal, state) {
       return goal.id !== 'exit' || state.office?.signed
     },
-    advance(state, { at }, dt) {
+    caughtBy(state) { guardChatter(state, 0, 'office') },
+    advance(state, input, dt) {
+      this.cabin(state, input, dt)
+      guardChatter(state, dt, 'office', state.progress === 1 && state.hold > 0 ? 'copier' : undefined)
+    },
+    cabin(state, { at }, dt) {
       if (state.progress !== 3) return
       const office = state.office ??= { waiting: 0 }
       if (office.signed) return

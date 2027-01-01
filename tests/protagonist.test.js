@@ -25,7 +25,7 @@ for (const cinema of [false,true]) {
     pose({stride:.42,speed:1,reach:.5,side:-1,crouch:.1,rise:.1,phase:.4})
     scene.render()
     const meshes = actor.root.getChildMeshes()
-    for(const accessory of ['earphones','frames','curls','moustache','solid','strands']) {
+    for(const accessory of ['earphones','frames','face','eyes','solid','strands']) {
       const mesh = meshes.find(m=>m.name===accessory)
       assert.ok(mesh,accessory)
       assert.equal(mesh.skeleton,actor.skeleton)
@@ -34,10 +34,10 @@ for (const cinema of [false,true]) {
       assert.equal(weights.length,mesh.getTotalVertices()*4)
       for(let i=0;i<weights.length;i+=4) assert.ok(Math.abs(weights[i]+weights[i+1]+weights[i+2]+weights[i+3]-1)<.001)
     }
-    assert.equal(meshes.some(m=>m.name==='fine hair'),cinema)
+    assert.ok(!meshes.some(m=>m.name==='fine hair'))  // his curls are finished hair cards
     const triangles=meshes.reduce((n,m)=>n+m.getTotalIndices()/3,0)
     t.diagnostic('Kabir triangles '+triangles)
-    assert.ok(cinema ? triangles>200000 : triangles<110000)
+    assert.ok(cinema ? triangles>70000 : triangles<30000)  // he ships finished, with his own light version
     actor.dispose()
     assert.equal(scene.meshes.length,0)
   })

@@ -14,6 +14,7 @@ import { createMotor } from '../src/locomotion.js'
 import { storeyMap } from '../src/minimap.js'
 import { canWalk, decodeExterior, nearestExit, places } from '../src/place.js'
 import { build } from './room-variant.test.js'
+import { createTerrain } from '../src/terrain.js'
 
 const [a, b] = classroomDoors
 const raw = name => readFileSync(new URL('../public/' + name, import.meta.url))
@@ -90,6 +91,29 @@ test('E is offered at every upstairs door through the real walls, and only on it
     assert.equal(actions.pick()?.label, name ? 'Enter Classroom ' + name : 'Step onto the roof')
     player.rotation.y = -yaw
     assert.equal(actions.pick(), null)
+  }
+})
+
+test('E is offered at every upstairs door in the joined city, which numbers its floors differently', async t => {
+  const server = await createServer({ configFile: false, server: { middlewareMode: true, hmr: false }, logLevel: 'error' })
+  t.after(() => server.close())
+  const { cityHeights, floorFor, indexOf } = await server.ssrLoadModule('/src/world.js')
+  // The city's terrain over Coaching Street alone, as world.js builds it.
+  const part = { id: 'street', lift: 0, forward: { local: (x, z) => [x, z], flat: (x, z) => [x, z] }, terrain: createTerrain('street', data) }
+  const heights = cityHeights(() => part, () => undefined, () => part, indexOf, (_, floor) => floorFor('street', floor), () => null)
+  const motor = createMotor('street', data), player = { position: {}, rotation: { x: 0 } }
+  for (const door of [a, b, roofDoor]) {
+    const exit = doors.find(one => one.floor === door.floor && one.at === door.at)
+    const actions = createInteractions(player, cameraClearance(data))
+    actions.add({ label: exit.label, reach: 1.5, edge: .38, point: () => access.doorPoint(exit, heights, floorFor) })
+    const [x, z] = door.stand
+    motor.reset({ x, z }, door.floor)
+    Object.assign(player.position, { x, y: 1.6 + motor.state.height, z })
+    player.rotation.y = door.yaw
+    assert.equal(actions.pick()?.label, exit.label)
+    // A place on its own passes no floorFor and keeps the coaching numbers.
+    assert.deepEqual(access.doorPoint(exit, motor.terrain), access.doorPoint(exit, motor.terrain, undefined))
+    assert.equal(access.doorPoint(exit, motor.terrain)[1], motor.state.height + 1.45)
   }
 })
 

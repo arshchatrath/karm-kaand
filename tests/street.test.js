@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import assert from 'node:assert/strict'
+import { CHAPTERS } from '../src/chapters.js'
 import { arrivalSpawn, canWalk, decodeExterior, leadsTo, isOpen, nearestExit, places, ridesFrom, sceneName } from '../src/place.js'
 import { along, casts } from '../src/cast.js'
 import { readGlb } from '../src/props.js'
@@ -171,8 +172,9 @@ test('every place can be reached, and shows its own chapter from the story while
   const page = file('index.html').toString().replaceAll('\r', '')
   const words = name => new Function(`return ${page.match(new RegExp(`const ${name} = (\\{[^]*?\\})\n(?:const|//)`))[1]}`)()
   const chapters = words('chapters'), scenes = words('scenes')
-  const story = file('docs/STORY_DRAFT.md').toString()
-  for (const [number, title] of Object.entries(chapters)) assert.ok(story.includes(`| 0${number} ${title} |`), title)
+  // One title card name for each chapter in the script's table.
+  assert.deepEqual(Object.values(chapters), CHAPTERS)
+  assert.equal(file('docs/story/SCRIPT.md').toString().match(/^\| \d\. /gm).length, CHAPTERS.length)
   for (const [name, place] of Object.entries(places)) {
     const doors = Object.values(places).some(({ exits }) => exits.some(exit => [exit.to, ...Object.values(exit.after ?? {})].includes(name)))
     assert.ok(doors || place.ride || place.soon, name)

@@ -43,9 +43,10 @@
     import { CreateGround } from '@babylonjs/core/Meshes/Builders/groundBuilder.js'
     import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial.js'
     import { installGrade } from '/src/grade.js'
-    import { loadPerson } from '/src/people.js'
 
     const query = new URLSearchParams(location.search)
+    // &loader=/qa/loader/people.js tries a changed loader before anyone edits the real one.
+    const { loadPerson } = await import(query.get('loader') ?? '/src/people.js')
     const status = document.querySelector('output')
     const canvas = document.querySelector('canvas')
     const engine = new Engine(canvas, true, { preserveDrawingBuffer: true })
@@ -62,9 +63,10 @@
     floor.material.emissiveColor = new Color3(.30, .30, .29)
 
     const name = query.get('person') ?? 'manu'
-    const assetRoot = import.meta.env?.DEV
+    // &root= compares against another packed copy, such as the one from before a change.
+    const assetRoot = query.get('root') ?? (import.meta.env?.DEV
       ? query.has('shipped') ? '/people/' : '/qa/people/'
-      : '../public/people/'
+      : '../public/people/')
     if (query.get('poly') === 'low') scene.metadata = { highPolyPeople: false }
     const moods = {
       day: { sky: [.30, .31, .32], sun: [-.6, -1, .55], colour: [1, 1, 1], level: 1 },
@@ -73,6 +75,12 @@
       night: { sky: [.035, .045, .07], sun: [.9, -.7, .35], colour: [1, .74, .46], level: .34 },
     }
     const person = await loadPerson(scene, name, { assetRoot, portraitLighting: true, iraOutfit: query.get('outfit') ?? 'formal' })
+    // &bag puts his backpack on, as the game does.
+    if (query.has('bag')) {
+      const { loadBackpack } = await import('/src/home-actions.js')
+      const { hung } = await loadBackpack(scene, person, assetRoot)
+      hung.setEnabled(false)
+    }
     const lamp = scene.lights.find(light => light.name === 'people sun')
     function setMood(key) {
       const { sky, sun, colour, level } = moods[key]

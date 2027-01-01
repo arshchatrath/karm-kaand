@@ -38,8 +38,11 @@ export function playScene({ title, cues, finish, choice, opening, cancel, choice
       ++index
       draw()
     } else if (choice) {
-      dialog.querySelector('nav').replaceChildren(...choice.map(([label, value]) => {
+      const nav = dialog.querySelector('nav')
+      nav.className = 'lettered'
+      nav.replaceChildren(...choice.map(([label, value]) => {
         const button = document.createElement('button')
+        button.dataset.letter = ''
         button.textContent = label
         button.onclick = () => complete(value)
         return button

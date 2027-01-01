@@ -169,7 +169,7 @@ Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
 Changes: simplified, refitted, recoloured and baked together for this game.
 
 "Tennis shoes" by punkduck, https://static.makehumancommunity.org/assets/assetpacks/shoes02.html
-Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Licence: CC BY 3.0, http://creativecommons.org/licenses/by/3.0/
 Changes: simplified, refitted, recoloured and baked together for this game.
 
 "Grey backpack" by kj3987, https://sketchfab.com/3d-models/e00d974c4e994e76a8f69e7e3fdf0a30
@@ -290,3 +290,39 @@ Changes: simplified, refitted and recoloured for this game.
 "Flat shoes pointy 1" by Elvaerwyn, https://static.makehumancommunity.org/assets/assetpacks/shoes02.html
 Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
 Changes: simplified, refitted and recoloured for this game.
+
+Kabir, prepared by tools/leads.py
+
+"Light skin male bronze (hands and arms)" by MargaretToigo, https://static.makehumancommunity.org/assets/assetpacks/skins02.html
+Licence: CC0 1.0
+Changes: simplified, refitted and recoloured for this game.
+
+Kabir's fitted backpack, prepared by tools/leads_backpack.py
+
+"Small Black Backpack" by jungle_jim, https://sketchfab.com/3d-models/3f584ae6b16e45c8ae69081f4609d75a
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: simplified, straps refitted to the character, recoloured.
+
+The women who answer the doors, prepared by tools/resident_blender.py
+
+"Sareewoman" by dk8026854, https://sketchfab.com/3d-models/sareewoman-c28105203127478b8e26ad0474083367
+"sareewoman" by dk8026854, https://sketchfab.com/3d-models/sareewoman-6d66837e03944a749ed9316c4e60a9cc
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: arms lowered, simplified and resized.
+
+"Auto rickshaw start idle rev" (sound) by kalhan, https://freesound.org/people/kalhan/sounds/261051/
+Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes: trimmed, filtered and levelled for this game.
+
+"Copy machine" (sound) by joedeshon, https://freesound.org/people/joedeshon/sounds/388404/
+Licence: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Changes: trimmed, filtered and levelled for this game.
+
+Chai seller (character model) by bhagathartworks, https://sketchfab.com/3d-models/1cc73ba7749f4313b5d9d3ea15d890e1
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Includes glasses from https://skfb.ly/oRJTZ and a pen from https://skfb.ly/66SGv, as credited by the author.
+Changes: posed standing still and made static.
+
+Ira’s father (character model) by abrarrajput, https://sketchfab.com/3d-models/3755bca3b7f14c5d9d9e60dc70b4b5d2
+Licence: CC BY 4.0, http://creativecommons.org/licenses/by/4.0/
+Changes: fitted to the game’s skeleton and movements.

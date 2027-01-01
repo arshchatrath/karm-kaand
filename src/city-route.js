@@ -1,5 +1,6 @@
 ﻿import { places, isOpen } from './place.js'
 import { epilogue } from './epilogue.js'
+import { CHAPTERS } from './chapters.js'
 
 const stops = [
   ['classroom', 'Classroom', 'Morning batch · Mock results'],
@@ -46,12 +47,12 @@ export function saveJourney(storage, journey) {
 // The public web build stops after chapter 2. tools/site.mjs sets the flag; the desktop and dev builds have no limit.
 // To publish more chapters, take their places out of afterDemo and move the ending in cityRoute.
 export const webDemo = import.meta.env?.VITE_DEMO === '1'
-const afterDemo = ['junkyard', 'site', 'office', 'basti-night', 'hall', 'platform', 'studio']
+const afterDemo = ['rooftop', 'house', 'junkyard', 'site', 'office', 'basti-night', 'hall', 'platform', 'studio']
 
 // All routes use this single unlock list, including scene links and walking exits.
 // A completed mission from an earlier build still unlocks visits to that place.
 export function chapterAccess(state, done) {
-  if (state.demo) return { ...chapterAccess({ ...state, demo: false }, done), ...Object.fromEntries(afterDemo.map(id => [id, 'Coming soon'])) }
+  if (state.demo) return { ...chapterAccess({ ...state, demo: false }, done), ...Object.fromEntries(afterDemo.map(id => [id, 'Locked · Coming soon'])) }
   const office = done('office'), yard = done('site') || office, house = done('house') || yard
   const invitations = house || state.ira === 'house'
   const afterExam = office && state.examOver
@@ -71,29 +72,32 @@ export function chapterAccess(state, done) {
 }
 
 export function stageNumber(state, done) {
-  if (state.demo) return Math.min(2, stageNumber({ ...state, demo: false }, done))
-  if (state.oneWorld) {
-    if (state.deal || done('office')) return 5
-    if (state.micOffer || done('house')) return 4
-    if (state.visited || state.job || done('site')) return 3
-    return ['rooftop','house'].includes(state.ira) ? 2 : 1
-  }
-  if (done('office')) return 7
-  if (done('site')) return state.deal ? 6 : 5
-  if (done('house')) return state.job ? 4 : 3
+  if (state.demo) return 1
+  if (state.deal || done('office')) return 5
+  // Outside the joined city (world=0) the house mission comes before the deal, so it is not the fourth chapter.
+  if (state.micOffer || state.oneWorld && done('house')) return 4
+  if (state.visited || state.job || done('site') || done('house')) return 3
   return ['rooftop','house'].includes(state.ira) ? 2 : 1
 }
 
 export function cityRoute(name, state, done) {
   const access = chapterAccess(state,done)
   const chapter = stageNumber(state,done)
+  // What the script marks on the map besides the next stop: the way back with the bag, and the two rooms on Shamsher’s plan.
+  const marks = done('office') ? {}
+    : state.deal ? { office: ['Marked on the plan', 'Controller ka cabin aur photocopier wala records room marked hain.'] }
+    : state.job && !done('site') ? { junkyard: ['Return here', 'Shamsher ka kamra. Bag yahin wapas lao.'] } : {}
   const destinations = stops.filter(([id]) => places[id]).map(([id,label,note]) => {
     const locked = !isOpen(places[id],done) || access[id] !== true
-    return { id, label, note: locked ? access[id] : note, locked }
+    const [mark, why] = !locked && marks[id] || []
+    return { id, label, note: locked ? access[id] : why ?? note, locked, ...mark && { mark } }
   })
-  const beat = (next, objective, action, mode = 'travel') => ({ next, objective, action, mode, destinations, chapter, chapterCount: state.oneWorld ? 5 : 7 })
-  if (state.demo && (state.visited || done('house') || done('site') || done('office'))) return beat(null, 'To be continued. Chapter 3 is coming soon.', 'Keep exploring', 'stay')
+  const beat = (next, objective, action, mode = 'travel') => ({ next, objective, action, mode, destinations, chapter, chapterCount: CHAPTERS.length })
+  if (state.demo && (['rooftop', 'house'].includes(state.ira) || state.visited || done('house') || done('site') || done('office'))) return beat(null, 'To be continued. Chapter 2 is coming soon.', 'Keep exploring', 'stay')
   if (done('office')) {
+    // The mission ends out on the street with the copy; the night at the desk follows as the film.
+    if (state.oneWorld && name === 'office' && !state.examOver && !state.studied)
+      return beat('basti-night', 'Copy le kar office se bahar niklo.', 'Return to your room')
     const ending = state.examOver && epilogue[state.endBeat]
     if (ending) {
       const here = name === ending.scene
@@ -109,12 +113,13 @@ export function cityRoute(name, state, done) {
     return beat('basti-night', 'Get home before sunrise. Your notes are on the desk.', 'Return to your room')
   }
   if (state.oneWorld && (state.visited || done('site') || done('house'))) {
-    if (state.deal) return beat('office', 'Kal raat Sanjeevani exam office jao.', 'Exam office')
+    if (state.deal) return beat('office', 'Kal raat Sanjeevani exam office jao. Question paper ki copy lo aur original wahin rakho.', 'Exam office')
     if (done('house')) return beat('junkyard', 'Shamsher ke paas wapas jao. Naksha lo.', 'Talk to Shamsher', 'guard')
-    if (state.micOffer) return beat('house', 'Ira ke ghar ki deewar chadho, Rao ki study mein mic rakho, aur bina pakde niklo.', 'Ira’s house')
-    if (done('site')) return beat('junkyard', 'Bag le kar Shamsher ke paas wapas jao.', 'Talk to Shamsher', 'guard')
-    if (state.job) return beat('site', 'Adhoori building se Bajrangi ka bag lao.', 'Unfinished building')
-    return beat('junkyard', 'Junkyard mein Shamsher se milo.', 'Meet Shamsher', 'guard')
+    if (state.micOffer) return beat('house', name === 'house' ? 'Ira ke ghar ki deewar chadho, Rao ki study mein mic rakho, aur bina pakde niklo.'
+      : 'Aaj raat Ira ke ghar wapas jao. Rao ki study mein mic rakho.', 'Ira’s house')
+    if (done('site')) return beat('junkyard', 'Bag le kar junkyard mein Shamsher ke paas wapas jao.', 'Talk to Shamsher', 'guard')
+    if (state.job) return beat('site', 'Adhoori building se Bajrangi ka bag lao aur Shamsher ko do.', 'Unfinished building')
+    return beat('junkyard', 'Gali ke saamne junkyard mein Shamsher se milo.', 'Meet Shamsher', 'guard')
   }
   if (done('site')) {
     if (state.deal) return beat('office', 'The guard has handed over the plan.', 'Go to the exam office')
@@ -125,7 +130,7 @@ export function cityRoute(name, state, done) {
     if (state.guardCalled) return beat('junkyard', 'Find Shamsher in the junkyard.', name === 'junkyard' ? 'Talk to Shamsher' : 'Meet the guard', 'guard')
     return beat('street', 'Ira has a message about the guard.', name === 'street' ? 'Read Ira’s message' : 'Return to the street', 'call')
   }
-  if (state.ira === 'house') return beat('house', 'Bring your mock paper to Ira’s on Sunday.', 'Visit Ira')
+  if (state.ira === 'house') return beat('house', 'Ira ke ghar jao. Mock paper aur red pen le jaana.', 'Visit Ira')
   if (state.ira === 'rooftop') return beat('rooftop', state.oneWorld ? 'Kal shaam Margin ki chhat par Ira se milo. Apna mock paper le jaana.' : 'Ira is waiting by the two chairs.', 'Meet Ira on the roof', 'date')
   if (state.meeting || state.oneWorld && state.choice) return beat('street', state.oneWorld ? 'Shaam 5 baje Chai Point par Ira se milo.' : 'Find Ira at Chai Point.', 'Find Ira', 'walk')
   if (state.choice) return beat('street', 'You matched with Ira. Read her message before meeting for chai.', name === 'basti' ? 'Return to the street' : 'Open Hinge', 'match')

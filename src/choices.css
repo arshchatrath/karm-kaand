@@ -1,0 +1,10 @@
+/* Every set of dialogue choices is lettered A, B, C, so it reads as a choice.
+   The container gets class "lettered" and each choice button a data-letter attribute. */
+.lettered { counter-reset: choice; }
+.lettered [data-letter]::before {
+  counter-increment: choice; content: counter(choice, upper-alpha);
+  display: inline-grid; place-items: center; flex: none; width: 26px; height: 26px; margin-right: 10px;
+  border-radius: 7px; background: #f7c26a; color: #2a1a05; vertical-align: middle;
+  font: 700 15px/1 'Hind', 'Segoe UI', sans-serif; text-shadow: none;
+}
+html #story-phone .lettered [data-letter]::before { float: left; margin-top: 1px; background: #06695d; color: #fff; }

@@ -12,6 +12,9 @@ export const TANKS = [
   { first: 2450, end: 3565, by: [1.02, 0, 0], box: [-2.57, -1.07, TOP - .02, 2.45, 4.99, 6.3] },
   { first: 3565, end: 4678, by: [.25, 0, 0], box: [-.34, .85, TOP - .02, 2.45, 4.92, 6.3] }
 ]
+// The 7 mm cable strung round the roof passes a hand's width behind a head on the slab.
+// The shoulder camera stopped at it as if at a wall, and Kabir was hidden for being too close.
+export const CABLE = { first: 5773, end: 6083, box: [-8.9, 5.05, 2.1, 3.12, -6.4, 5] }
 // The pigeon (roofs bake) hovers 5 cm over the lid of the tank that slid under it.
 export const PIGEON = [{ first: 12225, end: 12296, by: [0, -.05, 0], box: [-1.08, -.92, 2.45, 2.64, 5.58, 5.88] }]
 const PATCH = { x0: -2.6, x1: -1.15, z0: 4.95, z1: 6.45 } // the old west footprint
@@ -131,6 +134,7 @@ export function installRooftopLanding(scene, place) {
   const moved = movedTanks(fixture), patch = moved && slabPatch(fixture)
   if (!patch) return false
 
+  if (movedPieces(fixture, [{ ...CABLE, by: [0, 0, 0] }])) fixture.cameraSkip = [CABLE.first, CABLE.end]
   fixture.positions = moved // the shoulder camera reads the part, not the mesh
   mesh.setVerticesData('position', moved)
   addPatch(scene, 'rooftop-landing-slab', patch, mesh.material)

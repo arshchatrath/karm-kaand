@@ -36,21 +36,22 @@ const scenes = [
   ['classroom', 'reel-classroom', 1],
   ['street', 'street', 1],
   ['basti', 'basti', 1],
-  ['basti-night', 'reel-basti-night', 7],
+  ['basti-night', 'reel-basti-night', 5],
   ['rooftop', 'rooftop', 2],
   ['house', 'reel-house', 2],
-  ['site', 'reel-site', 4],
+  ['site', 'reel-site', 3],
   ['junkyard', 'yard', 3],
-  ['office', 'office', 6],
-  ['hall', 'hall', 7],
+  ['office', 'office', 5],
+  ['hall', 'hall', 5],
   ['road', 'road', 1],
-  ['road', 'road', 3, 'house'],
-  ['road', 'road', 5, 'junkyard'],
-  ['road', 'road', 7, 'office'],
-  ['platform', 'platform', 7],
-  ['studio', 'studio', 7],
-  ['junkyard', 'yard', 5, 'site'],
-  ['basti', 'basti', 7, 'office']
+  ['road', 'road', 4, 'house'],
+  ['road', 'road', 3, 'junkyard'],
+  ['road', 'road', 5, 'office'],
+  ['platform', 'platform', 5],
+  ['studio', 'studio', 5],
+  ['junkyard', 'yard', 4, 'house'],
+  ['house', 'reel-house', 5, 'office'],
+  ['basti', 'basti', 5, 'office']
 ]
 
 test('game loading reels resolve their stills relative to the linked stylesheet', () => {
@@ -69,11 +70,8 @@ test('game loading reels resolve their stills relative to the linked stylesheet'
   }
 })
 
-test('the loading reel displays all seven chapters, including mission-dependent titles', () => {
-  const titles = [
-    'The Backbencher', 'Love, Lies & Attendance', 'Everybody Has a Price', 'Dirty Money',
-    'The Deal', 'Operation AIR 1', 'The Morning After'
-  ]
+test('the loading reel displays all five chapters, including mission-dependent titles', () => {
+  const titles = ['Swipe & Score', "Dad's Home?", 'Just a Bag', "Night at Ira's", 'Earned It!']
   for (const [scene, , chapter, mission] of scenes) {
     const { fields } = loadPage(scene, mission)
     const entry = mission ? `${scene} after ${mission}` : scene ?? 'default scene'

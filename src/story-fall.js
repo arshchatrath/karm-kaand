@@ -1,5 +1,6 @@
 import { line, playVoice, stopVoice } from './dialogue.js'
 import './story-fall.css'
+import { chapterTitle } from './chapters.js'
 
 const shots = [
   [6, 'basti-night', 'Tuesday · Before dawn', 'The copy lands under Kabir’s desk lamp. A crossed-out answer stays beside it as the window turns blue.'],
@@ -15,7 +16,7 @@ export function playFall(zip, finish) {
   if (document.querySelector('dialog[open]')) return false
   const dialog = document.createElement('dialog')
   dialog.id = 'story-fall'
-  dialog.setAttribute('aria-label', 'Wahi Sawaal')
+  dialog.setAttribute('aria-label', chapterTitle(5))
   dialog.innerHTML = '<img alt=""><section><small></small><p aria-live="polite"></p><nav></nav></section>'
   const image = dialog.querySelector('img'), when = dialog.querySelector('small')
   const caption = dialog.querySelector('p'), actions = dialog.querySelector('nav')
@@ -38,6 +39,7 @@ export function playFall(zip, finish) {
     stopVoice()
     when.textContent = ''
     caption.textContent = ''
+    actions.className = ''
     actions.replaceChildren()
     timer = setTimeout(() => {
       caption.textContent = 'TO BE CONTINUED'
@@ -48,7 +50,12 @@ export function playFall(zip, finish) {
   const draw = () => {
     if (index === shots.length) {
       caption.textContent = 'Kabir takes a breath.'
-      actions.append(button('Papa, maine…', endTitle), button('Papa, yeh jhooth bol rahi hai.', endTitle))
+      actions.className = 'lettered'
+      actions.append(...['Papa, maine…', 'Papa, yeh jhooth bol rahi hai.'].map(words => {
+        const reply = button(words, endTitle)
+        reply.dataset.letter = ''
+        return reply
+      }))
       actions.firstElementChild.focus()
       return
     }

@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs'
 import test from 'node:test'
 import { FreeCamera } from '@babylonjs/core/Cameras/freeCamera.js'
 import { NullEngine } from '@babylonjs/core/Engines/nullEngine.js'
+import { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial.js'
 import { Vector3 } from '@babylonjs/core/Maths/math.vector.js'
 import { Scene } from '@babylonjs/core/scene.js'
 import { createRoadTraffic, installTraffic, ROAD_TRIP_METRES, roadTrafficPose } from '../src/traffic.js'
@@ -227,4 +228,23 @@ test('a city ride carries its passenger seat through translation and a turn', as
   assert.ok(turned[0] < trip.pose.x - .45, 'seat trails the centre heading east')
   assert.ok(Math.abs(turned[1] - straight[1]) < 1e-6, 'seat stays at the same height above the vehicle')
   assert.ok(Math.abs((turned[2] - trip.pose.z) + (straight[0] - 10)) < .015)
+})
+
+test('nobody is seated until the auto around them can be drawn', async t => {
+  const engine = new NullEngine()
+  const scene = new Scene(engine)
+  scene.activeCamera = new FreeCamera('ride test', new Vector3(10, 2, 5), scene)
+  t.after(() => { scene.dispose(); engine.dispose() })
+  t.mock.method(globalThis, 'fetch', async () => new Response(auto))
+  let drawn = false, seated = false
+  t.mock.method(PBRMaterial.prototype, 'isReadyForSubMesh', () => drawn)
+  const trip = cityRide({ terrain: { heightAt: () => .2 }, loaded: new Map() }, scene.activeCamera, [[10, 10], [10, 11]], () => {})
+  const riding = installTraffic(scene, 'road', { obstacles: [] }, scene.activeCamera, trip).then(car => { seated = true; return car })
+  await new Promise(done => setTimeout(done, 200))
+  assert.equal(seated, false, 'the ride waits for its textures and shaders')
+  assert.ok(!scene.getMeshByName('Station Road auto')?.isEnabled(), 'and no half-loaded auto shows')
+  drawn = true
+  const car = await riding
+  assert.ok(car.mesh.isEnabled())
+  assert.ok(car.passengerSeat)
 })

@@ -16,10 +16,10 @@ export const epilogue = {
     title: 'Darpan Samachar',
     lead: 'Find out why the police came.',
     cast: [
-      { person: 'anchor', at: [-2.9, 4.48], facing: [-2.9, 2.4], obstacle: false },
-      { person: 'ira-father', at: [1.3, -14.8], facing: [0, -13.65], obstacle: false, fromLine: 2 },
+      { person: 'anchor', at: [-2.9, 4.48], facing: [-2.9, 2.4], obstacle: false, talk: false },
+      { person: 'ira-father', at: [1.3, -14.8], facing: [0, -13.65], obstacle: false, talk: false, fromLine: 2 },
       { person: 'guard', appearance: 'constable', at: [2, -14.95], facing: [0, -13.65],
-        police: true, obstacle: false, fromLine: 2 }
+        police: true, obstacle: false, talk: false, fromLine: 2 }
     ],
     lines: [
       ['Breaking news', 'Bhanu Toofani', 'Paper leak. Photocopier ke counter par ek copy zyada.', 'Keep watching', [-2.9, 2]],

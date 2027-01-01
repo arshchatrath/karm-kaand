@@ -50,7 +50,7 @@ export function createFaceMotion(skeleton, faceMesh, morphs, name) {
   if (eyes.length) eyeCenter.scaleInPlace(1 / eyes.length)
   const blinkTargets = morphs.get('blink') ?? []
   const lidTargets = morphs.get('lids-down') ?? []
-  const speech = name === 'ira' ? ['viseme-aa', 'viseme-m', 'viseme-ee', 'viseme-oo'].flatMap(
+  const speech = ['ira', 'kabir'].includes(name) ? ['viseme-aa', 'viseme-m', 'viseme-ee', 'viseme-oo'].flatMap(
     key => morphs.has(key) ? [morphs.get(key)] : [],
   ) : []
   let speechTime = 0, spoke = false

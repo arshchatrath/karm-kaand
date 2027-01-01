@@ -35,13 +35,13 @@ All are adults and original faces, never a likeness of a real person. Ask me whi
 
 ## The public repository rule (important)
 
-This repository is **public**. Never commit anything made from Mixamo or Fab, or anything licensed only "for this game". Use sources that allow redistribution and commercial games:
+This repository is **public**. The user decides what goes in it. Prefer sources that allow redistribution and commercial games:
 
 - Bodies, skin, clothes, hair: MakeHuman / MPFB and its asset packs (check each item's licence; CC0 or CC BY).
 - Animation: Quaternius Universal Animation Library Standard (CC0).
 - Anything else: CC0 or CC BY only. No NonCommercial, NoDerivatives, Editorial, "no AI" or ripped game content.
 
-Spend nothing. Keep raw downloads outside the repository. If I decide to use Mixamo anyway, the files go to me privately, not to GitHub.
+Spend nothing. Keep raw downloads outside the repository.
 
 ## Format the game loads
 

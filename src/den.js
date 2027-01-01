@@ -1,5 +1,6 @@
 ﻿import { angleDelta, bearing, blocked } from './stealth.js'
 import { SITE_KEY } from './site-save.js'
+import { guardChatter } from './npc-lines.js'
 
 const cart = [5.99, -3.27]
 const fallbackBag = [4, 3]
@@ -52,6 +53,7 @@ export function denLevel(place) {
       ? [[[.8, -.22], [-1.6, -.4]], [[2.8, 6.35], [4.3, 6.25]]]
       : [[[1, -4], [1, -1]], [[-2, 1], [-2, 3.5]]],
     checkpoints: [[...cart, Math.PI]],
+    caughtBy(state) { guardChatter(state, 0, 'site') },
     checkpointFor: state => state.progress >= 2 ? 0 : state.checkpoint,
     objectives: [
       { id: 'cart', at: cart, label: 'Find the handcart' },
@@ -160,6 +162,7 @@ export function denLevel(place) {
         state.signal ||= crouch ? 'Cover · Stay behind the bricks' : 'Space · Climb at the marked ledge'
       }
       if (state.caught) state.line = 'Lala · Drone, isko entry kisne di?'
+      guardChatter(state, dt, 'site', den.scrap ? 'scrap' : undefined)
     }
   }
 }
@@ -170,7 +173,7 @@ export function showBagChoice(storage, checkpoint, finish) {
   dialog.setAttribute('aria-label', 'The bag')
   dialog.tabIndex = -1
   dialog.className = 'bag-choice'
-  dialog.innerHTML = '<section><div id="guard-line" aria-live="polite"><b>Awaaz</b><p>Koi hai?</p></div><output hidden></output><nav><button type="button">Hold to open the zip</button><button type="button" hidden>Zip khuli chhodo</button><button type="button" hidden>Zip band karo</button></nav></section>'
+  dialog.innerHTML = '<section><div id="guard-line" aria-live="polite"><b>Awaaz</b><p>Koi hai?</p></div><output hidden></output><nav class="lettered"><button type="button">Hold to open the zip</button><button type="button" data-letter hidden>Zip khuli chhodo</button><button type="button" data-letter hidden>Zip band karo</button></nav></section>'
   const [unzip, open, close] = dialog.querySelectorAll('button')
   const line = dialog.querySelector('p')
   const countdown = dialog.querySelector('output')

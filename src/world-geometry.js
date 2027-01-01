@@ -120,7 +120,8 @@ export function openWorldRoad(data, access, phase, bend) {
       // Clear the full room behind the front wall, including the overhead road shell.
       volumes.push([left - .14, .09, far - .08, right + .14, high, near + .14])
     } else {
-      volumes.push([left, .13, far, right, 4.2, near])
+      // Up past the tallest room's walls (the exam hall, 5.16 m), or the road's skyline hangs inside them.
+      volumes.push([left, .13, far, right, 5.3, near])
       const outer = Math.sign(front) * 13.7
       volumes.push([x0 - .14, low, Math.min(outer, back), x1 + .14, high, Math.max(outer, back)])
     }

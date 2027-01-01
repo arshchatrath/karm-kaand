@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-buttons="pill">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="gaming">
+  <meta name="description" content="Preview the chat, SMS and incoming call views of Kabir’s phone from Karm Kaand.">
+  <meta name="theme-color" content="#111715">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../src/phone-frame.css">
+  <title>Kabir’s phone · Karm Kaand</title>
+  <script>document.documentElement.classList.add('m-enter')</script>
+  <link rel="stylesheet" href="./phone_preview.css">
+</head>
+<body>
+  <main>
+    <section class="hero" data-enter>
+      <div class="wrap">
+        <div class="controls hero-text">
+          <p class="wordmark">Karm Kaand</p>
+          <h1>Kabir’s phone</h1>
+          <nav aria-label="Phone screens">
+            <button type="button" data-screen="chat">Chat</button>
+            <button type="button" data-screen="home">Home &amp; SMS</button>
+            <button type="button" data-screen="call">Incoming call</button>
+          </nav>
+          <button type="button" id="replay">Type reply</button>
+        </div>
+        <div id="scene"><p id="subtitle" aria-live="polite"><strong></strong><span></span></p></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="./phone_preview.js"></script>
+</body>
+</html>

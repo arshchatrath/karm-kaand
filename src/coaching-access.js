@@ -43,6 +43,13 @@ export function walkingExits(name, variant, floors) {
   return doors
 }
 
+/** Where E aims at a walking door. The joined city numbers its floors differently from the coaching
+ * storeys, so it passes its own floorFor (world.js); a place on its own passes nothing. */
+export const doorPoint = (exit, terrain, floorFor) => {
+  const floor = exit.floor ?? 0
+  return [exit.at[0], terrain.heightAt(...exit.at, floorFor ? floorFor('street', floor) : floor) + 1.45, exit.at[1]]
+}
+
 export function walkingArrival(params, name, floors, access) {
   const via = params.get('via')
   if (name === 'classroom' && (via === 'street:0' || via === enterB)) return { spawn: inside }

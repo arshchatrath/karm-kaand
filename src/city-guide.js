@@ -1,6 +1,7 @@
 import { atlasMarkers, canTravel } from './city-atlas.js'
 import { mapPosition } from './map-position.js'
 import './city-guide.css'
+import { CHAPTERS, chapterTitle } from './chapters.js'
 
 export function mountCityGuide({ name, getRoute, go, busy, getLocation = () => name, getPosition = () => null, readOnly = () => false }) {
   document.body.insertAdjacentHTML('beforeend', `
@@ -72,7 +73,7 @@ export function mountCityGuide({ name, getRoute, go, busy, getLocation = () => n
     go(id)
   }
 
-  function marker({ key, id, x, y, tag, label, reason, current, locked, next, travel: open }) {
+  function marker({ key, id, x, y, tag, label, reason, current, locked, next, mark, travel: open }) {
     const button = document.createElement('button')
     button.type = 'button'
     button.className = 'guide-marker'
@@ -88,7 +89,7 @@ export function mountCityGuide({ name, getRoute, go, busy, getLocation = () => n
     const text = label + '. ' + reason
     button.setAttribute('aria-label', text)
     button.title = text
-    const flag = [current && 'You are here', next && (readOnly() ? 'Objective' : 'Next')].filter(Boolean).join(' · ') || tag
+    const flag = [current && 'You are here', next && (readOnly() ? 'Objective' : 'Next'), mark].filter(Boolean).join(' · ') || tag
     if (flag) button.append(Object.assign(document.createElement('span'), { textContent: flag }))
     const show = () => { info.textContent = text }
     button.addEventListener('pointerenter', show)
@@ -97,7 +98,7 @@ export function mountCityGuide({ name, getRoute, go, busy, getLocation = () => n
     return button
   }
 
-  function destinationCard({ id, label, note, locked }, next, location, viewOnly) {
+  function destinationCard({ id, label, note, locked, mark }, next, location, viewOnly) {
     const current = id === location
     const item = document.createElement('li')
     item.innerHTML = `
@@ -122,6 +123,7 @@ export function mountCityGuide({ name, getRoute, go, busy, getLocation = () => n
     if (current) status.push('You are here')
     if (id === next) status.push('Next stop')
     if (locked && !current) status.push('Locked')
+    if (mark) status.push(mark)
     stamp.textContent = status.join(' · ')
     stamp.hidden = !status.length
     button.addEventListener('click', () => travel(id))
@@ -138,20 +140,20 @@ export function mountCityGuide({ name, getRoute, go, busy, getLocation = () => n
 
   function render() {
     const route = getRoute()
-    const { objective: summary, action, next, destinations, chapter, chapterCount = 7 } = route
+    const { objective: summary, action, next, destinations, chapter, chapterCount = CHAPTERS.length } = route
     const location = here()
     const viewOnly = Boolean(readOnly())
     const finished = !next && chapter === chapterCount
-    progress.textContent = finished ? 'All chapters cleared' : 'Chapter 0' + chapter + ' / Current objective'
+    progress.textContent = finished ? 'All chapters cleared' : 'Chapter 0' + chapter + ' · ' + chapterTitle(chapter) + ' / Current objective'
     chapters.replaceChildren(...Array.from({length:chapterCount}, (_, index) => {
       const row = document.createElement('li')
       const number = index + 1
       const cleared = finished || number < chapter
       const current = !finished && number === chapter
-      row.textContent = cleared ? '✓' : String(number)
+      row.textContent = cleared ? '✓' : current ? String(number) : '🔒'
       if (current) row.setAttribute('aria-current', 'step')
       row.classList.toggle('cleared', cleared)
-      const label = 'Chapter ' + number + (cleared ? ' cleared' : current ? ' in progress' : ' locked')
+      const label = 'Chapter ' + number + ', ' + chapterTitle(number) + (cleared ? ' cleared' : current ? ' in progress' : ' locked')
       row.setAttribute('aria-label', label)
       row.title = label
       return row

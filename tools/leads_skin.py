@@ -12,7 +12,7 @@ import numpy as np
 from PIL import Image
 from scipy import ndimage
 
-from leads_face import ATLAS, HAIRLINE, atlas_uv, brow_hairs, scalp, smooth
+from leads_face import ATLAS, HAIRLINE, LEADS, around, atlas_uv, brow_hairs, scalp, smooth
 
 LANDMARKS = (1225, 1888, 1052, 367, 1719, 1722, 2199, 1447, 966, 3661, 4390, 3927, 3924, 2608, 3272, 4088, 3443, 268, 493,
              1914, 2044, 1401, 3615, 4240, 4114, 2734, 2509)
@@ -22,6 +22,10 @@ SKINS = {
                 # x, y on the face in cm, size in cm, strength
                 marks=((-1.95, -1.05, .062, .85), (3.25, .55, .040, .45), (2.6, -4.3, .035, .40), (-4.3, 1.4, .030, .35),
                        (.8, 7.4, .028, .30))),
+    "kabir": dict(base=(.665, .508, .418), melanin=.23, blood=.48, pores=1.75, under_eye=1.45, stubble=1., kajal=0, seed=51,
+                  brow=(.080, .062, .054), under=.80, hair=(.066, .054, .048), fibre=1.5, dull=.86, lip=(.09, .40),
+                  marks=((2.95, -1.6, .050, .80), (-3.6, -2.9, .034, .45), (-1.1, 6.4, .030, .40), (4.4, .2, .036, .35),
+                         (-2.7, 1.0, .026, .30))),
 }
 def raster(corners, values, size):
     """Interpolate per-corner values over triangles given in 0..1 texture coordinates."""
@@ -141,6 +145,41 @@ def strokes(size, starts, ends, bends, widths, power):
     return cover
 
 
+def beard(p, lip, jaw, seed):
+    """How thickly a light beard grows, 0 to 1: moustache, chin, and a band along the jaw up to the sideburns."""
+    x, y, a = p[..., 0], p[..., 1], around(p)
+    order = np.argsort(around(jaw))
+    above = y - np.interp(a, around(jaw)[order], jaw[order, 1])
+    top = np.interp(a, (0, 18, 40, 58, 70, 80), (1.9, 1.6, 1.5, 2.3, 3.6, 5.5))
+    band = smooth(-2.6, -.9, above) * smooth(top + .5, top - 1.6, above) * smooth(100, 70, a)
+    band *= np.interp(a, (0, 16, 30, 55, 72, 92), (1., .90, .62, .55, .38, .30))
+    corner = jaw[8, 1] + 3.05
+    upper = smooth(.02, .16, lip) * smooth(1.12, .72, lip) * smooth(corner - .35, corner + .25, y) * smooth(2.9, 2.3, np.abs(x))
+    upper *= .72 + .28 * smooth(.12, .5, np.abs(x))
+    grown = np.maximum(band, upper) * smooth(.0, .22, lip) * smooth(5.2, 6.4, p[..., 2] + .055 * a)
+    return np.clip(grown * (1 + .55 * noise(p, .9, seed, 2)), 0, 1)
+
+
+def bristles(p, thick, scale, rng, size, per_cm):
+    """Short whiskers that lie down along the skin, as strokes on the sheet."""
+    area = (scale[0] * scale[1] * thick).ravel()
+    count = int(area.sum(dtype=np.float64) * per_cm)
+    picks = np.searchsorted(np.cumsum(area, dtype=np.float64), np.sort(rng.random(count)) * area.sum(dtype=np.float64)).clip(0, size * size - 1)
+    rows, columns = np.divmod(picks, size)
+    along = p[rows, (columns + 4).clip(0, size - 1)] - p[rows, (columns - 4).clip(0, size - 1)]
+    across = p[(rows + 4).clip(0, size - 1), columns] - p[(rows - 4).clip(0, size - 1), columns]
+    side = np.sign(p[rows, columns, 0])
+    way = np.stack([side * .45 + rng.normal(0, .35, count), -1 + rng.normal(0, .25, count), 0 * side], -1)
+    way *= (rng.uniform(.05, .13, count) / np.linalg.norm(way, axis=1))[:, None]
+    # How far that is on the sheet: solve for the step along u and v that moves this much on the skin.
+    j = np.stack([along, across], -1) / 8
+    step = np.linalg.solve(np.einsum("nki,nkj->nij", j, j) + 1e-9 * np.eye(2), np.einsum("nki,nk->ni", j, way)[..., None])[..., 0]
+    good = np.linalg.norm(step, axis=1) < size * .012
+    start = np.stack([columns, rows], -1)[good].astype(np.float32)
+    return strokes(size, start, start + step[good], rng.normal(0, .15, good.sum()), np.full(good.sum(), max(.45, .80 * size / 4096)),
+                   rng.uniform(.6, 1, good.sum()))
+
+
 def face(data, name, out, size):
     spec = SKINS[name]
     rng = np.random.default_rng(spec["seed"])
@@ -247,12 +286,21 @@ def face(data, name, out, size):
     hair = np.zeros((size, size), dtype=np.float32)
     grid = near_pixels(p, part, size)
     for side, ids in ((-1, BROW_R), (1, BROW_L)):
-        root, tip, bend = brow_hairs(place[list(ids)][:, :2], spec["seed"] + side)
+        root, tip, bend = brow_hairs(place[list(ids)][:, :2], spec["seed"] + side, full=LEADS[name].get("brow", 1.))
         a, b = grid(root), grid(tip)
         good = np.linalg.norm(a - b, axis=1) < size * .06
         hair = np.maximum(hair, strokes(size, a[good], b[good], bend[good], np.full(good.sum(), .62 * size / 4096), np.full(good.sum(), .95)))
         cloud = ndimage.gaussian_filter(hair, size / 4096 * 9)
-        hair = np.maximum(hair, np.clip(cloud * 1.25, 0, .62))
+        hair = np.maximum(hair, np.clip(cloud * 1.25, 0, spec.get("under", .62)))
+    whiskers, shade = np.zeros((size, size), dtype=np.float32), np.zeros((size, size), dtype=np.float32)
+    if spec["stubble"]:
+        thick = beard(p, lip, place[list(JAW)], spec["seed"] + 3) * (part == 0)
+        whiskers = bristles(p, thick, scale, rng, size, 420) * spec["stubble"]
+        # Under the whiskers the shaved roots leave a cool grey cast.
+        shade = ndimage.gaussian_filter(thick, size / 4096 * 14) * spec["stubble"]
+        melanin += .06 * shade
+        blood -= .10 * shade
+        height += .0022 * whiskers
     # Roots along the hairline, combed back, so the edge is made of hairs instead of a border.
     rng_ = np.random.default_rng(spec["seed"] + 77)
     turn = np.radians(rng_.uniform(-62, 62, 1500))
@@ -274,9 +322,10 @@ def face(data, name, out, size):
 
     skin_colour = np.array(spec["base"], dtype=np.float32) * np.exp(
         -melanin[..., None] * np.array([.62, .95, 1.25]) - blood[..., None] * np.array([.10, .72, .58]))
+    skin_colour *= 1 - shade[..., None] * np.array([.36, .31, .25])
     kajal = smooth(.10, -.01, eyes) * (z > 8) * spec["kajal"]
     skin_colour *= 1 - kajal[..., None] * np.array([.78, .80, .80])
-    skin_colour += (np.array(spec["brow"]) - skin_colour) * hair[..., None]
+    skin_colour += (np.array(spec["brow"]) - skin_colour) * np.maximum(hair, .92 * whiskers)[..., None]
     # Lips lean to rose; blood under brown skin alone comes out orange.
     skin_colour *= 1 + on_lip[..., None] * np.array([-.06, -.05, .10])
     skin_colour += (np.array(spec["hair"]) * (1 + .55 * np.clip(combed, -1, 1))[..., None] - skin_colour) * grown[..., None]
@@ -286,7 +335,9 @@ def face(data, name, out, size):
     rough += .05 * smooth(-6.5, -8, y)
     rough = rough + (.37 + .07 * noise(p, .25, 43, 2) - rough) * on_lip
     rough = rough + (.30 - rough) * smooth(.06, -.02, eyes)
-    rough = rough + (.80 - rough) * np.maximum(grown, hair * .7)
+    rough = rough + (.80 - rough) * np.maximum(grown, np.maximum(hair, whiskers) * .7)
+    if "dull" in spec:  # the scalp shows between curls, where any shine turns into white dots in the sun
+        rough = rough + (1 - rough) * smooth(.55, .85, grown)
     through = np.clip(.46 + .9 * blood, .3, 1) * (1 - .8 * grown)
 
     # Inside the nose the lining is dark and wet red, and hardly any light gets there.
@@ -374,7 +425,8 @@ def strands(name, out, size=2048):
     lay(tile * 2, 0, tile * 2, base, 3, 9, 3.0, .20, .02, .7, .06, ragged=.03, tall=.9)
     lay(tile * 4, 0, tile * 2, base, 3, 7, 2.0, .22, .05, .5, .10, ragged=.04)
     alpha[:base, tile * 6:] = 1
-    colour = np.array(SKINS[name]["hair"], dtype=np.float32) * tone[..., None]
+    fibre = SKINS[name].get("fibre", 1.)  # how far single hairs stand out from the lock
+    colour = np.array(SKINS[name]["hair"], dtype=np.float32) * tone[..., None] ** fibre
     v = np.clip((np.mgrid[0:size, 0:size][0] - base) / (size - base), 0, 1)
     colour = colour * (.80 + .55 * v[..., None] * np.array([1.15, .95, .75]))
     colour[:base, :tile * 2] = (.115, .080, .068)
@@ -384,7 +436,7 @@ def strands(name, out, size=2048):
     known = alpha > .3
     colour = spread(colour, known)
     normal = np.stack([lean * .75, np.zeros_like(lean), np.sqrt(1 - (lean * .75) ** 2)], -1)
-    rough = np.clip(.46 + .10 * (tone - 1), .3, .7)
+    rough = np.clip(SKINS[name].get("dull", .46) + .10 * fibre * (tone - 1), .3, .98)
     image = np.concatenate([colour, np.clip(alpha * 1.15, 0, 1)[..., None]], -1)
     save(out / f"{name}-strands-colour.png", image)
     save(out / f"{name}-strands-normal.png", normal * .5 + .5)
@@ -446,15 +498,15 @@ def eyes(name, out, size=1024):
 IRIS = .20
 LIPS_EYES = ()
 BROW_R, BROW_L = LANDMARKS[17:22], LANDMARKS[22:27]
-EYE_R = EYE_L = LIP = ()
+EYE_R = EYE_L = LIP = JAW = ()
 
 
 def landmarks(path):
     """The model's own list of 68 points; outlines used above are filled from it."""
-    global EYE_R, EYE_L, LIP, BROW_R, BROW_L
+    global EYE_R, EYE_L, LIP, JAW, BROW_R, BROW_L
     import json
     ids = json.loads(Path(path).read_text(encoding="utf-8"))["idx_to_landmark_verts"]
-    BROW_R, BROW_L, EYE_R, EYE_L, LIP = ids[17:22], ids[22:27], ids[36:42], ids[42:48], ids[48:60]
+    BROW_R, BROW_L, EYE_R, EYE_L, LIP, JAW = ids[17:22], ids[22:27], ids[36:42], ids[42:48], ids[48:60], ids[:17]
 
 
 if __name__ == "__main__":

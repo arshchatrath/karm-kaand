@@ -2232,1540 +2232,244 @@
       }
     },
     {
-      "path": "public/people/ira-father-face-colour.webp",
-      "shippedBytes": 339734,
-      "sha256": "02a0bb863ad33a6892e601375cd6f13de931982c4380ecc600282b1b5d4cf5a1",
-      "name": "ira-father-face-colour",
-      "channel": "character map",
-      "person": "ira-father",
-      "underlyingSources": [
-        {
-          "title": "MakeHuman base mesh, targets and system assets",
-          "author": "MakeHuman Community",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
-        },
-        {
-          "title": "Universal Animation Library Standard",
-          "author": "Quaternius",
-          "license": "CC0-1.0",
-          "url": "https://quaternius.itch.io/universal-animation-library"
-        },
-        {
-          "title": "Male polo shirt",
-          "author": "namuhekam",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shirts01.html"
-        },
-        {
-          "title": "Male trouser",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/pants02.html"
-        },
-        {
-          "title": "Male flip flop sandals 1",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
-        },
-        {
-          "title": "Glasses Frames 01",
-          "author": "spamrakuen / The Base Mesh",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/glasses01.html"
-        },
-        {
-          "title": "ARKit face units",
-          "author": "Mika Suominen",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/faceunits01.html"
-        },
-        {
-          "title": "Skin Male African Middleage",
-          "author": "Mindfront",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
-        },
-        {
-          "title": "old_lightskinned_male_diffuse2",
-          "author": "MakeHuman Community",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-          "path": "system/skins/old_asian_male/old_lightskinned_male_diffuse2.png",
-          "sha256": "8b3232676c5b271b4f44ead68845155d93f15de641b6819561781e16701a6c59"
-        }
-      ],
-      "authors": {
-        "Elvaerwyn": "Male flip flop sandals 1"
-      },
-      "license": "CC-BY-4.0",
-      "attribution": true,
-      "redistribution": true,
-      "source": "tools/people.py",
-      "buildScript": "tools/people_father.py",
-      "originalBytes": 260524,
-      "modifications": "Reshaped and retargeted for the fictional character. Aged head and neck, fitted half-sleeve shirt and trousers, receding salt-and-pepper groom, fuller grey moustache, thin spectacle frames, and reduced walk stride and arm swing. Rebuilt the untucked hem and removed hidden trouser and body geometry at the waist. Baked and packed for Babylon. Affine-aligned, band-limited donor luminance in feathered central skin.",
-      "companionFiles": [
-        {
-          "path": "public/people/ira-father.babylon",
-          "shippedBytes": 1043291,
-          "sha256": "85ed8c77ec3c02026539abbd52a5f9c110c7561c2299414997efc2de817162db"
-        },
-        {
-          "path": "public/people/ira-father.bin",
-          "shippedBytes": 3035024,
-          "sha256": "fdb8e5fb46ed172f3a6170a877f752f6895c21bceda12a1ee4532a4c38e338ff"
-        }
-      ],
-      "derivedFrom": [
-        {
-          "path": "public/people/ira-father-face-surface.webp",
-          "sha256": "998c50e7186649457825b45e8239b01a602de31a19ba846644d3f7d723da665b",
-          "role": "read-only skin mask",
-          "credits": "docs/assets.json",
-          "license": "CC-BY-4.0",
-          "authors": {
-            "Elvaerwyn": "Male flip flop sandals 1"
-          }
-        }
-      ],
-      "complexion": "tools/complexion.py, natural pigment variation on the original skin masks",
-      "referenceStudy": {
-        "author": "Karm Kaand via OpenAI GPT Image 2",
-        "license": "project-original",
-        "source": "qa/character-sheets/ira-father.png",
-        "sha256": "43fb9aba4d1b6d4eabaee413899c103108c1b3952e624ed810303eee3025dac2",
-        "edits": "Registered fine pigment detail on the skin mask, without global lighting."
-      },
-      "portraitPass": {
-        "script": "tools/portrait_maps.py",
-        "baseSha256": "2c41f5260eec60fa5036c9260864419b6c9e83e15da994d234148c4e690a01cf",
-        "proposalSha256": "52081ddad3429959a2b2fd30438f128b1d5a291ad830ac33841f494924bf9840",
-        "edits": "Feathered donor detail and skin pigment, facial correction of baked AO tint, brow root and lip refinement. Restrained jaw and philtrum stubble.",
-        "sources": [
-          {
-            "title": "old_lightskinned_male_diffuse2",
-            "author": "MakeHuman Community",
-            "license": "CC0-1.0",
-            "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-            "path": "system/skins/old_asian_male/old_lightskinned_male_diffuse2.png",
-            "sha256": "8b3232676c5b271b4f44ead68845155d93f15de641b6819561781e16701a6c59"
-          }
-        ],
-        "encoder": "tools/portraits.py"
-      }
-    },
-    {
-      "path": "public/people/ira-father-face-normal.webp",
-      "shippedBytes": 234710,
-      "sha256": "eb9e7bdca866fc1b11d0a26cd80939341b7b3e9071d1c096852f92c755c75c8e",
-      "name": "ira-father-face-normal",
-      "channel": "character map",
-      "person": "ira-father",
-      "underlyingSources": [
-        {
-          "title": "MakeHuman base mesh, targets and system assets",
-          "author": "MakeHuman Community",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
-        },
-        {
-          "title": "Universal Animation Library Standard",
-          "author": "Quaternius",
-          "license": "CC0-1.0",
-          "url": "https://quaternius.itch.io/universal-animation-library"
-        },
-        {
-          "title": "Male polo shirt",
-          "author": "namuhekam",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shirts01.html"
-        },
-        {
-          "title": "Male trouser",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/pants02.html"
-        },
-        {
-          "title": "Male flip flop sandals 1",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
-        },
-        {
-          "title": "Glasses Frames 01",
-          "author": "spamrakuen / The Base Mesh",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/glasses01.html"
-        },
-        {
-          "title": "ARKit face units",
-          "author": "Mika Suominen",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/faceunits01.html"
-        },
-        {
-          "title": "Skin Male African Middleage",
-          "author": "Mindfront",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
-        }
-      ],
-      "authors": {
-        "Elvaerwyn": "Male flip flop sandals 1"
-      },
-      "license": "CC-BY-4.0",
-      "attribution": true,
-      "redistribution": true,
-      "source": "tools/people.py",
-      "buildScript": "tools/people_father.py",
-      "originalBytes": 235822,
-      "modifications": "Reshaped and retargeted for the fictional character. Aged head and neck, fitted half-sleeve shirt and trousers, receding salt-and-pepper groom, fuller grey moustache, thin spectacle frames, and reduced walk stride and arm swing. Rebuilt the untucked hem and removed hidden trouser and body geometry at the waist. Baked and packed for Babylon.",
-      "companionFiles": [
-        {
-          "path": "public/people/ira-father.babylon",
-          "shippedBytes": 1043291,
-          "sha256": "85ed8c77ec3c02026539abbd52a5f9c110c7561c2299414997efc2de817162db"
-        },
-        {
-          "path": "public/people/ira-father.bin",
-          "shippedBytes": 3035024,
-          "sha256": "fdb8e5fb46ed172f3a6170a877f752f6895c21bceda12a1ee4532a4c38e338ff"
-        }
-      ],
-      "portraitPass": {
-        "script": "tools/portrait_maps.py",
-        "baseSha256": "2e9a75f5449015d3ad29e81d0463cdb4dc8a91825abe1da51aa70db29fc94b06",
-        "proposalSha256": "eb9e7bdca866fc1b11d0a26cd80939341b7b3e9071d1c096852f92c755c75c8e",
-        "edits": "Band-limited, tangent-rotated skin micro-normal within the exposed facial skin.",
-        "sources": [
-          {
-            "path": "skins02/skins/mindfront_skin_male_african_middleage/skin_male_african_middleage_NRM.png",
-            "title": "Skin Male African Middleage (normal)",
-            "author": "Mindfront",
-            "license": "CC0-1.0",
-            "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html",
-            "sha256": "5b7e90353022b38cd8f59606f39ca4a5c2af51de3589240ad8592748b58bf102"
-          }
-        ],
-        "encoder": "tools/portraits.py"
-      }
-    },
-    {
-      "path": "public/people/ira-father-face-surface.webp",
-      "shippedBytes": 64552,
-      "sha256": "998c50e7186649457825b45e8239b01a602de31a19ba846644d3f7d723da665b",
-      "name": "ira-father-face-surface",
-      "channel": "character map",
-      "person": "ira-father",
-      "underlyingSources": [
-        {
-          "title": "MakeHuman base mesh, targets and system assets",
-          "author": "MakeHuman Community",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
-        },
-        {
-          "title": "Universal Animation Library Standard",
-          "author": "Quaternius",
-          "license": "CC0-1.0",
-          "url": "https://quaternius.itch.io/universal-animation-library"
-        },
-        {
-          "title": "Male polo shirt",
-          "author": "namuhekam",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shirts01.html"
-        },
-        {
-          "title": "Male trouser",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/pants02.html"
-        },
-        {
-          "title": "Male flip flop sandals 1",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
-        },
-        {
-          "title": "Glasses Frames 01",
-          "author": "spamrakuen / The Base Mesh",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/glasses01.html"
-        },
-        {
-          "title": "ARKit face units",
-          "author": "Mika Suominen",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/faceunits01.html"
-        },
-        {
-          "title": "Skin Male African Middleage",
-          "author": "Mindfront",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
-        }
-      ],
-      "authors": {
-        "Elvaerwyn": "Male flip flop sandals 1"
-      },
-      "license": "CC-BY-4.0",
-      "attribution": true,
-      "redistribution": true,
-      "source": "tools/people.py",
-      "buildScript": "tools/people_father.py",
-      "originalBytes": 64552,
-      "modifications": "Reshaped and retargeted for the fictional character. Aged head and neck, fitted half-sleeve shirt and trousers, receding salt-and-pepper groom, fuller grey moustache, thin spectacle frames, and reduced walk stride and arm swing. Rebuilt the untucked hem and removed hidden trouser and body geometry at the waist. Baked and packed for Babylon.",
-      "companionFiles": [
-        {
-          "path": "public/people/ira-father.babylon",
-          "shippedBytes": 1043291,
-          "sha256": "85ed8c77ec3c02026539abbd52a5f9c110c7561c2299414997efc2de817162db"
-        },
-        {
-          "path": "public/people/ira-father.bin",
-          "shippedBytes": 3035024,
-          "sha256": "fdb8e5fb46ed172f3a6170a877f752f6895c21bceda12a1ee4532a4c38e338ff"
-        }
-      ],
-      "portraitPass": {
-        "script": "tools/portrait_maps.py",
-        "baseSha256": "998c50e7186649457825b45e8239b01a602de31a19ba846644d3f7d723da665b",
-        "proposalSha256": "998c50e7186649457825b45e8239b01a602de31a19ba846644d3f7d723da665b",
-        "edits": "Byte-identical packed facial AO, roughness and scattering mask.",
-        "sources": [],
-        "encoder": "tools/portraits.py"
-      }
-    },
-    {
-      "path": "public/people/ira-father-solid-colour.webp",
-      "shippedBytes": 397974,
-      "sha256": "7da81a757a87cdaf714b417a351aa9f313d09f58d7ceca2d43ed65f89699c17e",
-      "name": "ira-father-solid-colour",
-      "channel": "character map",
-      "person": "ira-father",
-      "underlyingSources": [
-        {
-          "title": "MakeHuman base mesh, targets and system assets",
-          "author": "MakeHuman Community",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
-        },
-        {
-          "title": "Universal Animation Library Standard",
-          "author": "Quaternius",
-          "license": "CC0-1.0",
-          "url": "https://quaternius.itch.io/universal-animation-library"
-        },
-        {
-          "title": "Male polo shirt",
-          "author": "namuhekam",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shirts01.html"
-        },
-        {
-          "title": "Male trouser",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/pants02.html"
-        },
-        {
-          "title": "Male flip flop sandals 1",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
-        },
-        {
-          "title": "Glasses Frames 01",
-          "author": "spamrakuen / The Base Mesh",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/glasses01.html"
-        },
-        {
-          "title": "ARKit face units",
-          "author": "Mika Suominen",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/faceunits01.html"
-        },
-        {
-          "title": "Skin Male African Middleage",
-          "author": "Mindfront",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
-        }
-      ],
-      "authors": {
-        "Elvaerwyn": "Male flip flop sandals 1"
-      },
-      "license": "CC-BY-4.0",
-      "attribution": true,
-      "redistribution": true,
-      "source": "tools/people.py",
-      "buildScript": "tools/people_father.py",
-      "originalBytes": 266718,
-      "modifications": "Reshaped and retargeted for the fictional character. Aged head and neck, fitted half-sleeve shirt and trousers, receding salt-and-pepper groom, fuller grey moustache, thin spectacle frames, and reduced walk stride and arm swing. Rebuilt the untucked hem and removed hidden trouser and body geometry at the waist. Baked and packed for Babylon.",
-      "companionFiles": [
-        {
-          "path": "public/people/ira-father.babylon",
-          "shippedBytes": 1043291,
-          "sha256": "85ed8c77ec3c02026539abbd52a5f9c110c7561c2299414997efc2de817162db"
-        },
-        {
-          "path": "public/people/ira-father.bin",
-          "shippedBytes": 3035024,
-          "sha256": "fdb8e5fb46ed172f3a6170a877f752f6895c21bceda12a1ee4532a4c38e338ff"
-        }
-      ],
-      "complexion": "tools/complexion.py, natural pigment variation on the original skin masks",
-      "referenceStudy": {
-        "author": "Karm Kaand via OpenAI GPT Image 2",
-        "license": "project-original",
-        "source": "qa/character-sheets/ira-father.png",
-        "sha256": "43fb9aba4d1b6d4eabaee413899c103108c1b3952e624ed810303eee3025dac2",
-        "edits": "Registered fine pigment detail on the skin mask, without global lighting."
-      },
-      "portraitPass": {
-        "script": "tools/wardrobe_maps.py",
-        "baseSha256": "300092afe95342fdba02e2ca378584a3a2b0079e8738e87bab0c1e12a4fc9cb1",
-        "proposalSha256": "86be6f7527681746b7c74351e7d0a8d8cf679abd66cc202c879a56e4740341a1",
-        "edits": "Zero-centered photographic fabric grain and restrained stitches along existing hems. Original dye, pattern and alpha retained.",
-        "sources": [
-          {
-            "url": "https://polyhaven.com/a/cotton_jersey",
-            "author": "colormass (photography), Rico Cilliers (processing)",
-            "license": "CC0-1.0",
-            "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-            "files": {
-              "diff": {
-                "source": "C:/dev/karm-assets/polyhaven/cotton_jersey/cotton_jersey_Diffuse.jpg",
-                "sha256": "0f1b790e4087223275aaa6fdffdd46a556a26d2af72cd811acf72ba9c21ec1f6"
-              },
-              "nor_gl": {
-                "source": "C:/dev/karm-assets/polyhaven/cotton_jersey/cotton_jersey_nor_gl.jpg",
-                "sha256": "9b79709806511b62567fb007ff61009c3b194bb0d0821fbaee3faf1b2bff0318"
-              },
-              "rough": {
-                "source": "C:/dev/karm-assets/polyhaven/cotton_jersey/cotton_jersey_Rough.jpg",
-                "sha256": "89bed18f5c3f03fc7b4c2382446891629716278e521e06e8b7f6c8f02dd22590"
-              }
-            },
-            "title": "cotton_jersey"
-          },
-          {
-            "url": "https://polyhaven.com/a/poly_wool_herringbone",
-            "author": "colormass (photography), Rico Cilliers (processing)",
-            "license": "CC0-1.0",
-            "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-            "files": {
-              "diff": {
-                "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/poly_wool_herringbone/poly_wool_herringbone_diff_1k.jpg",
-                "sha256": "fd889a46f617efd331e522e36b8ad2548e16e1cb018c001872f17537d7666af5"
-              },
-              "nor_gl": {
-                "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/poly_wool_herringbone/poly_wool_herringbone_nor_gl_1k.jpg",
-                "sha256": "314ac7c1b7c101a48106e05199bfdb24e33671e58a6ccb334249b441d8e8ac98"
-              },
-              "rough": {
-                "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/poly_wool_herringbone/poly_wool_herringbone_rough_1k.jpg",
-                "sha256": "028b4fb92c322a31b5374171f62f43af2cfd6a012748be175fd44dbf1109903c"
-              }
-            },
-            "title": "poly_wool_herringbone"
-          }
-        ],
-        "encoder": "tools/portraits.py"
-      }
-    },
-    {
-      "path": "public/people/ira-father-solid-normal.webp",
-      "shippedBytes": 224248,
-      "sha256": "f9c95ece224ee5fdf9a4f843010988d4e80f6a88238ec373b2f40d5815a98cff",
-      "name": "ira-father-solid-normal",
-      "channel": "character map",
-      "person": "ira-father",
-      "underlyingSources": [
-        {
-          "title": "MakeHuman base mesh, targets and system assets",
-          "author": "MakeHuman Community",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
-        },
-        {
-          "title": "Universal Animation Library Standard",
-          "author": "Quaternius",
-          "license": "CC0-1.0",
-          "url": "https://quaternius.itch.io/universal-animation-library"
-        },
-        {
-          "title": "Male polo shirt",
-          "author": "namuhekam",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shirts01.html"
-        },
-        {
-          "title": "Male trouser",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/pants02.html"
-        },
-        {
-          "title": "Male flip flop sandals 1",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
-        },
-        {
-          "title": "Glasses Frames 01",
-          "author": "spamrakuen / The Base Mesh",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/glasses01.html"
-        },
-        {
-          "title": "ARKit face units",
-          "author": "Mika Suominen",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/faceunits01.html"
-        },
-        {
-          "title": "Skin Male African Middleage",
-          "author": "Mindfront",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
-        }
-      ],
-      "authors": {
-        "Elvaerwyn": "Male flip flop sandals 1"
-      },
-      "license": "CC-BY-4.0",
-      "attribution": true,
-      "redistribution": true,
-      "source": "tools/people.py",
-      "buildScript": "tools/people_father.py",
-      "originalBytes": 133040,
-      "modifications": "Reshaped and retargeted for the fictional character. Aged head and neck, fitted half-sleeve shirt and trousers, receding salt-and-pepper groom, fuller grey moustache, thin spectacle frames, and reduced walk stride and arm swing. Rebuilt the untucked hem and removed hidden trouser and body geometry at the waist. Baked and packed for Babylon.",
-      "companionFiles": [
-        {
-          "path": "public/people/ira-father.babylon",
-          "shippedBytes": 1043291,
-          "sha256": "85ed8c77ec3c02026539abbd52a5f9c110c7561c2299414997efc2de817162db"
-        },
-        {
-          "path": "public/people/ira-father.bin",
-          "shippedBytes": 3035024,
-          "sha256": "fdb8e5fb46ed172f3a6170a877f752f6895c21bceda12a1ee4532a4c38e338ff"
-        }
-      ],
-      "portraitPass": {
-        "script": "tools/wardrobe_maps.py",
-        "baseSha256": "390c57740ec5554bf68e8091b226c920cb5e7e880596205963380ab616571052",
-        "proposalSha256": "a08d3f43151864d534b096c4f222a763d46d6b5c8a573c60ea6d0fa0e32efe35",
-        "edits": "High-pass source tangent detail plus a small boost to baked folds and seams. Edited normals renormalized.",
-        "sources": [
-          {
-            "url": "https://polyhaven.com/a/cotton_jersey",
-            "author": "colormass (photography), Rico Cilliers (processing)",
-            "license": "CC0-1.0",
-            "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-            "files": {
-              "diff": {
-                "source": "C:/dev/karm-assets/polyhaven/cotton_jersey/cotton_jersey_Diffuse.jpg",
-                "sha256": "0f1b790e4087223275aaa6fdffdd46a556a26d2af72cd811acf72ba9c21ec1f6"
-              },
-              "nor_gl": {
-                "source": "C:/dev/karm-assets/polyhaven/cotton_jersey/cotton_jersey_nor_gl.jpg",
-                "sha256": "9b79709806511b62567fb007ff61009c3b194bb0d0821fbaee3faf1b2bff0318"
-              },
-              "rough": {
-                "source": "C:/dev/karm-assets/polyhaven/cotton_jersey/cotton_jersey_Rough.jpg",
-                "sha256": "89bed18f5c3f03fc7b4c2382446891629716278e521e06e8b7f6c8f02dd22590"
-              }
-            },
-            "title": "cotton_jersey"
-          },
-          {
-            "url": "https://polyhaven.com/a/poly_wool_herringbone",
-            "author": "colormass (photography), Rico Cilliers (processing)",
-            "license": "CC0-1.0",
-            "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-            "files": {
-              "diff": {
-                "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/poly_wool_herringbone/poly_wool_herringbone_diff_1k.jpg",
-                "sha256": "fd889a46f617efd331e522e36b8ad2548e16e1cb018c001872f17537d7666af5"
-              },
-              "nor_gl": {
-                "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/poly_wool_herringbone/poly_wool_herringbone_nor_gl_1k.jpg",
-                "sha256": "314ac7c1b7c101a48106e05199bfdb24e33671e58a6ccb334249b441d8e8ac98"
-              },
-              "rough": {
-                "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/poly_wool_herringbone/poly_wool_herringbone_rough_1k.jpg",
-                "sha256": "028b4fb92c322a31b5374171f62f43af2cfd6a012748be175fd44dbf1109903c"
-              }
-            },
-            "title": "poly_wool_herringbone"
-          }
-        ],
-        "encoder": "tools/portraits.py"
-      }
-    },
-    {
-      "path": "public/people/ira-father-solid-surface.webp",
-      "shippedBytes": 116080,
-      "sha256": "9c6f9a2b6bcc47368c9e6420343ed4f31d3c8cf4ce42b116be376276c7131afc",
-      "name": "ira-father-solid-surface",
-      "channel": "character map",
-      "person": "ira-father",
-      "underlyingSources": [
-        {
-          "title": "MakeHuman base mesh, targets and system assets",
-          "author": "MakeHuman Community",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
-        },
-        {
-          "title": "Universal Animation Library Standard",
-          "author": "Quaternius",
-          "license": "CC0-1.0",
-          "url": "https://quaternius.itch.io/universal-animation-library"
-        },
-        {
-          "title": "Male polo shirt",
-          "author": "namuhekam",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shirts01.html"
-        },
-        {
-          "title": "Male trouser",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/pants02.html"
-        },
-        {
-          "title": "Male flip flop sandals 1",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
-        },
-        {
-          "title": "Glasses Frames 01",
-          "author": "spamrakuen / The Base Mesh",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/glasses01.html"
-        },
-        {
-          "title": "ARKit face units",
-          "author": "Mika Suominen",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/faceunits01.html"
-        },
-        {
-          "title": "Skin Male African Middleage",
-          "author": "Mindfront",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
-        }
-      ],
-      "authors": {
-        "Elvaerwyn": "Male flip flop sandals 1"
-      },
-      "license": "CC-BY-4.0",
-      "attribution": true,
-      "redistribution": true,
-      "source": "tools/people.py",
-      "buildScript": "tools/people_father.py",
-      "originalBytes": 79234,
-      "modifications": "Reshaped and retargeted for the fictional character. Aged head and neck, fitted half-sleeve shirt and trousers, receding salt-and-pepper groom, fuller grey moustache, thin spectacle frames, and reduced walk stride and arm swing. Rebuilt the untucked hem and removed hidden trouser and body geometry at the waist. Baked and packed for Babylon.",
-      "companionFiles": [
-        {
-          "path": "public/people/ira-father.babylon",
-          "shippedBytes": 1043291,
-          "sha256": "85ed8c77ec3c02026539abbd52a5f9c110c7561c2299414997efc2de817162db"
-        },
-        {
-          "path": "public/people/ira-father.bin",
-          "shippedBytes": 3035024,
-          "sha256": "fdb8e5fb46ed172f3a6170a877f752f6895c21bceda12a1ee4532a4c38e338ff"
-        }
-      ],
-      "portraitPass": {
-        "script": "tools/wardrobe_maps.py",
-        "baseSha256": "309146dd050c6cf5447ee7faf157e46d649165df78429d389ff9635fca6c9072",
-        "proposalSha256": "c45b410c69943a58a0d1d197ec628d474b600d49c6dc11c9962658881e0be83c",
-        "edits": "Small woven roughness modulation in green only. Red AO and blue metal/skin channel retained.",
-        "sources": [
-          {
-            "url": "https://polyhaven.com/a/cotton_jersey",
-            "author": "colormass (photography), Rico Cilliers (processing)",
-            "license": "CC0-1.0",
-            "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-            "files": {
-              "diff": {
-                "source": "C:/dev/karm-assets/polyhaven/cotton_jersey/cotton_jersey_Diffuse.jpg",
-                "sha256": "0f1b790e4087223275aaa6fdffdd46a556a26d2af72cd811acf72ba9c21ec1f6"
-              },
-              "nor_gl": {
-                "source": "C:/dev/karm-assets/polyhaven/cotton_jersey/cotton_jersey_nor_gl.jpg",
-                "sha256": "9b79709806511b62567fb007ff61009c3b194bb0d0821fbaee3faf1b2bff0318"
-              },
-              "rough": {
-                "source": "C:/dev/karm-assets/polyhaven/cotton_jersey/cotton_jersey_Rough.jpg",
-                "sha256": "89bed18f5c3f03fc7b4c2382446891629716278e521e06e8b7f6c8f02dd22590"
-              }
-            },
-            "title": "cotton_jersey"
-          },
-          {
-            "url": "https://polyhaven.com/a/poly_wool_herringbone",
-            "author": "colormass (photography), Rico Cilliers (processing)",
-            "license": "CC0-1.0",
-            "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-            "files": {
-              "diff": {
-                "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/poly_wool_herringbone/poly_wool_herringbone_diff_1k.jpg",
-                "sha256": "fd889a46f617efd331e522e36b8ad2548e16e1cb018c001872f17537d7666af5"
-              },
-              "nor_gl": {
-                "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/poly_wool_herringbone/poly_wool_herringbone_nor_gl_1k.jpg",
-                "sha256": "314ac7c1b7c101a48106e05199bfdb24e33671e58a6ccb334249b441d8e8ac98"
-              },
-              "rough": {
-                "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/poly_wool_herringbone/poly_wool_herringbone_rough_1k.jpg",
-                "sha256": "028b4fb92c322a31b5374171f62f43af2cfd6a012748be175fd44dbf1109903c"
-              }
-            },
-            "title": "poly_wool_herringbone"
-          }
-        ],
-        "encoder": "tools/portraits.py"
-      }
-    },
-    {
-      "path": "public/people/ira-father-strands-colour.webp",
-      "shippedBytes": 1400656,
-      "sha256": "c0e2949d8837c7e82f3f2d78ff9ff6ee3c423827ded160514d4a9dd270a2762d",
-      "name": "ira-father-strands-colour",
-      "channel": "character map",
-      "person": "ira-father",
-      "underlyingSources": [
-        {
-          "title": "MakeHuman base mesh, targets and system assets",
-          "author": "MakeHuman Community",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
-        },
-        {
-          "title": "Universal Animation Library Standard",
-          "author": "Quaternius",
-          "license": "CC0-1.0",
-          "url": "https://quaternius.itch.io/universal-animation-library"
-        },
-        {
-          "title": "Male polo shirt",
-          "author": "namuhekam",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shirts01.html"
-        },
-        {
-          "title": "Male trouser",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/pants02.html"
-        },
-        {
-          "title": "Male flip flop sandals 1",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
-        },
-        {
-          "title": "Glasses Frames 01",
-          "author": "spamrakuen / The Base Mesh",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/glasses01.html"
-        },
-        {
-          "title": "ARKit face units",
-          "author": "Mika Suominen",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/faceunits01.html"
-        },
-        {
-          "title": "Skin Male African Middleage",
-          "author": "Mindfront",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
-        }
-      ],
-      "authors": {
-        "Elvaerwyn": "Male flip flop sandals 1"
-      },
-      "license": "CC-BY-4.0",
-      "attribution": true,
-      "redistribution": true,
-      "source": "tools/people.py",
-      "buildScript": "tools/people_father.py",
-      "originalBytes": 1571480,
-      "modifications": "Reshaped and retargeted for the fictional character. Aged head and neck, fitted half-sleeve shirt and trousers, receding salt-and-pepper groom, fuller grey moustache, thin spectacle frames, and reduced walk stride and arm swing. Rebuilt the untucked hem and removed hidden trouser and body geometry at the waist. Baked and packed for Babylon.",
-      "companionFiles": [
-        {
-          "path": "public/people/ira-father.babylon",
-          "shippedBytes": 1043291,
-          "sha256": "85ed8c77ec3c02026539abbd52a5f9c110c7561c2299414997efc2de817162db"
-        },
-        {
-          "path": "public/people/ira-father.bin",
-          "shippedBytes": 3035024,
-          "sha256": "fdb8e5fb46ed172f3a6170a877f752f6895c21bceda12a1ee4532a4c38e338ff"
-        }
-      ],
-      "appearance": {
-        "script": "tools/hair_maps.py",
-        "sha256": "9fffad9dbb77cf6a9c3d55146488279a8bafb7bbcca7ecf08b94002ad64838ae",
-        "source": "public/people/ira-father-strands-colour.webp",
-        "edits": "Toned scalp highlights and lifted contrast in registered hair and brow fibres.",
-        "sources": [
-          {
-            "path": "people/system/eyebrows/eyebrow006/eyebrow006.png",
-            "sha256": "1f6d34d722ef18e73494e62f2c7f1a933ff58ce75d01fd34de21d178d5afe4d8",
-            "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-            "author": "MakeHuman Community",
-            "license": "CC0-1.0",
-            "use": "Reused as registered detail in the input bake"
-          }
-        ]
-      }
-    },
-    {
-      "path": "public/people/ira-father-strands-normal.webp",
-      "shippedBytes": 23662,
-      "sha256": "2e430a5e1d9354556784d1bb0d15fac35537aeabe216c6490c2e61778882435f",
-      "name": "ira-father-strands-normal",
-      "channel": "character map",
-      "person": "ira-father",
-      "underlyingSources": [
-        {
-          "title": "MakeHuman base mesh, targets and system assets",
-          "author": "MakeHuman Community",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
-        },
-        {
-          "title": "Universal Animation Library Standard",
-          "author": "Quaternius",
-          "license": "CC0-1.0",
-          "url": "https://quaternius.itch.io/universal-animation-library"
-        },
-        {
-          "title": "Male polo shirt",
-          "author": "namuhekam",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shirts01.html"
-        },
-        {
-          "title": "Male trouser",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/pants02.html"
-        },
-        {
-          "title": "Male flip flop sandals 1",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
-        },
-        {
-          "title": "Glasses Frames 01",
-          "author": "spamrakuen / The Base Mesh",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/glasses01.html"
-        },
-        {
-          "title": "ARKit face units",
-          "author": "Mika Suominen",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/faceunits01.html"
-        },
-        {
-          "title": "Skin Male African Middleage",
-          "author": "Mindfront",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
-        }
-      ],
-      "authors": {
-        "Elvaerwyn": "Male flip flop sandals 1"
-      },
-      "license": "CC-BY-4.0",
-      "attribution": true,
-      "redistribution": true,
-      "source": "tools/people.py",
-      "buildScript": "tools/people_father.py",
-      "originalBytes": 8020,
-      "modifications": "Reshaped and retargeted for the fictional character. Aged head and neck, fitted half-sleeve shirt and trousers, receding salt-and-pepper groom, fuller grey moustache, thin spectacle frames, and reduced walk stride and arm swing. Rebuilt the untucked hem and removed hidden trouser and body geometry at the waist. Baked and packed for Babylon.",
-      "companionFiles": [
-        {
-          "path": "public/people/ira-father.babylon",
-          "shippedBytes": 1043291,
-          "sha256": "85ed8c77ec3c02026539abbd52a5f9c110c7561c2299414997efc2de817162db"
-        },
-        {
-          "path": "public/people/ira-father.bin",
-          "shippedBytes": 3035024,
-          "sha256": "fdb8e5fb46ed172f3a6170a877f752f6895c21bceda12a1ee4532a4c38e338ff"
-        }
-      ],
-      "appearance": {
-        "script": "tools/hair_maps.py",
-        "sha256": "2e430a5e1d9354556784d1bb0d15fac35537aeabe216c6490c2e61778882435f",
-        "source": "public/people/ira-father-strands-normal.webp",
-        "edits": "Added shallow tangent-space slopes derived from the registered fibres.",
-        "sources": [
-          {
-            "path": "people/system/eyebrows/eyebrow006/eyebrow006.png",
-            "sha256": "1f6d34d722ef18e73494e62f2c7f1a933ff58ce75d01fd34de21d178d5afe4d8",
-            "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-            "author": "MakeHuman Community",
-            "license": "CC0-1.0",
-            "use": "Reused as registered detail in the input bake"
-          }
-        ]
-      }
-    },
-    {
-      "path": "public/people/ira-father-strands-surface.webp",
-      "shippedBytes": 69962,
-      "sha256": "cd7d15f9a4ee0824ab5742473b2bf4a81d7b5145e4136f754d7d3d5f4685229f",
-      "name": "ira-father-strands-surface",
-      "channel": "character map",
-      "person": "ira-father",
-      "underlyingSources": [
-        {
-          "title": "MakeHuman base mesh, targets and system assets",
-          "author": "MakeHuman Community",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
-        },
-        {
-          "title": "Universal Animation Library Standard",
-          "author": "Quaternius",
-          "license": "CC0-1.0",
-          "url": "https://quaternius.itch.io/universal-animation-library"
-        },
-        {
-          "title": "Male polo shirt",
-          "author": "namuhekam",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shirts01.html"
-        },
-        {
-          "title": "Male trouser",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/pants02.html"
-        },
-        {
-          "title": "Male flip flop sandals 1",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
-        },
-        {
-          "title": "Glasses Frames 01",
-          "author": "spamrakuen / The Base Mesh",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/glasses01.html"
-        },
-        {
-          "title": "ARKit face units",
-          "author": "Mika Suominen",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/faceunits01.html"
-        },
-        {
-          "title": "Skin Male African Middleage",
-          "author": "Mindfront",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
-        }
-      ],
-      "authors": {
-        "Elvaerwyn": "Male flip flop sandals 1"
-      },
-      "license": "CC-BY-4.0",
-      "attribution": true,
-      "redistribution": true,
-      "source": "tools/people.py",
-      "buildScript": "tools/people_father.py",
-      "originalBytes": 28664,
-      "modifications": "Reshaped and retargeted for the fictional character. Aged head and neck, fitted half-sleeve shirt and trousers, receding salt-and-pepper groom, fuller grey moustache, thin spectacle frames, and reduced walk stride and arm swing. Rebuilt the untucked hem and removed hidden trouser and body geometry at the waist. Baked and packed for Babylon.",
-      "companionFiles": [
-        {
-          "path": "public/people/ira-father.babylon",
-          "shippedBytes": 1043291,
-          "sha256": "85ed8c77ec3c02026539abbd52a5f9c110c7561c2299414997efc2de817162db"
-        },
-        {
-          "path": "public/people/ira-father.bin",
-          "shippedBytes": 3035024,
-          "sha256": "fdb8e5fb46ed172f3a6170a877f752f6895c21bceda12a1ee4532a4c38e338ff"
-        }
-      ],
-      "appearance": {
-        "script": "tools/hair_maps.py",
-        "sha256": "cd7d15f9a4ee0824ab5742473b2bf4a81d7b5145e4136f754d7d3d5f4685229f",
-        "source": "public/people/ira-father-strands-surface.webp",
-        "edits": "Raised and varied green-channel roughness on scalp and brow texels.",
-        "sources": [
-          {
-            "path": "people/system/eyebrows/eyebrow006/eyebrow006.png",
-            "sha256": "1f6d34d722ef18e73494e62f2c7f1a933ff58ce75d01fd34de21d178d5afe4d8",
-            "source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
-            "author": "MakeHuman Community",
-            "license": "CC0-1.0",
-            "use": "Reused as registered detail in the input bake"
-          }
-        ]
-      }
-    },
-    {
-      "path": "public/people/ira-father-eyes-colour.webp",
-      "shippedBytes": 13928,
-      "sha256": "5f3694ff4c5ab8da06a07ee4bcdb96b43b1763ea6340e825824a2fe80297688f",
       "name": "ira-father-eyes-colour",
       "channel": "character map",
       "person": "ira-father",
-      "underlyingSources": [
-        {
-          "title": "MakeHuman base mesh, targets and system assets",
-          "author": "MakeHuman Community",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
-        },
-        {
-          "title": "Universal Animation Library Standard",
-          "author": "Quaternius",
-          "license": "CC0-1.0",
-          "url": "https://quaternius.itch.io/universal-animation-library"
-        },
-        {
-          "title": "Male polo shirt",
-          "author": "namuhekam",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shirts01.html"
-        },
-        {
-          "title": "Male trouser",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/pants02.html"
-        },
-        {
-          "title": "Male flip flop sandals 1",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
-        },
-        {
-          "title": "Glasses Frames 01",
-          "author": "spamrakuen / The Base Mesh",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/glasses01.html"
-        },
-        {
-          "title": "ARKit face units",
-          "author": "Mika Suominen",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/faceunits01.html"
-        },
-        {
-          "title": "Skin Male African Middleage",
-          "author": "Mindfront",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
-        },
-        {
-          "title": "Brown Eye 02",
-          "author": "Mindfront",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/system_eye_materials01.html",
-          "path": "system_eye_materials01/eyes.zip!eyes/materials/mindfront_brown_eye_02/brown_eye_02.png",
-          "sha256": "fae2cf1e45fd4df3bc07ea4ea0f26883c78cbeae03585fa6754dc3e54c03c3dd"
-        }
-      ],
       "authors": {
-        "Elvaerwyn": "Male flip flop sandals 1"
+        "abrarrajput": "Model and pictures"
       },
+      "source": "https://sketchfab.com/3d-models/3755bca3b7f14c5d9d9e60dc70b4b5d2",
+      "url": "https://sketchfab.com/3d-models/3755bca3b7f14c5d9d9e60dc70b4b5d2",
+      "buildScript": "tools/ira_father.py",
       "license": "CC-BY-4.0",
       "attribution": true,
       "redistribution": true,
-      "source": "tools/people.py",
-      "buildScript": "tools/people_father.py",
-      "originalBytes": 15366,
-      "modifications": "Reshaped and retargeted for the fictional character. Aged head and neck, fitted half-sleeve shirt and trousers, receding salt-and-pepper groom, fuller grey moustache, thin spectacle frames, and reduced walk stride and arm swing. Rebuilt the untucked hem and removed hidden trouser and body geometry at the waist. Baked and packed for Babylon. Radius-aligned Mindfront fibres blended into the existing brown iris annulus.",
-      "companionFiles": [
-        {
-          "path": "public/people/ira-father.babylon",
-          "shippedBytes": 1043291,
-          "sha256": "85ed8c77ec3c02026539abbd52a5f9c110c7561c2299414997efc2de817162db"
-        },
-        {
-          "path": "public/people/ira-father.bin",
-          "shippedBytes": 3035024,
-          "sha256": "fdb8e5fb46ed172f3a6170a877f752f6895c21bceda12a1ee4532a4c38e338ff"
-        }
-      ],
-      "complexion": "tools/complexion.py, natural pigment variation on the original skin masks",
-      "referenceStudy": {
-        "author": "Karm Kaand via OpenAI GPT Image 2",
-        "license": "project-original",
-        "source": "qa/character-sheets/ira-father.png",
-        "sha256": "43fb9aba4d1b6d4eabaee413899c103108c1b3952e624ed810303eee3025dac2",
-        "edits": "Registered fine pigment detail on the skin mask, without global lighting."
-      },
-      "portraitPass": {
-        "script": "tools/portrait_maps.py",
-        "baseSha256": "f697580c9f72e09780662e8208c87d8dcbeb1696f367d859687be8fa411e0528",
-        "proposalSha256": "5f3694ff4c5ab8da06a07ee4bcdb96b43b1763ea6340e825824a2fe80297688f",
-        "edits": "Co-registered brown iris fibres and muted scleral pigmentation. Pupil, limbus and UVs retained.",
-        "sources": [
-          {
-            "title": "Brown Eye 02",
-            "author": "Mindfront",
-            "license": "CC0-1.0",
-            "url": "https://static.makehumancommunity.org/assets/assetpacks/system_eye_materials01.html",
-            "path": "system_eye_materials01/eyes.zip!eyes/materials/mindfront_brown_eye_02/brown_eye_02.png",
-            "sha256": "fae2cf1e45fd4df3bc07ea4ea0f26883c78cbeae03585fa6754dc3e54c03c3dd"
-          }
-        ],
-        "encoder": "tools/portraits.py"
-      }
+      "originalBytes": 81387304,
+      "sourceSha256": "90d25438a441bf17aa11f4128b5211fb7373933a6a33a8a06dd88d71486fcdc5",
+      "modifications": "Looks unchanged. Skin hidden by clothes removed, pictures laid side by side, arms raised to the clips' starting pose, fitted to the game's skeleton and movements.",
+      "path": "public/people/ira-father-eyes-colour.webp",
+      "shippedBytes": 30172,
+      "sha256": "f7bf5273facb6a047e688f14fce733f09cf7e45c4c752a2d476036e65ba7f65e"
     },
     {
-      "path": "public/people/ira-father-eyes-normal.webp",
-      "shippedBytes": 550,
-      "sha256": "78ec91ebdf4c952faa4f9d1b090caa93bdb9aa3ca6f71a135a146ec005a0464a",
       "name": "ira-father-eyes-normal",
       "channel": "character map",
       "person": "ira-father",
-      "underlyingSources": [
-        {
-          "title": "MakeHuman base mesh, targets and system assets",
-          "author": "MakeHuman Community",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
-        },
-        {
-          "title": "Universal Animation Library Standard",
-          "author": "Quaternius",
-          "license": "CC0-1.0",
-          "url": "https://quaternius.itch.io/universal-animation-library"
-        },
-        {
-          "title": "Male polo shirt",
-          "author": "namuhekam",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shirts01.html"
-        },
-        {
-          "title": "Male trouser",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/pants02.html"
-        },
-        {
-          "title": "Male flip flop sandals 1",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
-        },
-        {
-          "title": "Glasses Frames 01",
-          "author": "spamrakuen / The Base Mesh",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/glasses01.html"
-        },
-        {
-          "title": "ARKit face units",
-          "author": "Mika Suominen",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/faceunits01.html"
-        },
-        {
-          "title": "Skin Male African Middleage",
-          "author": "Mindfront",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
-        }
-      ],
       "authors": {
-        "Elvaerwyn": "Male flip flop sandals 1"
+        "abrarrajput": "Model and pictures"
       },
+      "source": "https://sketchfab.com/3d-models/3755bca3b7f14c5d9d9e60dc70b4b5d2",
+      "url": "https://sketchfab.com/3d-models/3755bca3b7f14c5d9d9e60dc70b4b5d2",
+      "buildScript": "tools/ira_father.py",
       "license": "CC-BY-4.0",
       "attribution": true,
       "redistribution": true,
-      "source": "tools/people.py",
-      "buildScript": "tools/people_father.py",
-      "originalBytes": 550,
-      "modifications": "Reshaped and retargeted for the fictional character. Aged head and neck, fitted half-sleeve shirt and trousers, receding salt-and-pepper groom, fuller grey moustache, thin spectacle frames, and reduced walk stride and arm swing. Rebuilt the untucked hem and removed hidden trouser and body geometry at the waist. Baked and packed for Babylon.",
-      "companionFiles": [
-        {
-          "path": "public/people/ira-father.babylon",
-          "shippedBytes": 1043291,
-          "sha256": "85ed8c77ec3c02026539abbd52a5f9c110c7561c2299414997efc2de817162db"
-        },
-        {
-          "path": "public/people/ira-father.bin",
-          "shippedBytes": 3035024,
-          "sha256": "fdb8e5fb46ed172f3a6170a877f752f6895c21bceda12a1ee4532a4c38e338ff"
-        }
-      ],
-      "portraitPass": {
-        "script": "tools/portrait_maps.py",
-        "baseSha256": "78ec91ebdf4c952faa4f9d1b090caa93bdb9aa3ca6f71a135a146ec005a0464a",
-        "proposalSha256": "78ec91ebdf4c952faa4f9d1b090caa93bdb9aa3ca6f71a135a146ec005a0464a",
-        "edits": "Byte-identical corneal normal.",
-        "sources": [],
-        "encoder": "tools/portraits.py"
-      }
+      "originalBytes": 81387304,
+      "sourceSha256": "90d25438a441bf17aa11f4128b5211fb7373933a6a33a8a06dd88d71486fcdc5",
+      "modifications": "Looks unchanged. Skin hidden by clothes removed, pictures laid side by side, arms raised to the clips' starting pose, fitted to the game's skeleton and movements.",
+      "path": "public/people/ira-father-eyes-normal.webp",
+      "shippedBytes": 656,
+      "sha256": "f8c46d07f9710daee3f5fc09b5b4a90596f454f367e8cf4e62d5d3ec57a471d2"
     },
     {
-      "path": "public/people/ira-father-eyes-surface.webp",
-      "shippedBytes": 3296,
-      "sha256": "d12ab64ed107a344c16699403908641e9d282666484a197939012b8e74e045d0",
       "name": "ira-father-eyes-surface",
       "channel": "character map",
       "person": "ira-father",
-      "underlyingSources": [
-        {
-          "title": "MakeHuman base mesh, targets and system assets",
-          "author": "MakeHuman Community",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
-        },
-        {
-          "title": "Universal Animation Library Standard",
-          "author": "Quaternius",
-          "license": "CC0-1.0",
-          "url": "https://quaternius.itch.io/universal-animation-library"
-        },
-        {
-          "title": "Male polo shirt",
-          "author": "namuhekam",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shirts01.html"
-        },
-        {
-          "title": "Male trouser",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/pants02.html"
-        },
-        {
-          "title": "Male flip flop sandals 1",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
-        },
-        {
-          "title": "Glasses Frames 01",
-          "author": "spamrakuen / The Base Mesh",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/glasses01.html"
-        },
-        {
-          "title": "ARKit face units",
-          "author": "Mika Suominen",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/faceunits01.html"
-        },
-        {
-          "title": "Skin Male African Middleage",
-          "author": "Mindfront",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
-        }
-      ],
       "authors": {
-        "Elvaerwyn": "Male flip flop sandals 1"
+        "abrarrajput": "Model and pictures"
       },
+      "source": "https://sketchfab.com/3d-models/3755bca3b7f14c5d9d9e60dc70b4b5d2",
+      "url": "https://sketchfab.com/3d-models/3755bca3b7f14c5d9d9e60dc70b4b5d2",
+      "buildScript": "tools/ira_father.py",
       "license": "CC-BY-4.0",
       "attribution": true,
       "redistribution": true,
-      "source": "tools/people.py",
-      "buildScript": "tools/people_father.py",
-      "originalBytes": 3296,
-      "modifications": "Reshaped and retargeted for the fictional character. Aged head and neck, fitted half-sleeve shirt and trousers, receding salt-and-pepper groom, fuller grey moustache, thin spectacle frames, and reduced walk stride and arm swing. Rebuilt the untucked hem and removed hidden trouser and body geometry at the waist. Baked and packed for Babylon.",
-      "companionFiles": [
-        {
-          "path": "public/people/ira-father.babylon",
-          "shippedBytes": 1043291,
-          "sha256": "85ed8c77ec3c02026539abbd52a5f9c110c7561c2299414997efc2de817162db"
-        },
-        {
-          "path": "public/people/ira-father.bin",
-          "shippedBytes": 3035024,
-          "sha256": "fdb8e5fb46ed172f3a6170a877f752f6895c21bceda12a1ee4532a4c38e338ff"
-        }
-      ],
-      "portraitPass": {
-        "script": "tools/portrait_maps.py",
-        "baseSha256": "d12ab64ed107a344c16699403908641e9d282666484a197939012b8e74e045d0",
-        "proposalSha256": "d12ab64ed107a344c16699403908641e9d282666484a197939012b8e74e045d0",
-        "edits": "Byte-identical packed eye surface.",
-        "sources": [],
-        "encoder": "tools/portraits.py"
-      }
+      "originalBytes": 81387304,
+      "sourceSha256": "90d25438a441bf17aa11f4128b5211fb7373933a6a33a8a06dd88d71486fcdc5",
+      "modifications": "Looks unchanged. Skin hidden by clothes removed, pictures laid side by side, arms raised to the clips' starting pose, fitted to the game's skeleton and movements.",
+      "path": "public/people/ira-father-eyes-surface.webp",
+      "shippedBytes": 202,
+      "sha256": "f2cf05ca33c90b2de0bd7825c33496f460d8e25370c02167c544b7956550fda5"
     },
     {
-      "path": "public/people/ira-father-glass-colour.webp",
-      "shippedBytes": 2780,
-      "sha256": "e67e56d8a901127911341e4c7b3309c08d57f766709844813b74f30bc3cc2305",
-      "name": "ira-father-glass-colour",
+      "name": "ira-father-face-colour",
       "channel": "character map",
       "person": "ira-father",
-      "underlyingSources": [
-        {
-          "title": "MakeHuman base mesh, targets and system assets",
-          "author": "MakeHuman Community",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
-        },
-        {
-          "title": "Universal Animation Library Standard",
-          "author": "Quaternius",
-          "license": "CC0-1.0",
-          "url": "https://quaternius.itch.io/universal-animation-library"
-        },
-        {
-          "title": "Male polo shirt",
-          "author": "namuhekam",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shirts01.html"
-        },
-        {
-          "title": "Male trouser",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/pants02.html"
-        },
-        {
-          "title": "Male flip flop sandals 1",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
-        },
-        {
-          "title": "Glasses Frames 01",
-          "author": "spamrakuen / The Base Mesh",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/glasses01.html"
-        },
-        {
-          "title": "ARKit face units",
-          "author": "Mika Suominen",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/faceunits01.html"
-        },
-        {
-          "title": "Skin Male African Middleage",
-          "author": "Mindfront",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
-        }
-      ],
       "authors": {
-        "Elvaerwyn": "Male flip flop sandals 1"
+        "abrarrajput": "Model and pictures"
       },
+      "source": "https://sketchfab.com/3d-models/3755bca3b7f14c5d9d9e60dc70b4b5d2",
+      "url": "https://sketchfab.com/3d-models/3755bca3b7f14c5d9d9e60dc70b4b5d2",
+      "buildScript": "tools/ira_father.py",
       "license": "CC-BY-4.0",
       "attribution": true,
       "redistribution": true,
-      "source": "tools/people.py",
-      "buildScript": "tools/people_father.py",
-      "originalBytes": 2780,
-      "modifications": "Reshaped and retargeted for the fictional character. Aged head and neck, fitted half-sleeve shirt and trousers, receding salt-and-pepper groom, fuller grey moustache, thin spectacle frames, and reduced walk stride and arm swing. Rebuilt the untucked hem and removed hidden trouser and body geometry at the waist. Baked and packed for Babylon.",
-      "companionFiles": [
-        {
-          "path": "public/people/ira-father.babylon",
-          "shippedBytes": 1043291,
-          "sha256": "85ed8c77ec3c02026539abbd52a5f9c110c7561c2299414997efc2de817162db"
-        },
-        {
-          "path": "public/people/ira-father.bin",
-          "shippedBytes": 3035024,
-          "sha256": "fdb8e5fb46ed172f3a6170a877f752f6895c21bceda12a1ee4532a4c38e338ff"
-        }
-      ],
-      "complexion": "tools/complexion.py, natural pigment variation on the original skin masks",
-      "referenceStudy": {
-        "author": "Karm Kaand via OpenAI GPT Image 2",
-        "license": "project-original",
-        "source": "qa/character-sheets/ira-father.png",
-        "sha256": "43fb9aba4d1b6d4eabaee413899c103108c1b3952e624ed810303eee3025dac2",
-        "edits": "Registered fine pigment detail on the skin mask, without global lighting."
-      }
+      "originalBytes": 81387304,
+      "sourceSha256": "90d25438a441bf17aa11f4128b5211fb7373933a6a33a8a06dd88d71486fcdc5",
+      "modifications": "Looks unchanged. Skin hidden by clothes removed, pictures laid side by side, arms raised to the clips' starting pose, fitted to the game's skeleton and movements.",
+      "path": "public/people/ira-father-face-colour.webp",
+      "shippedBytes": 154538,
+      "sha256": "6f025a046b5beb86a916b220c76084372516f9a4da95b2900a338c764f1cf155"
     },
     {
-      "path": "public/people/ira-father-glass-normal.webp",
-      "shippedBytes": 546,
-      "sha256": "80fe65bbf42d4d2c5478ca9fefeb7f793a7e3d451843ad72a52085f60bc67d48",
-      "name": "ira-father-glass-normal",
+      "name": "ira-father-face-normal",
       "channel": "character map",
       "person": "ira-father",
-      "underlyingSources": [
-        {
-          "title": "MakeHuman base mesh, targets and system assets",
-          "author": "MakeHuman Community",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
-        },
-        {
-          "title": "Universal Animation Library Standard",
-          "author": "Quaternius",
-          "license": "CC0-1.0",
-          "url": "https://quaternius.itch.io/universal-animation-library"
-        },
-        {
-          "title": "Male polo shirt",
-          "author": "namuhekam",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shirts01.html"
-        },
-        {
-          "title": "Male trouser",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/pants02.html"
-        },
-        {
-          "title": "Male flip flop sandals 1",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
-        },
-        {
-          "title": "Glasses Frames 01",
-          "author": "spamrakuen / The Base Mesh",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/glasses01.html"
-        },
-        {
-          "title": "ARKit face units",
-          "author": "Mika Suominen",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/faceunits01.html"
-        },
-        {
-          "title": "Skin Male African Middleage",
-          "author": "Mindfront",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
-        }
-      ],
       "authors": {
-        "Elvaerwyn": "Male flip flop sandals 1"
+        "abrarrajput": "Model and pictures"
       },
+      "source": "https://sketchfab.com/3d-models/3755bca3b7f14c5d9d9e60dc70b4b5d2",
+      "url": "https://sketchfab.com/3d-models/3755bca3b7f14c5d9d9e60dc70b4b5d2",
+      "buildScript": "tools/ira_father.py",
       "license": "CC-BY-4.0",
       "attribution": true,
       "redistribution": true,
-      "source": "tools/people.py",
-      "buildScript": "tools/people_father.py",
-      "originalBytes": 546,
-      "modifications": "Reshaped and retargeted for the fictional character. Aged head and neck, fitted half-sleeve shirt and trousers, receding salt-and-pepper groom, fuller grey moustache, thin spectacle frames, and reduced walk stride and arm swing. Rebuilt the untucked hem and removed hidden trouser and body geometry at the waist. Baked and packed for Babylon.",
-      "companionFiles": [
-        {
-          "path": "public/people/ira-father.babylon",
-          "shippedBytes": 1043291,
-          "sha256": "85ed8c77ec3c02026539abbd52a5f9c110c7561c2299414997efc2de817162db"
-        },
-        {
-          "path": "public/people/ira-father.bin",
-          "shippedBytes": 3035024,
-          "sha256": "fdb8e5fb46ed172f3a6170a877f752f6895c21bceda12a1ee4532a4c38e338ff"
-        }
-      ]
+      "originalBytes": 81387304,
+      "sourceSha256": "90d25438a441bf17aa11f4128b5211fb7373933a6a33a8a06dd88d71486fcdc5",
+      "modifications": "Looks unchanged. Skin hidden by clothes removed, pictures laid side by side, arms raised to the clips' starting pose, fitted to the game's skeleton and movements.",
+      "path": "public/people/ira-father-face-normal.webp",
+      "shippedBytes": 229316,
+      "sha256": "3081e9f72efaaa14812957bee356a6e3456d992f2c70618e44e875d3ee87836c"
     },
     {
-      "path": "public/people/ira-father-glass-surface.webp",
+      "name": "ira-father-face-surface",
+      "channel": "character map",
+      "person": "ira-father",
+      "authors": {
+        "abrarrajput": "Model and pictures"
+      },
+      "source": "https://sketchfab.com/3d-models/3755bca3b7f14c5d9d9e60dc70b4b5d2",
+      "url": "https://sketchfab.com/3d-models/3755bca3b7f14c5d9d9e60dc70b4b5d2",
+      "buildScript": "tools/ira_father.py",
+      "license": "CC-BY-4.0",
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 81387304,
+      "sourceSha256": "90d25438a441bf17aa11f4128b5211fb7373933a6a33a8a06dd88d71486fcdc5",
+      "modifications": "Looks unchanged. Skin hidden by clothes removed, pictures laid side by side, arms raised to the clips' starting pose, fitted to the game's skeleton and movements.",
+      "path": "public/people/ira-father-face-surface.webp",
       "shippedBytes": 552,
-      "sha256": "a1756e4de45fec9f3ab8b6f1f06c83434a8a51d1a972d8375ee6cbe86902c1c7",
-      "name": "ira-father-glass-surface",
+      "sha256": "b5d76b89492e5f7450c26782070517f5523c5b540f24a8b71c7cd96527aec213"
+    },
+    {
+      "name": "ira-father-solid-colour",
       "channel": "character map",
       "person": "ira-father",
-      "underlyingSources": [
-        {
-          "title": "MakeHuman base mesh, targets and system assets",
-          "author": "MakeHuman Community",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
-        },
-        {
-          "title": "Universal Animation Library Standard",
-          "author": "Quaternius",
-          "license": "CC0-1.0",
-          "url": "https://quaternius.itch.io/universal-animation-library"
-        },
-        {
-          "title": "Male polo shirt",
-          "author": "namuhekam",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shirts01.html"
-        },
-        {
-          "title": "Male trouser",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/pants02.html"
-        },
-        {
-          "title": "Male flip flop sandals 1",
-          "author": "Elvaerwyn",
-          "license": "CC-BY-4.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
-        },
-        {
-          "title": "Glasses Frames 01",
-          "author": "spamrakuen / The Base Mesh",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/glasses01.html"
-        },
-        {
-          "title": "ARKit face units",
-          "author": "Mika Suominen",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/faceunits01.html"
-        },
-        {
-          "title": "Skin Male African Middleage",
-          "author": "Mindfront",
-          "license": "CC0-1.0",
-          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
-        }
-      ],
       "authors": {
-        "Elvaerwyn": "Male flip flop sandals 1"
+        "abrarrajput": "Model and pictures"
       },
+      "source": "https://sketchfab.com/3d-models/3755bca3b7f14c5d9d9e60dc70b4b5d2",
+      "url": "https://sketchfab.com/3d-models/3755bca3b7f14c5d9d9e60dc70b4b5d2",
+      "buildScript": "tools/ira_father.py",
       "license": "CC-BY-4.0",
       "attribution": true,
       "redistribution": true,
-      "source": "tools/people.py",
-      "buildScript": "tools/people_father.py",
-      "originalBytes": 552,
-      "modifications": "Reshaped and retargeted for the fictional character. Aged head and neck, fitted half-sleeve shirt and trousers, receding salt-and-pepper groom, fuller grey moustache, thin spectacle frames, and reduced walk stride and arm swing. Rebuilt the untucked hem and removed hidden trouser and body geometry at the waist. Baked and packed for Babylon.",
-      "companionFiles": [
-        {
-          "path": "public/people/ira-father.babylon",
-          "shippedBytes": 1043291,
-          "sha256": "85ed8c77ec3c02026539abbd52a5f9c110c7561c2299414997efc2de817162db"
-        },
-        {
-          "path": "public/people/ira-father.bin",
-          "shippedBytes": 3035024,
-          "sha256": "fdb8e5fb46ed172f3a6170a877f752f6895c21bceda12a1ee4532a4c38e338ff"
-        }
-      ]
+      "originalBytes": 81387304,
+      "sourceSha256": "90d25438a441bf17aa11f4128b5211fb7373933a6a33a8a06dd88d71486fcdc5",
+      "modifications": "Looks unchanged. Skin hidden by clothes removed, pictures laid side by side, arms raised to the clips' starting pose, fitted to the game's skeleton and movements.",
+      "path": "public/people/ira-father-solid-colour.webp",
+      "shippedBytes": 863458,
+      "sha256": "c464d24f4380f0159db8398061554f20984b8227bdf554411287a26bf16449a8"
+    },
+    {
+      "name": "ira-father-solid-normal",
+      "channel": "character map",
+      "person": "ira-father",
+      "authors": {
+        "abrarrajput": "Model and pictures"
+      },
+      "source": "https://sketchfab.com/3d-models/3755bca3b7f14c5d9d9e60dc70b4b5d2",
+      "url": "https://sketchfab.com/3d-models/3755bca3b7f14c5d9d9e60dc70b4b5d2",
+      "buildScript": "tools/ira_father.py",
+      "license": "CC-BY-4.0",
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 81387304,
+      "sourceSha256": "90d25438a441bf17aa11f4128b5211fb7373933a6a33a8a06dd88d71486fcdc5",
+      "modifications": "Looks unchanged. Skin hidden by clothes removed, pictures laid side by side, arms raised to the clips' starting pose, fitted to the game's skeleton and movements.",
+      "path": "public/people/ira-father-solid-normal.webp",
+      "shippedBytes": 795600,
+      "sha256": "216416e8be88fd830cee5fe4c5255768e257134e619e452f5405738787660f9e"
+    },
+    {
+      "name": "ira-father-solid-surface",
+      "channel": "character map",
+      "person": "ira-father",
+      "authors": {
+        "abrarrajput": "Model and pictures"
+      },
+      "source": "https://sketchfab.com/3d-models/3755bca3b7f14c5d9d9e60dc70b4b5d2",
+      "url": "https://sketchfab.com/3d-models/3755bca3b7f14c5d9d9e60dc70b4b5d2",
+      "buildScript": "tools/ira_father.py",
+      "license": "CC-BY-4.0",
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 81387304,
+      "sourceSha256": "90d25438a441bf17aa11f4128b5211fb7373933a6a33a8a06dd88d71486fcdc5",
+      "modifications": "Looks unchanged. Skin hidden by clothes removed, pictures laid side by side, arms raised to the clips' starting pose, fitted to the game's skeleton and movements.",
+      "path": "public/people/ira-father-solid-surface.webp",
+      "shippedBytes": 3468,
+      "sha256": "1f9eeaaebc6418512069b9f8b901587fc78a220d872efd82a60f420a03ab99bf"
+    },
+    {
+      "name": "ira-father-strands-colour",
+      "channel": "character map",
+      "person": "ira-father",
+      "authors": {
+        "abrarrajput": "Model and pictures"
+      },
+      "source": "https://sketchfab.com/3d-models/3755bca3b7f14c5d9d9e60dc70b4b5d2",
+      "url": "https://sketchfab.com/3d-models/3755bca3b7f14c5d9d9e60dc70b4b5d2",
+      "buildScript": "tools/ira_father.py",
+      "license": "CC-BY-4.0",
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 81387304,
+      "sourceSha256": "90d25438a441bf17aa11f4128b5211fb7373933a6a33a8a06dd88d71486fcdc5",
+      "modifications": "Looks unchanged. Skin hidden by clothes removed, pictures laid side by side, arms raised to the clips' starting pose, fitted to the game's skeleton and movements.",
+      "path": "public/people/ira-father-strands-colour.webp",
+      "shippedBytes": 973416,
+      "sha256": "ab9d69471d68eb637253a546d02e62913e11874db244bcf2c6f49c7617125123"
+    },
+    {
+      "name": "ira-father-strands-normal",
+      "channel": "character map",
+      "person": "ira-father",
+      "authors": {
+        "abrarrajput": "Model and pictures"
+      },
+      "source": "https://sketchfab.com/3d-models/3755bca3b7f14c5d9d9e60dc70b4b5d2",
+      "url": "https://sketchfab.com/3d-models/3755bca3b7f14c5d9d9e60dc70b4b5d2",
+      "buildScript": "tools/ira_father.py",
+      "license": "CC-BY-4.0",
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 81387304,
+      "sourceSha256": "90d25438a441bf17aa11f4128b5211fb7373933a6a33a8a06dd88d71486fcdc5",
+      "modifications": "Looks unchanged. Skin hidden by clothes removed, pictures laid side by side, arms raised to the clips' starting pose, fitted to the game's skeleton and movements.",
+      "path": "public/people/ira-father-strands-normal.webp",
+      "shippedBytes": 6456,
+      "sha256": "cc66e71c1dca3ee0c50f182fcd0e725c1a62b47140d3059a05b0f6430106e093"
+    },
+    {
+      "name": "ira-father-strands-surface",
+      "channel": "character map",
+      "person": "ira-father",
+      "authors": {
+        "abrarrajput": "Model and pictures"
+      },
+      "source": "https://sketchfab.com/3d-models/3755bca3b7f14c5d9d9e60dc70b4b5d2",
+      "url": "https://sketchfab.com/3d-models/3755bca3b7f14c5d9d9e60dc70b4b5d2",
+      "buildScript": "tools/ira_father.py",
+      "license": "CC-BY-4.0",
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 81387304,
+      "sourceSha256": "90d25438a441bf17aa11f4128b5211fb7373933a6a33a8a06dd88d71486fcdc5",
+      "modifications": "Looks unchanged. Skin hidden by clothes removed, pictures laid side by side, arms raised to the clips' starting pose, fitted to the game's skeleton and movements.",
+      "path": "public/people/ira-father-strands-surface.webp",
+      "shippedBytes": 1484,
+      "sha256": "764b0bf07a30ffa382e98ecec6b85bff45c0a706c29aaede735e99d95c1163d8"
     },
     {
       "path": "public/guide/classroom.webp",
@@ -4451,18 +3155,7 @@
       "path": "public/people/kabir-colour.webp",
       "modifications": "Garments and skins recoloured, reduced and combined on one baked atlas. Ear ghosts painted off both cheeks.",
       "sha256": "da306a83d73214478bc073aa4c43a9f478b0808fc730207093cfcc8f7ffb81ff",
-      "companionFiles": [
-        {
-          "path": "public/people/kabir.babylon",
-          "shippedBytes": 2082609,
-          "sha256": "ba06c1d3fb151de919b69f2a0a98a26ebbd0e2a117a0430e1423677044b59f13"
-        },
-        {
-          "path": "public/people/kabir.bin",
-          "shippedBytes": 2980884,
-          "sha256": "741224919f8ddd72cd61dda3d7b79dbbb9adc300c52e87f7a15de602834cf07a"
-        }
-      ],
+      "companionFiles": [],
       "appearance": {
         "script": "tools/kabir_wardrobe.py",
         "sha256": "fc9bbdaf3977ce910e78e85c7bf0c0dd7e00e8341bb1a25e2fcc13a3d1be4e29",
@@ -4594,18 +3287,7 @@
       "path": "public/people/kabir-normal.webp",
       "modifications": "Garments and skins recoloured, reduced and combined on one baked atlas.",
       "sha256": "8029f354a5b98e7980938727e82c086774788760b8aed97e06d7419102a5db79",
-      "companionFiles": [
-        {
-          "path": "public/people/kabir.babylon",
-          "shippedBytes": 2082609,
-          "sha256": "ba06c1d3fb151de919b69f2a0a98a26ebbd0e2a117a0430e1423677044b59f13"
-        },
-        {
-          "path": "public/people/kabir.bin",
-          "shippedBytes": 2980884,
-          "sha256": "741224919f8ddd72cd61dda3d7b79dbbb9adc300c52e87f7a15de602834cf07a"
-        }
-      ],
+      "companionFiles": [],
       "appearance": {
         "script": "tools/kabir_wardrobe.py",
         "sha256": "8029f354a5b98e7980938727e82c086774788760b8aed97e06d7419102a5db79",
@@ -4720,18 +3402,7 @@
       "path": "public/people/kabir-surface.webp",
       "modifications": "Garments and skins recoloured, reduced and combined on one baked atlas.",
       "sha256": "ba00bc9a680e6915c81169953df233440f33a1229d1566abb6af4cf14266f6d1",
-      "companionFiles": [
-        {
-          "path": "public/people/kabir.babylon",
-          "shippedBytes": 2082609,
-          "sha256": "ba06c1d3fb151de919b69f2a0a98a26ebbd0e2a117a0430e1423677044b59f13"
-        },
-        {
-          "path": "public/people/kabir.bin",
-          "shippedBytes": 2980884,
-          "sha256": "741224919f8ddd72cd61dda3d7b79dbbb9adc300c52e87f7a15de602834cf07a"
-        }
-      ],
+      "companionFiles": [],
       "appearance": {
         "script": "tools/kabir_wardrobe.py",
         "sha256": "ba00bc9a680e6915c81169953df233440f33a1229d1566abb6af4cf14266f6d1",
@@ -33910,11 +32581,11 @@
       "license": "release rights unconfirmed",
       "attribution": true,
       "redistribution": false,
-      "originalBytes": 38444,
-      "shippedBytes": 3450,
+      "originalBytes": 49998,
+      "shippedBytes": 4611,
       "path": "public/dialogue/C010.ogg",
-      "modifications": "Encoded to mono Opus at 40 kb/s",
-      "sha256": "9b35380ef857f1f24872f22c056c47b759c8bd70c871c847c2935334df6e5d48"
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "6581d18fbd293f11c410d19335047e09d8df4dece10fdd3e61fa93a848b348ea"
     },
     {
       "name": "C020",
@@ -33944,11 +32615,11 @@
       "license": "release rights unconfirmed",
       "attribution": true,
       "redistribution": false,
-      "originalBytes": 195884,
-      "shippedBytes": 20266,
+      "originalBytes": 353358,
+      "shippedBytes": 35141,
       "path": "public/dialogue/C030.ogg",
-      "modifications": "Encoded to mono Opus at 40 kb/s",
-      "sha256": "f759cff97d5774de689871623ddd99f7eba30cf76dbddab3875de3cbaccafef7"
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "afee2efd693db0028bfdddc1b472da965d10fd03988a84730847ac6fbd126a34"
     },
     {
       "name": "C040",
@@ -33978,11 +32649,11 @@
       "license": "release rights unconfirmed",
       "attribution": true,
       "redistribution": false,
-      "originalBytes": 218924,
-      "shippedBytes": 22063,
+      "originalBytes": 326478,
+      "shippedBytes": 30169,
       "path": "public/dialogue/C050.ogg",
-      "modifications": "Encoded to mono Opus at 40 kb/s",
-      "sha256": "be1d424e71df328884bf27ae377585436d2a4d8edfb54503c06669cdc3db89d7"
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "f7a42ea18390366e6d439207b7ca34dde6be53cf8f382d786ded58c50a67bf40"
     },
     {
       "name": "C061",
@@ -34012,11 +32683,11 @@
       "license": "release rights unconfirmed",
       "attribution": true,
       "redistribution": false,
-      "originalBytes": 280364,
-      "shippedBytes": 26075,
+      "originalBytes": 349518,
+      "shippedBytes": 33993,
       "path": "public/dialogue/C062.ogg",
-      "modifications": "Encoded to mono Opus at 40 kb/s",
-      "sha256": "b83815921c023e66fd5432fa5be204e5af8f6cf27bdb2f9e0a56acede5703a61"
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "652a019fba03576b5b2d99194246c7c8b381797de4252a4e9c96b123735cf603"
     },
     {
       "name": "C063",
@@ -34046,11 +32717,11 @@
       "license": "release rights unconfirmed",
       "attribution": true,
       "redistribution": false,
-      "originalBytes": 134444,
-      "shippedBytes": 12065,
+      "originalBytes": 199758,
+      "shippedBytes": 19677,
       "path": "public/dialogue/C064.ogg",
-      "modifications": "Encoded to mono Opus at 40 kb/s",
-      "sha256": "9e8d10213defef1702b77d7b6f5baf8abfc68feaa108a77892adea0cfa4e82f9"
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "0baf9278e92dc7039db082b4ba9aa3094526deca4c28201f905fcb47488d7d21"
     },
     {
       "name": "C065",
@@ -34080,11 +32751,11 @@
       "license": "release rights unconfirmed",
       "attribution": true,
       "redistribution": false,
-      "originalBytes": 84524,
-      "shippedBytes": 7797,
+      "originalBytes": 103758,
+      "shippedBytes": 10025,
       "path": "public/dialogue/C066.ogg",
-      "modifications": "Encoded to mono Opus at 40 kb/s",
-      "sha256": "70a3a1308d02945667037a3bb26e5a1a147ba31c11a6021c5351c8cf5bcbcd71"
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "f61145f895dbe19173d3a9bbe04edb8714b2ea9c45a76555cd34c6357f4d386d"
     },
     {
       "name": "C071",
@@ -34114,11 +32785,11 @@
       "license": "release rights unconfirmed",
       "attribution": true,
       "redistribution": false,
-      "originalBytes": 153644,
-      "shippedBytes": 14253,
+      "originalBytes": 149838,
+      "shippedBytes": 14050,
       "path": "public/dialogue/C072.ogg",
-      "modifications": "Encoded to mono Opus at 40 kb/s",
-      "sha256": "a3930a3e2e6ff8c48a0df14f0943f8c358733f41613a19804a05c01ace8fc5c4"
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "d6a388ad7373d92c7c8b6bb344cac0340aa696f8a2b9a04f68ec7556845a6b5f"
     },
     {
       "name": "C073",
@@ -34148,11 +32819,11 @@
       "license": "release rights unconfirmed",
       "attribution": true,
       "redistribution": false,
-      "originalBytes": 218924,
-      "shippedBytes": 21391,
+      "originalBytes": 253518,
+      "shippedBytes": 25832,
       "path": "public/dialogue/C074.ogg",
-      "modifications": "Encoded to mono Opus at 40 kb/s",
-      "sha256": "3298b065aa3546f2987f0cbe4b546d04ceb112509d5c6156b94d833f1680fbe8"
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "a26b2995431b29dffd5ce89dbff89f741fd6161eeca111a91ad4fce77a865e95"
     },
     {
       "name": "C075",
@@ -34182,11 +32853,11 @@
       "license": "release rights unconfirmed",
       "attribution": true,
       "redistribution": false,
-      "originalBytes": 115244,
-      "shippedBytes": 11090,
+      "originalBytes": 138318,
+      "shippedBytes": 13223,
       "path": "public/dialogue/C076.ogg",
-      "modifications": "Encoded to mono Opus at 40 kb/s",
-      "sha256": "aaafae2579113cf2b386d512725470152b13c33392a28016c3327ab349712ffd"
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "f1b310685350fdd8eb9cbc87e837a4a55c2d1c500e2a21937d8f640904298cc9"
     },
     {
       "name": "C080",
@@ -34284,11 +32955,11 @@
       "license": "release rights unconfirmed",
       "attribution": true,
       "redistribution": false,
-      "originalBytes": 92204,
-      "shippedBytes": 9034,
+      "originalBytes": 115278,
+      "shippedBytes": 11628,
       "path": "public/dialogue/C092.ogg",
-      "modifications": "Encoded to mono Opus at 40 kb/s",
-      "sha256": "b0fdcdcd9fe8d9ad8e1a3df60dfbab841890eafea16664134708e83be68f9a0b"
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "04c4b921b05c4673aec82495a4d79366e71875995502928c60da6cf783cf04dc"
     },
     {
       "name": "C093",
@@ -34318,11 +32989,11 @@
       "license": "release rights unconfirmed",
       "attribution": true,
       "redistribution": false,
-      "originalBytes": 192044,
-      "shippedBytes": 18575,
+      "originalBytes": 341838,
+      "shippedBytes": 33296,
       "path": "public/dialogue/C094.ogg",
-      "modifications": "Encoded to mono Opus at 40 kb/s",
-      "sha256": "bbba42d851c805e9a6a7bb5aff5c586f36f9c173447e32a905e602a4df52632e"
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "d62c96fe4acbb373584cddf54ef60c9d7a6effe7d7c9546f7f50881d835c243e"
     },
     {
       "name": "C095",
@@ -34352,11 +33023,11 @@
       "license": "release rights unconfirmed",
       "attribution": true,
       "redistribution": false,
-      "originalBytes": 103724,
-      "shippedBytes": 9397,
+      "originalBytes": 157518,
+      "shippedBytes": 15363,
       "path": "public/dialogue/C096.ogg",
-      "modifications": "Encoded to mono Opus at 40 kb/s",
-      "sha256": "5de570bcdc5f80ddf05b082624622c36fcedbd23144ace0a872124e93e715d18"
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "466e7ffac5fbfd988ea1f21f51d7c34cab0153cdab08fc2d74de202166d3b445"
     },
     {
       "name": "C097",
@@ -34369,11 +33040,11 @@
       "license": "release rights unconfirmed",
       "attribution": true,
       "redistribution": false,
-      "originalBytes": 107564,
-      "shippedBytes": 10174,
+      "originalBytes": 130638,
+      "shippedBytes": 12557,
       "path": "public/dialogue/C097.ogg",
-      "modifications": "Encoded to mono Opus at 40 kb/s",
-      "sha256": "29ec7ef93eb1b53045490f8ad965a2d2677c6f7842ca45c37c9065bd9db592bc"
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "fc932ed6d0ce16482ddb46977b1826416fed900f91e5536806d80ac7f71f5085"
     },
     {
       "name": "C100",
@@ -34386,11 +33057,11 @@
       "license": "release rights unconfirmed",
       "attribution": true,
       "redistribution": false,
-      "originalBytes": 84524,
-      "shippedBytes": 6941,
+      "originalBytes": 84558,
+      "shippedBytes": 7797,
       "path": "public/dialogue/C100.ogg",
-      "modifications": "Encoded to mono Opus at 40 kb/s",
-      "sha256": "3d939058e51a388b50ac0b101d47a5d15892eca45943885804ca1636cb74fd6c"
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "946a60e56be0d324673c339bebc7bb278d6533ab48638f2799fddc4d683a76b8"
     },
     {
       "name": "C110",
@@ -34420,11 +33091,11 @@
       "license": "release rights unconfirmed",
       "attribution": true,
       "redistribution": false,
-      "originalBytes": 161324,
-      "shippedBytes": 14681,
+      "originalBytes": 180700,
+      "shippedBytes": 17917,
       "path": "public/dialogue/C120.ogg",
-      "modifications": "Encoded to mono Opus at 40 kb/s",
-      "sha256": "679351e0728c9417bebdf57a83e6d418ea6817a8bba7abac377b79da70d15b34"
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "4a49ae0230338da213675392d7ef8d29b7679f38e4ddc4ef013da42b2d042957"
     },
     {
       "name": "C130",
@@ -34454,11 +33125,11 @@
       "license": "release rights unconfirmed",
       "attribution": true,
       "redistribution": false,
-      "originalBytes": 199724,
-      "shippedBytes": 17641,
+      "originalBytes": 222798,
+      "shippedBytes": 21156,
       "path": "public/dialogue/C140.ogg",
-      "modifications": "Encoded to mono Opus at 40 kb/s",
-      "sha256": "1a48370d6d8145fd5ab1000c2edac9939fa1ae744e27fbb2c2b8570fc41a69f6"
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "e25b824ebf3e33079615d92ca76324074dd501af2bd140e03158602d39b2653e"
     },
     {
       "name": "C150",
@@ -34488,11 +33159,11 @@
       "license": "release rights unconfirmed",
       "attribution": true,
       "redistribution": false,
-      "originalBytes": 99884,
-      "shippedBytes": 9809,
+      "originalBytes": 115278,
+      "shippedBytes": 12986,
       "path": "public/dialogue/C160.ogg",
-      "modifications": "Encoded to mono Opus at 40 kb/s",
-      "sha256": "b3647698dcbf57a377d379a59a43001f680d16b8c2e71f906ec7e4f0cf083b2b"
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "13d3e7a03e667547ae807e4ad182d25f67891441dffaffafc114e8cfbb2d338c"
     },
     {
       "name": "RF010",
@@ -59884,23 +58555,6 @@
       ]
     },
     {
-      "name": "Woman in Traditional Sari",
-      "channel": "resident model",
-      "authors": {
-        "Mint": "Model"
-      },
-      "source": "https://mint.gg/free-3d-models/woman-in-traditional-sari",
-      "url": "https://mint.gg/free-3d-models/woman-in-traditional-sari",
-      "license": "CC0-1.0",
-      "attribution": false,
-      "redistribution": true,
-      "originalBytes": 1815780,
-      "shippedBytes": 1815780,
-      "modifications": "none",
-      "path": "public/props/vijay-nagar-resident.glb",
-      "sha256": "642f6921aa38bd7755ec98e9d67d816d2382478239cc34116b3b6f9261ed8aa5"
-    },
-    {
       "name": "bend-ground",
       "channel": "baked light",
       "place": "bend",
@@ -64212,6 +62866,2071 @@
       "path": "public/people/ira-casual-solid-surface.webp",
       "shippedBytes": 74056,
       "sha256": "753dded1ba94fe6a7a75b7c0c27c2ffa5e8a6059f5ca4e88d385a70ce31c3666"
+    },
+    {
+      "name": "kabir-face-colour",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 560556,
+      "resolution": "4096px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-face-colour.webp",
+      "shippedBytes": 560556,
+      "sha256": "fcc07de141a6146241e3a186cc49f06987fa6a17d3fdd52f9fc3ff352a54dc90",
+      "companionFiles": [
+        {
+          "path": "public/people/kabir.babylon",
+          "shippedBytes": 6295734,
+          "sha256": "9039d7bbae203876c91af2cdee0e1165a32a1ed9d21773ec86d621fc3f5d720b"
+        },
+        {
+          "path": "public/people/kabir.bin",
+          "shippedBytes": 7002398,
+          "sha256": "b3d37134882eaa3969da51b4ab577e8d74b10c2fa8dd8c30eaed47a101b664f0"
+        }
+      ]
+    },
+    {
+      "name": "kabir-face-normal",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 713320,
+      "resolution": "4096px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-face-normal.webp",
+      "shippedBytes": 713320,
+      "sha256": "e5262a3c7ea5b886b2faadc6ef00cf852f64d57c5fb200727055b6ac64fa3615"
+    },
+    {
+      "name": "kabir-face-surface",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 114492,
+      "resolution": "2048px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-face-surface.webp",
+      "shippedBytes": 114492,
+      "sha256": "6cac4edd2fda2f1d34055ad488835bb401bb52bc23f42cd821eb010addfdf026"
+    },
+    {
+      "name": "kabir-eyes-colour",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 12864,
+      "resolution": "1024px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-eyes-colour.webp",
+      "shippedBytes": 12864,
+      "sha256": "d072c65aaf575dcd8b26a4bead510cb8782144c5fb4ab0abdd377a407be8d43b"
+    },
+    {
+      "name": "kabir-eyes-normal",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 2312,
+      "resolution": "1024px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-eyes-normal.webp",
+      "shippedBytes": 2312,
+      "sha256": "d0d8a72d4d1702a3ef823bfebddd5e4e06d868a9e5246fe892b56964f544aba3"
+    },
+    {
+      "name": "kabir-eyes-surface",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 5248,
+      "resolution": "1024px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-eyes-surface.webp",
+      "shippedBytes": 5248,
+      "sha256": "c0765f389f7109a093a981c30c1e7691b43e38534020d00d2bd417b357b03cb1"
+    },
+    {
+      "name": "kabir-strands-colour",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 332278,
+      "resolution": "2048px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-strands-colour.webp",
+      "shippedBytes": 332278,
+      "sha256": "6ae27f154f9b63f838e220e3a850805ca96804856b39a57497db79955487bd24"
+    },
+    {
+      "name": "kabir-strands-normal",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 273408,
+      "resolution": "2048px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-strands-normal.webp",
+      "shippedBytes": 273408,
+      "sha256": "9b16fec6cbbac6866727ed482689d8268db61099496aaccb6b5d9d0e75a47de5"
+    },
+    {
+      "name": "kabir-strands-surface",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 63414,
+      "resolution": "2048px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-strands-surface.webp",
+      "shippedBytes": 63414,
+      "sha256": "89ea70f5a40391358050313031da25bc4a5f89765966e130e9e696e174ba404b"
+    },
+    {
+      "name": "kabir-frames-colour",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 68,
+      "resolution": "64px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-frames-colour.webp",
+      "shippedBytes": 68,
+      "sha256": "12e81370e6c39de99f6098ffd98cca223a2df8c6e1768451df02f9a6954c9c66"
+    },
+    {
+      "name": "kabir-frames-normal",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 84,
+      "resolution": "64px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-frames-normal.webp",
+      "shippedBytes": 84,
+      "sha256": "648cd6cb0ba119d0c0702580218edc35fc3ce01570d04474107b7511110abc77"
+    },
+    {
+      "name": "kabir-frames-surface",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 88,
+      "resolution": "64px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-frames-surface.webp",
+      "shippedBytes": 88,
+      "sha256": "4e199a325b021910cd24db219d5b935944c32a15f499a5ce77ee7d41b9f5b979"
+    },
+    {
+      "name": "kabir-earphones-colour",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 70,
+      "resolution": "64px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-earphones-colour.webp",
+      "shippedBytes": 70,
+      "sha256": "dc71023c04a65a81333251d14c4150de685c84339f66fe8f26932f801b000bd6"
+    },
+    {
+      "name": "kabir-earphones-normal",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 84,
+      "resolution": "64px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-earphones-normal.webp",
+      "shippedBytes": 84,
+      "sha256": "648cd6cb0ba119d0c0702580218edc35fc3ce01570d04474107b7511110abc77"
+    },
+    {
+      "name": "kabir-earphones-surface",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 88,
+      "resolution": "64px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-earphones-surface.webp",
+      "shippedBytes": 88,
+      "sha256": "12d9eee87eb85a0e956f4d2549ccd94e414dfc089f9bd3fc783c7b8445923cbd"
+    },
+    {
+      "name": "kabir-solid-colour",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 1016218,
+      "resolution": "4096px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-solid-colour.webp",
+      "shippedBytes": 1016218,
+      "sha256": "b228ee202fdefe686ad57b44eded8d43bf073aadc644b7777e08fde3cd099946"
+    },
+    {
+      "name": "kabir-solid-normal",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 584898,
+      "resolution": "4096px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-solid-normal.webp",
+      "shippedBytes": 584898,
+      "sha256": "4e194c19ee7c01be592759e5f86175016b147f7353a4b9e4b8873cda35504d39"
+    },
+    {
+      "name": "kabir-solid-surface",
+      "channel": "character map",
+      "person": "kabir",
+      "authors": {
+        "MakeHuman Community": "MakeHuman base mesh, targets and system assets",
+        "Quaternius": "Universal Animation Library Standard",
+        "USC Institute for Creative Technologies": "ICT-FaceKit face model",
+        "MargaretToigo": "Light skin male bronze (hands and arms)",
+        "punkduck": "Tennis shoes"
+      },
+      "source": "tools/leads.py",
+      "buildScript": "tools/leads_blender.py",
+      "license": "CC-BY-4.0",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 55594,
+      "resolution": "2048px",
+      "chapter": "",
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "path": "public/people/kabir-solid-surface.webp",
+      "shippedBytes": 55594,
+      "sha256": "3b88947916b404a20b748e4c17011f6441c90680c15459de4779f8651be9fed4"
+    },
+    {
+      "name": "Small Black Backpack",
+      "channel": "fitted mesh",
+      "authors": {
+        "jungle_jim": "Model"
+      },
+      "source": "https://sketchfab.com/3d-models/3f584ae6b16e45c8ae69081f4609d75a",
+      "url": "https://sketchfab.com/3d-models/3f584ae6b16e45c8ae69081f4609d75a",
+      "buildScript": "tools/leads_backpack.py",
+      "license": "CC-BY-4.0",
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 2357624,
+      "sourceSha256": "35f1f8decdeb0a888621bbdf97cf2c47aaa4f2a9ccd2fa48404cb16b919534fd",
+      "shippedBytes": 857126,
+      "resolution": "",
+      "chapter": "01",
+      "path": "public/people/kabir-backpack.json",
+      "sha256": "60b1637e349f8b34a046bdc55e76fe8c8bae28021528f647aadae9f4b15eb91e",
+      "modifications": "simplified; straps refitted as new bands over the character's shoulders and skinned; colour desaturated"
+    },
+    {
+      "name": "Small Black Backpack",
+      "channel": "Diffuse",
+      "authors": {
+        "jungle_jim": "Model"
+      },
+      "source": "https://sketchfab.com/3d-models/3f584ae6b16e45c8ae69081f4609d75a",
+      "url": "https://sketchfab.com/3d-models/3f584ae6b16e45c8ae69081f4609d75a",
+      "buildScript": "tools/leads_backpack.py",
+      "license": "CC-BY-4.0",
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 2357624,
+      "sourceSha256": "35f1f8decdeb0a888621bbdf97cf2c47aaa4f2a9ccd2fa48404cb16b919534fd",
+      "shippedBytes": 216752,
+      "resolution": "1K",
+      "chapter": "01",
+      "path": "public/people/kabir-backpack-colour.webp",
+      "sha256": "a8f3436b04643bc0d2d420c1620ba9fd18e26f26b9bbbaa86a989b5ca8750ac1",
+      "modifications": "simplified; straps refitted as new bands over the character's shoulders and skinned; colour desaturated"
+    },
+    {
+      "name": "Slum Alley: Door_Leaf_Steel_Blue",
+      "channel": "Diffuse",
+      "authors": {
+        "AtlasKits": "Model"
+      },
+      "source": "https://www.fab.com/listings/56c35579-348b-41f1-bfe5-a8e738a4e25c",
+      "url": "https://www.fab.com/listings/56c35579-348b-41f1-bfe5-a8e738a4e25c",
+      "buildScript": "tools/stair_door.py",
+      "license": "Fab Standard License",
+      "licenseUrl": "https://www.fab.com/eula",
+      "attribution": true,
+      "redistribution": false,
+      "originalBytes": 6370996,
+      "sourceSha256": "9d5cb454f2ba28ae947f450e38222fb19e2b1a9a9723a1340ef52cbd707279ba",
+      "shippedBytes": 43584,
+      "resolution": "400x1040",
+      "path": "public/stairs-door.webp",
+      "sha256": "1452105666d26c1c16c91f5afe46d8e9e3b07430dfe199b14ffd279eb33a3fd5",
+      "modifications": "rendered from the front with soft light baked in; only the picture ships, not the model"
+    },
+    {
+      "name": "Sareewoman",
+      "channel": "resident model",
+      "authors": {
+        "dk8026854": "Model"
+      },
+      "source": "https://sketchfab.com/3d-models/sareewoman-c28105203127478b8e26ad0474083367",
+      "url": "https://sketchfab.com/3d-models/sareewoman-c28105203127478b8e26ad0474083367",
+      "buildScript": "tools/resident_blender.py",
+      "license": "CC-BY-4.0",
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 11188708,
+      "sourceSha256": "8cafd1fce393ff31da073c227104f9defba5c3b0d4fd2230ddfdf37ff875f322",
+      "shippedBytes": 1580896,
+      "resolution": "1K",
+      "path": "public/props/resident-yellow.glb",
+      "sha256": "5dd4a7de6d9bde3d092cc9b64e30efce11bba6b7731986ef06f8c79ec04b9663",
+      "modifications": "arms lowered from a T-pose, simplified, resized, material replaced; skeleton and animation removed"
+    },
+    {
+      "name": "sareewoman",
+      "channel": "resident model",
+      "authors": {
+        "dk8026854": "Model"
+      },
+      "source": "https://sketchfab.com/3d-models/sareewoman-6d66837e03944a749ed9316c4e60a9cc",
+      "url": "https://sketchfab.com/3d-models/sareewoman-6d66837e03944a749ed9316c4e60a9cc",
+      "buildScript": "tools/resident_blender.py",
+      "license": "CC-BY-4.0",
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 13036112,
+      "sourceSha256": "55711e0ab5aa055b5fc66f885b227c02bacc9c33a1fbd5ed4c378aca7978d30a",
+      "shippedBytes": 1449716,
+      "resolution": "1K",
+      "path": "public/props/resident-brown.glb",
+      "sha256": "8a00dc3807ba6efaf922b381d0391e110466598dd6629bafc5eae40fb7709bb7",
+      "modifications": "arms lowered from a T-pose, simplified, resized, material replaced; skeleton and animation removed"
+    },
+    {
+      "name": "C040a",
+      "channel": "dialogue",
+      "source": "https://docs.gnani.ai/api/TTS/tts-inference",
+      "authors": {
+        "Voice": "Gnani Timbre v3.0",
+        "Script": "Karm Kaand"
+      },
+      "license": "release rights unconfirmed",
+      "attribution": true,
+      "redistribution": false,
+      "originalBytes": 142158,
+      "shippedBytes": 13705,
+      "path": "public/dialogue/C040a.ogg",
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "7881e285761ee3f95c163d265c061a649056751fcb5dee980ab3e18319c79c04"
+    },
+    {
+      "name": "C040b",
+      "channel": "dialogue",
+      "source": "https://docs.gnani.ai/api/TTS/tts-inference",
+      "authors": {
+        "Voice": "Gnani Timbre v3.0",
+        "Script": "Karm Kaand"
+      },
+      "license": "release rights unconfirmed",
+      "attribution": true,
+      "redistribution": false,
+      "originalBytes": 61518,
+      "shippedBytes": 6180,
+      "path": "public/dialogue/C040b.ogg",
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "de3d2a43f671c7c01757ee44469eac25ef773b355c60e8f4a370b3501afb613f"
+    },
+    {
+      "name": "C061a",
+      "channel": "dialogue",
+      "source": "https://docs.gnani.ai/api/TTS/tts-inference",
+      "authors": {
+        "Voice": "Gnani Timbre v3.0",
+        "Script": "Karm Kaand"
+      },
+      "license": "release rights unconfirmed",
+      "attribution": true,
+      "redistribution": false,
+      "originalBytes": 180558,
+      "shippedBytes": 17511,
+      "path": "public/dialogue/C061a.ogg",
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "6bc0f9acb63f90fc6d2b5e6fa732873a61613bf059876280ee9831d4bed88a1b"
+    },
+    {
+      "name": "C061b",
+      "channel": "dialogue",
+      "source": "https://docs.gnani.ai/api/TTS/tts-inference",
+      "authors": {
+        "Voice": "Gnani Timbre v3.0",
+        "Script": "Karm Kaand"
+      },
+      "license": "release rights unconfirmed",
+      "attribution": true,
+      "redistribution": false,
+      "originalBytes": 145998,
+      "shippedBytes": 14600,
+      "path": "public/dialogue/C061b.ogg",
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "767407c7ec9a31b059a703cd7b7931e87f6a5927062521945ea2428826c06793"
+    },
+    {
+      "name": "C067",
+      "channel": "dialogue",
+      "source": "https://docs.gnani.ai/api/TTS/tts-inference",
+      "authors": {
+        "Voice": "Gnani Timbre v3.0",
+        "Script": "Karm Kaand"
+      },
+      "license": "release rights unconfirmed",
+      "attribution": true,
+      "redistribution": false,
+      "originalBytes": 149838,
+      "shippedBytes": 14022,
+      "path": "public/dialogue/C067.ogg",
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "c0010a404abade774b3fa17779fb3293864d942945413c2e8a3f379017cab033"
+    },
+    {
+      "name": "C068",
+      "channel": "dialogue",
+      "source": "https://docs.gnani.ai/api/TTS/tts-inference",
+      "authors": {
+        "Voice": "Gnani Timbre v3.0",
+        "Script": "Karm Kaand"
+      },
+      "license": "release rights unconfirmed",
+      "attribution": true,
+      "redistribution": false,
+      "originalBytes": 303766,
+      "shippedBytes": 29923,
+      "path": "public/dialogue/C068.ogg",
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "d549a19b2c2cf1139939f08e89e615ccdd5e8547a74b27b96594dd6c571bd939"
+    },
+    {
+      "name": "C077",
+      "channel": "dialogue",
+      "source": "https://docs.gnani.ai/api/TTS/tts-inference",
+      "authors": {
+        "Voice": "Gnani Timbre v3.0",
+        "Script": "Karm Kaand"
+      },
+      "license": "release rights unconfirmed",
+      "attribution": true,
+      "redistribution": false,
+      "originalBytes": 165198,
+      "shippedBytes": 15787,
+      "path": "public/dialogue/C077.ogg",
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "88a633ac77782224268e3c04a6a9d0c3f7da5683c70cbf6dc14fdd8b04545591"
+    },
+    {
+      "name": "C078",
+      "channel": "dialogue",
+      "source": "https://docs.gnani.ai/api/TTS/tts-inference",
+      "authors": {
+        "Voice": "Gnani Timbre v3.0",
+        "Script": "Karm Kaand"
+      },
+      "license": "release rights unconfirmed",
+      "attribution": true,
+      "redistribution": false,
+      "originalBytes": 142158,
+      "shippedBytes": 14576,
+      "path": "public/dialogue/C078.ogg",
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "5e9640dc691a14a0596dd84ebf0f6056a92742b4abd0b0ea9446ecc6225a9932"
+    },
+    {
+      "name": "C084",
+      "channel": "dialogue",
+      "source": "https://docs.gnani.ai/api/TTS/tts-inference",
+      "authors": {
+        "Voice": "Gnani Timbre v3.0",
+        "Script": "Karm Kaand"
+      },
+      "license": "release rights unconfirmed",
+      "attribution": true,
+      "redistribution": false,
+      "originalBytes": 58148,
+      "shippedBytes": 5708,
+      "path": "public/dialogue/C084.ogg",
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "b93f9fb7539d092410eff8c68bb2798178f6ddd749e945187404c75f347a7372"
+    },
+    {
+      "name": "C085",
+      "channel": "dialogue",
+      "source": "https://docs.gnani.ai/api/TTS/tts-inference",
+      "authors": {
+        "Voice": "Gnani Timbre v3.0",
+        "Script": "Karm Kaand"
+      },
+      "license": "release rights unconfirmed",
+      "attribution": true,
+      "redistribution": false,
+      "originalBytes": 149838,
+      "shippedBytes": 14725,
+      "path": "public/dialogue/C085.ogg",
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "46bd9a14ff353658a5b881a2bc0f4e53fcf6a00ef28872b8a5990b08d22fd09c"
+    },
+    {
+      "name": "C086",
+      "channel": "dialogue",
+      "source": "https://docs.gnani.ai/api/TTS/tts-inference",
+      "authors": {
+        "Voice": "Gnani Timbre v3.0",
+        "Script": "Karm Kaand"
+      },
+      "license": "release rights unconfirmed",
+      "attribution": true,
+      "redistribution": false,
+      "originalBytes": 211578,
+      "shippedBytes": 21422,
+      "path": "public/dialogue/C086.ogg",
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "187cd55abf49b519f386b4f65b75772e45624e08aa8a64763c1ef3ba88fbf823"
+    },
+    {
+      "name": "C120a",
+      "channel": "dialogue",
+      "source": "https://docs.gnani.ai/api/TTS/tts-inference",
+      "authors": {
+        "Voice": "Gnani Timbre v3.0",
+        "Script": "Karm Kaand"
+      },
+      "license": "release rights unconfirmed",
+      "attribution": true,
+      "redistribution": false,
+      "originalBytes": 119118,
+      "shippedBytes": 11593,
+      "path": "public/dialogue/C120a.ogg",
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "1cc860ffc6d4c7ee92949acbf3a8b427b20436fc198160f11ee9f6926cb4de6c"
+    },
+    {
+      "name": "C120b",
+      "channel": "dialogue",
+      "source": "https://docs.gnani.ai/api/TTS/tts-inference",
+      "authors": {
+        "Voice": "Gnani Timbre v3.0",
+        "Script": "Karm Kaand"
+      },
+      "license": "release rights unconfirmed",
+      "attribution": true,
+      "redistribution": false,
+      "originalBytes": 157518,
+      "shippedBytes": 14996,
+      "path": "public/dialogue/C120b.ogg",
+      "modifications": "Raised 2.5 dB with a limiter and encoded to mono Opus at 40 kb/s",
+      "sha256": "d3cd238379fb482724cf746a601995837cc70959a237072b652138ec193695e7"
+    },
+    {
+      "name": "street",
+      "channel": "Audio",
+      "authors": {
+        "Martin.Sadoux": "Recording",
+        "leonelmail": "Recording"
+      },
+      "source": "https://freesound.org/people/Martin.Sadoux/sounds/423510/",
+      "url": "https://cdn.freesound.org/previews/423/423510_8177280-lq.ogg",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "sources": [
+        {
+          "file": "freesound-public-previews/india-outdoor-crowd.ogg",
+          "source": "https://freesound.org/people/Martin.Sadoux/sounds/423510/",
+          "author": "Martin.Sadoux",
+          "licence": "CC0-1.0",
+          "sha256": "4517cf171a9cfef3bda48dafef969e7df6528b5d0e3e1a762cb79cc8a7c9f8a3"
+        },
+        {
+          "file": "freesound-public-previews/quiet-city-night.ogg",
+          "source": "https://freesound.org/people/leonelmail/sounds/427841/",
+          "author": "leonelmail",
+          "licence": "CC0-1.0",
+          "sha256": "ca04f82c2a831904401b5dceafd49ccae0296f3a37e0a1554b8fd670a4e7cfea"
+        }
+      ],
+      "originalBytes": 2697740,
+      "shippedBytes": 163243,
+      "path": "public/ambience/street.ogg",
+      "modifications": "Trimmed, filtered, layered, blended tail into head and levelled as a loop",
+      "sha256": "7150b50c7a9122f353351243805bd3e7ce46eb62cedc8987f8b044186f255d55"
+    },
+    {
+      "name": "chai",
+      "channel": "Audio",
+      "authors": {
+        "Martin.Sadoux": "Recording",
+        "leonelmail": "Recording"
+      },
+      "source": "https://freesound.org/people/Martin.Sadoux/sounds/423510/",
+      "url": "https://cdn.freesound.org/previews/423/423510_8177280-lq.ogg",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "sources": [
+        {
+          "file": "freesound-public-previews/india-outdoor-crowd.ogg",
+          "source": "https://freesound.org/people/Martin.Sadoux/sounds/423510/",
+          "author": "Martin.Sadoux",
+          "licence": "CC0-1.0",
+          "sha256": "4517cf171a9cfef3bda48dafef969e7df6528b5d0e3e1a762cb79cc8a7c9f8a3"
+        },
+        {
+          "file": "freesound-public-previews/quiet-city-night.ogg",
+          "source": "https://freesound.org/people/leonelmail/sounds/427841/",
+          "author": "leonelmail",
+          "licence": "CC0-1.0",
+          "sha256": "ca04f82c2a831904401b5dceafd49ccae0296f3a37e0a1554b8fd670a4e7cfea"
+        }
+      ],
+      "originalBytes": 2697740,
+      "shippedBytes": 171403,
+      "path": "public/ambience/chai.ogg",
+      "modifications": "Trimmed, filtered, layered, blended tail into head and levelled as a loop",
+      "sha256": "cdf98327c9444107eb151234bc758165281213d5afbe77f34639a31a4a1f7bcc"
+    },
+    {
+      "name": "night",
+      "channel": "Audio",
+      "authors": {
+        "brunoboselli": "Recording",
+        "leonelmail": "Recording"
+      },
+      "source": "https://freesound.org/people/brunoboselli/sounds/459675/",
+      "url": "https://cdn.freesound.org/previews/459/459675_300738-lq.ogg",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "sources": [
+        {
+          "file": "freesound-public-previews/night-insects-distant-traffic.ogg",
+          "source": "https://freesound.org/people/brunoboselli/sounds/459675/",
+          "author": "brunoboselli",
+          "licence": "CC0-1.0",
+          "sha256": "cb97d17862681f2718251a95a5786c3a0dbc654e6afd94d6648816c330d8956c"
+        },
+        {
+          "file": "freesound-public-previews/quiet-city-night.ogg",
+          "source": "https://freesound.org/people/leonelmail/sounds/427841/",
+          "author": "leonelmail",
+          "licence": "CC0-1.0",
+          "sha256": "ca04f82c2a831904401b5dceafd49ccae0296f3a37e0a1554b8fd670a4e7cfea"
+        }
+      ],
+      "originalBytes": 1828765,
+      "shippedBytes": 187647,
+      "path": "public/ambience/night.ogg",
+      "modifications": "Trimmed, filtered, layered, blended tail into head and levelled as a loop",
+      "sha256": "2f8361e548e88e3ac7ca6d3c191a7728cf883a04f5a7bd69da29ea955b24573b"
+    },
+    {
+      "name": "fan",
+      "channel": "Audio",
+      "authors": {
+        "seventhsamurai": "Recording"
+      },
+      "source": "https://freesound.org/people/seventhsamurai/sounds/327449/",
+      "url": "https://cdn.freesound.org/previews/327/327449_3288322-lq.ogg",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "sources": [
+        {
+          "file": "freesound-public-previews/ceiling-fan-mumbai.ogg",
+          "source": "https://freesound.org/people/seventhsamurai/sounds/327449/",
+          "author": "seventhsamurai",
+          "licence": "CC0-1.0",
+          "sha256": "bce6ffcc864985b4e91086153b655d4b99385b09a268074043e9651e353cfb6c"
+        }
+      ],
+      "originalBytes": 703352,
+      "shippedBytes": 145160,
+      "path": "public/ambience/fan.ogg",
+      "modifications": "Trimmed, filtered, layered, blended tail into head and levelled as a loop",
+      "sha256": "4092f64599dc5f92e895d20c60bf7edcfada63ea20efd09c68afefbb33cd73c8"
+    },
+    {
+      "name": "room",
+      "channel": "Audio",
+      "authors": {
+        "Mildly Useless": "Recording"
+      },
+      "source": "https://www.mildlyuseless.com/res/ambience-room-tone-loop",
+      "url": "https://www.mildlyuseless.com/res/sfx/ambience/ambience-room-tone-loop.wav",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "sources": [
+        {
+          "file": "mildly-useless/ambience-room-tone-loop.wav",
+          "source": "https://www.mildlyuseless.com/res/ambience-room-tone-loop",
+          "author": "Mildly Useless",
+          "licence": "CC0-1.0",
+          "sha256": "349011f81bc4ff7afdb131a009b21dab99c516871144bb5ea43282bea022206c"
+        }
+      ],
+      "originalBytes": 1234844,
+      "shippedBytes": 80602,
+      "path": "public/ambience/room.ogg",
+      "modifications": "Trimmed, filtered, layered, blended tail into head and levelled as a loop",
+      "sha256": "823007dae888a184691d31e005e6b25aa08a9596f8d633a5e447e34d9a95c21f"
+    },
+    {
+      "name": "wind",
+      "channel": "Audio",
+      "authors": {
+        "SpritePilot": "Recording",
+        "leonelmail": "Recording"
+      },
+      "source": "https://www.spritepilot.com/free-game-assets/sound-effects/ambient",
+      "url": "https://www.spritepilot.com/free-assets/sound-effects/ambient/wind.ogg",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "sources": [
+        {
+          "file": "spritepilot/wind.ogg",
+          "source": "https://www.spritepilot.com/free-game-assets/sound-effects/ambient",
+          "author": "SpritePilot",
+          "licence": "CC0-1.0",
+          "sha256": "418aba3afa9b29da924ac1ade559eecd060bb52d5089af18b6ad7d3b3d5fa3a9"
+        },
+        {
+          "file": "freesound-public-previews/quiet-city-night.ogg",
+          "source": "https://freesound.org/people/leonelmail/sounds/427841/",
+          "author": "leonelmail",
+          "licence": "CC0-1.0",
+          "sha256": "ca04f82c2a831904401b5dceafd49ccae0296f3a37e0a1554b8fd670a4e7cfea"
+        }
+      ],
+      "originalBytes": 1507480,
+      "shippedBytes": 69839,
+      "path": "public/ambience/wind.ogg",
+      "modifications": "Trimmed, filtered, layered, blended tail into head and levelled as a loop",
+      "sha256": "8630e834c615fa4c9da90782cd689bbcebd51785ec0e4b8cff8e8f7bf04e8e0b"
+    },
+    {
+      "name": "auto",
+      "channel": "Audio",
+      "authors": {
+        "kalhan": "Recording"
+      },
+      "source": "https://freesound.org/people/kalhan/sounds/261051/",
+      "url": "https://cdn.freesound.org/previews/261/261051_2161107-lq.ogg",
+      "license": "CC-BY-4.0",
+      "attribution": true,
+      "redistribution": true,
+      "sources": [
+        {
+          "file": "freesound-public-previews/auto-rickshaw-start-idle-rev.ogg",
+          "source": "https://freesound.org/people/kalhan/sounds/261051/",
+          "author": "kalhan",
+          "licence": "CC-BY-4.0",
+          "sha256": "1363405e6b32fa25a3b50053e644e614240b9ee59be297e4edbbe20574af0abe"
+        }
+      ],
+      "originalBytes": 345686,
+      "shippedBytes": 69643,
+      "path": "public/ambience/auto.ogg",
+      "modifications": "Trimmed, filtered, layered, blended tail into head and levelled as a loop",
+      "sha256": "0c6917a86bf072f61277cf477e184abef9f890d99711c6fe5f56c05bb55b5b3d"
+    },
+    {
+      "name": "knock",
+      "channel": "Audio",
+      "authors": {
+        "rubberduck": "Recording"
+      },
+      "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+      "url": "https://opengameart.org/sites/default/files/100-CC0-wood-metal-SFX.zip",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "sources": [
+        {
+          "file": "rubberduck-wood/wood_hit_05.ogg",
+          "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+          "author": "rubberduck",
+          "licence": "CC0-1.0",
+          "sha256": "a6e1a4cfb65c4fc46248b3db84666275d466c2434c283028c7f0ce70035e75de"
+        }
+      ],
+      "originalBytes": 9553,
+      "shippedBytes": 6721,
+      "path": "public/sound/cues/knock.ogg",
+      "modifications": "Trimmed to the first contact, layered and levelled",
+      "sha256": "7f0c0fce1153b185e096ba7d16a648000217958120b3b2d27abccdf67785469b"
+    },
+    {
+      "name": "door-open",
+      "channel": "Audio",
+      "authors": {
+        "rubberduck": "Recording"
+      },
+      "source": "https://opengameart.org/content/100-cc0-sfx",
+      "url": "https://opengameart.org/sites/default/files/100-CC0-SFX_0.zip",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "sources": [
+        {
+          "file": "rubberduck-100/key_open_01.ogg",
+          "source": "https://opengameart.org/content/100-cc0-sfx",
+          "author": "rubberduck",
+          "licence": "CC0-1.0",
+          "sha256": "47f5317c0e76cb7e5873e24e9a4a6596e06454b7a278c103b3e07ab902001497"
+        },
+        {
+          "file": "rubberduck-100/door_open.ogg",
+          "source": "https://opengameart.org/content/100-cc0-sfx",
+          "author": "rubberduck",
+          "licence": "CC0-1.0",
+          "sha256": "62b42cdf0d8b25ef80c0f3bc815aa65977b78b20225481461ea134798172f59d"
+        },
+        {
+          "file": "rubberduck-wood/wood_squeak_01.ogg",
+          "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+          "author": "rubberduck",
+          "licence": "CC0-1.0",
+          "sha256": "c6c90e02993b2e044937f344351b417aeff6841aa4cd683f208d85ececf23392"
+        }
+      ],
+      "originalBytes": 62988,
+      "shippedBytes": 8755,
+      "path": "public/sound/cues/door-open.ogg",
+      "modifications": "Trimmed to the first contact, layered and levelled",
+      "sha256": "a89e47218c85e0cf24e6c30b8b8ad5fc9e6a890d00e5252101b5068aeadf7969"
+    },
+    {
+      "name": "door-close",
+      "channel": "Audio",
+      "authors": {
+        "rubberduck": "Recording"
+      },
+      "source": "https://opengameart.org/content/100-cc0-sfx",
+      "url": "https://opengameart.org/sites/default/files/100-CC0-SFX_0.zip",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "sources": [
+        {
+          "file": "rubberduck-100/door_close_01.ogg",
+          "source": "https://opengameart.org/content/100-cc0-sfx",
+          "author": "rubberduck",
+          "licence": "CC0-1.0",
+          "sha256": "9c779ae637542e5b9cdfdd62a93e611e116e60205ef68b5b244aaf69fbfaeba8"
+        },
+        {
+          "file": "rubberduck-100/metal_02.ogg",
+          "source": "https://opengameart.org/content/100-cc0-sfx",
+          "author": "rubberduck",
+          "licence": "CC0-1.0",
+          "sha256": "545c2d698e72e1a3f0f22407fc0567a1f1041d9dbeff528bef0947284b45fdf2"
+        }
+      ],
+      "originalBytes": 40216,
+      "shippedBytes": 7019,
+      "path": "public/sound/cues/door-close.ogg",
+      "modifications": "Trimmed to the first contact, layered and levelled",
+      "sha256": "b3dae7143044eb05e55e38329c3108c6039987de102dd2fff7293b661533d1b7"
+    },
+    {
+      "name": "chair",
+      "channel": "Audio",
+      "authors": {
+        "FlashTrauma": "Recording"
+      },
+      "source": "https://freesound.org/people/FlashTrauma/sounds/398276/",
+      "url": "https://cdn.freesound.org/previews/398/398276_2351866-lq.ogg",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "sources": [
+        {
+          "file": "freesound-public-previews/chair-on-patio.ogg",
+          "source": "https://freesound.org/people/FlashTrauma/sounds/398276/",
+          "author": "FlashTrauma",
+          "licence": "CC0-1.0",
+          "sha256": "6beede35afe0ea80671fa4f0669a789de6a95ea386b04edb492aefcf43fc24c9"
+        }
+      ],
+      "originalBytes": 230818,
+      "shippedBytes": 12582,
+      "path": "public/sound/cues/chair.ogg",
+      "modifications": "Trimmed to the first contact, layered and levelled",
+      "sha256": "e9ff81c244e5721f5b77bc700a880697c05226d52d20447f61e5aca3da76c9e5"
+    },
+    {
+      "name": "glass-down",
+      "channel": "Audio",
+      "authors": {
+        "rubberduck": "Recording"
+      },
+      "source": "https://opengameart.org/content/100-cc0-sfx",
+      "url": "https://opengameart.org/sites/default/files/100-CC0-SFX_0.zip",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "sources": [
+        {
+          "file": "rubberduck-100/dishes_01.ogg",
+          "source": "https://opengameart.org/content/100-cc0-sfx",
+          "author": "rubberduck",
+          "licence": "CC0-1.0",
+          "sha256": "9c37a0fd53d0e0c6349df181973a4c7deab40fc37c27e291dfc54830faa1e42c"
+        },
+        {
+          "file": "rubberduck-100-2/sfx100v2_wood_hit_02.ogg",
+          "source": "https://opengameart.org/content/100-cc0-sfx-2",
+          "author": "rubberduck",
+          "licence": "CC0-1.0",
+          "sha256": "7ff0c18fafb7d025addb5d3cb586444842d8281ca9ed265eb2ac7213fa754b8a"
+        }
+      ],
+      "originalBytes": 43557,
+      "shippedBytes": 8961,
+      "path": "public/sound/cues/glass-down.ogg",
+      "modifications": "Trimmed to the first contact, layered and levelled",
+      "sha256": "96cb13ad6bd3082707d2e121e85ce71dd04987a4d6afc84518b3505d882ba252"
+    },
+    {
+      "name": "phone-table",
+      "channel": "Audio",
+      "authors": {
+        "metaxis": "Recording"
+      },
+      "source": "https://freesound.org/people/metaxis/sounds/708216/",
+      "url": "https://cdn.freesound.org/previews/708/708216_5629697-lq.ogg",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "sources": [
+        {
+          "file": "freesound-public-previews/phone-on-wood.ogg",
+          "source": "https://freesound.org/people/metaxis/sounds/708216/",
+          "author": "metaxis",
+          "licence": "CC0-1.0",
+          "sha256": "c50aad2744f976d86396018931eeaab0ac35fcd9251ae414b493d2c9027e0577"
+        }
+      ],
+      "originalBytes": 25268,
+      "shippedBytes": 6300,
+      "path": "public/sound/cues/phone-table.ogg",
+      "modifications": "Trimmed to the first contact, layered and levelled",
+      "sha256": "5a5d34609a0c7f4e03835fcdd48f8d489baf21d3427b4b52e4cac8e2a2a90328"
+    },
+    {
+      "name": "smash",
+      "channel": "Audio",
+      "authors": {
+        "rubberduck": "Recording"
+      },
+      "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+      "url": "https://opengameart.org/sites/default/files/sfx_breaking_and_falling.zip",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "sources": [
+        {
+          "file": "rubberduck-break/bfh1_wood_breaking_01.ogg",
+          "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+          "author": "rubberduck",
+          "licence": "CC0-1.0",
+          "sha256": "24e84b95c0fc94a1a5fb9e04edcdabbbfed987e787fcbd9c55c4651ced5c37f8"
+        },
+        {
+          "file": "rubberduck-break/bfh1_glass_breaking_02.ogg",
+          "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+          "author": "rubberduck",
+          "licence": "CC0-1.0",
+          "sha256": "35dcb1dc69338bad745e1cd56c676d04e4afb6687b9aa6d05ba83a255252747b"
+        },
+        {
+          "file": "rubberduck-break/bfh1_glass_falling_01.ogg",
+          "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+          "author": "rubberduck",
+          "licence": "CC0-1.0",
+          "sha256": "444d1d351eada5c0b8849420dd09fcd95024e28fc7423b3f41effd0df1729337"
+        },
+        {
+          "file": "rubberduck-break/bfh1_wood_falling_02.ogg",
+          "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+          "author": "rubberduck",
+          "licence": "CC0-1.0",
+          "sha256": "8f72d144e2cd9058ee8e81ff6f27f936e5d33008b3580d6b6c02d58fa4268a59"
+        }
+      ],
+      "originalBytes": 74240,
+      "shippedBytes": 11478,
+      "path": "public/sound/cues/smash.ogg",
+      "modifications": "Trimmed to the first contact, layered and levelled",
+      "sha256": "420ee38695fdefcead5b9384b67e60a418cdbd5605d26a35ab07a6602c9bb6b8"
+    },
+    {
+      "name": "copier",
+      "channel": "Audio",
+      "authors": {
+        "joedeshon": "Recording"
+      },
+      "source": "https://freesound.org/people/joedeshon/sounds/388404/",
+      "url": "https://cdn.freesound.org/previews/388/388404_1218676-lq.ogg",
+      "license": "CC-BY-4.0",
+      "attribution": true,
+      "redistribution": true,
+      "sources": [
+        {
+          "file": "freesound-public-previews/copy-machine.ogg",
+          "source": "https://freesound.org/people/joedeshon/sounds/388404/",
+          "author": "joedeshon",
+          "licence": "CC-BY-4.0",
+          "sha256": "300d05cfd0549a46cd3ca8ca7ee4d49558ce076ebbce8cc4d3df219a2d7d935b"
+        }
+      ],
+      "originalBytes": 195368,
+      "shippedBytes": 64745,
+      "path": "public/sound/cues/copier.ogg",
+      "modifications": "Trimmed to the first contact, layered and levelled",
+      "sha256": "5fc52d4f956bfa75c609a3b59189664107e7bd0770c79bfb2b9e3d2e9b51da1f"
+    },
+    {
+      "name": "rat",
+      "channel": "Audio",
+      "authors": {
+        "egomassive": "Recording"
+      },
+      "source": "https://freesound.org/people/egomassive/sounds/536753/",
+      "url": "https://cdn.freesound.org/previews/536/536753_1415754-lq.ogg",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "sources": [
+        {
+          "file": "freesound-public-previews/rat-squeak.ogg",
+          "source": "https://freesound.org/people/egomassive/sounds/536753/",
+          "author": "egomassive",
+          "licence": "CC0-1.0",
+          "sha256": "8e0f01e133eb638369b0742a8714f5a2b3b6d226ca3498925800aa60dbe7828d"
+        }
+      ],
+      "originalBytes": 8304,
+      "shippedBytes": 10312,
+      "path": "public/sound/cues/rat.ogg",
+      "modifications": "Trimmed to the first contact, layered and levelled",
+      "sha256": "e1301535b43336faa7cfbac9b1c0c1208ff08e5553be89b93ef92b2f97d0049e"
+    },
+    {
+      "name": "siren",
+      "channel": "Audio",
+      "authors": {
+        "TuneSeeker": "Recording"
+      },
+      "source": "https://freesound.org/people/TuneSeeker/sounds/802079/",
+      "url": "https://cdn.freesound.org/previews/802/802079_14408616-lq.ogg",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "sources": [
+        {
+          "file": "freesound-public-previews/distant-siren.ogg",
+          "source": "https://freesound.org/people/TuneSeeker/sounds/802079/",
+          "author": "TuneSeeker",
+          "licence": "CC0-1.0",
+          "sha256": "5f62f1babcb2744bc989660c4485d6f492919561a464f1bba61617fe31952217"
+        }
+      ],
+      "originalBytes": 187067,
+      "shippedBytes": 58861,
+      "path": "public/sound/cues/siren.ogg",
+      "modifications": "Trimmed to the first contact, layered and levelled",
+      "sha256": "dbbca71ef7b289f9276ec8cb2e0cc8799ea9ee3efdb68415eb504478555d7f18"
+    },
+    {
+      "name": "drawer",
+      "channel": "Audio",
+      "authors": {
+        "rubberduck": "Recording"
+      },
+      "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+      "url": "https://opengameart.org/sites/default/files/100-CC0-wood-metal-SFX.zip",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "sources": [
+        {
+          "file": "rubberduck-wood/wood_squeak_01.ogg",
+          "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+          "author": "rubberduck",
+          "licence": "CC0-1.0",
+          "sha256": "c6c90e02993b2e044937f344351b417aeff6841aa4cd683f208d85ececf23392"
+        },
+        {
+          "file": "rubberduck-wood/wood_close_01.ogg",
+          "source": "https://opengameart.org/content/100-cc0-metal-and-wood-sfx",
+          "author": "rubberduck",
+          "licence": "CC0-1.0",
+          "sha256": "e4cbbaa6331b42a32cc3a63d643f4849c65c39a45e7c57d568eb1790619af06d"
+        }
+      ],
+      "originalBytes": 40110,
+      "shippedBytes": 9298,
+      "path": "public/sound/cues/drawer.ogg",
+      "modifications": "Trimmed to the first contact, layered and levelled",
+      "sha256": "aae5fce4da8dff49e2982ce40c1e05c82a406518f988306aa0a04665d761ba3a"
+    },
+    {
+      "name": "zip",
+      "channel": "Audio",
+      "authors": {
+        "Mildly Useless": "Recording"
+      },
+      "source": "https://www.mildlyuseless.com/res/foley-zipper",
+      "url": "https://www.mildlyuseless.com/res/sfx/foley/foley-zipper.wav",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "sources": [
+        {
+          "file": "mildly-useless/foley-zipper.wav",
+          "source": "https://www.mildlyuseless.com/res/foley-zipper",
+          "author": "Mildly Useless",
+          "licence": "CC0-1.0",
+          "sha256": "7de19117e79ef1d501c7027e27f3691429c68b3b913be2bba481addac08f6925"
+        }
+      ],
+      "originalBytes": 40616,
+      "shippedBytes": 9160,
+      "path": "public/sound/cues/zip.ogg",
+      "modifications": "Trimmed to the first contact, layered and levelled",
+      "sha256": "16ac3af7874e5165e4e9ee881016e36fef36f029d8b142f6448e0479508b678c"
+    },
+    {
+      "name": "paper",
+      "channel": "Audio",
+      "authors": {
+        "rubberduck": "Recording"
+      },
+      "source": "https://opengameart.org/content/100-cc0-sfx",
+      "url": "https://opengameart.org/sites/default/files/100-CC0-SFX_0.zip",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "sources": [
+        {
+          "file": "rubberduck-100/paper_01.ogg",
+          "source": "https://opengameart.org/content/100-cc0-sfx",
+          "author": "rubberduck",
+          "licence": "CC0-1.0",
+          "sha256": "b2b2b55e44761c7a45283bce0196f41f72207180fb08c970d7dcf93b705d280c"
+        },
+        {
+          "file": "rubberduck-100/paper_02.ogg",
+          "source": "https://opengameart.org/content/100-cc0-sfx",
+          "author": "rubberduck",
+          "licence": "CC0-1.0",
+          "sha256": "4d0c68b367bd3fbdf9817e764908e5524b2cad6536eb0911fc74f6ab4f60c50a"
+        }
+      ],
+      "originalBytes": 52734,
+      "shippedBytes": 9887,
+      "path": "public/sound/cues/paper.ogg",
+      "modifications": "Trimmed to the first contact, layered and levelled",
+      "sha256": "39214e50e3a124facdba753cdd4ba8d67831560c1f4534aafa3be15703bad3ff"
+    },
+    {
+      "name": "caught",
+      "channel": "Audio",
+      "authors": {
+        "rubberduck": "Recording",
+        "Kenney": "Recording"
+      },
+      "source": "https://opengameart.org/content/100-cc0-sfx-2",
+      "url": "https://opengameart.org/sites/default/files/sfx_100_v2.zip",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "sources": [
+        {
+          "file": "rubberduck-100-2/sfx100v2_wood_hit_02.ogg",
+          "source": "https://opengameart.org/content/100-cc0-sfx-2",
+          "author": "rubberduck",
+          "licence": "CC0-1.0",
+          "sha256": "7ff0c18fafb7d025addb5d3cb586444842d8281ca9ed265eb2ac7213fa754b8a"
+        },
+        {
+          "file": "kenney_impactsounds/impactMetal_medium_000.ogg",
+          "source": "https://kenney.nl/assets/impact-sounds",
+          "author": "Kenney",
+          "licence": "CC0-1.0",
+          "sha256": "a96f879fec0864a8938e0c745b6996a6c5679c16a234ce31a01cc995e8401003"
+        }
+      ],
+      "originalBytes": 15350,
+      "shippedBytes": 5902,
+      "path": "public/sound/cues/caught.ogg",
+      "modifications": "Trimmed to the first contact, layered and levelled",
+      "sha256": "9cc49230c454f9da304d505277808ffce320a456b337db33b8403d22f66416ac"
+    },
+    {
+      "name": "click",
+      "channel": "Audio",
+      "authors": {
+        "Kenney": "Recording"
+      },
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "url": "https://cdn.jsdelivr.net/gh/rowink/CC0-Sounds-Web@main/public/sounds/kenney_interfacesounds/Audio/select_001.ogg",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "sources": [
+        {
+          "file": "kenney_interfacesounds/select_001.ogg",
+          "source": "https://kenney.nl/assets/interface-sounds",
+          "author": "Kenney",
+          "licence": "CC0-1.0",
+          "sha256": "aec0c31ea934a35936ae0d2ab8fac8123c93aa5647f935853a58dbaf90278b7a"
+        }
+      ],
+      "originalBytes": 5468,
+      "shippedBytes": 3727,
+      "path": "public/sound/cues/click.ogg",
+      "modifications": "Trimmed to the first contact, layered and levelled",
+      "sha256": "2c8a2734870fd8c4fed759063cd287d1e4de808d04f2e30daf33c3ef723788f1"
+    },
+    {
+      "name": "goal",
+      "channel": "Audio",
+      "authors": {
+        "Kenney": "Recording"
+      },
+      "source": "https://kenney.nl/assets/interface-sounds",
+      "url": "https://cdn.jsdelivr.net/gh/rowink/CC0-Sounds-Web@main/public/sounds/kenney_interfacesounds/Audio/confirmation_001.ogg",
+      "license": "CC0-1.0",
+      "attribution": false,
+      "redistribution": true,
+      "sources": [
+        {
+          "file": "kenney_interfacesounds/confirmation_001.ogg",
+          "source": "https://kenney.nl/assets/interface-sounds",
+          "author": "Kenney",
+          "licence": "CC0-1.0",
+          "sha256": "063564703b6094d70718a3e787a55cc9141611e4ecd6b6637f8828f79b4a8c3a"
+        }
+      ],
+      "originalBytes": 8968,
+      "shippedBytes": 4402,
+      "path": "public/sound/cues/goal.ogg",
+      "modifications": "Trimmed to the first contact, layered and levelled",
+      "sha256": "1ad94e89983b1e3fbbecef3a035202d85b1cc0e791e60ab2a50ea04c14a9d400"
+    },
+    {
+      "name": "Chai seller",
+      "channel": "resident model",
+      "authors": {
+        "bhagathartworks": "Model"
+      },
+      "source": "https://sketchfab.com/3d-models/1cc73ba7749f4313b5d9d3ea15d890e1",
+      "url": "https://sketchfab.com/3d-models/1cc73ba7749f4313b5d9d3ea15d890e1",
+      "buildScript": "tools/chai_seller_blender.py",
+      "license": "CC-BY-4.0",
+      "attribution": true,
+      "redistribution": true,
+      "originalBytes": 2614980,
+      "sourceSha256": "bfd33edc595ebaca02ebd26360bd717ce1bd09ffea6a706ba523124f73d77a55",
+      "shippedBytes": 1179800,
+      "resolution": "1K",
+      "path": "public/props/chai-seller.glb",
+      "sha256": "3014f629192924a70ff48951e8fbc8d04d89975d682eadb11073a5b7e3e1588b",
+      "modifications": "Posed standing still and made static; skeleton and animation removed"
     }
   ],
   "vehicleBakeInputs": {
@@ -65049,76 +65768,68 @@
   ],
   "characterModels": {
     "kabir": {
-      "source": "tools/portraits_blender.py",
+      "source": "tools/leads.py",
       "author": "Karm Kaand",
-      "license": "See underlying character atlas licences and in-game credits",
-      "base": {
-        "student-strap.babylon": "99bd49823b80ef923b57649446a255c656b2280e6ae22b29f926af665295fd41"
-      },
-      "modifications": "Resculpted brow, cheek, nose and jaw volumes. Attached fine hair guides to the original rig.",
+      "license": "CC-BY-4.0",
+      "redistribution": false,
+      "modifications": "An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.",
+      "underlyingSources": [
+        {
+          "title": "MakeHuman base mesh, targets and system assets",
+          "author": "MakeHuman Community",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html"
+        },
+        {
+          "title": "Universal Animation Library Standard",
+          "author": "Quaternius",
+          "license": "CC0-1.0",
+          "url": "https://quaternius.itch.io/universal-animation-library"
+        },
+        {
+          "title": "ICT-FaceKit face model",
+          "author": "USC Institute for Creative Technologies",
+          "license": "MIT",
+          "url": "https://github.com/ICT-VGL/ICT-FaceKit"
+        },
+        {
+          "title": "Light skin male bronze (hands and arms)",
+          "author": "MargaretToigo",
+          "license": "CC0-1.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/skins02.html"
+        },
+        {
+          "title": "Tennis shoes",
+          "author": "punkduck",
+          "license": "CC-BY-3.0",
+          "url": "https://static.makehumancommunity.org/assets/assetpacks/shoes02.html"
+        }
+      ],
       "files": [
         {
           "path": "public/people/kabir.babylon",
-          "shippedBytes": 6010786,
-          "sha256": "ac7ea02ec4552e871d74fd6c69d9beb782efd15bfcbac0571b2a5b71a3f22ed6"
+          "shippedBytes": 6295734,
+          "sha256": "9039d7bbae203876c91af2cdee0e1165a32a1ed9d21773ec86d621fc3f5d720b"
         },
         {
           "path": "public/people/kabir.bin",
-          "shippedBytes": 2980884,
-          "sha256": "741224919f8ddd72cd61dda3d7b79dbbb9adc300c52e87f7a15de602834cf07a"
+          "shippedBytes": 7002398,
+          "sha256": "b3d37134882eaa3969da51b4ab577e8d74b10c2fa8dd8c30eaed47a101b664f0"
         }
       ],
-      "localBlendSha256": "67fa275677443d5dc34ac5c2d0a67ce4b81fcb198130633f524f4a452ebc23e2",
-      "blenderTriangles": {
-        "solid": 266328,
-        "strands": 2760,
-        "frames": 4848,
-        "earphones": 528,
-        "curls": 323700,
-        "moustache": 1992,
-        "Hair and stubble guides": 247568
-      },
-      "accessories": {
-        "script": "tools/kabir_model.py",
-        "edits": "Fitted TBM Glasses Frames 01, authored curls, wired earphones and young moustache.",
-        "author": "spamrakuen",
-        "license": "CC0-1.0",
-        "source": "https://static.makehumancommunity.org/assets/assetpacks/glasses01.html",
-        "sha256": "f5e1c2d23416cbf62280c4fa2b92c3aa1a2127edeb774b928d41788fb4b13ed8"
-      },
-      "transfer": {
-        "master": "male",
-        "script": "tools/fit_cast.py",
-        "indexOrder": "tools/order_cast.mjs",
-        "tool": "meshoptimizer 1.3.0 (MIT)",
-        "source": "https://github.com/zeux/meshoptimizer",
-        "edits": "Transfer the Studio face depth to the existing rig, retaining vertex indices, weights, UVs and facial actions. Reorder opaque triangles only.",
-        "cache": {
-          "solid": {
-            "triangles": 11101,
-            "LRU16": [
-              19642,
-              8071
-            ],
-            "LRU32": [
-              17192,
-              7692
-            ],
-            "applied": true
-          },
-          "curls": {
-            "triangles": 53950,
-            "LRU16": [
-              29050,
-              29050
-            ],
-            "LRU32": [
-              29050,
-              29050
-            ],
-            "applied": false
-          }
-        }
+      "carriedMotion": {
+        "clips": [
+          "freehang",
+          "hardland",
+          "roll",
+          "cover"
+        ],
+        "source": "https://www.mixamo.com",
+        "author": "Adobe Mixamo",
+        "license": "Mixamo royalty-free",
+        "redistribution": false,
+        "permission": "The contributor states they have permission to use Mixamo (1 January 2027). No written copy on file.",
+        "modifications": "Taken from the earlier kabir.babylon and fitted to the new body."
       }
     },
     "ira": {
@@ -65183,81 +65894,36 @@
       ]
     },
     "ira-father": {
-      "source": "tools/portraits_blender.py",
-      "author": "Karm Kaand",
-      "license": "See underlying character atlas licences and in-game credits",
-      "base": {
-        "public/people/ira-father.babylon": "6521c597eeb3446f1e5a838339ff8b304f4ace89863106f61f6cd2b551749061",
-        "public/people/ira-father.bin": "0ad51e5cd92f9f975c0d415630a4df94918dbdbecab546b0e4c389d20deb3307"
-      },
-      "modifications": "Resculpted brow, cheek, nose and jaw volumes. Attached fine hair guides to the original rig.",
+      "source": "tools/ira_father.py",
+      "author": "abrarrajput",
+      "license": "CC-BY-4.0",
+      "modifications": "Looks unchanged. Skin hidden by clothes removed, pictures laid side by side, arms raised to the clips' starting pose, fitted to the game's skeleton and movements.",
+      "underlyingSources": [
+        {
+          "title": "Nawaz Sharif - 3D Character Model",
+          "author": "abrarrajput",
+          "license": "CC-BY-4.0",
+          "url": "https://sketchfab.com/3d-models/3755bca3b7f14c5d9d9e60dc70b4b5d2"
+        },
+        {
+          "title": "Idle and walk",
+          "author": "Adobe Mixamo",
+          "license": "Mixamo royalty-free",
+          "url": "https://helpx.adobe.com/creative-cloud/faq/mixamo-faq.html"
+        }
+      ],
       "files": [
         {
           "path": "public/people/ira-father.babylon",
-          "shippedBytes": 1043291,
-          "sha256": "85ed8c77ec3c02026539abbd52a5f9c110c7561c2299414997efc2de817162db"
+          "shippedBytes": 2118242,
+          "sha256": "59ae54ae6153efed1a144733b1a49409ffc7e012f691a698bec1cf55c247deca"
         },
         {
           "path": "public/people/ira-father.bin",
-          "shippedBytes": 3035024,
-          "sha256": "fdb8e5fb46ed172f3a6170a877f752f6895c21bceda12a1ee4532a4c38e338ff"
+          "shippedBytes": 2997676,
+          "sha256": "d320a6937321304704642c27ef806d424e96d2e0aae28d2e942cfaf47dd28e26"
         }
-      ],
-      "localBlendSha256": "0435b1df5bf872fb475cd7589bd3711f476f71a7f4057fa547946cb90899bfda",
-      "blenderTriangles": {
-        "face": 214848,
-        "solid": 397872,
-        "strands": 8295,
-        "eyes": 4128,
-        "glass": 256,
-        "Hair and stubble guides": 194528
-      },
-      "transfer": {
-        "master": "male",
-        "script": "tools/fit_cast.py",
-        "indexOrder": "tools/order_cast.mjs",
-        "tool": "meshoptimizer 1.3.0 (MIT)",
-        "source": "https://github.com/zeux/meshoptimizer",
-        "edits": "Transfer the Studio face depth to the existing rig, retaining vertex indices, weights, UVs and facial actions. Reorder opaque triangles only.",
-        "cache": {
-          "face": {
-            "triangles": 8952,
-            "LRU16": [
-              12757,
-              6112
-            ],
-            "LRU32": [
-              11155,
-              5784
-            ],
-            "applied": true
-          },
-          "solid": {
-            "triangles": 16579,
-            "LRU16": [
-              27875,
-              12010
-            ],
-            "LRU32": [
-              24720,
-              11479
-            ],
-            "applied": true
-          },
-          "eyes": {
-            "triangles": 172,
-            "LRU16": [
-              189,
-              116
-            ],
-            "LRU32": [
-              130,
-              97
-            ],
-            "applied": true
-          }
-        }
-      }
+      ]
     },
     "guard": {
       "source": "tools/portraits_blender.py",
@@ -65784,5 +66450,47 @@
         "sha256": "d9c269307e10475541eadeb8c0a4f31a849973afecc8f53ea449de5281a7350a"
       }
     }
-  }
+  },
+  "bundledImages": [
+    {
+      "name": "Smartphone (Cozy Electronics Kit)",
+      "author": "Grab3D",
+      "source": "https://grab3d.com/models/electronics/smartphone/",
+      "url": "https://grab3d.com/dl/smartphone/smartphone.glb",
+      "licenseEvidence": "https://grab3d.com/dl/smartphone/manifest.json",
+      "license": "CC0-1.0",
+      "redistribution": true,
+      "path": "src/phone-assets/handset.webp",
+      "modifications": "Removed decorative tiles, tinted the original housing and glass, rendered the 4,294-triangle model in Blender, and encoded transparent WebP. The live UI adds the front camera to the glass.",
+      "sourceSha256": "92ae6687a5c6412c0c577a908d177b767c5e94f27814a656be9b16029f7c5352",
+      "sha256": "a99376c683fdda20b8a1c95ea5d64e3d2312961e211926db249b10ee9f7f93b6"
+    },
+    {
+      "name": "Manu contact portrait",
+      "author": "Karm Kaand project archive",
+      "source": "docs/archive/story/pictures/manu.jpg",
+      "license": "Project-supplied art for in-project reuse",
+      "path": "src/phone-assets/manu.webp",
+      "modifications": "Cropped head and shoulders and encoded at 192 \u00d7 192 WebP.",
+      "sha256": "3ece0001be8c8075f2596fa82011bcab9f90a7f4f2f74662d763b6e213cf62b9"
+    },
+    {
+      "name": "Ira contact portrait",
+      "author": "Karm Kaand project archive",
+      "source": "docs/archive/story/pictures/ira.jpg",
+      "license": "Project-supplied art for in-project reuse",
+      "path": "src/phone-assets/ira.webp",
+      "modifications": "Cropped the frontal face from the character sheet and encoded at 192 \u00d7 192 WebP.",
+      "sha256": "3231c670e3a458a4dac1a2221a0eb0be92f952e8e47eb91118d21981d48af32f"
+    },
+    {
+      "name": "Kabir\u2019s lane wallpaper",
+      "author": "Karm Kaand project archive",
+      "source": "docs/archive/story/pictures/lane-night.jpg",
+      "license": "Project-supplied art for in-project reuse",
+      "path": "src/phone-assets/lane.webp",
+      "modifications": "Cropped a 520 \u00d7 1024 portrait from the archived lane scene for the lock-screen wallpaper and encoded it as WebP.",
+      "sha256": "e21be984ad6e8cf9da0d56e39bde24ebfd478a194c50e575b5472b8a82c22af4"
+    }
+  ]
 }

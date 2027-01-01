@@ -314,6 +314,7 @@ export function installMission(scene, camera, data, options = {}) {
       const slab = options.preserveEntry ? 0 : options.motor?.state.height ?? 0, rise = options.motor?.state.rise ?? 0
       pos.y += (slab + rise + eye - pos.y) * (reduced?.matches ? 1 : Math.min(1, dt * 7))
       if (state.caught) {
+        options.playCue?.('caught')
         options.motor?.stop()
         release()
         failPitch = camera.rotation.x

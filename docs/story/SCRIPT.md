@@ -67,9 +67,11 @@ This file is the source of truth for the game’s story, chapter order, dialogue
 
 **C010 · Ira** — [curious] Kabir?  
 **C020 · Kabir** — [slightly nervous] Haan. Itni jaldi pehchaana?  
-**C030 · Ira** — [lightly amused] Main road cross kar rahi thi. Tumne mujhe dekh ke phone ulta kar diya.  
+**C030 · Ira** — [with a smile] Maine bola tha na, jo sabse zyada nervous dikhega usse poochhungi. Tumne mujhe dekhte hi phone ulta kar diya.  
 **C040 · Kabir** — [a little too quickly] Screen pe dhoop pad rahi thi.  
-**C050 · Ira** — [playfully] Achha. Ek sach do, ek sach lo. Main pehle bolun?
+**C040a · Ira** — [low, amused] Achha? Dhoop ne kaan bhi laal kar diye?  
+**C040b · Kabir** — [caught, half a laugh] Itna pata chal raha hai?  
+**C050 · Ira** — [warm, a pause before the question] Thoda sa. Ek sach do, ek sach lo. Tum shuru karoge, ya main?
 
 **On-screen goal:** Date enjoy karo.
 
@@ -77,19 +79,31 @@ This file is the source of truth for the game’s story, chapter order, dialogue
 
 | Kabir | Ira |
 | --- | --- |
-| **C061** — [hesitant] Tumne poochha nahi, par bata deta hoon… mere thirty-eight aaye. | **C062** — [pleasantly surprised] Khud bata diya? Achha. Ab mera sach. [matter-of-fact] Mere Papa Sanjeevani exam office mein kaam karte hain. |
-| **C063** — [trying to sound casual] Sach? Main bilkul nervous nahi hoon. | **C064** — [dryly] Tumne abhi tak cup ki plate nahi chhodi. |
+| **C061** — [hesitant] Tumne poochha nahi, par bata deta hoon… mere thirty-eight aaye. | **C062** — [warm, then matter-of-fact] Achha laga ki tumne khud bataya. Ab meri baari. Mere Papa Sanjeevani exam office mein kaam karte hain. |
+| **C063** — [trying to sound casual] Sach? Main bilkul nervous nahi hoon. | **C064** — [low, dry] Haan, phone ulta karna toh tumhara style hai. |
 | **C065** — [feigning confidence] Main topper hoon. | **C066** — [deadpan] Achha. Kis cheez mein? |
 
-*Only the honest reply advances. On C062, Kabir’s hand stops turning the cup. The stall noise recedes for a beat. The goal changes to “Baatein nikalwao,” and the Shak meter appears.*
+*The honest reply plays C061, C061a, C061b, C062, C067, C068.*
+
+**C061a · Ira** — [surprised and teasing] “Marks ki baat nahi karenge.” Yeh toh tumne bola tha.  
+**C061b · Kabir** — [plainly] Haan. Tum poochhti, toh shayad jhooth bol deta.  
+**C067 · Kabir** — [perks up] Exam office? Matlab, jahan paper…  
+**C068 · Ira** — [smiles, watching how he answers] Haan. Office ka naam lete hi sabko papers yaad aa jaate hain. Waise, tumhare Papa kya karte hain?
+
+*Only the honest reply advances. The Shak meter appears with the first choice. On C062, Kabir’s hand stops turning the cup and the stall noise recedes for a beat. The goal changes to “Baatein nikalwao” on C067.*
 
 **Second reply · Rao’s work**
 
 | Kabir | Ira |
 | --- | --- |
-| **C071** — [too eager] Uncle ghar pe bhi exam ke papers laate hain? | **C072** — [wary] Tum hamesha itni jaldi doosre sawaal pe aa jaate ho? |
+| **C071** — [too eager] Uncle ghar pe bhi exam ke papers laate hain? | **C072** — [smile fades] Maine tumhare Papa ke baare mein poochha tha. |
 | **C073** — [conversational] Mere Papa toh dukaan ka hisaab bhi khaane ki mez pe karte hain. | **C074** — [casually] Mere Papa ki alag study hai. Usme unko ek file bhi idhar se udhar nahi chahiye. |
 | **C075** — [trying to be funny] Toh tumhe paper pehle mil jaata hoga? | **C076** — [weary] Yeh joke school se sun rahi hoon. Agla. |
+
+*After C074:*
+
+**C077 · Kabir** — [smiling] Aur tum? Tumhari mez pe bhi sab apni jagah pe hota hai?  
+**C078 · Ira** — [smiles into her glass] Meri mez pe toh pehle jagah dhoondhni padti hai.
 
 *C073 advances. The other replies raise suspicion and return to the choice if there’s room left on the meter.*
 
@@ -100,13 +114,19 @@ This file is the source of truth for the game’s story, chapter order, dialogue
 **C082 · Mummy** — [gently] Haan. Doon phone?  
 **C083 · Kabir** — [a slight hesitation] Nahi. Main ghar jaake karta hoon.
 
+*Answered or missed, the call leads here:*
+
+**C084 · Ira** — [warm, gives him room] Sab theek?  
+**C085 · Kabir** — [trying to keep it small] Papa ne scooter bech diya. Meri fees ke liye.  
+**C086 · Ira** — [a beat, gently brings back the game] Ek aur sach. Do tumhare, ek mera. Kya poochhoge?
+
 **Third reply · Seeing her again**
 
 | Kabir | Ira |
 | --- | --- |
 | **C091** — [too casual] Agli baar tumhare ghar chalein? | **C092** — [guarded] Abhi toh yahaan ki chai bhi baaki hai. |
-| **C093** — [sincerely] Agli baar mock saath mein dekhte hain? Pehle meri galtiyaan. | **C094** — [warming up] Haan, mera bhi dekhna. Ek sawaal mein gyaarah minute laga diye maine. |
-| **C095** — [overconfident] Main tumhe padha doon? | **C096** — [dryly amused] Sir, pehle apna paper toh le aao. |
+| **C093** — [sincerely] Agli baar mock saath mein dekhte hain? Pehle meri galtiyaan. | **C094** — [warms up, smiles at the end] Haan, mera bhi dekhna. Ek sawaal mein gyaarah minute laga diye maine. Lo, ab barabar. |
+| **C095** — [overconfident] Main tumhe padha doon? | **C096** — [cool, a little dry] Tuition chahiye hogi toh bol doongi, sir. |
 
 *C093 advances. The other replies raise suspicion. If Shak fills at any point, Ira sets her cup down and leaves. Show **KAAND HO GAYA** and retry the date.*
 
@@ -121,6 +141,8 @@ This file is the source of truth for the game’s story, chapter order, dialogue
 **C100 · Ira** — [genuinely surprised] Tum bhi Margin mein ho?  
 **C110 · Kabir** — [surprised, then relaxed] Haan. Shaam wala batch. Tum?  
 **C120 · Ira** — [casually] Dopahar. Tum log aate ho tab tak main nikal chuki hoti hoon.  
+**C120a · Kabir** — [working it out] Toh ab tak bas timing kharaab thi?  
+**C120b · Ira** — [slow, with a smile] Lagta toh hai. Ab kya karoge?  
 **C130 · Kabir** — [lightly teasing] Toh tumhara gyaarah minute wala sawaal kab dekhun?  
 **C140 · Ira** — [warmly] Kal shaam chhat pe aa jao. Mera paper main laaungi. Tum apna le aana.  
 **C150 · Kabir** — [a little self-conscious] Marks dikh rahe honge.  

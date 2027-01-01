@@ -1,7 +1,8 @@
 import './objective.css'
 import { directions } from './directions.js'
 
-export function mountSaveNotice() {
+/** guest: the website drops a guest's progress after the visit, so the notice must not say it is saved. */
+export function mountSaveNotice(guest = () => false) {
   const notice=document.createElement('div')
   notice.id='stage-save'
   notice.hidden=true
@@ -9,7 +10,7 @@ export function mountSaveNotice() {
   document.body.append(notice)
   let timer
   return label=>{
-    notice.textContent='✓  Saved  ·  '+label
+    notice.textContent=guest() ? 'Not signed in  ·  progress is not kept' : '✓  Saved  ·  '+label
     notice.hidden=false
     clearTimeout(timer)
     timer=setTimeout(()=>{notice.hidden=true},3200)
@@ -40,7 +41,6 @@ export function mountObjective({name, camera, exits, guardAt, studyAt, meeting, 
       if (next===name && mode!=='travel') {
         if (meeting && (mode==='date'||mode==='walk')) {
           point=meeting.at
-          if (name==='rooftop') task.textContent='Cross the terrace and talk to Ira.'
         } else if (mode==='guard') point=guardAt
         else if (mode === 'read' || mode === 'walk') point=studyAt()
         else if (mode==='match') task.textContent='Open your phone (P) and read Ira’s match.'

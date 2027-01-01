@@ -7,7 +7,7 @@ const SUN = [Math.sin(LANDING.facing), Math.cos(LANDING.facing)]
 const FACE_SUN = Math.atan2(-SUN[0], -SUN[1]) // people face -z at yaw 0
 
 export function createRoofFilm(scene, view, ira, kabir) {
-  let film, spot, running, voice
+  let film, spot, running, voice, speaker
   const eyes = (person) => person.root.position.add(new Vector3(0, spot.eyes, 0))
   const sunset = person => eyes(person).add(new Vector3(SUN[0] * 30, 6, SUN[1] * 30))
   const cut = name => {
@@ -15,7 +15,12 @@ export function createRoofFilm(scene, view, ira, kabir) {
     running = name
     film.shot(spot[name])
   }
-  scene.onBeforeRenderObservable.add(() => { if (spot) ira.speak(Boolean(voice && !voice.paused && !voice.ended)) })
+  scene.onBeforeRenderObservable.add(() => {
+    if (!spot) return
+    const heard = Boolean(voice && !voice.paused && !voice.ended)
+    ira.speak(heard && speaker === 'Ira')
+    kabir.speak(heard && speaker === 'Kabir')
+  })
   return {
     async open(where) {
       film ??= createCinema(scene, view)
@@ -36,7 +41,8 @@ export function createRoofFilm(scene, view, ira, kabir) {
       await film.fromBlack(900)
     },
     show({ who, step, last }, clip) {
-      voice = who === 'Ira' ? clip : null
+      voice = clip
+      speaker = who
       // They talk to each other; the first and last words belong to the view.
       ira.lookAt(last || step === 3 ? sunset(ira) : eyes(kabir))
       kabir.lookAt(last ? sunset(kabir) : eyes(ira))

@@ -3,56 +3,81 @@ import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData.js'
 import { Vector3 } from '@babylonjs/core/Maths/math.vector.js'
 import { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial.js'
 import { Texture } from '@babylonjs/core/Materials/Textures/texture.js'
-import backpack from './props/bag-b.json' with { type: 'json' }
 
 const hook = [-.62, 1.22, 4.62]
 const chair = { at: [.08, 3.63], use: [.05, 3.03], yaw: .22, eye: 1.21 }
 const bed = { at: [-2.22, 3.44], use: [-1.55, 3.44], yaw: 0, eye: .71 }
 
+/** His backpack in two shapes made by tools/leads_backpack.py: skinned on his back, and as it hangs on the hook. */
+export async function loadBackpack(scene, actor, assetRoot) {
+  const response = await fetch(assetRoot + 'kabir-backpack.json')
+  if (!response.ok) throw new Error('Missing backpack')
+  const data = await response.json()
+  const texture = new Texture(assetRoot + 'kabir-backpack-colour.webp', scene)
+  const make = (name, shape) => {
+    const mesh = new Mesh(name, scene)
+    Object.assign(new VertexData(), shape).applyToMesh(mesh)
+    const material = new PBRMaterial(name + ' fabric', scene)
+    material.metallic = 0
+    material.roughness = .74
+    material.specularIntensity = .45
+    material.albedoTexture = texture
+    mesh.material = material
+    mesh.isPickable = false
+    return mesh
+  }
+  const worn = make('Kabir backpack', data.worn)
+  actor.wear(worn)
+  return { worn, hung: make('Kabir backpack on its hook', data.hung) }
+}
+
+const key = 'margin.kabir-backpack'
+/** Whether he has it on. He does until he hangs it up at home. */
+export function carriesBackpack(storage) {
+  try {
+    const saved = JSON.parse(storage.getItem(key))
+    return saved?.v !== 1 || saved.worn !== false
+  } catch { return true } // new guest or blocked storage
+}
+
+/** Away from home there is no hook: he wears it, or it stayed in his room. Shaped like addHomeActions for player.js. */
+export function awayFromHome(scene, storage) {
+  return {
+    busy: false,
+    setRiding() {},
+    update: () => null,
+    async mount(person, assetRoot) {
+      if (!person || !carriesBackpack(storage)) return
+      try {
+        const { hung } = await loadBackpack(scene, person, assetRoot)
+        hung.dispose()
+      } catch (error) { console.warn('Backpack unavailable', error) }
+    }
+  }
+}
+
 export function addHomeActions(scene, interactions, camera, floor, move, storage) {
   const at = point => move ? move.flat(...point) : point
   const aim = yaw => move ? move.yaw(yaw) : yaw
   const point = ([x, z], height) => [x, floor(x, z) + height, z]
-  const key = 'margin.kabir-backpack'
-  let worn = true, actor, pack, pose, riding = false
-  try {
-    const saved = JSON.parse(storage.getItem(key))
-    worn = saved?.v !== 1 || saved.worn !== false
-  } catch { /* new guest */ }
+  let worn = carriesBackpack(storage), bag, pose, riding = false
 
-  // A mesh on a bone is not a child of the body, so hiding the body leaves the bag in the air.
-  const follow = () => pack.setEnabled(!worn || (!riding && actor.root.isEnabled()))
+  // The worn one is part of him, so it hides with him. The auto's seat leaves no room for it.
   function dress() {
-    if (!pack) return
-    const chest = actor.skeleton.bones.find(bone => bone.name === 'spine_03')
-    const coat = actor.root.getChildMeshes().find(mesh => mesh.name === 'solid')
-    if (worn && chest && coat) {
-      pack.attachToBone(chest, coat)
-      const fit = Vector3.TransformCoordinates(new Vector3(0, 1.05, .17), chest.getAbsoluteInverseBindMatrix())
-      pack.position.copyFrom(fit)
-      pack.rotation.set(-.075, Math.PI, 0)
-    } else {
-      pack.detachFromBone()
-      pack.position.set(...point(at([hook[0], hook[2]]), hook[1]))
-      pack.rotation.set(0, aim(0), 0)
-    }
-    follow()
+    if (!bag) return
+    bag.worn.setEnabled(worn && !riding)
+    bag.hung.setEnabled(!worn)
   }
-  const mount = person => {
-    actor = person
-    if (!actor) return
-    pack = new Mesh('Kabir backpack', scene)
-    Object.assign(new VertexData(), {
-      positions: backpack.positions.map(n => n / 1e4),
-      normals: backpack.normals.map(n => n / 100),
-      uvs: backpack.uvs.map(n => n / 8192),
-      indices: backpack.indices,
-    }).applyToMesh(pack)
-    pack.material = new PBRMaterial('Kabir backpack fabric', scene)
-    pack.material.roughness = .8
-    pack.material.albedoTexture = new Texture(import.meta.env.BASE_URL + 'prop-bag-b_Diffuse.jpg', scene)
-    pack.isPickable = false
-    actor.root.onEnabledStateChangedObservable.add(follow)
+  const mount = async (person, assetRoot) => {
+    if (!person) return
+    try {
+      bag = await loadBackpack(scene, person, assetRoot)
+    } catch (error) {
+      console.warn('Backpack unavailable', error)
+      return
+    }
+    bag.hung.position.set(...point(at([hook[0], hook[2]]), hook[1]))
+    bag.hung.rotation.set(0, aim(Math.PI), 0) // straps to the wall
     dress()
   }
   const toggle = () => {
@@ -63,7 +88,7 @@ export function addHomeActions(scene, interactions, camera, floor, move, storage
   for (const [when, label] of [[true, 'Set down the backpack'], [false, 'Pick up the backpack']]) {
     interactions.add({
       label, reach: 1.25, point: () => point(at([hook[0], hook[2]]), 1.43),
-      available: () => worn === when && !pose && Boolean(pack), run: toggle
+      available: () => worn === when && !pose && Boolean(bag), run: toggle
     })
   }
 
@@ -86,7 +111,7 @@ export function addHomeActions(scene, interactions, camera, floor, move, storage
   })
   return {
     mount,
-    setRiding(on) { riding = on; if (pack) follow() },
+    setRiding(on) { riding = on; dress() },
     get busy() { return Boolean(pose) },
     update() {
       if (!pose) return null

@@ -6,6 +6,7 @@ import { Scene } from '@babylonjs/core/scene.js'
 import { Mesh } from '@babylonjs/core/Meshes/mesh.js'
 import { VertexData } from '@babylonjs/core/Meshes/mesh.vertexData.js'
 import { canWalk, decodeExterior } from '../src/place.js'
+import { cameraClearance, shoulderView } from '../src/chase-camera.js'
 import { createMotor } from '../src/locomotion.js'
 import { installLaundry } from '../src/laundry.js'
 import { ALLEY, LANDING, PIGEON, TANKS, bakedPatch, installRooftopLanding, movedPieces, movedTanks, slabPatch } from '../src/rooftop-landing.js'
@@ -218,4 +219,29 @@ test('the game installs it on the rooftop only, ahead of the laundry and the mot
   const at = text => main.indexOf(text)
   const call = at("if (name === 'rooftop') installRooftopLanding(scene, place)")
   assert.ok(call > 0 && call < at('installLaundry(scene, place)') && call < at('createMotor(name,place)'))
+})
+
+test('Kabir stays in view on the slab whichever way the player turns', () => {
+  const { scene, place } = build()
+  cameraClearance(place) // street.js asks for the shadow rays before the tanks move
+  assert.equal(installRooftopLanding(scene, place), true)
+  place.obstacles = installLaundry(scene, place).obstacles
+  const [x, z] = LANDING.top
+  for (let turn = 0; turn < 24; turn++) {
+    const view = { position: { set() {} }, rotation: { set() {} } }
+    const visible = shoulderView(view, place)({ position: { x, y: 1.6, z }, rotation: { x: 0, y: turn * Math.PI / 12 } },
+      { height: LANDING.y, rise: 0, crouch: 0, kind: null }, 1 / 60, true)
+    assert.ok(visible, `the camera hides him at ${turn * 15} degrees`)
+  }
+})
+
+test('the camera meets the tank where it stands now, also for callers from before the move', () => {
+  const { scene, place } = build()
+  const early = cameraClearance(place)
+  const [x, z] = LANDING.stand.kabir
+  assert.ok(early(x, 1.9, z - 1, 0, 0, 1) < 1, 'the baked tank is in the way')
+  installRooftopLanding(scene, place)
+  assert.equal(cameraClearance(place), early, 'one function per place')
+  assert.equal(early(x, 1.9, z - 1, 0, 0, 1), 1, 'nothing is left where it stood')
+  assert.ok(early(x, 1.9, z, 1.5, 0, 0) < 1, 'it blocks from its new spot')
 })

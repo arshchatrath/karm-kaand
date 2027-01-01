@@ -1,4 +1,6 @@
-// Small made-up effects for the film scenes. The dream and the date share them.
+import { foley, soundEnabled } from './foley.js'
+
+// Effects for the film scenes. Recordings come from foley.js; the small made-up ones fill in for the rest.
 export function sounds() {
   let audio
   const ready = () => {
@@ -6,7 +8,7 @@ export function sounds() {
       audio ??= new AudioContext()
       audio.resume()
     } catch { /* The scene plays silently. */ }
-    return audio?.state === 'running' ? audio : null
+    return soundEnabled() && audio?.state === 'running' ? audio : null
   }
   const shaped = (source, seconds, volume, filter) => {
     const gain = audio.createGain(), now = audio.currentTime
@@ -40,12 +42,14 @@ export function sounds() {
   }
   return {
     unlock: ready,
-    buzz() { for (const wait of [0, 330]) setTimeout(() => { tone(142, 138, .24, .12, 'sawtooth'); noise(420, .24, .1, 3) }, wait) },
+    buzz() { if (foley('phone-table')) return; for (const wait of [0, 330]) setTimeout(() => { tone(142, 138, .24, .12, 'sawtooth'); noise(420, .24, .1, 3) }, wait) },
     heart() { tone(62, 38, .16, .4); setTimeout(() => tone(54, 34, .18, .28), 170) },
     tap() { noise(2600, .035, .06, 2) },
     step() { noise(300, .09, .07, .8) },
     scrape() { noise(520, 1.5, .24, 2.5); tone(88, 67, 1.4, .05, 'sawtooth') },
-    smash() { noise(4200, .6, .4, .6); noise(900, .25, .4, .7); for (let i = 0; i < 7; i++) setTimeout(() => tone(2400 + Math.random() * 2600, 1800, .18, .05, 'triangle'), 40 + i * 55) },
+    chair() { if (!foley('chair')) noise(520, .9, .16, 2.5) },
+    glass() { foley('glass-down') },
+    smash() { foley('smash'); noise(4200, .6, .2, .6); noise(900, .25, .2, .7); for (let i = 0; i < 7; i++) setTimeout(() => tone(2400 + Math.random() * 2600, 1800, .18, .05, 'triangle'), 40 + i * 55) },
     close() { audio?.close().catch(() => {}) },
   }
 }

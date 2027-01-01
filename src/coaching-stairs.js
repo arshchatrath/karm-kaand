@@ -254,8 +254,11 @@ export function extendCoachingStairs(data) {
   box(trim, RAIL[0], roof - SLAB, 6.95, RAIL[1], roof + 1.15, 7.02)
   // Stair head walls, so the arrival is closed from inside.
   const sky = roof + 2.55
-  box(timber, WEST + .08, roof, ROOF_DOOR[0], WEST + .12, roof + 2.1, ROOF_DOOR[1]) // rooftop door, shut
-  box(trim, WEST + .12, roof + 1, ROOF_DOOR[0] + .1, WEST + .16, roof + 1.04, ROOF_DOOR[0] + .3)
+  // Rooftop door, shut: a steel leaf (doorLeaf below) in a wooden frame.
+  const jamb = .06
+  for (const [z0, z1] of [[ROOF_DOOR[0], ROOF_DOOR[0] + jamb], [ROOF_DOOR[1] - jamb, ROOF_DOOR[1]]])
+    box(timber, WEST + .08, roof, z0, WEST + .22, roof + 2.1, z1)
+  box(timber, WEST + .08, roof + 2.04, ROOF_DOOR[0] + jamb, WEST + .22, roof + 2.1, ROOF_DOOR[1] - jamb)
   box(plaster, WEST, roof, HEAD, WEST + .2, sky, ROOF_DOOR[0])
   box(plaster, WEST, roof - SLAB, ROOF_DOOR[1], WEST + .2, sky, REAR)
   box(plaster, WEST, roof + 2.1, ROOF_DOOR[0], WEST + .2, sky, ROOF_DOOR[1])
@@ -283,9 +286,18 @@ export function extendCoachingStairs(data) {
     shear(part, list.map(({ slope }) => slope))
     added.push(part)
   }
+  added.push(doorLeaf(roof, ROOF_DOOR[0] + .06, ROOF_DOOR[1] - .06))
   added.push(tubes(signs, [[0, -5.6, ceiling], [0, -.5, ceiling], [0, 3.2, ceiling], [2.6, 6, ceiling],
     ...LEVELS.slice(2).map(level => [7.1, 5.3, level - SLAB]), [7.6, 9.1, sky]]))
   data.parts.push(...added)
+}
+
+// One picture of a whole door (tools/stair_door.py), facing east into the stair head, handle to the north.
+function doorLeaf(foot, z0, z1) {
+  const x = WEST + .12, head = foot + 2.04
+  return { name: 'stairs-door', texture: 'stairs-door.webp', scale: .3,
+    positions: Float32Array.from([x, foot, z0, x, foot, z1, x, head, z1, x, head, z0]),
+    uvs: Float32Array.from([0, 0, 1, 0, 1, 1, 0, 1]), indices: Uint32Array.from([0, 1, 2, 0, 2, 3]) }
 }
 
 // Repeat the shop's own ceiling tube, hung just under each ceiling.

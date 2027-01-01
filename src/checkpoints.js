@@ -10,6 +10,7 @@ const journey = 'karm-kaand:journey', exam = 'karm-kaand:exam-morning'
 const totals = { house: 5, site: 3, office: 6 }
 const missions = Object.keys(totals).map(s => 'margin.mission.' + s)
 const keys = [story, ira, call, journey, exam, ...missions, OLD_SITE_KEY]
+export const STORY_KEYS = keys
 const places = {
   classroom: 'Morning batch', street: 'Coaching street', rooftop: 'On the rooftop',
   house: 'Ira’s house', site: 'Bajrangi den', junkyard: 'The guard', office: 'Exam office',
@@ -74,7 +75,7 @@ function describe(scene, key, data) {
   return places[scene]
 }
 
-export function createCheckpoints({storage, scene: pickScene, pose = () => null, navigate, meeting = false, fromRoad = false, room = null, floor = () => 0, onCheckpoint}) {
+export function createCheckpoints({storage, scene: pickScene, pose = () => null, navigate, meeting = false, fromRoad = false, room = null, floor = () => 0, onCheckpoint, onRecord}) {
   let leaving = false
   function list() {
     try {
@@ -86,6 +87,7 @@ export function createCheckpoints({storage, scene: pickScene, pose = () => null,
     let manual = 0, auto = 0
     const keep = entries.filter(item => item.manual ? ++manual <= 8 : ++auto <= 48)
     storage.setItem(HISTORY, JSON.stringify({v:1, entries:keep}))
+    try { onRecord?.(keep[0]) } catch { /* The save is already safe. */ }
   }
   function capture(manual = false, key = '') {
     if (leaving) return false
@@ -154,6 +156,11 @@ export function createCheckpoints({storage, scene: pickScene, pose = () => null,
     list, arrive: () => capture(), save: () => capture(true),
     restore: id => apply(list().find(entry => entry.id === id)),
     importSave: apply,
+    /** Adds another device's or the account's checkpoints behind this one's, without loading any. */
+    merge(entries) {
+      const history = list(), have = new Set(history.map(item => item.id))
+      record([...history, ...entries.filter(item => validCheckpoint(item) && !have.has(item.id) && have.add(item.id))])
+    },
     newGame() {
       const started = apply({v:2,id:'new-' + Date.now(),at:Date.now(),manual:false,
         scene:'classroom',label:'New game',data:{}})

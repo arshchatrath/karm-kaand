@@ -146,10 +146,10 @@ export function mountStory({ objective = true, storage, onDestination } = {}) {
             ${bubble('class="story-out" hidden', 'Kabir', '', '9:47 AM', TICKS)}
             ${bubble('id="story-reply" class="story-in" hidden', 'Manu', '', '9:47 AM')}
           </div>
-          <div class="story-actions">
+          <div class="story-actions lettered">
             <p id="story-ask">Manu ko kya bologe?</p>
             ${Object.entries(CHOICES).map(([id, c]) =>
-              `<button type="button" data-choice="${id}"><b>${c.label}</b><span>${c.message}</span></button>`).join('')}
+              `<button type="button" data-choice="${id}" data-letter><b>${c.label}</b><span>${c.message}</span></button>`).join('')}
             <button id="story-ira-match" type="button" data-go="ira" hidden><b>Hinge</b><span>Ira se match hua!</span></button>
             <button id="story-ira-message" type="button" data-go="ira" hidden><b>Ira</b><span></span></button>
             <button id="story-replay" type="button" hidden>Phir se choose karo</button>

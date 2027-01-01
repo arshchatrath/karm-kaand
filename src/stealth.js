@@ -164,6 +164,7 @@ export function stepStealth(level, previous, { floor=0, ...input }, dt) {
       guard.suspicion = 1
       guard.mode = 'alert'
       state.caught = true
+      level.caughtBy?.(state)
       continue
     }
     if (seeing || hearing) {

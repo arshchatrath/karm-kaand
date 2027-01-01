@@ -37,7 +37,7 @@ export async function mountPlayer({scene,anchor,view,place,motor,laundry,meeting
       sunDirection:place.effects?.sun && Vector3.FromArray(place.effects.sun.to)
     })
   } catch (error) { console.warn('Character unavailable, using the eye camera',error) }
-  homeActions?.mount(actor)
+  await homeActions?.mount(actor,import.meta.env.BASE_URL+'people/')
   const root=actor?.root
   const pose=actor && installPlayerPose(scene,actor)
   const atHome=homeRoom(sceneName(location.search),place.join,place.join && mover(place.join))
@@ -57,33 +57,19 @@ export async function mountPlayer({scene,anchor,view,place,motor,laundry,meeting
     root.name='Kabir'
     const classroomShadow = scene.getLightByName('sun')?.getShadowGenerator()
     for (const mesh of root.getChildMeshes()) {
-      if (['solid','strands','curls'].includes(mesh.name)) classroomShadow?.addShadowCaster(mesh,false)
+      if (['solid','strands','curls','Kabir backpack'].includes(mesh.name)) classroomShadow?.addShadowCaster(mesh,false)
     }
     const light=await place.live?.()
     light?.follow(root,{shadow:false})
   }
   const contact=root?.getChildMeshes().find(m=>m.name==='person contact shadow')
-  const body=root?.getChildMeshes().find(m=>m.name==='solid')
-  const bodyIndices=body?.getIndices()
-  let withoutBag, seated=false, previousCar
+  let seated=false, previousCar
   const rideView=autoView(view,place)
   const seatOffset=new Vector3(0,-.36,.27)
   function setSeated(on) {
     seated=on
     homeActions?.setRiding(on)
     if (contact) contact.setEnabled(!on)
-    if (!bodyIndices) return
-    // The packed body orders the backpack and its two straps together.
-    // Cinema subdivision preserves that order, multiplying every triangle equally.
-    const multiplier=bodyIndices.length/33303
-    if (![1,4,16].includes(multiplier)) return
-    if (on && !withoutBag) {
-      const start=9511*3*multiplier, end=11101*3*multiplier
-      withoutBag=new Uint32Array(bodyIndices.length-end+start)
-      withoutBag.set(bodyIndices.slice(0,start))
-      withoutBag.set(bodyIndices.slice(end),start)
-    }
-    body.setIndices(on ? withoutBag : bodyIndices,body.getTotalVertices())
   }
   const guardTarget = new Vector3(guardAt[0],1.52,guardAt[1])
   let perspective=true

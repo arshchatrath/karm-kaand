@@ -1,4 +1,6 @@
 import { continueURL } from './checkpoints.js'
+import { webDemo } from './city-route.js'
+import { firebaseConfig } from '../website/firebase-config.js'
 
 // A static two-channel displacement map bends the background inward at the rim.
 // Flat centre and unfiltered foreground keep the dialogue legible.
@@ -60,8 +62,29 @@ function showLoading() {
     .observe(document.body, { attributes: true, attributeFilter: ['data-ready'] })
 }
 
+/** Holds a lock for as long as this tab is open. True if another tab already had one. */
+async function otherTab() {
+  try {
+    const name = 'karm-kaand:playing'
+    const { held } = await navigator.locks.query()
+    navigator.locks.request(name, { mode: 'shared' }, () => new Promise(() => {}))
+    return held.some(lock => lock.name === name)
+  } catch { return false }
+}
+
 // The room paints its signs once, so the font faces must be ready first.
 async function start() {
+  // On the website only a signed-in player carries on; see visit.js.
+  if (webDemo && location.protocol !== 'game:') {
+    const { openVisit } = await import('./visit.js')
+    const { chooseSave } = await import('./save-choice.js')
+    let storage, session
+    try { storage = localStorage; session = sessionStorage } catch { /* blocked: nothing can be kept */ }
+    const visit = storage ? await openVisit({ storage, session, href: location.href, config: firebaseConfig, choose: chooseSave, shared: await otherTab() })
+      .catch(() => null) : { guest: true }
+    if (visit?.go) return location.replace(visit.go)
+    if (visit?.guest) document.body.dataset.guest = '1'
+  }
   // Opening the game with nothing asked for carries on from the last save, if there is one.
   const saved = location.search ? null : continueURL(() => localStorage, location.href)
   if (saved) return location.replace(saved)

@@ -28,6 +28,11 @@ import { loadPerson } from './people.js'
 import { loadProp } from './props.js'
 import { HINGE, QUESTION } from './story.js'
 import './dream.css'
+import { PHONE_CONTACTS } from './phone-frame.js'
+import { mountPhone } from './phone-mount.js'
+import { createCityAmbience } from './city-ambience.js'
+import { soundEnabled } from './foley.js'
+import { chapterTitle } from './chapters.js'
 
 // Each frame hangs lower than the last and on the other side. `y` is its middle.
 export const FRAMES = [
@@ -86,8 +91,10 @@ export async function playDream(engine, canvas) {
   ui.innerHTML = '<p id="dream-line" aria-live="polite" hidden></p><p id="dream-help" hidden></p>'
   document.body.append(ui)
   const subtitle = ui.querySelector('#dream-line'), help = ui.querySelector('#dream-help')
-  const sound = sounds(), pressed = new Set()
-  let advance
+  const sound = sounds(), pressed = new Set(), room = createCityAmbience('fan')
+  room.setEnabled(soundEnabled())
+  let advance, sent
+  const phone = mountPhone(ui, { subtitle, onSend: () => sent?.() })
   const events = new AbortController(), on = { signal: events.signal, capture: true }
   addEventListener('keydown', e => {
     pressed.add(e.code)
@@ -117,7 +124,7 @@ export async function playDream(engine, canvas) {
     await new Promise(done => {
       const finish = () => { clearTimeout(timer); if (advance === finish) advance = undefined; stopVoice(); done() }
       let timer = setTimeout(finish, 1400 + text.length * 62)
-      clip?.addEventListener('playing', () => { clearTimeout(timer); timer = setTimeout(finish, (clip.duration || 5) * 1000 + 1500) }, { once: true })
+      clip?.addEventListener('playing', () => { clearTimeout(timer); timer = setTimeout(finish, (Number.isFinite(clip.duration) ? clip.duration : 5) * 1000 + 1500) }, { once: true })
       clip?.addEventListener('ended', () => { clearTimeout(timer); timer = setTimeout(finish, rest * 1000) }, { once: true })
       advance = finish
     })
@@ -350,13 +357,6 @@ export async function playDream(engine, canvas) {
   addEventListener('resize', resize, on)
   await Promise.all([scene.whenReadyAsync(), stage.whenReadyAsync()])
   film.shot({ at: [0, 1.1, -30.9], look: [0, 3.2, -29.9], fov: .8, fovTo: .66, seconds: 14, blur: false })
-  const phoneView = html => {
-    const phone = document.createElement('div')
-    phone.className = 'dream-phone'
-    phone.innerHTML = '<div>' + html + '</div>'
-    ui.append(phone)
-    return phone
-  }
   const click = (parent, words) => new Promise(done => {
     const button = document.createElement('button')
     button.type = 'button'
@@ -372,8 +372,9 @@ export async function playDream(engine, canvas) {
   await film.toBlack(0)
   const title = document.createElement('div')
   title.id = 'dream-title'
-  title.innerHTML = '<p>Chapter 1</p><h2>Ek Sach Do</h2><p></p>'
+  title.innerHTML = `<p>Chapter 1</p><h2>${chapterTitle(1)}</h2><p></p>`
   ui.append(title)
+  if (document.body.dataset.guest) title.lastChild.insertAdjacentHTML('beforebegin', '<small>Not signed in: your progress is not kept after this visit. Sign in from the Menu to save it.</small>')
   stage.render() // under the title, so her shaders are built before she is needed
   engine.runRenderLoop(() => scene.render())
   document.body.dataset.ready = '1'
@@ -387,22 +388,20 @@ export async function playDream(engine, canvas) {
   await pause(1.1)
   film.fromBlack(1600)
   await pause(2.4)
-  sound.buzz()
-  const manu = phoneView('<header>Manu<small>Friday, 7:12 AM</small></header><ol><li></li></ol><footer><div class="draft"></div></footer>')
-  manu.querySelector('li').textContent = QUESTION
+  phone.open('chat', { ...PHONE_CONTACTS.manu, time: '7:12', date: 'Friday', editable: false, sendable: false, navigation: false })
+  phone.showMessage(QUESTION)
   await pause(1.6)
   await say('D010')
-  const draft = manu.querySelector('.draft')
-  const type = async words => { for (const letter of words) { draft.textContent += letter; sound.tap(); await pause(.13) } }
-  await type('Theek the')
+  await phone.type('Theek the', { interval: 130 })
   await pause(.9)
-  while (draft.textContent) { draft.textContent = draft.textContent.slice(0, -1); sound.tap(); await pause(.07) }
+  await phone.type('', { erase: true, interval: 70 })
   await pause(.5)
-  await type('38')
+  await phone.type('38', { interval: 130 })
   const beat = setInterval(sound.heart, 1050)
   await pause(3.2)
   await film.toBlack(700)
-  manu.remove()
+  phone.close()
+  room.setPlace('room')
 
   // A3 to A5: the corridor. The player walks and the voices come with the frames.
   let walked = .6, speed = 0, stride = 0, walking = true, moving = false, reached = -1, speaking = Promise.resolve()
@@ -627,23 +626,32 @@ export async function playDream(engine, canvas) {
   for (const [shard] of shards) shard.dispose()
 
   // B: Hinge. The player sends Kabir's side.
-  const chat = phoneView('<header>Ira<small>Hinge · Matched</small></header><ol></ol><footer></footer>')
-  const thread = chat.querySelector('ol')
-  help.textContent = 'E or click to send'
+  phone.open('chat', { ...PHONE_CONTACTS.ira, app: 'Hinge · Matched', time: '7:31', date: 'Friday', editable: false, navigation: false })
+  help.textContent = 'E or click the arrow to send'
   for (const [who, words] of HINGE) {
-    if (who === 'Kabir') { help.hidden = false; await click(chat.querySelector('footer'), words); help.hidden = true; sound.tap() }
-    else { await pause(1.3); sound.buzz() }
-    const bubble = document.createElement('li')
-    if (who === 'Kabir') bubble.className = 'me'
-    bubble.textContent = words
-    thread.append(bubble)
+    if (who === 'Kabir') {
+      const answered = new Promise(done => { sent = done })
+      await phone.type(words, { interval: 38 })
+      help.hidden = false
+      advance = phone.send
+      await answered
+      advance = sent = undefined
+      help.hidden = true
+    } else {
+      await pause(1.3)
+      phone.showMessage(words)
+    }
     await pause(.5)
   }
-  await click(chat.querySelector('footer'), 'Phone band karo')
-  chat.remove()
+  const shut = document.createElement('div')
+  shut.id = 'dream-shut'
+  ui.append(shut)
+  await click(shut, 'Phone band karo')
+  phone.dispose()
   await pause(.3)
   stopVoice()
   sound.close()
+  room.dispose()
   events.abort()
   engine.stopRenderLoop()
 }

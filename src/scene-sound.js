@@ -1,3 +1,5 @@
+import { foley } from './foley.js'
+
 const cues = {
   snore: [38, 54, 1.2, .045, 'triangle'],
   rat: [840, 1300, .16, .035, 'sine'],
@@ -26,7 +28,7 @@ export function sceneSound(events) {
   addEventListener('keydown', unlock, { signal: events.signal, once: true })
   events.signal.addEventListener('abort', () => audio?.close().catch(() => {}), { once: true })
   const play = cue => {
-    if (!enabled || audio?.state !== 'running' || !cues[cue]) return
+    if (!enabled || foley(cue) || audio?.state !== 'running' || !cues[cue]) return
     const [from, to, duration, volume, type] = cues[cue]
     const start = audio.currentTime
     const voice = audio.createOscillator()

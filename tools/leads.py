@@ -30,10 +30,18 @@ LEADS = {
                 shoes="shoes02/clothes/elvs_flatshoe_pointy1/pointflattex1.png",
                 # Triangles in the full and the light version.
                 budget=dict(face=(25500, 9300), eyes=(3724, 1100), strands=(19500, 7600), solid=(30500, 8600))),
+    # One outfit, so his clothes are packed with him and are called kabir-solid-*.
+    "kabir": dict(outfits=("plain",), skin="skins02/skins/toigo_light_skin_male_bronze/young_lightskinned_male_diffuse_Bronze.png",
+                  shoes="shoes02/clothes/punkduck_tennis_shoes/tennisshoes.png",
+                  budget=dict(face=(25000, 8300), eyes=(3724, 1100), strands=(24600, 7400), solid=(23200, 7600), frames=(1840, 900), earphones=(1400, 700))),
 }
 FIELDS = dict(positions=("<f4", 3), normals=("<f4", 3), uvs=("<f4", 2), matricesIndices=("u1", 4), matricesWeights=("<f4", 4))
+# One colour (as seen) and roughness each; the loader has the same finish in accessoryFinish.
+PLAIN = {"frames": ((24, 21, 20), .32), "earphones": ((234, 231, 225), .45)}
 QUALITY = dict(colour=86, normal=88, surface=80)
 MOST, LIGHT, SIZE = 80_000, 27_000, 20_000_000
+MOVING = {"kabir": {"stand", "stroll", "jog", "crouch", "sneak", "jump", "interact", "pickup", "push", "sitdown", "standup", "fix", "sprint",
+                    "hit", "punch", "dance", "freehang", "hardland", "roll", "cover"}}
 CLIPS = {"idle", "walk", "habit", "talk", "sit", "sittalk"}
 SHAPES = {"blink", "lids-down", "half-smile", "worried", "suspicious", "jaw-open", "viseme-aa", "viseme-ee", "viseme-m", "viseme-oo"}
 ADDED = {"look": "head", "eye_l": "look", "eye_r": "look"}
@@ -42,6 +50,17 @@ SOURCES = {
     "ira": (*COMMON, FACE,
             ("CutOff3D Indian female skin (hands and feet)", "CutOff3D", "CC0-1.0", f"{MAKEHUMAN}/skins01.html"),
             ("Flat shoes pointy 1", "Elvaerwyn", "CC-BY-4.0", f"{MAKEHUMAN}/shoes02.html")),
+    "kabir": (*COMMON, FACE,
+              ("Light skin male bronze (hands and arms)", "MargaretToigo", "CC0-1.0", f"{MAKEHUMAN}/skins02.html"),
+              ("Tennis shoes", "punkduck", "CC-BY-3.0", f"{MAKEHUMAN}/shoes02.html")),
+}
+# Moves that are not ours to pass on. They were already inside the kabir.babylon this file replaces.
+OLD_KABIR = "3f4d7cd3fcdddca676688b76fc9eecfdaba1fe1c"  # the last version with the earlier Kabir, so a rebuild never copies its own copy
+CARRIED = {
+    "kabir": dict(clips=["freehang", "hardland", "roll", "cover"], source="https://www.mixamo.com", author="Adobe Mixamo",
+                  license="Mixamo royalty-free", redistribution=False,
+                  permission="The contributor states they have permission to use Mixamo (1 January 2027). No written copy on file.",
+                  modifications="Taken from the earlier kabir.babylon and fitted to the new body."),
 }
 EDITS = ("An original fictional adult face mixed from the model's shape modes, with new expressions; skin, eyes, hair and fabric "
          "painted by the build scripts; clothes sewn and draped from drawn patterns; motion retargeted.")
@@ -154,43 +173,63 @@ def pack(name):
     packer, meshes, wardrobe, clothes = Packer(), [], {}, {}
     for (title, mesh, _, outfit), parts in zip(jobs, done):
         print(f"{outfit or name} {title}: {len(parts['indices']):,} triangles, light {len(parts['base']):,}, {len(parts['positions']):,} vertices")
-        if outfit is None:
+        if outfit is None or len(raws) == 1:
             meshes.append(store(packer, mesh, parts, lift))
         else:
             clothes[outfit] = Packer()
             wardrobe[outfit] = store(clothes[outfit], mesh, parts, lift)
     data["meshes"] = meshes
-    if len(spec["outfits"]) > 1:
+    if wardrobe:
         data["wardrobe"] = wardrobe
+    if name == "kabir":
+        import leads_moves
+        library = next((ASSETS / "people" / "ual").rglob("UAL1_Standard.glb"))
+        leads_moves.add(data, json.loads(subprocess.check_output(["git", "-C", REPO, "show", f"{OLD_KABIR}:public/people/kabir.babylon"])), library)
     shorten(data)
     (DRAFTS / f"{name}.babylon").write_text(json.dumps(data, separators=(",", ":")), encoding="utf-8")
     (DRAFTS / f"{name}.bin").write_bytes(packer.data)
     for outfit, bits in clothes.items():
         (DRAFTS / f"{name}-{outfit}.bin").write_bytes(bits.data)
     images(name)
+    if name == "kabir":
+        import leads_finish
+        leads_finish.finish(DRAFTS)
 
 
 def images(name):
-    spec = LEADS[name]
-    stems = [f"{name}-{part}" for part in ("face", "eyes", "strands")] + [f"{name}-{o}-solid" for o in spec["outfits"]]
-
     def one(job):
-        stem, kind = job
+        (stem, title), kind = job
         image = Image.open(folder(name) / f"{stem}-{kind}.png")
         if kind == "surface" and image.width > 2048:
             image = image.resize((2048, 2048), Image.LANCZOS)
-        image.save(DRAFTS / f"{stem}-{kind}.webp", quality=QUALITY[kind], method=4)
+        image.save(DRAFTS / f"{title}-{kind}.webp", quality=QUALITY[kind], method=4)
+    for part, (colour, rough) in PLAIN.items():
+        for kind, shade in dict(colour=colour, normal=(128, 128, 255), surface=(255, round(rough * 255), 0)).items():
+            if part in LEADS[name]["budget"]:
+                Image.new("RGB", (64, 64), shade).save(folder(name) / f"{name}-{part}-{kind}.png")
     with ThreadPoolExecutor(5) as pool:
-        list(pool.map(one, [(s, k) for s in stems for k in QUALITY]))
+        list(pool.map(one, [(s, k) for s in maps_of(name).items() for k in QUALITY]))
     size = sum(f.stat().st_size for f in files_of(name, DRAFTS))
     print(f"{name}: {size / 1e6:.1f} MB")
 
 
+def wardrobe_of(name):
+    """Outfits that are packed as files of their own; a single one goes in with the person."""
+    outfits = LEADS[name]["outfits"]
+    return outfits if len(outfits) > 1 else ()
+
+
+def maps_of(name):
+    """Stem of every texture set as it is painted, and as the game wants it."""
+    outfits = LEADS[name]["outfits"]
+    parts = ("face", "eyes", "strands", *(part for part in PLAIN if part in LEADS[name]["budget"]))
+    return {f"{name}-{part}": f"{name}-{part}" for part in parts} | {
+        f"{name}-{o}-solid": f"{name}-{o}-solid" if len(outfits) > 1 else f"{name}-solid" for o in outfits}
+
+
 def files_of(name, where):
-    spec = LEADS[name]
-    stems = [f"{name}-{part}" for part in ("face", "eyes", "strands")] + [f"{name}-{o}-solid" for o in spec["outfits"]]
-    return [where / f"{name}.babylon", where / f"{name}.bin", *(where / f"{name}-{o}.bin" for o in spec["outfits"]),
-            *(where / f"{s}-{k}.webp" for s in stems for k in QUALITY)]
+    return [where / f"{name}.babylon", where / f"{name}.bin", *(where / f"{name}-{o}.bin" for o in wardrobe_of(name)),
+            *(where / f"{s}-{k}.webp" for s in maps_of(name).values() for k in QUALITY)]
 
 
 def build(name, draft):
@@ -214,7 +253,7 @@ def build(name, draft):
         stage("hair", name)
 
     def outfit(which):
-        for step in ("cloth", "seat", "dress"):
+        for step in ("cloth", "seat", "dress", *(["extras"] if "frames" in spec["budget"] else [])):
             stage(step, name, which)
         stage("export", name, which, "clothes")
 
@@ -244,9 +283,10 @@ def check(name, where=DRAFTS):
         assert parent[bone["name"]] == up, (bone["name"], "hangs from another bone")
     assert all(parent[bone] == up for bone, up in ADDED.items())
     ranges = {r["name"]: r for r in skeleton["ranges"]}
-    assert set(ranges) == CLIPS, set(ranges) ^ CLIPS
+    wanted = CLIPS | MOVING.get(name, set())
+    assert set(ranges) == wanted, set(ranges) ^ wanted
     assert .6 < skeleton["metadata"]["walkSpeed"] < 1.8
-    for clip in ranges.values():
+    for clip in (ranges[key] for key in CLIPS):
         for bone in skeleton["bones"]:
             at = lambda frame: [k for k in bone["animation"]["keys"] if k["frame"] <= frame][-1]["values"]
             gap = np.abs(np.subtract(at(clip["from"]), at(clip["to"]))).max()
@@ -266,14 +306,16 @@ def check(name, where=DRAFTS):
         return len(tris) // 3, len(base) // 3, heights.min(), heights.max()
 
     body = files[1].read_bytes()
-    assert [m["name"] for m in data["meshes"]] == ["face", "eyes", "strands"]
+    clothes = {o: (data["wardrobe"][o], (where / f"{name}-{o}.bin").read_bytes()) for o in wardrobe_of(name)} or {
+        spec["outfits"][0]: (next(m for m in data["meshes"] if m["name"] == "solid"), body)}
+    others = [m for m in data["meshes"] if m["name"] != "solid"]
+    assert [m["name"] for m in others] == [part for part in spec["budget"] if part != "solid"]
     face = data["meshes"][0]
     assert set(face["morphs"]) == SHAPES | {"open"}, set(face["morphs"]) ^ SHAPES
-    shared = [measure(mesh, body) for mesh in data["meshes"]]
-    assert set(data["wardrobe"]) == set(spec["outfits"])
-    for outfit, mesh in data["wardrobe"].items():
+    shared = [measure(mesh, body) for mesh in others]
+    for outfit, (mesh, bits) in clothes.items():
         assert mesh["name"] == "solid" and set(mesh["morphs"]) == {"seated-kurta"}, outfit
-        parts = [*shared, measure(mesh, (where / f"{name}-{outfit}.bin").read_bytes())]
+        parts = [*shared, measure(mesh, bits)]
         full, light = (sum(p[k] for p in parts) for k in (0, 1))
         low, high = min(p[2] for p in parts), max(p[3] for p in parts)
         assert abs(low) < .002, f"feet at {low:.4f} m"
@@ -316,6 +358,8 @@ def ship(name):
         document.setdefault("characterModels", {})[name] = dict(
             source="tools/leads.py", author="Karm Kaand", license="CC-BY-4.0", redistribution=True, modifications=EDITS,
             underlyingSources=sources, files=companions)
+        if name in CARRIED:
+            document["characterModels"][name].update(redistribution=False, carriedMotion=CARRIED[name])
         manifest.write_text(json.dumps(document, indent=2), encoding="utf-8")
         text = book.read_text(encoding="utf-8")
         heading = f"{name.capitalize()}, prepared by tools/leads.py"

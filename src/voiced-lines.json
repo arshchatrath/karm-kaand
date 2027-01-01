@@ -41,7 +41,7 @@
   },
   "C030": {
     "speaker": "Ira",
-    "text": "Main road cross kar rahi thi. Tumne mujhe dekh ke phone ulta kar diya."
+    "text": "Maine bola tha na, jo sabse zyada nervous dikhega usse poochhungi. Tumne mujhe dekhte hi phone ulta kar diya."
   },
   "C040": {
     "speaker": "Kabir",
@@ -49,7 +49,7 @@
   },
   "C050": {
     "speaker": "Ira",
-    "text": "Achha. Ek sach do, ek sach lo. Main pehle bolun?"
+    "text": "Thoda sa. Ek sach do, ek sach lo. Tum shuru karoge, ya main?"
   },
   "C061": {
     "speaker": "Kabir",
@@ -57,7 +57,7 @@
   },
   "C062": {
     "speaker": "Ira",
-    "text": "Khud bata diya? Achha. Ab mera sach. Mere Papa Sanjeevani exam office mein kaam karte hain."
+    "text": "Achha laga ki tumne khud bataya. Ab meri baari. Mere Papa Sanjeevani exam office mein kaam karte hain."
   },
   "C063": {
     "speaker": "Kabir",
@@ -65,7 +65,7 @@
   },
   "C064": {
     "speaker": "Ira",
-    "text": "Tumne abhi tak cup ki plate nahi chhodi."
+    "text": "Haan, phone ulta karna toh tumhara style hai."
   },
   "C065": {
     "speaker": "Kabir",
@@ -81,7 +81,7 @@
   },
   "C072": {
     "speaker": "Ira",
-    "text": "Tum hamesha itni jaldi doosre sawaal pe aa jaate ho?"
+    "text": "Maine tumhare Papa ke baare mein poochha tha."
   },
   "C073": {
     "speaker": "Kabir",
@@ -129,7 +129,7 @@
   },
   "C094": {
     "speaker": "Ira",
-    "text": "Haan, mera bhi dekhna. Ek sawaal mein gyaarah minute laga diye maine."
+    "text": "Haan, mera bhi dekhna. Ek sawaal mein gyaarah minute laga diye maine. Lo, ab barabar."
   },
   "C095": {
     "speaker": "Kabir",
@@ -137,7 +137,7 @@
   },
   "C096": {
     "speaker": "Ira",
-    "text": "Sir, pehle apna paper toh le aao."
+    "text": "Tuition chahiye hogi toh bol doongi, sir."
   },
   "C097": {
     "speaker": "Ira",
@@ -394,5 +394,57 @@
   "END020": {
     "speaker": "Papa",
     "text": "Kabir? Kya baat hai, beta?"
+  },
+  "C040a": {
+    "speaker": "Ira",
+    "text": "Achha? Dhoop ne kaan bhi laal kar diye?"
+  },
+  "C040b": {
+    "speaker": "Kabir",
+    "text": "Itna pata chal raha hai?"
+  },
+  "C061a": {
+    "speaker": "Ira",
+    "text": "“Marks ki baat nahi karenge.” Yeh toh tumne bola tha."
+  },
+  "C061b": {
+    "speaker": "Kabir",
+    "text": "Haan. Tum poochhti, toh shayad jhooth bol deta."
+  },
+  "C067": {
+    "speaker": "Kabir",
+    "text": "Exam office? Matlab, jahan paper…"
+  },
+  "C068": {
+    "speaker": "Ira",
+    "text": "Haan. Office ka naam lete hi sabko papers yaad aa jaate hain. Waise, tumhare Papa kya karte hain?"
+  },
+  "C077": {
+    "speaker": "Kabir",
+    "text": "Aur tum? Tumhari mez pe bhi sab apni jagah pe hota hai?"
+  },
+  "C078": {
+    "speaker": "Ira",
+    "text": "Meri mez pe toh pehle jagah dhoondhni padti hai."
+  },
+  "C084": {
+    "speaker": "Ira",
+    "text": "Sab theek?"
+  },
+  "C085": {
+    "speaker": "Kabir",
+    "text": "Papa ne scooter bech diya. Meri fees ke liye."
+  },
+  "C086": {
+    "speaker": "Ira",
+    "text": "Ek aur sach. Do tumhare, ek mera. Kya poochhoge?"
+  },
+  "C120a": {
+    "speaker": "Kabir",
+    "text": "Toh ab tak bas timing kharaab thi?"
+  },
+  "C120b": {
+    "speaker": "Ira",
+    "text": "Lagta toh hai. Ab kya karoge?"
   }
 }

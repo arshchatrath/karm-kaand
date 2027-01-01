@@ -12,7 +12,7 @@ import { mountStory, iraDestination, loadChoice, loadGuardCall, saveChoice } fro
 import { createMotor } from './locomotion.js'
 import { createView, mountPlayer } from './player.js'
 import { createFootsteps } from './footsteps.js'
-import { createCityAmbience } from './city-ambience.js'
+import { bedFor, createCityAmbience } from './city-ambience.js'
 import { installLaundry } from './laundry.js'
 import { installRooftopLanding, LANDING } from './rooftop-landing.js'
 import { mountObjective, mountSaveNotice } from './objective.js'
@@ -24,6 +24,7 @@ import { mountMenu } from './menu.js'
 import { consumeStoryReturn } from './levels.js'
 import { createCheckpoints, isNewGame } from './checkpoints.js'
 import { mountAccount } from '../website/player-account.js'
+import { accountSaving } from './account-saving.js'
 import '../website/player-account.css'
 import { firebaseConfig } from '../website/firebase-config.js'
 import { installLight } from './light.js'
@@ -33,7 +34,7 @@ import { installGrade } from './grade.js'
 import { installSurfaces } from './surfaces.js'
 import { arrivalSpawn, leadsTo, missionDone, nearestExit, places, sceneName } from './place.js'
 import { installBakedPlace } from './street.js'
-import { classroomVariant, coachingFloors, coachingGlow, coachingGoal, coachingTitle, insideCentre, stairMarks, storeyWalls, walkingArrival, beyondJoin, walkingExits } from './coaching-access.js'
+import { classroomVariant, coachingFloors, coachingGlow, coachingGoal, coachingTitle, insideCentre, stairMarks, storeyWalls, walkingArrival, beyondJoin, walkingExits, doorPoint } from './coaching-access.js'
 import { installProps } from './props.js'
 import { mountRides, rides } from './rides.js'
 import './rides-route.css'
@@ -48,10 +49,12 @@ import { epilogue, mountEndTitle } from './epilogue.js'
 import { playVoice, setVoiceEnabled } from './dialogue.js'
 import { sceneSound } from './scene-sound.js'
 import { controlBakedLamps, openEyes } from './live-light.js'
-import { addHomeActions } from './home-actions.js'
+import { addHomeActions, awayFromHome } from './home-actions.js'
 import { cameraClearance } from './chase-camera.js'
 import { createInteractions, loadLife } from './interact.js'
 import { addCastTalk, mountTalk } from './talk.js'
+import { npcStage } from './npc-lines.js'
+import { foley, setFoleyEnabled } from './foley.js'
 import { residentAtDoor } from './resident-door.js'
 import { addDoors } from './doors.js'
 import { addSwitches, createSwitchClick } from './switches.js'
@@ -157,6 +160,8 @@ async function start() {
   const oneWorld = params.get('world') !== '0'
   const initial = {...journey,...readExam(),choice:loadChoice(device),ira:iraDestination(device).scene,guardCalled:loadGuardCall(device),oneWorld,demo:webDemo}
   // Joined places are one scene: asking for the guest opens the host with the player standing in the guest's part.
+  // Older saves could reach the day without answering Manu. In the script his message is never answered.
+  if (!initial.choice && journey.dream && saveChoice(device, 'draft')) initial.choice = 'draft'
   const { access, join: legacyJoin, gates, daylight } = cityAccess(asked, initial, missionDone, demo)
   const connected = oneWorld && Boolean(outdoorPlace(asked))
   const join = connected ? { host: 'street', ...joins.street } : legacyJoin
@@ -249,10 +254,13 @@ async function start() {
     atlasLocation(name, join, camera.position.x, camera.position.z)
   const roadEntry = places.road.exits.findIndex(exit => exit.to === name)
   const fromRoad = roadEntry >= 0 && params.get('via') === 'road:' + roadEntry
+  // The website saves a signed-in player's game by itself.
+  const saving = webDemo ? accountSaving(device) : null
   const checkpoints = createCheckpoints({
+    onRecord: saving?.record,
     storage: device, scene: world ? here : name, meeting: params.get('meet') === 'ira',
     fromRoad, room: variant, floor: floorHere,
-    onCheckpoint: mountSaveNotice(),
+    onCheckpoint: mountSaveNotice(() => document.body.dataset.guest === '1'),
     pose: () => mission || motor.busy || (motor.state.floor !== 0 && (!floors || !floorHere())) ? null : [camera.position.x, camera.position.z, camera.rotation.y, camera.rotation.x],
     navigate(entry) {
       const url = new URL(travelURL(location.href, entry.scene, entry.meet === true))
@@ -279,6 +287,8 @@ async function start() {
   const click = createSwitchClick(scene)
   const life = loadLife(storage)
   const talk = mountTalk(scene)
+  const stage = () => npcStage({ ...readExam(), chapter: route.chapter, ira: iraDestination(storage).scene })
+  const missionSound = id => foley({ bag: 'zip', paper: 'paper', copy: 'paper', return: 'paper', photocopier: 'paper' }[id] ?? 'goal')
   // A short movement Kabir makes where he stands, for so many seconds.
   let gesture
   const once = (clip, seconds, loop = false) => { gesture = { clip, loop, until: performance.now() + seconds * 1000 } }
@@ -295,13 +305,14 @@ async function start() {
   const liveLamps = []
   const move = join && mover(join)
   const homeActions = oneWorld && (name.startsWith('basti') || join?.to === 'basti')
-    ? addHomeActions(scene, interactions, camera, (x, z) => motor.terrain.heightAt(x, z), move, storage) : null
+    ? addHomeActions(scene, interactions, camera, (x, z) => motor.terrain.heightAt(x, z), move, storage)
+    : name === 'rooftop' ? awayFromHome(scene, storage) : null
   const residentDoor = oneWorld && (join?.to === 'basti' || name.startsWith('basti'))
     ? residentAtDoor(scene, () => world ? world.loaded.get('street') : place, move, motor.terrain.heightAt) : null
-  addDoors(interactions, name, { talk, life, reveal: residentDoor?.reveal })
+  addDoors(interactions, name, { talk, life, stage, reveal: residentDoor?.reveal })
   addSwitches(interactions, name, place.effects, { scene, life, click, liveLamps })
   if (join) {
-    addDoors(interactions, join.to, { talk, life, move, reveal: residentDoor?.reveal })
+    addDoors(interactions, join.to, { talk, life, move, stage, reveal: residentDoor?.reveal })
     addSwitches(interactions, join.to, guest.effects, { scene, life, move, click, liveLamps })
   }
   controlBakedLamps(scene, liveLamps)
@@ -317,11 +328,12 @@ async function start() {
       sound.setEnabled(on)
       playStoryCue.setEnabled(on)
       setVoiceEnabled(on)
+      setFoleyEnabled(on)
       ambience.setEnabled(on)
       click.setEnabled(on)
     }
   }})
-  if (!demo && firebaseConfig && location.protocol !== 'game:') mountAccount(paused.playerAccount, checkpoints)
+  if (!demo && firebaseConfig && location.protocol !== 'game:') mountAccount(paused.playerAccount, checkpoints, firebaseConfig, saving?.hooks(checkpoints))
   else paused.playerAccount.textContent = 'Guest play · Checkpoints stay on this device.'
   let leaving = false
   const travel = (to, exit) => {
@@ -469,9 +481,7 @@ async function start() {
     label: exit.to === 'street' && fromRoad ? 'Return to Station Road' : exit.label,
     reach: 1.5,
     edge: .38,
-    point: () => hilly
-      ? [exit.at[0],motor.terrain.heightAt(...exit.at,exit.floor ?? 0)+1.45,exit.at[1]]
-      : pointAt(exit.at),
+    point: () => hilly ? doorPoint(exit, motor.terrain, world?.floorFor) : pointAt(exit.at),
     available: () => usableExit(exit),
     run: () => exit.rides ? hail('street') : travel(exit.to, exit),
   })
@@ -531,8 +541,7 @@ async function start() {
       run() {
         playScene({ title: 'Sunday afternoon', cues: houseVisit, finish: () => {
           remember('visited')
-          if (webDemo) mountEndTitle('CHAPTER 3 IS COMING SOON').addEventListener('close', storyCut, { once: true })
-          else storyCut()
+          storyCut()
         } })
       }
     })
@@ -586,7 +595,7 @@ async function start() {
     paused: () => paused() || modal(),
     sunDirection: sun && V.FromArray(sun.to),
     idlePrompt: fallbackPrompt,
-    onProgress: id => { if (['bag','paper','copy','return'].includes(id)) once('pickup', .87) },
+    onProgress: id => { missionSound(id); if (['bag','paper','copy','return'].includes(id)) once('pickup', .87) },
     onComplete: () => {
       refreshRoute()
       const exit = nearestExit(doors.filter(usableExit), camera.position.x, camera.position.z)
@@ -616,6 +625,7 @@ async function start() {
       paused: () => modal() || paused(),
       idlePrompt: fallbackPrompt,
       onProgress: id => {
+        missionSound(id)
         if (['bag','paper','copy','return','photocopier'].includes(id)) once('pickup', .87)
         if (id === 'mic') playVoice('MH010')
       },
@@ -643,8 +653,7 @@ async function start() {
       }
       seen.push({ root: person.root, part: details.part })
       if (name === 'junkyard' && details.part.appearance === 'corrupt-guard') storyGuard = person
-      addCastTalk(interactions, person, details, { camera, talk, life, chapter: () => route.chapter,
-        mission: Boolean(mission && !mission.complete), available: () =>
+      addCastTalk(interactions, person, details, { camera, talk, life, stage, available: () => !readOnly() &&
           !(name === 'junkyard' && details.part.appearance === 'corrupt-guard' && route.mode === 'guard') })
     } }, camera)
   }
@@ -679,7 +688,7 @@ async function start() {
           const item = { root: person.root, part: details.part }
           seen.push(item)
           const remove = addCastTalk(interactions, person, details, {
-            camera, talk, life, chapter: () => route.chapter, available: () => !readOnly() &&
+            camera, talk, life, stage, available: () => !readOnly() &&
               !(details.part.appearance === 'corrupt-guard' && route.mode === 'guard')
           })
           person.root.onDisposeObservable.addOnce(() => {
@@ -853,10 +862,14 @@ async function start() {
     let wasPaused=false, muted=true
     engine.runRenderLoop(()=>{
       const quiet = paused() || modal()
-      if (quiet !== muted) {
-        muted=quiet
-        ambience.setPaused(quiet)
+      // The place keeps sounding under a conversation. Only the pause menu stops it.
+      if (paused() !== muted) {
+        muted = paused()
+        ambience.setPaused(muted)
       }
+      ambience.setLevel(meeting?.hush ? .25 : 1)
+      ambience.setPlace(riding ? 'auto' : meeting?.open() && here() === 'street' ? 'chai' : bedFor(here(), {
+        night: phase === 'night' || name === 'basti-night', floor: floorHere(), roof: coachingTitle(floorHere()) === 'Roof landing' }))
       if (quiet || motor.busy) writePrompt('')
       else if (!mission || mission.complete) writePrompt(fallbackPrompt())
       if(morning?.isConnected) morning.hidden=!readingReach()

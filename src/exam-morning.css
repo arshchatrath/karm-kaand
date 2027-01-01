@@ -14,13 +14,14 @@ html #exam-morning {
   border: 1px solid #72634e; border-radius: 12px; background: #2c2013; color: inherit; font: inherit; font-weight: 600; cursor: pointer;
 }
 #exam-morning button:hover { border-color: #f7c26a; }
-#exam-morning button[hidden] { display:none }
+#exam-morning :is(button, kbd)[hidden] { display:none }
+#exam-morning button[data-letter]::before { margin-right:0 }
 #story-ending { width:min(40rem, 90vw);box-sizing:border-box;text-align:center;padding:2rem;
   color:#fff6e2;background:#1a1209;border:1px solid #f7c26a }
 #story-ending::backdrop { background:#120b07ef }
 #story-ending p { color:#f7c26a;font-weight:700 }
 #story-ending button { padding:.55rem 1.1rem }
-#exam-morning :is(.scene-alternate,.scene-third) { margin-top:.4rem;padding-left:1rem }
+#exam-morning :is(.scene-alternate,.scene-third) { margin-top:.4rem }
 #exam-morning :is(button, summary):focus-visible { outline: 2px solid #f7c26a; outline-offset: 2px; }
 #exam-morning kbd {
   display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 9px;

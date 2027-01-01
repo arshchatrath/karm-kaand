@@ -62,7 +62,8 @@ def test_manifest_lists_every_shipped_texture_once():
     listed = sorted(a["path"] for a in ASSETS + SKY)
     shipped = sorted(p.relative_to(ROOT).as_posix() for p in (ROOT / "public").rglob("*")
                      if p.suffix.lower() in {".jpg", ".jpeg", ".png", ".webp", ".glb", ".ktx2", ".hdr", ".env", ".wav", ".ogg"}
-                     or (p.parent.name == "traffic" and p.suffix == ".babylon"))
+                     or (p.parent.name == "traffic" and p.suffix == ".babylon")
+                     or p.name == "kabir-backpack.json")
     assert MANIFEST["version"] == 1
     assert listed == shipped
 
@@ -78,7 +79,7 @@ def test_preview_is_project_original_and_not_cleared_for_distribution():
         assert hashlib.sha256((ROOT / still["source"]).read_bytes()).hexdigest() == still["sourceSha256"]
     assert {a["path"] for a in ASSETS if a not in MAPS and a["license"] != "CC-BY-4.0"
             and a not in BAKED + LOOSE + CARRIED + CITY_MAP + guide + MIXAMO + DIALOGUE
-            and not (a.get("person") == "ira" and a["license"].startswith("Maker's direct permission"))} <= {PREVIEW, "public/room-light.webp", "public/map-icons.webp"}
+            and not (a.get("person") == "ira" and a["license"].startswith("Maker's direct permission"))} <= {PREVIEW, "public/room-light.webp", "public/map-icons.webp", "public/stairs-door.webp"}
     assert preview["path"] == PREVIEW
     assert preview["license"] == "project-original"
     assert preview["underlyingLicense"] == "CC0-1.0"
@@ -89,7 +90,7 @@ def test_preview_is_project_original_and_not_cleared_for_distribution():
 def test_approved_local_dialogue_has_matching_captions_and_private_rights():
     lines = json.loads((ROOT / "src" / "voiced-lines.json").read_text(encoding="utf-8"))
     assert {asset["name"] for asset in DIALOGUE} == set(lines)
-    assert len(lines) == 99 and all(line["speaker"] and line["text"] for line in lines.values())
+    assert len(lines) == 112 and all(line["speaker"] and line["text"] for line in lines.values())
     assert all(asset["license"] == "release rights unconfirmed" and not asset["redistribution"] for asset in DIALOGUE)
 
 

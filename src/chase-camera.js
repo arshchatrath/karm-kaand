@@ -5,8 +5,26 @@ const key = (x,z) => x*4096+z
 const clearanceCache = new WeakMap()
 export function cameraClearance(place) {
   if (typeof place.cameraClearance === 'function') return place.cameraClearance
+  // A scene may still move a baked piece or add a floor after the first caller (the rooftop tanks do).
+  // Everyone holds the same function, so it is refilled rather than replaced.
+  const shape = () => [place.walk, place.floors, ...place.parts?.map(part => part.cameraPositions ?? part.positions) ?? []]
   const cached = clearanceCache.get(place)
-  if (cached) return cached
+  if (cached) {
+    const now = shape()
+    if (now.length !== cached.shape.length || now.some((item, i) => item !== cached.shape[i])) {
+      cached.shape = now
+      cached.fill()
+    }
+    return cached.clearance
+  }
+  let ray
+  const entry = { shape: shape(), fill: () => { ray = clearanceOf(place) }, clearance: (...line) => ray(...line) }
+  entry.fill()
+  clearanceCache.set(place, entry)
+  return entry.clearance
+}
+
+function clearanceOf(place) {
   const {parts,walk,floors} = place
   const minY = floors?.length ? .18 : .65
   const grid = new Map()
@@ -15,10 +33,11 @@ export function cameraClearance(place) {
   const back = Math.min(...walks.map(w => w[2])), front = Math.max(...walks.map(w => w[3]))
   const top = floors?.length ? Math.max(...floors.map(floor => floor.y)) : place.join?.to === 'basti' ? 3.41 : 0
   const maxY = top + 4.4
-  for(const {name,positions,cameraPositions,cameraSpan,indices,cuts} of parts ?? []) {
+  for(const {name,positions,cameraPositions,cameraSpan,cameraSkip,indices,cuts} of parts ?? []) {
     if(name==='sky') continue
     const p=cameraPositions ?? positions
     for(let i=0;i<indices.length;i+=3) {
+      if(cameraSkip && i>=cameraSkip[0]*3 && i<cameraSkip[1]*3) continue // too thin to hide anything
       const a=indices[i]*3, b=indices[i+1]*3, c=indices[i+2]*3
       if(Math.max(p[a+1],p[b+1],p[c+1])<minY || Math.min(p[a+1],p[b+1],p[c+1])>maxY) continue
       const x0=Math.floor(Math.max(left-4,Math.min(p[a],p[b],p[c]))/CELL)
@@ -33,7 +52,7 @@ export function cameraClearance(place) {
       }
     }
   }
-  const clearance = (x,y,z,dx,dy,dz) => {
+  return (x,y,z,dx,dy,dz) => {
     let hit=1
     if(!parts) {
       // The classroom is procedural. Its desks are below the shoulder.
@@ -68,8 +87,6 @@ export function cameraClearance(place) {
     }
     return Math.max(0,hit<1 ? hit-.13/Math.hypot(dx,dy,dz) : 1)
   }
-  clearanceCache.set(place,clearance)
-  return clearance
 }
 
 export function autoView(view,place) {

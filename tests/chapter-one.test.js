@@ -20,8 +20,8 @@ test('Hinge alternates and Kabir writes first', () => {
 })
 
 test('every dream and date line in the code has a voiced line', () => {
-  for (const [file, prefix, least] of [['dream.js', 'D', 7], ['ira-meet.js', 'C', 30]]) {
-    const ids = [...new Set(read(file).match(new RegExp(`'${prefix}\\d{3}'`, 'g')).map(id => id.slice(1, -1)))]
+  for (const [file, prefix, least] of [['dream.js', 'D', 7], ['ira-meet.js', 'C', 40]]) {
+    const ids = [...new Set(read(file).match(new RegExp(`'${prefix}\\d{3}[a-z]?'`, 'g')).map(id => id.slice(1, -1)))]
     assert.ok(ids.length >= least, file)
     for (const id of ids) assert.ok(captions[id]?.text, id)
   }

@@ -5,30 +5,38 @@ import './ira-meet.css'
 import { createDateStage, TABLE } from './date-stage.js'
 
 import captions from './voiced-lines.json' with { type: 'json' }
+import { awayFromHome } from './home-actions.js'
 import { createRoofFilm } from './roof-film.js'
 import { LANDING } from './rooftop-landing.js'
 import { line, loadVoices, playVoice, stopVoice } from './dialogue.js'
+import { mountPhone } from './phone-mount.js'
+import { foley } from './foley.js'
+import { webDemo } from './city-route.js'
+import { mountEndTitle } from './epilogue.js'
 
 const voiced = (id, expression) => {
   const { speaker, text } = line(id)
   return [speaker, text, expression, null, id]
 }
-const reply = (ask, answer, advances = false) => ({
-  label: line(ask).text, advances, beats: [voiced(ask), voiced(answer)]
+// outcome: 'on' moves the date along, 'again' asks the same question, 'shak' also makes her suspicious.
+const reply = (outcome, ...cues) => ({
+  label: line(cues[0]).text, advances: outcome === 'on', shak: outcome === 'shak', beats: cues.map(id => voiced(id))
 })
-const choices = replies => ['Kabir', '', null, replies]
+const choices = (step, replies) => ['Kabir', '', null, replies, undefined, step]
 const date = [
-  voiced('C010'), voiced('C020'), voiced('C030'), voiced('C040'), voiced('C050', 'half-smile'),
-  choices([reply('C061', 'C062', true), reply('C063', 'C064'), reply('C065', 'C066')]),
-  choices([reply('C071', 'C072'), reply('C073', 'C074', true), reply('C075', 'C076')]),
+  voiced('C010'), voiced('C020'), voiced('C030'), voiced('C040'), voiced('C040a', 'half-smile'), voiced('C040b'), voiced('C050', 'half-smile'),
+  choices('round 1', [reply('on', 'C061', 'C061a', 'C061b', 'C062', 'C067', 'C068'), reply('again', 'C063', 'C064'), reply('again', 'C065', 'C066')]),
+  choices('round 2', [reply('shak', 'C071', 'C072'), reply('on', 'C073', 'C074', 'C077', 'C078'), reply('shak', 'C075', 'C076')]),
   ['Phone', 'Mummy calling', null, [
     { label: 'Call uthao', advances: true, beats: ['C080', 'C081', 'C082', 'C083'].map(id => voiced(id)) },
     { label: 'Call rehne do', advances: true, beats: [['Mummy · SMS', line('C080').text]] }
-  ]],
-  choices([reply('C091', 'C092'), reply('C093', 'C094', true), reply('C095', 'C096')]),
+  ], undefined, 'call'],
+  voiced('C084'), voiced('C085'), voiced('C086', 'half-smile'),
+  choices('round 3', [reply('shak', 'C091', 'C092'), reply('on', 'C093', 'C094'), reply('shak', 'C095', 'C096')]),
   ['Margin | All Batches', 'Kal mock discussion apne batch mein hoga. Original paper le aana.'],
-  ...['C100', 'C110', 'C120', 'C130', 'C140', 'C150', 'C160'].map(id => voiced(id)),
+  ...['C100', 'C110', 'C120', 'C120a', 'C120b', 'C130', 'C140', 'C150', 'C160'].map(id => voiced(id)),
 ]
+const ROUND_1 = date.findIndex(beat => beat[5] === 'round 1')
 const roof = ['RF010', 'RF020', 'RF030', 'RF040', 'RF050', 'RF060', 'RF070', 'RF080', 'RF090', 'RF100', 'RF110', 'RF120']
   .map(id => voiced(id))
 
@@ -55,6 +63,7 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
       assetRoot: import.meta.env.BASE_URL + 'people/',
       sunDirection: Vector3.FromArray(place.effects.sun.to)
     })
+    await awayFromHome(scene, storage).mount(kabir, import.meta.env.BASE_URL + 'people/')
     kabir.root.setEnabled(false)
     for (const person of [actor,kabir]) floor.follow(person.root,{shadow:false})
     film = createRoofFilm(scene,scene.activeCamera,actor,kabir)
@@ -63,14 +72,21 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
   const dialog = document.createElement('dialog')
   dialog.id = 'ira-meet'
   dialog.setAttribute('aria-label', roofDay ? 'On the coaching rooftop' : 'First date with Ira')
-  dialog.innerHTML = '<small></small><div class="date-shak" hidden><label>Shak <meter min="0" max="3" value="0"></meter></label></div><section><div aria-live="polite" aria-atomic="true"><b></b><p></p></div><nav><button type="button">Back</button><button type="button" autofocus>Next</button></nav><div class="date-replies" hidden></div></section><button class="leave-date" type="button">Leave</button><div class="date-fail" role="alert" hidden><strong>KAAND HO GAYA</strong><button type="button">Phir se try karo</button></div>'
+  dialog.innerHTML = '<small></small><div class="date-shak" hidden><span>Shak</span><div class="shak-bar" role="meter" aria-label="Shak" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><i></i><i></i><i></i></div></div><section><div aria-live="polite" aria-atomic="true"><b></b><p></p></div><nav><button type="button">Back</button><button type="button" autofocus>Next</button></nav><p class="shak-intro" hidden>Shak is how suspicious Ira is. Don’t let it fill up.</p><div class="date-replies lettered" hidden></div></section><button class="leave-date" type="button">Leave</button><div class="date-fail" role="alert" hidden><strong>KAAND HO GAYA</strong><button type="button">Phir se try karo</button></div>'
   dialog.classList.add('film')
   document.body.append(dialog)
   const [back,next,leave] = dialog.querySelectorAll('button')
   const replies = dialog.querySelector('.date-replies')
   const lines = dialog.querySelector('section'), card = dialog.querySelector('.date-fail')
-  const shakMeter = dialog.querySelector('.date-shak')
+  const shakMeter = dialog.querySelector('.date-shak'), intro = dialog.querySelector('.shak-intro')
   let shak = 0
+  const phone = stage && mountPhone(dialog, { subtitle: lines, onCall: action => take(script[i][3][action === 'answer' ? 0 : 1]) })
+  const take = reply => {
+    answer = reply
+    beat = 0
+    draw()
+    if (!next.hidden) next.focus()
+  }
   if (stage) loadVoices(Object.keys(captions).filter(id => /^C\d/.test(id)))
   let answer, beat = 0
   const heading = dialog.querySelector('small')
@@ -95,7 +111,7 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
     const reading = 1500 + words.length * 62
     after(clip ? 6000 + reading : reading) // a voice still on its way gets time to arrive
     clip?.addEventListener('error', () => after(reading), { once: true })
-    clip?.addEventListener('playing', () => after((clip.duration || 6) * 1000 + 1500), { once: true })
+    clip?.addEventListener('playing', () => after((Number.isFinite(clip.duration) ? clip.duration : 6) * 1000 + 1500), { once: true })
     clip?.addEventListener('ended', () => after(420), { once: true })
   }
   const hold = seconds => new Promise(done => {
@@ -129,29 +145,43 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
     dialog.querySelector('b').textContent = who
     dialog.querySelector('p').textContent = words
     const clip = playVoice(choosing ? undefined : cue)
+    const calling = choosing && script[i][5] === 'call', message = Boolean(stage) && who === 'Mummy · SMS'
     if (stage) {
-      const started = i > 5 || Boolean(answer?.advances)
+      // Her father's office changes what Kabir is here for.
+      const started = i > ROUND_1 || i === ROUND_1 && Boolean(answer?.advances) && beat >= answer.beats.findIndex(([, , , , id]) => id === 'C067')
       heading.textContent = started ? 'Baatein nikalwao' : 'Date enjoy karo'
-      stage.show({ cue, who, words, choosing, step: i }, clip)
+      stage.show({ cue, who, words, choosing, step: script[i][5] }, clip)
+      if (calling) {
+        phone.open('call', { caller: 'Mummy', time: '5:26', date: 'Friday', navigation: false })
+        phone.element.querySelector('[data-pf-action="answer"]').focus()
+      } else if (message) {
+        phone.open('home', { time: '5:26', date: 'Friday', navigation: false })
+        phone.notification({ sender: 'Mummy', text: words })
+      } else phone.close()
     } else film.show({ who, step: i, last: i === script.length - 1 }, clip)
-    if (!choosing) autoplay(clip, words)
+    if (message) clearTimeout(timer) // her text stays up until the player has read it
+    else if (!choosing) autoplay(clip, words)
     back.hidden = !roofDay
     back.disabled = i === 0
     next.hidden = choosing
-    replies.hidden = !choosing
-    shakMeter.hidden = roofDay || i < 6
-    shakMeter.querySelector('meter').value = shak
+    replies.hidden = !choosing || calling
+    dialog.classList.toggle('reading', message)
+    // It comes on with the first reply, introduced in one line, and stays for the rest of the date.
+    shakMeter.hidden = roofDay || i < ROUND_1
+    intro.hidden = !(choosing && i === ROUND_1)
+    const bar = shakMeter.querySelector('.shak-bar')
+    bar.setAttribute('aria-valuenow', shak)
+    bar.dataset.level = shak
     replies.replaceChildren()
-    if (choosing) {
+    if (choosing && !calling) {
       for (const reply of choices) {
         const button = document.createElement('button')
         button.type = 'button'
+        button.dataset.letter = ''
         button.textContent = reply.label
         button.onclick = () => {
-          answer = reply
-          beat = 0
-          draw()
-          next.focus()
+          foley('click')
+          take(reply)
         }
         replies.append(button)
       }
@@ -190,8 +220,8 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
     }
     if (answer && beat < answer.beats.length - 1) {
       beat++
-      // The first question only stalls. Suspicion starts with the second, when the meter is on screen.
-      if (!answer.advances && i > 5 && beat === answer.beats.length - 1) shak++
+      // The first question is practice. Suspicion starts with the second.
+      if (answer.shak && beat === answer.beats.length - 1) shak++
       return draw()
     }
     if (shak === 3) {
@@ -222,6 +252,7 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
   let saved
   dialog.onclose = async () => {
     stopVoice()
+    phone?.close()
     clearTimeout(timer)
     skip?.()
     if (stage) {
@@ -238,6 +269,7 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
         actor.play('idle')
       }
     }
+    if (stage && completed && webDemo) mountEndTitle('CHAPTER 2 IS COMING SOON')
     if (shak === 3) {
       i = shak = 0
       answer = undefined
@@ -260,6 +292,8 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
     }
   }
   return {
+    /** Her father's job lands: the stall goes quiet around it. */
+    get hush() { return dialog.open && answer?.beats[beat]?.[4] === 'C062' },
     get at() { return [x,z] },
     get floor() { return rooftopFloor },
     label: stage && 'Table par baitho',

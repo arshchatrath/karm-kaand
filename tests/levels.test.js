@@ -46,7 +46,8 @@ test('each level uses a valid starting save and the production chapter gates adm
       examOver: loadStep(storage, 'hall') === scripts.hall.lines.length,
       choice: loadChoice(storage),
       ira: iraDestination(storage).scene,
-      guardCalled: loadGuardCall(storage)
+      guardCalled: loadGuardCall(storage),
+      oneWorld: true
     }
     const data = Object.fromEntries(Object.entries(entry.save).map(([key, value]) => [key, JSON.parse(value)]))
     assert.ok(validCheckpoint({ v: 1, scene: entry.scene, id: entry.id, label: entry.label, at: 0, manual: false, data }), entry.id)

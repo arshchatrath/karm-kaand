@@ -2,6 +2,7 @@ import { MaterialPluginBase } from '@babylonjs/core/Materials/materialPluginBase
 import { Color3 } from '@babylonjs/core/Maths/math.color.js'
 import { Vector3 } from '@babylonjs/core/Maths/math.vector.js'
 import { loadPerson } from './people.js'
+import { loadModelPerson } from './model-person.js'
 import { addCarried } from './carried.js'
 import { nextStep } from './brains.js'
 import { places } from './place.js'
@@ -11,6 +12,7 @@ import { places } from './place.js'
 // walk         a closed round instead, starting at its first point. Keep it wide: it has no sharp turns.
 // pace         share of their normal walking speed.
 // y            floor height, only where the player cannot walk and the place has no floor light to ask.
+// model        a still model from public/ instead of a person of people.js; appearance stands in if it is missing.
 // light        colour and strength of the lamp over them. The floor light still dims it.
 // build, dye   [width, height] and a shirt colour, so one model can be two different people.
 // A shopkeeper's wiping palm is .9 m above his feet, so his counter must be .87 to .91 m high.
@@ -37,7 +39,7 @@ export const casts = {
   street: [
     { person: 'shopkeeper', appearance: 'uncle', role: 'spice seller', at: [-18.38, -10.62], facing: [-18.2, -12.2], obstacle: false },
     { person: 'shopkeeper', appearance: 'chaiwala', role: 'pot seller', at: [-14.73, -10.56], facing: [-14.55, -12.1], obstacle: false },
-    { person: 'shopkeeper', appearance: 'chaiwala', at: [13.25, -33.74], facing: [13.25, -30], y: .17, light: [.34, .33, .29] },
+    { person: 'shopkeeper', appearance: 'chaiwala', model: 'props/chai-seller.glb', at: [13.25, -33.74], facing: [13.25, -30], y: .17, light: [.34, .33, .29] },
     { person: 'guard', appearance: 'gate-guard', at: [.05, -10.85], facing: [-1.4, -16] },
     { person: 'student-phone', appearance: 'student-morning', at: [1.8, -13.7], facing: [2.9, -14.4] },
     { person: 'student-strap', appearance: 'student-evening', at: [3.05, -13.8], facing: [1.9, -14.2] },
@@ -210,13 +212,16 @@ export async function installCast(scene, name, { guests = [], live, walk: bounds
   const enter = async (part, light, index) => {
     const [x, z] = part.at ?? part.walk[0], [u, v] = part.facing ?? part.walk[1]
     const appearance = part.appearance ?? part.person
-    const person = await load(scene, appearance, {
+    const options = {
       portrait: appearance === 'corrupt-guard',
       police: part.police === true,
       assetRoot: (import.meta.env?.BASE_URL ?? './') + 'people/',
       pace: part.pace, position: new Vector3(x, part.y ?? light?.at(x, z).height ?? 0, z), yaw: Math.atan2(x - u, z - v),
       sunDirection: places[name]?.effects?.sun && Vector3.FromArray(places[name].effects.sun.to)
-    })
+    }
+    const still = part.model && await loadModelPerson(scene, part.model, { ...options, name: appearance })
+      .catch(error => console.warn(`${part.model} left out:`, error.message))
+    const person = still || await load(scene, appearance, options)
     if (closed || scene.isDisposed) return person.dispose()
     const { root } = person, [width, height] = part.build ?? [1, 1]
     root.scaling.set(width, height, 1) // depth stays, or a walker's feet would slide
