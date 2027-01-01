@@ -171,6 +171,8 @@ async function start() {
   // A new story opens on the dream. It ends on the street outside Kabir's PG, on his way to Ira.
   if (oneWorld && asked === 'classroom' && (params.get('level') === 'dream' || !journey.dream && !initial.choice && !demo && (!params.has('resume') || isNewGame(params.get('resume'))) && !params.has('level'))) {
     const { playDream } = await import('./dream.js')
+    const { warmStreet } = await import('./warm.js')
+    warmStreet()
     await playDream(engine, canvas)
     saveJourney(device, { ...journey, dream: true })
     saveChoice(device, 'draft')

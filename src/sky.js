@@ -1,12 +1,12 @@
-import { HDRCubeTexture } from '@babylonjs/core/Materials/Textures/hdrCubeTexture'
-import { Texture } from '@babylonjs/core/Materials/Textures/texture'
-import { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial'
-import { CreateBox } from '@babylonjs/core/Meshes/Builders/boxBuilder'
-import { Matrix } from '@babylonjs/core/Maths/math.vector'
+import { HDRCubeTexture } from '@babylonjs/core/Materials/Textures/hdrCubeTexture.js'
+import { Texture } from '@babylonjs/core/Materials/Textures/texture.js'
+import { PBRMaterial } from '@babylonjs/core/Materials/PBR/pbrMaterial.js'
+import { CreateBox } from '@babylonjs/core/Meshes/Builders/boxBuilder.js'
+import { Matrix } from '@babylonjs/core/Maths/math.vector.js'
 // HDR prefiltering needs these registered in a tree-shaken build.
-import '@babylonjs/core/Materials/Textures/baseTexture.polynomial'
-import '@babylonjs/core/Engines/Extensions/engine.rawTexture'
-import '@babylonjs/core/Engines/Extensions/engine.renderTargetCube'
+import '@babylonjs/core/Materials/Textures/baseTexture.polynomial.js'
+import '@babylonjs/core/Engines/Extensions/engine.rawTexture.js'
+import '@babylonjs/core/Engines/Extensions/engine.renderTargetCube.js'
 
 // Poly Haven "Urban Alley 01", CC0. Provenance: docs/sky.json. Served locally.
 const FILE = 'urban_alley_01_1k.hdr'
