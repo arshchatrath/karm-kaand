@@ -23,7 +23,7 @@ export function glaze(root = document) {
   }
 }
 
-// Layer 3: the sheen follows the pointer across a box.
+// Layers 2 and 3: the water and the sheen follow the pointer across a box.
 function follow(event) {
   const box = event.target instanceof Element && event.target.closest('.glass')
   if (!box) return
@@ -31,7 +31,12 @@ function follow(event) {
   if (!width || !height) return
   box.style.setProperty('--gx', ((event.clientX - left) / width * 100).toFixed(1) + '%')
   box.style.setProperty('--gy', ((event.clientY - top) / height * 100).toFixed(1) + '%')
+  // The water leans towards the pointer and springs back level when it leaves (glass.css eases --tilt).
+  box.style.setProperty('--tilt', ((event.clientX - left) / width * 12 - 6).toFixed(1) + 'deg')
+  box.addEventListener('pointerleave', level, { once: true })
 }
+
+function level(event) { event.currentTarget.style.setProperty('--tilt', '0deg') }
 
 // Layer 2: the caustics drift. Twice a second is enough; the stylesheet eases between steps.
 function drift() {

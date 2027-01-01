@@ -13,8 +13,8 @@ function prepareLens() {
     const x=(i%size+.5)*2/size-1
     const y=(Math.floor(i/size)+.5)*2/size-1
     const k=4*i
-    map.data[k]=128-100*x**7-16*x
-    map.data[k+1]=128-100*y**7-16*y
+    map.data[k]=128-96*x**7-26*x
+    map.data[k+1]=128-96*y**7-26*y
     map.data[k+3]=255
   }
   ctx.putImageData(map,0,0)
