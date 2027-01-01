@@ -47,7 +47,7 @@ export const casts = {
       walk: [[-12, -15.9], [6, -16.6], [9, -18.4], [8.5, -22.5], [4, -25], [-15, -25], [-19.5, -22], [-19.6, -16.6]] }
   ],
   basti: [
-    { person: 'shopkeeper', appearance: 'chaiwala', at: [-7.1, 1.84], facing: [-7.1, -1], light: [.75, .6, .42] },
+    { person: 'shopkeeper', appearance: 'chaiwala', model: 'props/chai-seller.glb', at: [-7.1, 1.84], facing: [-7.1, -1], light: [.75, .6, .42] }, // the kirana
     { person: 'student-phone', appearance: 'student-morning', at: [3.1, 6.9], facing: [2.2, 5], build: [1.02, 1.03] }
   ],
   junkyard: [

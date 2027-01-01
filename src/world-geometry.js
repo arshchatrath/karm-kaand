@@ -208,6 +208,9 @@ function courtProp(source, name, [x,z,r,h], [a,b], scale, turn) {
 
 export function trimWorldGuest(data, id, access, phase) {
   const section = sections[id]
+  // Ira's house carries a flat skyline for the view from its windows. In the joined city the real streets are
+  // outside, and that backdrop would stand across Kabadi Road and by the junkyard gate.
+  if (id === 'house') data.parts = data.parts.filter(part => part.name !== 'skyline')
   if (section.trim) {
     const move = mover(section)
     trim(data.parts, section.trim.map(([x0, y0, z0, x1, y1, z1]) => {
