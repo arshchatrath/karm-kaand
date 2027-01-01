@@ -17,3 +17,7 @@
 @supports not selector(::-webkit-scrollbar) {
   html { scrollbar-width: thin; scrollbar-color: #f0ae4e rgb(255 240 210 / .1); }
 }
+/* The pause and auto menus sit on the left edge, so their bar does too, away from the rounded right corner.
+   rtl only moves the bar; everything inside reads left to right again. */
+:is(#pause-menu, #ride-menu) { direction: rtl; }
+:is(#pause-menu, #ride-menu) > * { direction: ltr; }
