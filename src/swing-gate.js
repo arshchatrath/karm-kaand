@@ -12,6 +12,16 @@ export function gateStops({ at: [hingeX, , hingeZ], yaw = 0, width }, x, z) {
   return along > -ROOM && along < width + ROOM && Math.abs(across) < ROOM + .05
 }
 
+/** What opening the gate sets off: `run` once, the first time it opens while `due()`. */
+export function firstOpening(due, run) {
+  let done = false
+  return () => {
+    if (done || !due()) return
+    done = true
+    run()
+  }
+}
+
 /**
  * gate: { name, file, at, yaw, width, swing }. at is the foot of the hinge; swing is how far it turns, in radians.
  * barriers: the list the walker checks (world.js). Without its model the way simply stays open.

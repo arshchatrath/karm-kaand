@@ -10,8 +10,8 @@ Already done: all 99 spoken lines match the script word for word, and each has a
 
 ## Next up (reported by the user, 1 and 2 January 2027)
 
-- [ ] **Chapter 2: Kabir pulls Ira up.** He gets up from his crouch and plays a general reaching clip about a metre from her, while she climbs the slab alone; their hands never meet. Keep him low at the edge, join his hand to hers until she is up, and lean him back as he pulls. Look for a helping-hand animation first. (`src/roof-film.js` `help()`)
-- [ ] **Chapter 2: the gate starts the Sunday visit.** Opening Ira's gate should lead straight into the cutscene. Now he has to walk in and press E again at “Talk to Ira”. Only for that first visit; later the gate just opens. (`src/main.js`, `src/swing-gate.js`)
+- [x] **Chapter 2: Kabir pulls Ira up.** The two characters share a hand target while Ira climbs. Kabir rises with her.
+- [x] **Chapter 2: the gate starts the Sunday visit.** Opening the gate starts the first visit. Later openings leave the player in control.
 - [ ] **User to check in the game:** the chai seller behind the Basti kirana counter, the view from Ira's windows without the old skyline, the splash opening and the faster push.
 - [ ] **User to decide:** hold the shot of Shamsher at the gate longer (it is easy to miss).
 

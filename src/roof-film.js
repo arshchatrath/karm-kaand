@@ -3,11 +3,15 @@ import { Vector3 } from '@babylonjs/core/Maths/math.vector.js'
 import { createCinema } from './cinema.js'
 import { foley } from './foley.js'
 import { LANDING, ROOF } from './rooftop-landing.js'
+import { installPlayerPose } from './player-pose.js'
 
 const SUN = [Math.sin(LANDING.facing), Math.cos(LANDING.facing)]
 /** The yaw that turns someone on the roof towards the low sun. */
 export const FACE_SUN = Math.atan2(-SUN[0], -SUN[1]) // people face -z at yaw 0
-const CLIMB_RISE = .8 // the clip climbs about 1.3 m, the slab is 1.06 m
+const ease = value => {
+  const t = Math.max(0, Math.min(1, value))
+  return t * t * (3 - 2 * t)
+}
 
 export function createRoofFilm(scene, view, ira, kabir) {
   let film, spot, running, voice, speaker
@@ -30,34 +34,50 @@ export function createRoofFilm(scene, view, ira, kabir) {
       film ??= createCinema(scene, view)
       await film.toBlack(300)
       film.bars(true)
-      const [x, z] = LANDING.foot, up = LANDING.y
-      kabir.root.position.set(x - .5, up, 6.05) // back from the edge, out of her way and out of the camera's line to her
-      kabir.root.rotation.y = 0
-      ira.root.position.set(x, 0, 4.25)
+      const [x] = LANDING.foot, up = LANDING.y
+      const helper = installPlayerPose(scene, kabir), climber = installPlayerPose(scene, ira)
+      kabir.root.position.set(x - .42, up, 5.24)
+      kabir.root.rotation.y = -.36
+      ira.root.position.set(x + .14, 0, 4.56)
       ira.root.rotation.y = Math.PI
       for (const person of [kabir, ira]) { person.root.setEnabled(true); person.play('idle') }
       kabir.play('crouch')
       spot = { eyes: 1.4 }
       kabir.lookAt(eyes(ira)); ira.lookAt(eyes(kabir))
-      film.shot({ at: [-5.9, 2.1, 2], to: [-5.6, 2.2, 2.3], look: [-2, 1.6, 4.75], lookTo: [-2, 1.85, 4.95], fov: .66, seconds: 3.4 })
+      film.shot({ at: [-2.55, 2.05, 1.48], to: [-2.05, 2.42, 1.65], look: [-2, 1.48, 4.85], lookTo: [-2, 2.18, 5.28], fov: .66, seconds: 4.6 })
       await new Promise(done => setTimeout(done, 550))
       await film.fromBlack(450)
-      kabir.play('interact')
-      foley('knock')
       let t = 0
       // Mixamo's "Climbing To Top" carries her root up and over; its ledge is higher than this slab, so the rise is scaled down.
       const track = ira.skeleton?.metadata?.traversal?.climbtop
       await new Promise(done => {
+        let standing = false, contact = false
         const climb = scene.onBeforeRenderObservable.add(() => {
           if (track) {
             t = Math.min(1, t + scene.getEngine().getDeltaTime() / (track.seconds * 1000))
             const at = t * (track.path.length - 1), i = Math.min(track.path.length - 2, Math.floor(at)), f = at - i
             const [px, py, pz] = [0, 1, 2].map(k => track.path[i][k] + (track.path[i + 1][k] - track.path[i][k]) * f)
-            ira.root.position.set(x + .2 - px, py * CLIMB_RISE, 4.6 - pz) // she faces +z, the clip's forward is -z
+            ira.root.position.set(x + .14 - px, py * up / track.path.at(-1)[1], 4.56 - pz)
           } else {
             t = Math.min(1, t + scene.getEngine().getDeltaTime() / 1500)
-            const rise = Math.min(1, t * 1.5), on = Math.max(0, (t - .35) / .65), ease = n => n * n * (3 - 2 * n)
-            ira.root.position.set(x - .25 * ease(on), up * ease(rise), 4.25 + .6 * ease(on))
+            ira.root.position.set(x + .14, up * ease(t * 1.5), 4.56 + .94 * ease((t - .35) / .65))
+          }
+          const grip = ease(t / .13) * ease((.94 - t) / .15)
+          const pull = ease((t - .22) / .4)
+          if (!contact && t >= .13) { contact = true; foley('knock') }
+          if (!standing && t >= .62) { standing = true; kabir.play('idle') }
+          kabir.root.rotation.y = -.36 - 1.38 * ease((t - .44) / .38)
+          if (grip) {
+            const a = helper.offerHand((.1 + .3 * pull - .4 * ease((t - .6) / .15)) * grip)
+            const b = climber.offerHand()
+            const clasp = Vector3.Lerp(a.shoulder, b.shoulder, .5)
+            clasp.y -= .11
+            clasp.z -= .16
+            a.reach(clasp, grip)
+            b.reach(clasp, grip)
+            // Her free palm pushes on the slab until her knee clears it.
+            const brace = ease(t / .18) * ease((.56 - t) / .2)
+            if (brace) climber.brace(new Vector3(x + .44, up + .04, LANDING.walk[2]), brace)
           }
           if (t < 1) return
           scene.onBeforeRenderObservable.remove(climb)

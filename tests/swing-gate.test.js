@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { gateStops } from '../src/swing-gate.js'
+import { firstOpening, gateStops } from '../src/swing-gate.js'
 import { houseGate } from '../src/world-layout.js'
 
 test('the shut gate at Ira’s house closes the whole way in, and nothing else', () => {
@@ -15,4 +15,16 @@ test('a gate can stand any way round', () => {
   assert.ok(gateStops(east, 0, .5))
   assert.equal(gateStops(east, .5, .5), false)
   assert.equal(gateStops(east, 0, -.5), false)
+})
+
+test('opening the gate starts the visit once, and only when it is due', () => {
+  let due = false, visits = 0
+  const opened = firstOpening(() => due, () => { visits++ })
+  opened()
+  assert.equal(visits, 0) // not his visit yet
+  due = true
+  opened()
+  assert.equal(visits, 1)
+  opened()
+  assert.equal(visits, 1) // no replay, even if he left the scene early
 })

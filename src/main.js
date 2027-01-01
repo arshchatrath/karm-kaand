@@ -66,7 +66,7 @@ import { installWorldMission } from './world-mission.js'
 import { createFilms } from './story-film.js'
 import { storySets } from './story-sets.js'
 import { mock, redPen, sheet } from './film-props.js'
-import { createSwingGate } from './swing-gate.js'
+import { createSwingGate, firstOpening } from './swing-gate.js'
 import { bagVoice, handoff, houseVisit, mapTalk, newDeal, offer, playScene } from './story-scenes.js'
 import { joins, movePeople, mover } from './joins.js'
 import { installTraffic, loadAutoDriver } from './traffic.js'
@@ -560,8 +560,19 @@ async function start() {
       films.prepare(sets[name])
     }
     const atDoor = world.move('house').flat(-2.6, -2.9)
+    const visitDue = () => phase === 'day' && !journey.visited && !missionDone('house')
+    const visitIra = () => {
+      const finish = () => {
+        remember('visited')
+        // The website's last chapter ends here, in the dark the film leaves behind.
+        if (webDemo) mountEndTitle('CHAPTER 3 IS COMING SOON').addEventListener('close', storyCut, { once: true })
+        else storyCut()
+      }
+      show('houseVisit', finish, () => playScene({ title: 'Sunday afternoon', cues: houseVisit, finish }))
+    }
     if (world.loaded && unlocked('house')) {
       let gate, asked = false
+      const walkIn = firstOpening(visitDue, visitIra)
       const arrive = scene.onBeforeRenderObservable.add(() => {
         if (asked || Math.hypot(camera.position.x - houseGate.at[0], camera.position.z - houseGate.at[2]) > 60) return
         asked = true
@@ -572,7 +583,7 @@ async function start() {
       interactions.add({
         label: 'Gate kholo', reach: 1.7, point: () => pointAt(gate.middle),
         available: () => Boolean(gate?.shut) && floorHere() === 0,
-        run: () => gate.open()
+        run() { gate.open(); walkIn() }
       })
     }
     if (phase === 'day' && !demo && !journey.visited && !journey.packed && !missionDone('house') && initial.ira === 'house') {
@@ -592,18 +603,11 @@ async function start() {
       })
     }
     const shamsher = world.move('junkyard').flat(...guardAt)
+    // For a gate that already stands open, one that did not load, or a visit he left early.
     interactions.add({
       label: 'Talk to Ira', reach: 2.1, point: () => pointAt(atDoor),
-      available: () => phase === 'day' && !journey.visited && !missionDone('house') && Boolean(world.loaded.get('house')),
-      run() {
-        const finish = () => {
-          remember('visited')
-          // The website's last chapter ends here, in the dark the film leaves behind.
-          if (webDemo) mountEndTitle('CHAPTER 3 IS COMING SOON').addEventListener('close', storyCut, { once: true })
-          else storyCut()
-        }
-        show('houseVisit', finish, () => playScene({ title: 'Sunday afternoon', cues: houseVisit, finish }))
-      }
+      available: () => visitDue() && Boolean(world.loaded.get('house')),
+      run: visitIra
     })
     const talkAgain = photo => {
       const finish = () => {

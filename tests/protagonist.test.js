@@ -11,6 +11,33 @@ import { casts } from '../src/cast.js'
 
 const folder = new URL('../public/people/', import.meta.url)
 
+test('both actors can reach the same grip from opposite directions', async t => {
+  const engine = new NullEngine()
+  t.after(() => engine.dispose())
+  const scene = new Scene(engine)
+  new FreeCamera('review', new Vector3(0, 1.5, -2), scene)
+  t.mock.method(globalThis, 'fetch', async path => new Response(await readFile(new URL(path, folder))))
+  for (const [name, side] of [['kabir', 1], ['ira', -1]]) {
+    const actor = await loadPerson(scene, name, {assetRoot: '', shadow: false, portrait: true})
+    actor.root.position.set(-.2 * side, 0, .4 * side)
+    actor.root.rotation.y = side === 1 ? 0 : Math.PI
+    actor.play('idle', {snap: true})
+    scene.render()
+    const pose = installPlayerPose(scene, actor)
+    const hand = actor.skeleton.bones.find(b => b.name === 'hand_l')
+    const original = hand.getLocalMatrix().clone()
+    const offer = pose.offerHand()
+    const grip = new Vector3(0, 1.32, 0)
+    offer.reach(grip, 1)
+    actor.skeleton.computeAbsoluteMatrices(true)
+    const wrist = Vector3.TransformCoordinates(hand.getAbsoluteMatrix().getTranslation(), actor.root.getWorldMatrix())
+    assert.ok(Vector3.Distance(wrist, grip) < .09, name + ' misses the grip at ' + wrist)
+    scene.onBeforeAnimationsObservable.notifyObservers(scene)
+    assert.ok(hand.getLocalMatrix().equals(original))
+    actor.dispose()
+  }
+})
+
 for (const cinema of [false,true]) {
   test('Kabir keeps his own rigged accessories while moving in '+(cinema?'Cinema':'Base'), async t => {
     const engine = new NullEngine()

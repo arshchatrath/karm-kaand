@@ -158,7 +158,29 @@ export function installPlayerPose(scene, { skeleton, root }) {
     }
   }
 
-  return function update({
+  // The roof actors share one world-space grip. Apply the torso first so
+  // both shoulder positions include this frame's pull.
+  update.offerHand = (pitch = 0) => {
+    const limb = limbs[0]
+    angles(waist, pitch, 0, 0)
+    const world = root.computeWorldMatrix(true)
+    const shoulder = Vector3.TransformCoordinates(position(limb.shoulder), world)
+    return { shoulder, reach(target, weight) {
+      const local = Vector3.TransformCoordinates(target, Matrix.Invert(world))
+      const direction = local.subtract(position(limb.shoulder)).normalize()
+      const wrist = local.subtract(direction.scale(.06))
+      plantHand(limb, Vector3.Lerp(position(limb.hand), wrist, weight), 0)
+      const fingers = position(limb.finger).subtract(position(limb.hand))
+      aim(limb.hand, fingers, Vector3.Lerp(fingers, direction.scale(fingers.length()), weight))
+    } }
+  }
+  update.brace = (target, weight) => {
+    const limb = limbs[1]
+    const local = Vector3.TransformCoordinates(target, Matrix.Invert(root.computeWorldMatrix(true)))
+    plantHand(limb, Vector3.Lerp(position(limb.hand), local, weight), weight)
+  }
+  return update
+  function update({
     speed = 0, stride = 0, crouch = 0, kind = null, phase = 0,
     reach = 0, side = 1, landing = 0, rise = 0, step = 0, lookYaw = 0, lookPitch = 0, authored = false, lip = null,
   } = {}) {
