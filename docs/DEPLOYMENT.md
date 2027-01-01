@@ -4,7 +4,7 @@
 
 - https://kaand.live/ is the promo site in `website/`. https://kaand.live/play/ is the game. Both come from one build.
 - **To publish: push to `main`.** Vercel project `karm-kaand` runs `npm run site` as set in `vercel.json` and replaces the live site when the build passes. Other branches get a private preview link and leave the live site alone.
-- The web game stops after chapter 2, at the end of the visit to Ira’s house. Later places show as “Coming soon”. The desktop and dev builds have every chapter. To open more, change `afterDemo` in `src/city-route.js`.
+- The web game ends after Chapter 1. Later places show as “Coming soon”. The desktop and dev builds have every chapter. To open more, update `afterDemo`, the demo chapter number and the ending in `src/city-route.js`.
 - Check it first with `npm run site`, then `npm run site:preview`.
 - **To undo:** `git revert` the commit and push, or promote an older deployment in Vercel.
 - The opening scene fetches about 34 MB and the street about 93 MB. The Vercel Hobby plan is free, for non-commercial use, with roughly 100 GB of transfer a month: about 1,000 short plays. Check usage before sharing the link widely.
