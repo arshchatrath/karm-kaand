@@ -2,6 +2,7 @@ import style from './ira-meet.css?inline'
 import { Vector3 } from '@babylonjs/core/Maths/math.vector.js'
 import { exchangesFor, promptFor, repeatFor } from './npc-lines.js'
 import { foley } from './foley.js'
+import { cueForCaption, playVoice, stopVoice } from './dialogue.js'
 
 // Reuse the styling of the story conversations, including its narrow and short layouts.
 export function mountTalk(scene) {
@@ -15,9 +16,12 @@ export function mountTalk(scene) {
   document.body.append(dialog)
   const [next, leave] = dialog.querySelectorAll('button')
   const name = dialog.querySelector('b'), text = dialog.querySelector('p')
-  let lines, index, done, cancel
+  let lines, index, done, cancel, voice
   function draw() {
-    ;[name.textContent, text.textContent] = lines[index]
+    const [speaker, words, originalSpeaker = speaker] = lines[index]
+    name.textContent = speaker
+    text.textContent = words
+    voice = playVoice(cueForCaption(`${originalSpeaker} · ${words}`))
     next.textContent = index === lines.length - 1 ? 'Done' : 'Next'
   }
   next.onclick = () => {
@@ -29,6 +33,7 @@ export function mountTalk(scene) {
   }
   leave.onclick = () => dialog.close()
   dialog.addEventListener('close', () => {
+    if (voice) stopVoice(voice)
     cancel?.()
     cancel = null
   })
@@ -38,7 +43,11 @@ export function mountTalk(scene) {
     event.preventDefault()
     if (!event.repeat) next.click()
   }
-  scene.onDisposeObservable.addOnce(() => { dialog.remove(); sheet.remove() })
+  scene.onDisposeObservable.addOnce(() => {
+    if (voice) stopVoice(voice)
+    dialog.remove()
+    sheet.remove()
+  })
   return {
     get open() { return dialog.open },
     start(words, onDone, onClose) {
@@ -47,8 +56,8 @@ export function mountTalk(scene) {
       index = 0
       done = onDone
       cancel = onClose
-      draw()
       dialog.showModal()
+      draw()
       return true
     },
   }

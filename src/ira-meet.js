@@ -37,6 +37,7 @@ const date = [
   ...['C100', 'C110', 'C120', 'C120a', 'C120b', 'C130', 'C140', 'C150', 'C160'].map(id => voiced(id)),
 ]
 const ROUND_1 = date.findIndex(beat => beat[5] === 'round 1')
+const SHAK_LIMIT = 2
 const roof = ['RF010', 'RF020', 'RF030', 'RF040', 'RF050', 'RF060', 'RF070', 'RF080', 'RF090', 'RF100', 'RF110', 'RF120']
   .map(id => voiced(id))
 
@@ -73,13 +74,30 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
   const dialog = document.createElement('dialog')
   dialog.id = 'ira-meet'
   dialog.setAttribute('aria-label', roofDay ? 'On the coaching rooftop' : 'First date with Ira')
-  dialog.innerHTML = '<small></small><div class="date-shak" hidden><span>Shak</span><div class="shak-bar" role="meter" aria-label="Shak" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0"><i></i><i></i><i></i></div></div><section><div aria-live="polite" aria-atomic="true"><b></b><p></p></div><nav><button type="button">Back</button><button type="button" autofocus>Next</button></nav><p class="shak-intro" hidden>Shak is how suspicious Ira is. Don’t let it fill up.</p><div class="date-replies lettered" hidden></div></section><button class="leave-date" type="button">Leave</button><div class="date-fail" role="alert" hidden><strong>KAAND HO GAYA</strong><button type="button">Phir se try karo</button></div>'
+  dialog.innerHTML = `
+    <small></small>
+    <div class="date-shak" hidden><span aria-hidden="true">Shak</span><div class="shak-bar" role="meter" aria-label="Shak" aria-valuemin="0" aria-valuemax="${SHAK_LIMIT}" aria-valuenow="0">${'<i></i>'.repeat(SHAK_LIMIT)}</div></div>
+    <section><div aria-live="polite" aria-atomic="true"><b></b><p></p></div>
+      <nav><button type="button">Back</button><button type="button" autofocus>Next</button></nav>
+      <div class="date-replies lettered" hidden></div>
+    </section>
+    <button class="leave-date" type="button">Leave</button>
+    <div class="date-fail" role="alert" hidden><strong>KAAND HO GAYA</strong><button type="button">Phir se try karo</button></div>
+    <div class="shak-intro" hidden>
+      <div role="group" aria-labelledby="shak-title" aria-describedby="shak-rules">
+        <h2 id="shak-title">Shak meter</h2>
+        <p id="shak-rules">Shak shows how suspicious Ira is. The first question is practice. After that, each wrong answer fills one segment. Two wrong answers end the date.</p>
+        <button type="button">Continue</button>
+      </div>
+    </div>`
   dialog.classList.add('film')
   document.body.append(dialog)
   const [back,next,leave] = dialog.querySelectorAll('button')
   const replies = dialog.querySelector('.date-replies')
   const lines = dialog.querySelector('section'), card = dialog.querySelector('.date-fail')
   const shakMeter = dialog.querySelector('.date-shak'), intro = dialog.querySelector('.shak-intro')
+  const begin = intro.querySelector('button'), bar = shakMeter.querySelector('.shak-bar')
+  let introduced = false
   let shak = 0
   const phone = stage && mountPhone(dialog, { subtitle: lines, onCall: action => take(script[i][3][action === 'answer' ? 0 : 1]) })
   const take = reply => {
@@ -95,7 +113,7 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
   // Let an expression settle between lines instead of snapping to the new pose.
   let i = 0, expression, amount = 0
   const motion = scene.onBeforeRenderObservable.add(() => {
-    const target = shak === 3 || answer && !answer.advances ? 'suspicious' : script[i][2]
+    const target = shak === SHAK_LIMIT || answer && !answer.advances ? 'suspicious' : script[i][2]
     const dt = Math.min(.05, scene.getEngine().getDeltaTime()/1000)
     if (amount < .015) expression = target
     const goal = !target || expression !== target ? 0 : target === 'half-smile' ? .52 : .32
@@ -167,10 +185,8 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
     next.hidden = choosing
     replies.hidden = !choosing || calling
     dialog.classList.toggle('reading', message)
-    // It comes on with the first reply, introduced in one line, and stays for the rest of the date.
+    // The meter stays visible from the practice question through the end of the date.
     shakMeter.hidden = roofDay || i < ROUND_1
-    intro.hidden = !(choosing && i === ROUND_1)
-    const bar = shakMeter.querySelector('.shak-bar')
     bar.setAttribute('aria-valuenow', shak)
     bar.dataset.level = shak
     replies.replaceChildren()
@@ -243,7 +259,7 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
       if (answer.shak && beat === answer.beats.length - 1) shak++
       return draw()
     }
-    if (shak === 3) {
+    if (shak === SHAK_LIMIT) {
       over = true // her answer has been heard; now the line she leaves on
       return draw()
     }
@@ -260,6 +276,12 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
   }
   back.onclick = () => { if (i) { i--; draw(); if (!i) next.focus() } }
   leave.onclick = () => dialog.close()
+  begin.onclick = () => {
+    introduced = true
+    intro.hidden = true
+    heading.hidden = leave.hidden = false
+    roll(true)
+  }
   card.querySelector('button').onclick = () => {
     i = shak = 0
     answer = undefined
@@ -273,9 +295,12 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
     clearTimeout(timer)
     skip?.()
     if (stage) {
-      closing = true
-      await stage.close()
-      closing = false
+      if (intro.hidden) {
+        closing = true
+        await stage.close()
+        closing = false
+      }
+      intro.hidden = true
     } else {
       closing = true
       await film.close()
@@ -288,7 +313,7 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
       }
     }
     if (stage && completed && webDemo) mountEndTitle('CHAPTER 2 IS COMING SOON')
-    if (shak === 3) {
+    if (shak === SHAK_LIMIT) {
       i = shak = 0
       answer = undefined
       lost = over = false
@@ -306,6 +331,7 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
     if (['KeyE','ArrowRight','ArrowLeft'].includes(e.code)) {
       e.preventDefault()
       if (e.repeat) return
+      if (!intro.hidden && e.code !== 'ArrowLeft') return begin.click()
       if (skip) return skip()
       if (!lines.hidden && !lost) (e.code === 'ArrowLeft' ? back : next).click()
     }
@@ -325,6 +351,13 @@ export async function prepareMeet(scene, camera, place, name, params, storage) {
       camera.detachControl()
       if (stage) {
         document.body.classList.add('on-date')
+        if (!introduced) {
+          heading.hidden = leave.hidden = lines.hidden = true
+          intro.hidden = false
+          dialog.showModal()
+          begin.focus()
+          return
+        }
         dialog.showModal()
         return roll(!i)
       }

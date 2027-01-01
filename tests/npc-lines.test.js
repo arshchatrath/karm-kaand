@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import test from 'node:test'
 import { casts } from '../src/cast.js'
 import { bedFor } from '../src/city-ambience.js'
+import { cueForCaption } from '../src/dialogue.js'
 import { doorTalk, exchangesFor, guardChatter, npcStage } from '../src/npc-lines.js'
 
 const people = JSON.parse(readFileSync(new URL('../src/npc-lines.json', import.meta.url)))
@@ -14,6 +15,15 @@ test('everyone who can be talked to has their own lines, each with a named speak
   for (const [id, { stages }] of Object.entries(people)) for (const [stage, talks] of Object.entries(stages)) {
     assert.ok(talks.length, id + ' ' + stage)
     for (const line of talks.flat()) assert.ok(line.length === 2 && line.every(Boolean), `${id} ${stage} ${line}`)
+  }
+})
+
+test('all NPC exchanges, door replies and guard chatter have playable local cues', () => {
+  for (const { stages } of Object.values(people)) {
+    for (const [speaker, text] of Object.values(stages).flat(2)) {
+      const cue = cueForCaption(`${speaker} · ${text}`)
+      assert.ok(cue && existsSync(new URL(`../public/dialogue/${cue}.ogg`, import.meta.url)), `${speaker}: ${text}`)
+    }
   }
 })
 

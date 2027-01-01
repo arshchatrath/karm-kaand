@@ -1,4 +1,4 @@
-import { line, playVoice, stopVoice } from './dialogue.js'
+import { cueForCaption, line, playVoice, stopVoice } from './dialogue.js'
 import './story-fall.css'
 import { chapterTitle } from './chapters.js'
 
@@ -53,7 +53,21 @@ export function playFall(zip, finish, filmed = false) {
       caption.textContent = 'Kabir takes a breath.'
       actions.className = 'lettered'
       actions.append(...['Papa, maine…', 'Papa, yeh jhooth bol rahi hai.'].map(words => {
-        const reply = button(words, endTitle)
+        const reply = button(words, () => {
+          actions.replaceChildren()
+          caption.textContent = words
+          const clip = playVoice(cueForCaption(`Kabir · ${words}`))
+          if (!clip) return endTitle()
+          const finish = () => {
+            clip.removeEventListener('ended', finish)
+            clip.removeEventListener('error', finish)
+            clearTimeout(timer)
+            if (dialog.open) endTitle()
+          }
+          clip.addEventListener('ended', finish, { once: true })
+          clip.addEventListener('error', finish, { once: true })
+          timer = setTimeout(finish, 4000)
+        })
         reply.dataset.letter = ''
         return reply
       }))

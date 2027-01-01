@@ -19,7 +19,7 @@ def main():
     script = (ROOT / manifest["source"]).read_text(encoding="utf-8")
     captions = {
         cue: re.sub(r"\s*\[[^\]]+\]\s*", " ", line).strip()
-        for cue, line in re.findall(r"\*\*([A-Z]+\d+)(?: · [^*]+)?\*\* — ([^|\r\n]+)", script)
+        for cue, line in re.findall(r"\*\*([A-Z]+\d+[a-z]?)(?: · [^*]+)?\*\* — ([^|\r\n]+)", script)
     }
     voices = manifest["files"]
     if len(voices) != manifest["clip_count"] or len({voice["id"] for voice in voices}) != len(voices):
@@ -58,7 +58,9 @@ def main():
             for out in stage.glob("*.ogg"):
                 out.replace(target / out.name)
             captions_file = ROOT / "src" / "voiced-lines.json"
-            captions_file.write_text(json.dumps(lines, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+            previous = json.loads(captions_file.read_text(encoding="utf-8")) if captions_file.exists() else {}
+            previous.update(lines)
+            captions_file.write_text(json.dumps(previous, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
             draft = stage / "assets.json"
             draft.write_text(json.dumps(records, ensure_ascii=True, indent=2), encoding="utf-8")
             draft.replace(assets)

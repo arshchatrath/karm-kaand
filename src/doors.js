@@ -50,7 +50,7 @@ export function addDoors(interactions, place, { talk, life, move, reveal, stage 
           }
         } finally { knocking = false }
         const started = talk.start(doorTalk(key, mood + 1, stage()).map(([who, words]) =>
-          [close || who === 'Kabir' ? who : who + ' · through the door', words]), undefined, close)
+          [close || who === 'Kabir' ? who : who + ' · through the door', words, who]), undefined, close)
         if (!started) close?.()
       },
     })

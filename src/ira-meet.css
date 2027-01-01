@@ -21,9 +21,14 @@ body:has(#ira-meet[open]) > :is(header,footer,#pause-trigger,#story-prompt){visi
 #ira-meet .shak-bar{display:flex;gap:3px;width:150px;height:16px;padding:3px;box-sizing:border-box;background:#120d0a;border:1px solid #fff4da;border-radius:9px;overflow:hidden}
 #ira-meet .shak-bar i{flex:1;border-radius:3px;background:#fff4da26;transition:background-color .35s}
 #ira-meet .shak-bar[data-level="1"] i:first-child{background:#ffb021}
-#ira-meet .shak-bar:is([data-level="2"],[data-level="3"]){border-color:#ff5447}
-#ira-meet .shak-bar[data-level="2"] i:nth-child(-n+2),#ira-meet .shak-bar[data-level="3"] i{background:#ef2b24}
-#ira-meet .shak-intro{margin:.4rem 0 0;color:#ffcb79;font-weight:600}
+#ira-meet .shak-bar[data-level="2"]{border-color:#ff5447}
+#ira-meet .shak-bar[data-level="2"] i{background:#ef2b24}
+@media(prefers-reduced-motion:reduce){#ira-meet .shak-bar i{transition:none}}
+#ira-meet .shak-intro{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:#120d0abf}
+#ira-meet .shak-intro > div{width:min(100%,420px);box-sizing:border-box;padding:clamp(16px,4vmin,28px);background:#190e08;border:1px solid #fff4da66;border-left:3px solid #ffa34e}
+#ira-meet .shak-intro h2{margin:0;color:#ffcb79;font:400 clamp(30px,6vmin,48px)/1.1 'Yatra One',serif}
+#ira-meet.film .shak-intro p{margin:.6em 0 1em;font:500 clamp(17px,3.5vmin,22px)/1.4 Hind,'Segoe UI',sans-serif;text-wrap:initial}
+#ira-meet .shak-intro button{background:#ffcd82;color:#251406}
 #ira-meet section:has(.date-replies:not([hidden])){display:block}
 #ira-meet .date-replies{display:grid;gap:.35rem;margin-top:.6rem}
 #ira-meet .date-replies button{display:flex;align-items:center;text-align:left;white-space:normal}
@@ -31,7 +36,6 @@ body:has(#ira-meet[open]) > :is(header,footer,#pause-trigger,#story-prompt){visi
 #ira-meet.film{background:none}
 #ira-meet.film small{top:calc(11vh + 14px);left:32px;font:600 17px/1.3 Hind,'Segoe UI',sans-serif;letter-spacing:0;color:#fff4da}
 #ira-meet.film .date-shak{top:calc(11vh + 42px);left:32px;padding:0;background:none;text-shadow:0 1px 4px #000;font:600 17px/1.3 Hind,'Segoe UI',sans-serif}
-#ira-meet.film .shak-intro{font-size:18px;margin:0}
 #ira-meet.film .leave-date{top:calc(11vh + 12px);right:28px;background:#0007;border-color:#fff3}
 #ira-meet.film section{bottom:calc(11vh + 18px);display:block;background:none;border:0;padding:0;text-align:center;width:min(88%,900px);text-shadow:0 1px 3px #000,0 0 14px #000c}
 #ira-meet.film b{font:600 17px/1.2 Hind,'Segoe UI',sans-serif;letter-spacing:0}

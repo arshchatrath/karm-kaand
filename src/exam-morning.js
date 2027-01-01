@@ -2,6 +2,7 @@
 // It is not a dialog, so main.js must not count it as modal.
 import './exam-morning.css'
 import { epilogue } from './epilogue.js'
+import { cueForCaption, playVoice, stopVoice } from './dialogue.js'
 
 export const STORAGE_KEY = 'karm-kaand:exam-morning'
 const VERSION = 1
@@ -87,6 +88,13 @@ export function mountExamMorning({ name, missionDone, storage, inReach = () => t
   const alternate = $('.scene-alternate')
   const third = $('.scene-third')
   $('summary').textContent = title
+  let voice
+  const speak = () => {
+    const [, who, words] = lines[step]
+    const cue = cueForCaption(`${who.replace(', darwaaze ke bahar', '')} · ${words}`)
+    if (voice) stopVoice(voice)
+    if (cue && card.open && !document.querySelector('dialog[open]')) voice = playVoice(cue)
+  }
   const draw = () => {
     const [when, who, words, action] = lines[step]
     $('small').textContent = when
@@ -102,16 +110,22 @@ export function mountExamMorning({ name, missionDone, storage, inReach = () => t
       button.hidden = !label
       button.textContent = label ?? ''
     }
+    if (card.isConnected) speak()
   }
-  const next = () => {
+  const next = answer => {
     if (!inReach()) return
+    const action = lines[step][3]
     saveStep(storage, name, ++step)
     onAdvance?.(step)
     if (step < lines.length) return draw()
+    if (voice) stopVoice(voice)
+    card.ontoggle = null
     removeEventListener('keydown', onKey)
     const focused = card.contains(document.activeElement)
     card.remove()
     onFinish?.()
+    const cue = Array.isArray(action) && cueForCaption(`Kabir · ${answer ?? action[0]}`)
+    if (cue) playVoice(cue)
     if (focused) document.querySelector('#room')?.focus()
   }
   const onKey = e => {
@@ -120,11 +134,12 @@ export function mountExamMorning({ name, missionDone, storage, inReach = () => t
     if (card.open) next()
     else card.open = true // folded away: show the line before moving past it
   }
-  $('button').addEventListener('click', next)
-  alternate.addEventListener('click', next)
-  third.addEventListener('click', next)
+  $('button').addEventListener('click', () => next())
+  alternate.addEventListener('click', () => next(alternate.textContent))
+  third.addEventListener('click', () => next(third.textContent))
   $('button').addEventListener('keydown', e => { if (e.repeat && e.key === 'Enter') e.preventDefault() }) // a held Enter would race through
   addEventListener('keydown', onKey)
+  card.ontoggle = speak
   draw()
   document.body.append(card)
   return card

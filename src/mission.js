@@ -3,6 +3,7 @@ import { CreateBox } from '@babylonjs/core/Meshes/Builders/boxBuilder.js'
 import { Color3 } from '@babylonjs/core/Maths/math.color.js'
 import { StandardMaterial } from '@babylonjs/core/Materials/standardMaterial.js'
 import { canWalk } from './place.js'
+import { cueForCaption, playVoice, stopVoice } from './dialogue.js'
 import {
   angleDelta, bearing, createStealth, nearbyAction, normalizeLevel,
   readProgress, stepStealth, waitingInCover, writeProgress
@@ -87,7 +88,7 @@ function mountHud(idlePrompt = () => '') {
   const ring = card.querySelector('.mission-ring')
   const objectiveText = card.querySelector('strong')
   const originalFilter = canvas?.style.filter ?? ''
-  let ownsPrompt = false
+  let ownsPrompt = false, voice
   return {
     render(level, state, at, yaw, fade, stamp) {
       const next = level.objectives[state.progress]
@@ -120,7 +121,11 @@ function mountHud(idlePrompt = () => '') {
       status.setAttribute?.('data-camera', state.cameraLight ?? '')
       line.hidden = !state.line
       shadow.hidden = !state.shadow
-      if (line.textContent !== (state.line ?? '')) line.textContent = state.line ?? ''
+      if (line.textContent !== (state.line ?? '')) {
+        line.textContent = state.line ?? ''
+        const cue = cueForCaption(state.line)
+        if (cue && !document.querySelector('dialog[open]')) voice = playVoice(cue)
+      }
       vignette.hidden = !state.hidden
       fail.hidden = !stamp
       if (canvas) canvas.style.filter = fade ? `grayscale(${fade})` :
@@ -128,6 +133,7 @@ function mountHud(idlePrompt = () => '') {
           state.tone === 'dim' ? 'brightness(.68)' : originalFilter
     },
     dispose() {
+      if (voice) stopVoice(voice)
       if (prompt && ownsPrompt) prompt.textContent = ''
       if (canvas) canvas.style.filter = originalFilter
       root.remove()

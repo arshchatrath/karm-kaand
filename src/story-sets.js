@@ -431,7 +431,7 @@ export function storySets(scene) {
         then: stage => stage.call('Ghar') },
       { shot: 'door', cue: 'END010', look: { Kabir: [-2.5, 1.5, -3.9] } },
       { shot: 'door', cue: 'END020', look: { Kabir: [-2.9, 1.1, -4] } },
-      { shot: 'door', choice: { options: [['Papa, maine…', 1], ['Papa, yeh jhooth bol rahi hai.', 2]] } },
+      { shot: 'door', choice: { speaker: 'Kabir', options: [['Papa, maine…', 1], ['Papa, yeh jhooth bol rahi hai.', 2]] } },
       { shot: 'door', hold: .9 },
     ]
   }

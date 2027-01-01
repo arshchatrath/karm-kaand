@@ -1,5 +1,6 @@
 // Who says what, and when. The words are in npc-lines.json, made from docs/NPC_LINES.md by tools/pack_npc_lines.py.
 import people from './npc-lines.json' with { type: 'json' }
+import { secondsForCaption } from './dialogue.js'
 
 const order = ['1', '2', '3', '4', '5 night', '5 exam', '5 results']
 
@@ -45,7 +46,7 @@ export function guardChatter(state, dt, id, event) {
     talk.turns = { ...talk.turns, [kind]: turn + 1 }
     return choices[turn % choices.length]
   }
-  const say = exchange => { talk.playing = exchange; talk.at = 0 }
+  const say = exchange => { talk.playing = exchange; talk.index = 0; talk.at = 0 }
   const names = id === 'site' ? ['Drone', 'Golu'] : ['Bhola', 'Dilip', 'Gopal', 'Jagdish']
   const here = name => !state.guards[names.indexOf(name)]?.away
   for (const name in talk.heard) talk.heard[name] -= dt
@@ -70,9 +71,14 @@ export function guardChatter(state, dt, id, event) {
   }
   if (state.line) return
   if (talk.playing) {
-    const line = talk.playing[Math.floor(talk.at / LINE)]
-    talk.at += dt
-    if (line) { state.line = line.join(' · '); return }
+    const line = talk.playing[talk.index]
+    if (line) {
+      state.line = line.join(' · ')
+      talk.at += dt
+      const seconds = Math.max(LINE, (secondsForCaption(state.line) ?? 0) + .15)
+      if (talk.at >= seconds) { talk.at -= seconds; talk.index++ }
+      return
+    }
     talk.playing = undefined
     talk.wait = GAP
   }

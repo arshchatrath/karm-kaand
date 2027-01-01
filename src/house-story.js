@@ -78,7 +78,7 @@ export function houseStory(level) {
           'Kabir · Nabbe aur das, sir.',
           'Rao · Total sau. Kam se kam pehla sawaal sahi hai.'
         ]
-        state.line = opening[Math.floor(house.day / 4)] ?? ''
+        state.line = house.day < 5.2 ? opening[0] : house.day < 8 ? opening[1] : house.day < 12 ? opening[2] : ''
         if (gap(at, sofa) > 1.1) return
         const watching = house.day % 11 > 8.5
         const mark = marks.find(item => looking(at, item.at, yaw, pitch))

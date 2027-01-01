@@ -446,5 +446,4630 @@
   "C120b": {
     "speaker": "Ira",
     "text": "Lagta toh hai. Ab kya karoge?"
+  },
+  "NPC001": {
+    "speaker": "Birju",
+    "text": "Adrak wali bana doon?",
+    "seconds": 1.766
+  },
+  "NPC002": {
+    "speaker": "Kabir",
+    "text": "Abhi nahi, bhaiya. Chai peene hi jaa raha hoon.",
+    "seconds": 2.966
+  },
+  "NPC003": {
+    "speaker": "Birju",
+    "text": "Kahin aur? Waah. Mere muh pe bol diya.",
+    "seconds": 3.767
+  },
+  "NPC004": {
+    "speaker": "Kabir",
+    "text": "Ek cutting, bhaiya. Khaate mein.",
+    "seconds": 2.247
+  },
+  "NPC005": {
+    "speaker": "Birju",
+    "text": "Tera khaata aur tera syllabus, dono kabhi poore nahi hote.",
+    "seconds": 4.327
+  },
+  "NPC006": {
+    "speaker": "Kabir",
+    "text": "Ek toh main poora kar dunga.",
+    "seconds": 2.167
+  },
+  "NPC007": {
+    "speaker": "Birju",
+    "text": "Kaunsa, yeh bhi bata de.",
+    "seconds": 2.486
+  },
+  "NPC008": {
+    "speaker": "Birju",
+    "text": "Aaj sab chup-chaap chai pee rahe hain. Result aaya kya?",
+    "seconds": 3.287
+  },
+  "NPC009": {
+    "speaker": "Kabir",
+    "text": "Mock ka.",
+    "seconds": 1.127
+  },
+  "NPC010": {
+    "speaker": "Birju",
+    "text": "Samajh gaya. Cheeni zyada daal deta hoon.",
+    "seconds": 3.526
+  },
+  "NPC011": {
+    "speaker": "Birju",
+    "text": "Us din Chai Point pe do cup the tere saamne. Maine yahan se gine.",
+    "seconds": 4.966
+  },
+  "NPC012": {
+    "speaker": "Kabir",
+    "text": "Doosra cup ek dost ka tha.",
+    "seconds": 1.847
+  },
+  "NPC013": {
+    "speaker": "Birju",
+    "text": "Dost ka cup koi itni der tak nahi dekhta.",
+    "seconds": 3.446
+  },
+  "NPC014": {
+    "speaker": "Kabir",
+    "text": "Bhaiya, kisi ke ghar jaao toh kya bolte hain?",
+    "seconds": 2.567
+  },
+  "NPC015": {
+    "speaker": "Birju",
+    "text": "Namaste. Phir joote utaar ke chup.",
+    "seconds": 3.127
+  },
+  "NPC016": {
+    "speaker": "Kabir",
+    "text": "Aur uske Papa ghar pe hon toh?",
+    "seconds": 1.847
+  },
+  "NPC017": {
+    "speaker": "Birju",
+    "text": "Toh chup pehle, joote baad mein.",
+    "seconds": 2.326
+  },
+  "NPC018": {
+    "speaker": "Birju",
+    "text": "Aaj chai bhi nahi, baat bhi nahi. Tabiyat theek hai?",
+    "seconds": 4.006
+  },
+  "NPC019": {
+    "speaker": "Kabir",
+    "text": "Haan. Thoda kaam hai.",
+    "seconds": 1.766
+  },
+  "NPC020": {
+    "speaker": "Birju",
+    "text": "Sunday ki shaam ko kaam ya toh mera hota hai ya chor ka.",
+    "seconds": 4.806
+  },
+  "NPC021": {
+    "speaker": "Kabir",
+    "text": "Bhaiya, strong wali dena. Lambi raat hai.",
+    "seconds": 3.207
+  },
+  "NPC022": {
+    "speaker": "Birju",
+    "text": "Padhai?",
+    "seconds": 1.046
+  },
+  "NPC023": {
+    "speaker": "Kabir",
+    "text": "…Practical.",
+    "seconds": 1.046
+  },
+  "NPC024": {
+    "speaker": "Birju",
+    "text": "Arre, raat ko kahan? Band kar raha hoon.",
+    "seconds": 3.366
+  },
+  "NPC025": {
+    "speaker": "Kabir",
+    "text": "Ek dost ke ghar se kuch lena hai.",
+    "seconds": 2.087
+  },
+  "NPC026": {
+    "speaker": "Birju",
+    "text": "Itni raat ko kuch lene nahi jaate. Ya dene jaate hain, ya pakde jaate hain.",
+    "seconds": 5.046
+  },
+  "NPC027": {
+    "speaker": "Birju",
+    "text": "Kal exam? Yeh le, double adrak. Paise result ke baad.",
+    "seconds": 4.806
+  },
+  "NPC028": {
+    "speaker": "Kabir",
+    "text": "Aur result kharab aaya toh?",
+    "seconds": 1.687
+  },
+  "NPC029": {
+    "speaker": "Birju",
+    "text": "Toh bhi paise result ke baad. Chai fail nahi hoti.",
+    "seconds": 3.846
+  },
+  "NPC030": {
+    "speaker": "Kabir",
+    "text": "Bhaiya, aaj bheed kam hai.",
+    "seconds": 2.167
+  },
+  "NPC031": {
+    "speaker": "Birju",
+    "text": "Sab kamre mein ratta maar rahe hain. Jo bahar hai, ya ho gaya hai ya ho nahi paayega.",
+    "seconds": 5.766
+  },
+  "NPC032": {
+    "speaker": "Kabir",
+    "text": "Main teesra wala hoon.",
+    "seconds": 1.687
+  },
+  "NPC033": {
+    "speaker": "Birju",
+    "text": "Pen hai? Admit card hai?",
+    "seconds": 2.326
+  },
+  "NPC034": {
+    "speaker": "Kabir",
+    "text": "Dono hain.",
+    "seconds": 0.967
+  },
+  "NPC035": {
+    "speaker": "Birju",
+    "text": "Toh chehra aisa kyun hai, jaise paper tune pehle hi dekh liya ho?",
+    "seconds": 4.407
+  },
+  "NPC036": {
+    "speaker": "Birju",
+    "text": "AIR 1 meri chai pe bana hai! Board lagwa doon?",
+    "seconds": 3.526
+  },
+  "NPC037": {
+    "speaker": "Kabir",
+    "text": "Bhaiya, please mat lagwana.",
+    "seconds": 2.006
+  },
+  "NPC038": {
+    "speaker": "Birju",
+    "text": "Lag gaya. “Topper yahin udhaar leta tha.”",
+    "seconds": 3.846
+  },
+  "NPC039": {
+    "speaker": "Birju",
+    "text": "TV dekha? Kisi Rao sahab ko le gaye. Ek photocopy zyada nikli.",
+    "seconds": 5.207
+  },
+  "NPC040": {
+    "speaker": "Kabir",
+    "text": "…Haan. Dekha.",
+    "seconds": 1.766
+  },
+  "NPC041": {
+    "speaker": "Birju",
+    "text": "Aadmi shakal se seedha lagta hai. Photocopy toh ulti bhi nikal aati hai.",
+    "seconds": 5.207
+  },
+  "NPC042": {
+    "speaker": "Kabir",
+    "text": "Bhaiya, mera khaata kitna hua?",
+    "seconds": 2.247
+  },
+  "NPC043": {
+    "speaker": "Birju",
+    "text": "Chhod na. AIR 1 se paise lunga?",
+    "seconds": 3.607
+  },
+  "NPC044": {
+    "speaker": "Kabir",
+    "text": "Lo. Please. Kisi ek ka toh chuka doon.",
+    "seconds": 2.727
+  },
+  "NPC045": {
+    "speaker": "Birju",
+    "text": "Chai peeni hai toh bol. Shakal dekhne ke paise nahi lagte, par line lagi hai.",
+    "seconds": 5.447
+  },
+  "NPC046": {
+    "speaker": "Gopi",
+    "text": "Haldi, mirch, jeera! Beta, kya doon?",
+    "seconds": 3.687
+  },
+  "NPC047": {
+    "speaker": "Kabir",
+    "text": "Chacha, PG mein chulha hi nahi hai.",
+    "seconds": 2.087
+  },
+  "NPC048": {
+    "speaker": "Gopi",
+    "text": "Toh haldi doodh mein daal. Mock ki chot pe bhi lagti hai.",
+    "seconds": 4.167
+  },
+  "NPC049": {
+    "speaker": "Kabir",
+    "text": "Lal mirch kaise di, chacha?",
+    "seconds": 1.687
+  },
+  "NPC050": {
+    "speaker": "Gopi",
+    "text": "Paintaalis ki sau gram. Aankh mein mat lagana.",
+    "seconds": 4.167
+  },
+  "NPC051": {
+    "speaker": "Kabir",
+    "text": "Aankhon ke liye toh aaj ka result hi kaafi hai.",
+    "seconds": 2.966
+  },
+  "NPC052": {
+    "speaker": "Gopi",
+    "text": "Tu Margin mein padhta hai na? Wahan masala kitna daalte hain?",
+    "seconds": 3.846
+  },
+  "NPC053": {
+    "speaker": "Kabir",
+    "text": "Fees mein poora. Notes mein thoda.",
+    "seconds": 2.087
+  },
+  "NPC054": {
+    "speaker": "Gopi",
+    "text": "Aaj baal bana ke? Kahan chala?",
+    "seconds": 2.966
+  },
+  "NPC055": {
+    "speaker": "Kabir",
+    "text": "Bas, kisi ko apna mock paper dikhana hai.",
+    "seconds": 2.567
+  },
+  "NPC056": {
+    "speaker": "Gopi",
+    "text": "Paper dikhane koi baal bana ke nahi jaata, beta.",
+    "seconds": 3.607
+  },
+  "NPC057": {
+    "speaker": "Kabir",
+    "text": "Chacha, red pen hoga aapke paas?",
+    "seconds": 2.326
+  },
+  "NPC058": {
+    "speaker": "Gopi",
+    "text": "Lal mirch hai. Galti pe chhidak de, dobara nahi karega.",
+    "seconds": 4.407
+  },
+  "NPC059": {
+    "speaker": "Gopi",
+    "text": "Dukaan samet raha hoon. Kuch lena hai toh bol.",
+    "seconds": 3.526
+  },
+  "NPC060": {
+    "speaker": "Kabir",
+    "text": "Nahi chacha, bas nikal raha tha.",
+    "seconds": 2.406
+  },
+  "NPC061": {
+    "speaker": "Gopi",
+    "text": "Tere bag ki zip khuli hai. Jeera hota toh poori gali mein bikhar jaata.",
+    "seconds": 5.207
+  },
+  "NPC062": {
+    "speaker": "Kabir",
+    "text": "Chacha, koi cheez bina sawaal ke mil jaaye toh?",
+    "seconds": 2.886
+  },
+  "NPC063": {
+    "speaker": "Gopi",
+    "text": "Toh le lena. Bas daam baad mein pata chalega.",
+    "seconds": 3.687
+  },
+  "NPC064": {
+    "speaker": "Gopi",
+    "text": "Itni raat ko? Masala nahi, neend kharid, beta.",
+    "seconds": 4.407
+  },
+  "NPC065": {
+    "speaker": "Kabir",
+    "text": "Neend kahan milti hai?",
+    "seconds": 1.446
+  },
+  "NPC066": {
+    "speaker": "Gopi",
+    "text": "Peeche poster laga hai. Gumshuda. Pichhli baar pariksha se pehle dekhi gayi.",
+    "seconds": 5.846
+  },
+  "NPC067": {
+    "speaker": "Kabir",
+    "text": "Aap abhi tak yahin?",
+    "seconds": 1.367
+  },
+  "NPC068": {
+    "speaker": "Gopi",
+    "text": "Masala raat ko hi peesta hoon. Din mein toh coaching peesti hai, shor ho jaata hai.",
+    "seconds": 5.287
+  },
+  "NPC069": {
+    "speaker": "Gopi",
+    "text": "Kal exam hai na? Yeh le, saunf. Muft.",
+    "seconds": 3.526
+  },
+  "NPC070": {
+    "speaker": "Kabir",
+    "text": "Saunf se marks aate hain?",
+    "seconds": 1.766
+  },
+  "NPC071": {
+    "speaker": "Gopi",
+    "text": "Nahi. Par muh ka swaad theek rehta hai, jo bhi aaye.",
+    "seconds": 4.006
+  },
+  "NPC072": {
+    "speaker": "Gopi",
+    "text": "Ja beta. Aaj poora bazaar tere saath hai.",
+    "seconds": 3.446
+  },
+  "NPC073": {
+    "speaker": "Kabir",
+    "text": "Bazaar ko syllabus pata hai?",
+    "seconds": 2.087
+  },
+  "NPC074": {
+    "speaker": "Gopi",
+    "text": "Nahi. Isiliye toh hum raat ko sote hain.",
+    "seconds": 3.287
+  },
+  "NPC075": {
+    "speaker": "Gopi",
+    "text": "Arre, AIR 1! Tu toh wahi hai jisne aaj tak haldi nahi kharidi.",
+    "seconds": 4.487
+  },
+  "NPC076": {
+    "speaker": "Kabir",
+    "text": "Chacha, thoda dheere.",
+    "seconds": 2.087
+  },
+  "NPC077": {
+    "speaker": "Gopi",
+    "text": "Kyun? Topper bhi ab chhup ke chalenge?",
+    "seconds": 2.647
+  },
+  "NPC078": {
+    "speaker": "Kabir",
+    "text": "TV pe kya chal raha hai, chacha?",
+    "seconds": 2.247
+  },
+  "NPC079": {
+    "speaker": "Gopi",
+    "text": "Paper leak. Main mirch mein eent milaun toh jurmana. Woh karein toh breaking news.",
+    "seconds": 6.006
+  },
+  "NPC080": {
+    "speaker": "Gopi",
+    "text": "Phir aa gaya? Ab toh jeera bhi tujhe pehchaanta hai.",
+    "seconds": 3.846
+  },
+  "NPC081": {
+    "speaker": "Ramdeen",
+    "text": "Aao beta. Matka utha ke dekho, thok ke bhi dekho.",
+    "seconds": 4.327
+  },
+  "NPC082": {
+    "speaker": "Kabir",
+    "text": "Thokne se kya pata chalta hai?",
+    "seconds": 1.766
+  },
+  "NPC083": {
+    "speaker": "Ramdeen",
+    "text": "Kaccha hai ya pakka. Tum logon ka mock bhi yahi hai na?",
+    "seconds": 3.926
+  },
+  "NPC084": {
+    "speaker": "Kabir",
+    "text": "Yeh matka kitne ka hai?",
+    "seconds": 1.367
+  },
+  "NPC085": {
+    "speaker": "Ramdeen",
+    "text": "Dedh sau. Dhakkan saath mein.",
+    "seconds": 2.727
+  },
+  "NPC086": {
+    "speaker": "Kabir",
+    "text": "Coaching mein dhakkan alag se milta hai.",
+    "seconds": 2.167
+  },
+  "NPC087": {
+    "speaker": "Ramdeen",
+    "text": "Beta, dhyaan se. Gamle neeche rakhe hain.",
+    "seconds": 3.926
+  },
+  "NPC088": {
+    "speaker": "Kabir",
+    "text": "Sorry, neeche dekh nahi raha tha.",
+    "seconds": 2.247
+  },
+  "NPC089": {
+    "speaker": "Ramdeen",
+    "text": "Koi baat nahi. Is gali mein sab upar poster dekhte hain aur neeche main nuksaan ginta hoon.",
+    "seconds": 6.167
+  },
+  "NPC090": {
+    "speaker": "Kabir",
+    "text": "Kaka, gamla kitne ka hai?",
+    "seconds": 2.006
+  },
+  "NPC091": {
+    "speaker": "Ramdeen",
+    "text": "Sattar. Paudha apna laana.",
+    "seconds": 2.647
+  },
+  "NPC092": {
+    "speaker": "Kabir",
+    "text": "Phir rehne do. Mujhse notes nahi sambhalte, paudha kya sambhlega.",
+    "seconds": 4.087
+  },
+  "NPC093": {
+    "speaker": "Ramdeen",
+    "text": "Kisi ke ghar jaa rahe ho? Khaali haath mat jaana.",
+    "seconds": 3.607
+  },
+  "NPC094": {
+    "speaker": "Kabir",
+    "text": "Matka le jaun?",
+    "seconds": 1.286
+  },
+  "NPC095": {
+    "speaker": "Ramdeen",
+    "text": "Pehli baar mein nahi. Pehli baar mein gamla theek rehta hai.",
+    "seconds": 4.087
+  },
+  "NPC096": {
+    "speaker": "Ramdeen",
+    "text": "Haath dena beta, yeh bada wala andar rakhna hai.",
+    "seconds": 3.687
+  },
+  "NPC097": {
+    "speaker": "Kabir",
+    "text": "Bahut bhaari hai. Andar kya hai?",
+    "seconds": 2.167
+  },
+  "NPC098": {
+    "speaker": "Ramdeen",
+    "text": "Kuch nahi. Khaali cheez bhi bhaari hoti hai, umar ke saath pata chalta hai.",
+    "seconds": 5.127
+  },
+  "NPC099": {
+    "speaker": "Kabir",
+    "text": "Kaka, raat ko saamaan chori nahi hota?",
+    "seconds": 2.647
+  },
+  "NPC100": {
+    "speaker": "Ramdeen",
+    "text": "Matka chura ke bhaagega kaun? Bhaagega toh tootega.",
+    "seconds": 4.247
+  },
+  "NPC101": {
+    "speaker": "Ramdeen",
+    "text": "Dheere chal beta. Raat ko matka girta hai toh poori gali jaagti hai.",
+    "seconds": 5.447
+  },
+  "NPC102": {
+    "speaker": "Kabir",
+    "text": "Main… dheere hi chal raha hoon.",
+    "seconds": 2.326
+  },
+  "NPC103": {
+    "speaker": "Ramdeen",
+    "text": "Haan, bilkul billi jaisa. Aadat hai kya?",
+    "seconds": 3.446
+  },
+  "NPC104": {
+    "speaker": "Kabir",
+    "text": "Kaka, aap sone nahi gaye?",
+    "seconds": 1.927
+  },
+  "NPC105": {
+    "speaker": "Ramdeen",
+    "text": "Main yahin sota hoon. Matkon ki chowkidari hai. Aur tu?",
+    "seconds": 4.886
+  },
+  "NPC106": {
+    "speaker": "Kabir",
+    "text": "Main… revision ki.",
+    "seconds": 1.526
+  },
+  "NPC107": {
+    "speaker": "Ramdeen",
+    "text": "Ghabra mat. Mitti ko bhi ek raat bhatti mein bitaani padti hai.",
+    "seconds": 4.646
+  },
+  "NPC108": {
+    "speaker": "Kabir",
+    "text": "Aur jo bhatti mein toot jaaye?",
+    "seconds": 1.526
+  },
+  "NPC109": {
+    "speaker": "Ramdeen",
+    "text": "Uska gamla ban jaata hai.",
+    "seconds": 1.847
+  },
+  "NPC110": {
+    "speaker": "Ramdeen",
+    "text": "Paani pee ke ja, beta. Matke ka hai.",
+    "seconds": 3.446
+  },
+  "NPC111": {
+    "speaker": "Kabir",
+    "text": "Shukriya, kaka. Thanda hai.",
+    "seconds": 2.326
+  },
+  "NPC112": {
+    "speaker": "Ramdeen",
+    "text": "Thanda isliye hai ki matka apna kaam chup-chaap karta hai.",
+    "seconds": 4.247
+  },
+  "NPC113": {
+    "speaker": "Ramdeen",
+    "text": "Poster pe tu hai kya? Yeh number ek wala?",
+    "seconds": 3.366
+  },
+  "NPC114": {
+    "speaker": "Kabir",
+    "text": "Haan, kaka.",
+    "seconds": 1.526
+  },
+  "NPC115": {
+    "speaker": "Ramdeen",
+    "text": "Achha. Thok ke dekha kisi ne?",
+    "seconds": 2.647
+  },
+  "NPC116": {
+    "speaker": "Kabir",
+    "text": "Kaka, woh gamla abhi bhi sattar ka hai?",
+    "seconds": 2.727
+  },
+  "NPC117": {
+    "speaker": "Ramdeen",
+    "text": "Tere liye muft. Topper ne hamara gamla dekha hai, likhwa dunga.",
+    "seconds": 5.127
+  },
+  "NPC118": {
+    "speaker": "Kabir",
+    "text": "Nahi, kaka. Mat likhwana.",
+    "seconds": 2.406
+  },
+  "NPC119": {
+    "speaker": "Ramdeen",
+    "text": "Teen baar thok chuka hai, beta. Matka pakka hai. Ab le le ya jaane de.",
+    "seconds": 6.087
+  },
+  "NPC120": {
+    "speaker": "Tiwari",
+    "text": "Ruko. ID card?",
+    "seconds": 2.167
+  },
+  "NPC121": {
+    "speaker": "Kabir",
+    "text": "Bhaiya, main roz aata hoon.",
+    "seconds": 1.766
+  },
+  "NPC122": {
+    "speaker": "Tiwari",
+    "text": "Roz chehra badal jaata hai. Mock ke baad toh koi pehchaan hi nahi aata.",
+    "seconds": 4.407
+  },
+  "NPC123": {
+    "speaker": "Tiwari",
+    "text": "Gate ke saamne mat khade ho, beta.",
+    "seconds": 2.886
+  },
+  "NPC124": {
+    "speaker": "Kabir",
+    "text": "Kyun, kya hoga?",
+    "seconds": 1.367
+  },
+  "NPC125": {
+    "speaker": "Tiwari",
+    "text": "Photo mein aa jaoge. Phir log poochhenge, rank kitni hai.",
+    "seconds": 4.407
+  },
+  "NPC126": {
+    "speaker": "Kabir",
+    "text": "Bhaiya, mock ka result kahan laga hai?",
+    "seconds": 2.567
+  },
+  "NPC127": {
+    "speaker": "Tiwari",
+    "text": "Jahan sab chup khade hain, wahin.",
+    "seconds": 2.807
+  },
+  "NPC128": {
+    "speaker": "Kabir",
+    "text": "Bhaiya, chhat ka darwaaza khula hai?",
+    "seconds": 2.406
+  },
+  "NPC129": {
+    "speaker": "Tiwari",
+    "text": "Chhat pe aana mana hai. Pakde gaye toh ghar phone jaayega.",
+    "seconds": 3.846
+  },
+  "NPC130": {
+    "speaker": "Kabir",
+    "text": "Ghar toh result pe bhi phone jaata hai.",
+    "seconds": 2.167
+  },
+  "NPC131": {
+    "speaker": "Tiwari",
+    "text": "Haan, par us phone se meri naukri nahi jaati.",
+    "seconds": 3.366
+  },
+  "NPC132": {
+    "speaker": "Tiwari",
+    "text": "Mock discussion hai aaj. Original paper laaye?",
+    "seconds": 3.046
+  },
+  "NPC133": {
+    "speaker": "Kabir",
+    "text": "Laaya hoon.",
+    "seconds": 1.127
+  },
+  "NPC134": {
+    "speaker": "Tiwari",
+    "text": "Ulta pakda hai. Chalo, sab aise hi pakadte hain.",
+    "seconds": 3.607
+  },
+  "NPC135": {
+    "speaker": "Tiwari",
+    "text": "Aaj Sunday hai. Coaching band.",
+    "seconds": 2.486
+  },
+  "NPC136": {
+    "speaker": "Kabir",
+    "text": "Pata hai. Bas guzar raha hoon.",
+    "seconds": 2.167
+  },
+  "NPC137": {
+    "speaker": "Tiwari",
+    "text": "Chhutti ke din coaching ke aage se guzarna bimari hai, beta.",
+    "seconds": 3.687
+  },
+  "NPC138": {
+    "speaker": "Kabir",
+    "text": "Bhaiya, guard log aate-jaate aadmi mein kya dekhte hain?",
+    "seconds": 3.207
+  },
+  "NPC139": {
+    "speaker": "Tiwari",
+    "text": "Haath. Khaali haath wala jaldi mein nahi hota.",
+    "seconds": 3.446
+  },
+  "NPC140": {
+    "speaker": "Kabir",
+    "text": "Mere toh khaali hain.",
+    "seconds": 1.526
+  },
+  "NPC141": {
+    "speaker": "Tiwari",
+    "text": "Haan. Phir jaldi kis baat ki hai?",
+    "seconds": 2.567
+  },
+  "NPC142": {
+    "speaker": "Tiwari",
+    "text": "Beta, bag khula hai tera.",
+    "seconds": 2.406
+  },
+  "NPC143": {
+    "speaker": "Kabir",
+    "text": "Zip tooti hui hai.",
+    "seconds": 1.286
+  },
+  "NPC144": {
+    "speaker": "Tiwari",
+    "text": "Banwa le. Khule bag pe guard ki nazar sabse pehle jaati hai.",
+    "seconds": 4.006
+  },
+  "NPC145": {
+    "speaker": "Tiwari",
+    "text": "Kaun? Achha, tu. Itni raat ko gate pe?",
+    "seconds": 4.087
+  },
+  "NPC146": {
+    "speaker": "Kabir",
+    "text": "Neend nahi aa rahi thi.",
+    "seconds": 1.286
+  },
+  "NPC147": {
+    "speaker": "Tiwari",
+    "text": "In poster walon ko dekh le. Saal bhar se ek second nahi soye, phir bhi muskura rahe hain.",
+    "seconds": 5.766
+  },
+  "NPC148": {
+    "speaker": "Tiwari",
+    "text": "Kal exam hai aur tu sadak pe?",
+    "seconds": 2.886
+  },
+  "NPC149": {
+    "speaker": "Kabir",
+    "text": "Hawa kha raha hoon.",
+    "seconds": 1.607
+  },
+  "NPC150": {
+    "speaker": "Tiwari",
+    "text": "Kha le. Kal hall mein pankha teri seat pe nahi hoga. Har saal yahi hota hai.",
+    "seconds": 5.127
+  },
+  "NPC151": {
+    "speaker": "Kabir",
+    "text": "Bhaiya, raat ki duty mein kabhi aankh lagti hai?",
+    "seconds": 2.966
+  },
+  "NPC152": {
+    "speaker": "Tiwari",
+    "text": "Guard ki aankh nahi lagti, beta. Bas band hoti hai.",
+    "seconds": 4.327
+  },
+  "NPC153": {
+    "speaker": "Tiwari",
+    "text": "Pen, admit card, paani?",
+    "seconds": 2.486
+  },
+  "NPC154": {
+    "speaker": "Kabir",
+    "text": "Teeno.",
+    "seconds": 0.727
+  },
+  "NPC155": {
+    "speaker": "Tiwari",
+    "text": "Ja phir. Nikal gaya toh poster, nahi nikla toh naya batch Monday se.",
+    "seconds": 6.006
+  },
+  "NPC156": {
+    "speaker": "Tiwari",
+    "text": "Ruko, ID… arre, AIR 1 sir! Aaiye, aaiye.",
+    "seconds": 5.367
+  },
+  "NPC157": {
+    "speaker": "Kabir",
+    "text": "Bhaiya, main wahi Kabir hoon.",
+    "seconds": 2.167
+  },
+  "NPC158": {
+    "speaker": "Tiwari",
+    "text": "Wahi Kabir se main ID maangta tha. AIR 1 se kaun maange?",
+    "seconds": 4.407
+  },
+  "NPC159": {
+    "speaker": "Kabir",
+    "text": "Yeh banner utaar kyun rahe ho?",
+    "seconds": 1.927
+  },
+  "NPC160": {
+    "speaker": "Tiwari",
+    "text": "Upar se order hai. Leak ki khabar hai, “imaandaari” wala hissa utaar do.",
+    "seconds": 5.207
+  },
+  "NPC161": {
+    "speaker": "Kabir",
+    "text": "Aur mera photo?",
+    "seconds": 1.127
+  },
+  "NPC162": {
+    "speaker": "Tiwari",
+    "text": "Woh rahega. Admission chalu hai.",
+    "seconds": 2.647
+  },
+  "NPC163": {
+    "speaker": "Tiwari",
+    "text": "Teesri baar. Ab ID nahi, attendance lagaunga.",
+    "seconds": 4.167
+  },
+  "NPC164": {
+    "speaker": "Kabir",
+    "text": "Padh raha hai ya reel dekh raha hai?",
+    "seconds": 2.247
+  },
+  "NPC165": {
+    "speaker": "Aman",
+    "text": "Motivation video. “Phone band karo aur padho.”",
+    "seconds": 3.767
+  },
+  "NPC166": {
+    "speaker": "Kabir",
+    "text": "Toh band kar.",
+    "seconds": 1.526
+  },
+  "NPC167": {
+    "speaker": "Aman",
+    "text": "Poora toh hone de. Chaalis minute ka hai.",
+    "seconds": 2.406
+  },
+  "NPC168": {
+    "speaker": "Aman",
+    "text": "Bhai, mock mein kitne aaye?",
+    "seconds": 2.087
+  },
+  "NPC169": {
+    "speaker": "Kabir",
+    "text": "Tere?",
+    "seconds": 0.727
+  },
+  "NPC170": {
+    "speaker": "Aman",
+    "text": "Pehle maine poochha tha.",
+    "seconds": 1.847
+  },
+  "NPC171": {
+    "speaker": "Kabir",
+    "text": "Aur main pehle bhaag raha hoon.",
+    "seconds": 1.526
+  },
+  "NPC172": {
+    "speaker": "Aman",
+    "text": "Rotation wala chapter samjha dega? Tujhe aata hai na?",
+    "seconds": 3.767
+  },
+  "NPC173": {
+    "speaker": "Kabir",
+    "text": "Utna hi jitna tujhe.",
+    "seconds": 1.526
+  },
+  "NPC174": {
+    "speaker": "Aman",
+    "text": "Yaani humein ek teacher chahiye.",
+    "seconds": 2.087
+  },
+  "NPC175": {
+    "speaker": "Aman",
+    "text": "Friday shaam tu kahan tha? Group mein sab poochh rahe the.",
+    "seconds": 3.446
+  },
+  "NPC176": {
+    "speaker": "Kabir",
+    "text": "Chai pe.",
+    "seconds": 1.046
+  },
+  "NPC177": {
+    "speaker": "Aman",
+    "text": "Do ghante ki chai? Cup tha ya baalti?",
+    "seconds": 2.727
+  },
+  "NPC178": {
+    "speaker": "Aman",
+    "text": "Discussion mein chalega? Sir har galti naam le ke bataayenge.",
+    "seconds": 3.846
+  },
+  "NPC179": {
+    "speaker": "Kabir",
+    "text": "Mera naam sabse lamba chalega.",
+    "seconds": 2.087
+  },
+  "NPC180": {
+    "speaker": "Aman",
+    "text": "Isiliye bola. Tere peeche baithunga, meri baari nahi aayegi.",
+    "seconds": 4.487
+  },
+  "NPC181": {
+    "speaker": "Aman",
+    "text": "Bhai, timetable banaya hai. Dekh.",
+    "seconds": 3.046
+  },
+  "NPC182": {
+    "speaker": "Kabir",
+    "text": "Isme Sunday shaam “masti” likha hai.",
+    "seconds": 2.486
+  },
+  "NPC183": {
+    "speaker": "Aman",
+    "text": "Haan. Maine usme timetable banaya.",
+    "seconds": 3.046
+  },
+  "NPC184": {
+    "speaker": "Kabir",
+    "text": "Aman, koi cheez kisi ke liye lani ho aur woh na bataaye kya hai, toh?",
+    "seconds": 3.926
+  },
+  "NPC185": {
+    "speaker": "Aman",
+    "text": "Gift hai?",
+    "seconds": 0.967
+  },
+  "NPC186": {
+    "speaker": "Kabir",
+    "text": "…Shayad.",
+    "seconds": 0.967
+  },
+  "NPC187": {
+    "speaker": "Aman",
+    "text": "Toh mat poochh. Surprise kharab ho jaayega.",
+    "seconds": 3.046
+  },
+  "NPC188": {
+    "speaker": "Aman",
+    "text": "Tu bhi jaag raha hai? Main toh doubt group mein hoon.",
+    "seconds": 3.207
+  },
+  "NPC189": {
+    "speaker": "Kabir",
+    "text": "Doubt solve hua?",
+    "seconds": 1.286
+  },
+  "NPC190": {
+    "speaker": "Aman",
+    "text": "Doubt yeh hai ki group mein padh kaun raha hai. Ab tak nahi pata chala.",
+    "seconds": 4.566
+  },
+  "NPC191": {
+    "speaker": "Aman",
+    "text": "Kal exam hai, bhai. Mera phone chhupa de kahin.",
+    "seconds": 3.127
+  },
+  "NPC192": {
+    "speaker": "Kabir",
+    "text": "Tera phone tere haath mein hai.",
+    "seconds": 2.006
+  },
+  "NPC193": {
+    "speaker": "Aman",
+    "text": "Haan, torch ke liye. Andhere mein chhupayega kaise?",
+    "seconds": 3.607
+  },
+  "NPC194": {
+    "speaker": "Aman",
+    "text": "Ek important question bata de, bas ek.",
+    "seconds": 3.207
+  },
+  "NPC195": {
+    "speaker": "Kabir",
+    "text": "Mujhe kya pata kya aayega.",
+    "seconds": 2.006
+  },
+  "NPC196": {
+    "speaker": "Aman",
+    "text": "Gussa kyun ho raha hai? Main toh guess maang raha tha.",
+    "seconds": 3.607
+  },
+  "NPC197": {
+    "speaker": "Aman",
+    "text": "Kuch yaad nahi aa raha. Tujhe?",
+    "seconds": 2.406
+  },
+  "NPC198": {
+    "speaker": "Kabir",
+    "text": "Sab.",
+    "seconds": 0.967
+  },
+  "NPC199": {
+    "speaker": "Aman",
+    "text": "Sab? Yaar, aise mazaak subah subah mat kiya kar.",
+    "seconds": 4.006
+  },
+  "NPC200": {
+    "speaker": "Aman",
+    "text": "Bhai. Thirty-eight se AIR 1. Kaunsa app use kiya?",
+    "seconds": 4.407
+  },
+  "NPC201": {
+    "speaker": "Kabir",
+    "text": "Koi app nahi.",
+    "seconds": 1.286
+  },
+  "NPC202": {
+    "speaker": "Aman",
+    "text": "Theek hai, mat bata. Topper yahi bolte hain.",
+    "seconds": 3.287
+  },
+  "NPC203": {
+    "speaker": "Kabir",
+    "text": "Tera kaisa raha?",
+    "seconds": 1.206
+  },
+  "NPC204": {
+    "speaker": "Aman",
+    "text": "Chhod. Ab toh sab bol rahe hain exam dobara hoga.",
+    "seconds": 4.167
+  },
+  "NPC205": {
+    "speaker": "Kabir",
+    "text": "Phir se dega?",
+    "seconds": 0.967
+  },
+  "NPC206": {
+    "speaker": "Aman",
+    "text": "Dena padega. Jisne paper churaya, usne kaunsa meri fees bharni hai.",
+    "seconds": 4.886
+  },
+  "NPC207": {
+    "speaker": "Aman",
+    "text": "Bhai, video pause karta hoon, tu aata hai. Play karta hoon, tu aata hai.",
+    "seconds": 4.886
+  },
+  "NPC208": {
+    "speaker": "Kabir",
+    "text": "Itna bhaari bag? Andar kya hai?",
+    "seconds": 2.247
+  },
+  "NPC209": {
+    "speaker": "Neha",
+    "text": "Poora syllabus.",
+    "seconds": 1.607
+  },
+  "NPC210": {
+    "speaker": "Kabir",
+    "text": "Dimaag mein?",
+    "seconds": 1.046
+  },
+  "NPC211": {
+    "speaker": "Neha",
+    "text": "Dimaag mein jagah hoti toh bag kyun uthaati?",
+    "seconds": 3.046
+  },
+  "NPC212": {
+    "speaker": "Neha",
+    "text": "Kabir, class shuru ho gayi kya?",
+    "seconds": 2.247
+  },
+  "NPC213": {
+    "speaker": "Kabir",
+    "text": "Pata nahi. Main toh jaa raha hoon.",
+    "seconds": 1.927
+  },
+  "NPC214": {
+    "speaker": "Neha",
+    "text": "Shirt badal ke? Class se zyada tayyari lag rahi hai.",
+    "seconds": 3.846
+  },
+  "NPC215": {
+    "speaker": "Neha",
+    "text": "Tujhe pata hai maine har chapter ka sticky note banaya hai?",
+    "seconds": 3.526
+  },
+  "NPC216": {
+    "speaker": "Kabir",
+    "text": "Phir revise karna aasaan hoga.",
+    "seconds": 2.006
+  },
+  "NPC217": {
+    "speaker": "Neha",
+    "text": "Haan, bas ab sticky notes ka index banana hai.",
+    "seconds": 3.446
+  },
+  "NPC218": {
+    "speaker": "Neha",
+    "text": "Aaj tu khush hai. Mock ke baad khush? Kya chhupa raha hai?",
+    "seconds": 4.247
+  },
+  "NPC219": {
+    "speaker": "Kabir",
+    "text": "Kuch nahi. Achhi neend aayi.",
+    "seconds": 2.167
+  },
+  "NPC220": {
+    "speaker": "Neha",
+    "text": "Jhooth. Is gali mein kisi ko achhi neend nahi aati.",
+    "seconds": 3.846
+  },
+  "NPC221": {
+    "speaker": "Neha",
+    "text": "Red pen kyun le ke ghoom raha hai?",
+    "seconds": 2.647
+  },
+  "NPC222": {
+    "speaker": "Kabir",
+    "text": "Paper check karwana hai.",
+    "seconds": 1.526
+  },
+  "NPC223": {
+    "speaker": "Neha",
+    "text": "Apni galtiyon ke liye apna pen? Sanskaari ladka hai tu.",
+    "seconds": 4.167
+  },
+  "NPC224": {
+    "speaker": "Neha",
+    "text": "Tera bag bhi khula hai aur muh bhi utra hua hai. Kya hua?",
+    "seconds": 4.646
+  },
+  "NPC225": {
+    "speaker": "Kabir",
+    "text": "Zip tooti hai bas.",
+    "seconds": 1.286
+  },
+  "NPC226": {
+    "speaker": "Neha",
+    "text": "Zip ka poochha hi nahi tha.",
+    "seconds": 2.167
+  },
+  "NPC227": {
+    "speaker": "Kabir",
+    "text": "Neha, tu kabhi kisi se aisa favour leti hai jo lena nahi chahiye?",
+    "seconds": 3.926
+  },
+  "NPC228": {
+    "speaker": "Neha",
+    "text": "Ek baar notes maange the. Badle mein uski poori assignment likhi.",
+    "seconds": 4.566
+  },
+  "NPC229": {
+    "speaker": "Kabir",
+    "text": "Phir?",
+    "seconds": 0.806
+  },
+  "NPC230": {
+    "speaker": "Neha",
+    "text": "Phir favour lena chhod diya. Sasta padta hai.",
+    "seconds": 3.287
+  },
+  "NPC231": {
+    "speaker": "Neha",
+    "text": "Tu yahan? Main toh library se nikli hoon.",
+    "seconds": 2.966
+  },
+  "NPC232": {
+    "speaker": "Kabir",
+    "text": "Main… library jaa raha tha.",
+    "seconds": 2.486
+  },
+  "NPC233": {
+    "speaker": "Neha",
+    "text": "Library udhar hai, Kabir.",
+    "seconds": 2.006
+  },
+  "NPC234": {
+    "speaker": "Neha",
+    "text": "Last revision chal rahi hai. Kuch poochhna hai toh poochh le.",
+    "seconds": 4.006
+  },
+  "NPC235": {
+    "speaker": "Kabir",
+    "text": "Nahi. Sab ho gaya.",
+    "seconds": 2.006
+  },
+  "NPC236": {
+    "speaker": "Neha",
+    "text": "Sab kisi ka nahi hota. Mujhe bhi bol raha hai ya khud ko?",
+    "seconds": 4.247
+  },
+  "NPC237": {
+    "speaker": "Kabir",
+    "text": "Bag aaj bhi poora bhara hai?",
+    "seconds": 2.167
+  },
+  "NPC238": {
+    "speaker": "Neha",
+    "text": "Aaj aakhri baar. Kal sirf pen le jaana hai. Ajeeb halka lagega.",
+    "seconds": 5.207
+  },
+  "NPC239": {
+    "speaker": "Neha",
+    "text": "Ek baar sun le. Friction mein normal force pehle.",
+    "seconds": 3.687
+  },
+  "NPC240": {
+    "speaker": "Kabir",
+    "text": "Haan. N equals mg cos theta.",
+    "seconds": 2.886
+  },
+  "NPC241": {
+    "speaker": "Neha",
+    "text": "Arre waah. Tujhe toh aata tha. Phir ghabra kyun raha tha?",
+    "seconds": 4.087
+  },
+  "NPC242": {
+    "speaker": "Neha",
+    "text": "Congrats. Ek baat poochhun?",
+    "seconds": 2.247
+  },
+  "NPC243": {
+    "speaker": "Kabir",
+    "text": "Poochh.",
+    "seconds": 0.967
+  },
+  "NPC244": {
+    "speaker": "Neha",
+    "text": "Tune pehle question pe kitna time lagaya tha?",
+    "seconds": 2.886
+  },
+  "NPC245": {
+    "speaker": "Kabir",
+    "text": "…Yaad nahi.",
+    "seconds": 1.367
+  },
+  "NPC246": {
+    "speaker": "Neha",
+    "text": "Mujhe yaad hai. Hum sabko yaad rehta hai.",
+    "seconds": 3.127
+  },
+  "NPC247": {
+    "speaker": "Kabir",
+    "text": "Ghar jaa rahi hai?",
+    "seconds": 1.206
+  },
+  "NPC248": {
+    "speaker": "Neha",
+    "text": "Nahi. Sab bol rahe hain exam dobara hoga. Bag phir se bhar rahi hoon.",
+    "seconds": 4.886
+  },
+  "NPC249": {
+    "speaker": "Neha",
+    "text": "Kuch bolna hai toh bol de, Kabir. Baar baar aa ke mausam mat bata.",
+    "seconds": 4.806
+  },
+  "NPC250": {
+    "speaker": "Saxena",
+    "text": "Beta, kaunsa batch?",
+    "seconds": 1.927
+  },
+  "NPC251": {
+    "speaker": "Kabir",
+    "text": "Shaam wala, uncle.",
+    "seconds": 1.607
+  },
+  "NPC252": {
+    "speaker": "Saxena",
+    "text": "Mera bhatija bhi yahin tha. Aajkal naukri dhoondh raha hai. Padhai mein bahut achha tha.",
+    "seconds": 6.006
+  },
+  "NPC253": {
+    "speaker": "Kabir",
+    "text": "Uncle, aap yahan roz chakkar lagaate hain?",
+    "seconds": 2.406
+  },
+  "NPC254": {
+    "speaker": "Saxena",
+    "text": "Das chakkar. Doctor ne bola tension se door raho.",
+    "seconds": 4.006
+  },
+  "NPC255": {
+    "speaker": "Kabir",
+    "text": "Aur aap coaching ke saamne chal rahe hain?",
+    "seconds": 2.167
+  },
+  "NPC256": {
+    "speaker": "Saxena",
+    "text": "Haan. Apni kam lagne lagti hai.",
+    "seconds": 2.807
+  },
+  "NPC257": {
+    "speaker": "Saxena",
+    "text": "Kitne ghante padhte ho?",
+    "seconds": 2.167
+  },
+  "NPC258": {
+    "speaker": "Kabir",
+    "text": "Chhe.",
+    "seconds": 0.727
+  },
+  "NPC259": {
+    "speaker": "Saxena",
+    "text": "Hamare zamaane mein solah padhte the.",
+    "seconds": 2.567
+  },
+  "NPC260": {
+    "speaker": "Kabir",
+    "text": "Phir kya bane, uncle?",
+    "seconds": 1.766
+  },
+  "NPC261": {
+    "speaker": "Saxena",
+    "text": "Thak gaye.",
+    "seconds": 1.446
+  },
+  "NPC262": {
+    "speaker": "Saxena",
+    "text": "Mock ka suna. Dekho beta, number sab kuch nahi hota.",
+    "seconds": 4.566
+  },
+  "NPC263": {
+    "speaker": "Kabir",
+    "text": "Thank you, uncle.",
+    "seconds": 1.127
+  },
+  "NPC264": {
+    "speaker": "Saxena",
+    "text": "Rank hoti hai.",
+    "seconds": 1.446
+  },
+  "NPC265": {
+    "speaker": "Kabir",
+    "text": "Uncle, aaj chakkar ulta kyun?",
+    "seconds": 2.326
+  },
+  "NPC266": {
+    "speaker": "Saxena",
+    "text": "Seedha chal ke ghutna theek nahi hua. Coaching ka tareeka hai, wahi cheez ulti taraf se dobara.",
+    "seconds": 6.566
+  },
+  "NPC267": {
+    "speaker": "Saxena",
+    "text": "Shaam ko akele ghoom rahe ho. Koi pareshani?",
+    "seconds": 3.366
+  },
+  "NPC268": {
+    "speaker": "Kabir",
+    "text": "Nahi uncle, ek kaam se jaa raha hoon.",
+    "seconds": 2.486
+  },
+  "NPC269": {
+    "speaker": "Saxena",
+    "text": "Kaam achha hai. Bas itna yaad rakho, jisme likha-padhi na ho, usme main kabhi nahi pada.",
+    "seconds": 7.127
+  },
+  "NPC270": {
+    "speaker": "Kabir",
+    "text": "Kyun?",
+    "seconds": 0.727
+  },
+  "NPC271": {
+    "speaker": "Saxena",
+    "text": "Baad mein sab kehte hain, humne toh kuch bola hi nahi tha.",
+    "seconds": 4.087
+  },
+  "NPC272": {
+    "speaker": "Saxena",
+    "text": "Arre! Dara diya. Itni raat ko kaun ghoomta hai?",
+    "seconds": 4.966
+  },
+  "NPC273": {
+    "speaker": "Kabir",
+    "text": "Aap bhi toh ghoom rahe hain, uncle.",
+    "seconds": 1.847
+  },
+  "NPC274": {
+    "speaker": "Saxena",
+    "text": "Mujhe neend nahi aati, retired hoon. Tumhari umar mein neend nahi aati toh wajah hoti hai.",
+    "seconds": 6.886
+  },
+  "NPC275": {
+    "speaker": "Saxena",
+    "text": "Kal exam? Ek mantra deta hoon. Jo nahi aata, chhod do.",
+    "seconds": 4.886
+  },
+  "NPC276": {
+    "speaker": "Kabir",
+    "text": "Aur jo sab aata ho?",
+    "seconds": 1.367
+  },
+  "NPC277": {
+    "speaker": "Saxena",
+    "text": "Aisa kisi ke saath nahi hota, beta.",
+    "seconds": 3.046
+  },
+  "NPC278": {
+    "speaker": "Saxena",
+    "text": "Aaj dahi-cheeni khaayi?",
+    "seconds": 2.006
+  },
+  "NPC279": {
+    "speaker": "Kabir",
+    "text": "Haan, uncle.",
+    "seconds": 1.446
+  },
+  "NPC280": {
+    "speaker": "Saxena",
+    "text": "Bas, ab sab upar wale ke haath mein hai. Aur thoda checking wale ke.",
+    "seconds": 4.886
+  },
+  "NPC281": {
+    "speaker": "Saxena",
+    "text": "AIR 1! Maine pehle din bola tha na, tum mein baat hai?",
+    "seconds": 3.846
+  },
+  "NPC282": {
+    "speaker": "Kabir",
+    "text": "Aapne bola tha number sab kuch nahi hota.",
+    "seconds": 2.326
+  },
+  "NPC283": {
+    "speaker": "Saxena",
+    "text": "Haan, rank hoti hai. Dekha, dono sahi nikle.",
+    "seconds": 4.167
+  },
+  "NPC284": {
+    "speaker": "Saxena",
+    "text": "Khabar dekhi? Kehte hain andar ka aadmi tha.",
+    "seconds": 3.446
+  },
+  "NPC285": {
+    "speaker": "Kabir",
+    "text": "Ho sakta hai galat aadmi ho, uncle.",
+    "seconds": 1.927
+  },
+  "NPC286": {
+    "speaker": "Saxena",
+    "text": "TV pe naam aa gaya, beta. Ab sahi-galat mein kaun padta hai.",
+    "seconds": 4.646
+  },
+  "NPC287": {
+    "speaker": "Saxena",
+    "text": "Beta, mere chakkar ginti se chalte hain. Tumhari wajah se teesra do baar ho gaya.",
+    "seconds": 5.527
+  },
+  "NPC288": {
+    "speaker": "Bharose",
+    "text": "Kabir, teen din ka doodh aur do biscuit baaki hai.",
+    "seconds": 3.607
+  },
+  "NPC289": {
+    "speaker": "Kabir",
+    "text": "Bhaiya, kal pakka.",
+    "seconds": 2.006
+  },
+  "NPC290": {
+    "speaker": "Bharose",
+    "text": "Board pe bhi yahi likha hai. “Udhaar kal milega.” Main kal pe hi chal raha hoon.",
+    "seconds": 5.207
+  },
+  "NPC291": {
+    "speaker": "Kabir",
+    "text": "Bhaiya, ek mint dena. Jaldi.",
+    "seconds": 2.807
+  },
+  "NPC292": {
+    "speaker": "Bharose",
+    "text": "Mint? Roz toh tu anda-bread leta hai. Kaun hai?",
+    "seconds": 4.646
+  },
+  "NPC293": {
+    "speaker": "Kabir",
+    "text": "Koi nahi. Mint hi hai bas.",
+    "seconds": 2.167
+  },
+  "NPC294": {
+    "speaker": "Bharose",
+    "text": "Do rakh le. Ek nervous wali.",
+    "seconds": 2.647
+  },
+  "NPC295": {
+    "speaker": "Bharose",
+    "text": "PG mein paani aa gaya?",
+    "seconds": 2.006
+  },
+  "NPC296": {
+    "speaker": "Kabir",
+    "text": "Chhe se saat aata hai. Main saade saat uthta hoon.",
+    "seconds": 3.046
+  },
+  "NPC297": {
+    "speaker": "Bharose",
+    "text": "Phir toh tera nahaana bhi dropper hai. Har saal agle saal.",
+    "seconds": 4.167
+  },
+  "NPC298": {
+    "speaker": "Bharose",
+    "text": "Kal raat tu seedhi pe muskura raha tha. Phone pe kaun tha?",
+    "seconds": 4.006
+  },
+  "NPC299": {
+    "speaker": "Kabir",
+    "text": "Manu.",
+    "seconds": 1.046
+  },
+  "NPC300": {
+    "speaker": "Bharose",
+    "text": "Manu pe koi aise nahi muskurata.",
+    "seconds": 2.567
+  },
+  "NPC301": {
+    "speaker": "Kabir",
+    "text": "Bhaiya, kisi ke ghar le jaane ke liye kuch achha?",
+    "seconds": 2.567
+  },
+  "NPC302": {
+    "speaker": "Bharose",
+    "text": "Yeh biscuit. Dabba bada hai, andar kam hai.",
+    "seconds": 4.487
+  },
+  "NPC303": {
+    "speaker": "Kabir",
+    "text": "Coaching ne banaya hai kya?",
+    "seconds": 1.687
+  },
+  "NPC304": {
+    "speaker": "Bharose",
+    "text": "Shaam ka doodh le jaa, phat jaayega.",
+    "seconds": 2.966
+  },
+  "NPC305": {
+    "speaker": "Kabir",
+    "text": "Abhi nahi, bhaiya. Der se lautunga.",
+    "seconds": 2.567
+  },
+  "NPC306": {
+    "speaker": "Bharose",
+    "text": "Gate gyaarah baje band hota hai. Landlady ko bol diya?",
+    "seconds": 3.767
+  },
+  "NPC307": {
+    "speaker": "Kabir",
+    "text": "Nahi.",
+    "seconds": 0.806
+  },
+  "NPC308": {
+    "speaker": "Bharose",
+    "text": "Phir kuch aur bhi soch ke rakh. Sach chhota lagega.",
+    "seconds": 4.006
+  },
+  "NPC309": {
+    "speaker": "Bharose",
+    "text": "Kapdon pe itni dhool? Kahan gira?",
+    "seconds": 3.207
+  },
+  "NPC310": {
+    "speaker": "Kabir",
+    "text": "Seedhi pe.",
+    "seconds": 1.127
+  },
+  "NPC311": {
+    "speaker": "Bharose",
+    "text": "PG ki seedhi Sharda ji din mein do baar dhulwaati hain.",
+    "seconds": 3.846
+  },
+  "NPC312": {
+    "speaker": "Kabir",
+    "text": "Bhaiya, tape milega? Chipkane wala.",
+    "seconds": 2.486
+  },
+  "NPC313": {
+    "speaker": "Bharose",
+    "text": "Chart ke liye?",
+    "seconds": 1.286
+  },
+  "NPC314": {
+    "speaker": "Kabir",
+    "text": "Haan. Chart ke liye.",
+    "seconds": 1.766
+  },
+  "NPC315": {
+    "speaker": "Bharose",
+    "text": "Paanch rupaye. Is baar cash. Tera chehra udhaar wala lag raha hai.",
+    "seconds": 5.287
+  },
+  "NPC316": {
+    "speaker": "Bharose",
+    "text": "Kal paper hai na? Yeh le, bada wala biscuit packet.",
+    "seconds": 4.726
+  },
+  "NPC317": {
+    "speaker": "Kabir",
+    "text": "Khaate mein likh dena.",
+    "seconds": 1.367
+  },
+  "NPC318": {
+    "speaker": "Bharose",
+    "text": "Nahi likhunga. Raat bhar padhne wale se main hisaab nahi karta.",
+    "seconds": 4.566
+  },
+  "NPC319": {
+    "speaker": "Bharose",
+    "text": "Light subah tak jalti hai tere kamre ki. Kitna padhega?",
+    "seconds": 3.767
+  },
+  "NPC320": {
+    "speaker": "Kabir",
+    "text": "Bas ek aur baar dekhna hai.",
+    "seconds": 2.006
+  },
+  "NPC321": {
+    "speaker": "Bharose",
+    "text": "Ek baar se ho jaata toh yeh gali khaali hoti.",
+    "seconds": 3.046
+  },
+  "NPC322": {
+    "speaker": "Bharose",
+    "text": "Khaali pet mat ja. Kela le.",
+    "seconds": 2.966
+  },
+  "NPC323": {
+    "speaker": "Kabir",
+    "text": "Bhook nahi hai, bhaiya.",
+    "seconds": 1.687
+  },
+  "NPC324": {
+    "speaker": "Bharose",
+    "text": "Toh pen ki tarah pocket mein rakh. Kaam aaye na aaye, tasalli rahegi.",
+    "seconds": 4.806
+  },
+  "NPC325": {
+    "speaker": "Bharose",
+    "text": "Meri dukaan se AIR 1 nikla! Tera poora khaata maaf.",
+    "seconds": 4.806
+  },
+  "NPC326": {
+    "speaker": "Kabir",
+    "text": "Nahi bhaiya. Poora likh ke do.",
+    "seconds": 2.087
+  },
+  "NPC327": {
+    "speaker": "Bharose",
+    "text": "Pagal hai? Log maafi maangte hain, tu bill maang raha hai?",
+    "seconds": 4.087
+  },
+  "NPC328": {
+    "speaker": "Kabir",
+    "text": "Bhaiya, ghar se koi aaya tha mujhe dhoondhne?",
+    "seconds": 2.727
+  },
+  "NPC329": {
+    "speaker": "Bharose",
+    "text": "Nahi. Par do coaching wale aaye the. Dono bole, ladka hamara hai.",
+    "seconds": 5.846
+  },
+  "NPC330": {
+    "speaker": "Bharose",
+    "text": "Beta, kuch lena nahi hai toh bhi aa sakta hai. Par shutter pe mat tik, girta hai.",
+    "seconds": 6.487
+  },
+  "NPC331": {
+    "speaker": "Kabir",
+    "text": "Ghar pe baat ho gayi?",
+    "seconds": 1.206
+  },
+  "NPC332": {
+    "speaker": "Vicky",
+    "text": "Haan. Maine bola sab badhiya.",
+    "seconds": 3.046
+  },
+  "NPC333": {
+    "speaker": "Kabir",
+    "text": "Aur sach mein?",
+    "seconds": 1.206
+  },
+  "NPC334": {
+    "speaker": "Vicky",
+    "text": "Unhone bhi bola sab badhiya. Hisaab barabar.",
+    "seconds": 3.846
+  },
+  "NPC335": {
+    "speaker": "Vicky",
+    "text": "Kabir, mock ka print tere kamre mein laga hai na? “Ghar par baat karao” likha hai uspe.",
+    "seconds": 6.247
+  },
+  "NPC336": {
+    "speaker": "Kabir",
+    "text": "Tu mere kamre mein kab gaya?",
+    "seconds": 1.847
+  },
+  "NPC337": {
+    "speaker": "Vicky",
+    "text": "Charger lene. Number ke liye sorry, bhai.",
+    "seconds": 3.366
+  },
+  "NPC338": {
+    "speaker": "Vicky",
+    "text": "Shirt press ki? Is PG mein? Kisne maara?",
+    "seconds": 3.366
+  },
+  "NPC339": {
+    "speaker": "Kabir",
+    "text": "Kisi se milna hai.",
+    "seconds": 1.127
+  },
+  "NPC340": {
+    "speaker": "Vicky",
+    "text": "Bhai, meri perfume le ja. Bas ek baar. Mehngi hai, teen saal se chal rahi hai.",
+    "seconds": 6.566
+  },
+  "NPC341": {
+    "speaker": "Kabir",
+    "text": "Vicky, jab pehla attempt tha tab kaisa lagta tha?",
+    "seconds": 3.127
+  },
+  "NPC342": {
+    "speaker": "Vicky",
+    "text": "Jaise yahan do mahine rehna hai.",
+    "seconds": 2.406
+  },
+  "NPC343": {
+    "speaker": "Kabir",
+    "text": "Aur ab?",
+    "seconds": 0.967
+  },
+  "NPC344": {
+    "speaker": "Vicky",
+    "text": "Ab naye ladke mujhse chaabi maangte hain.",
+    "seconds": 2.807
+  },
+  "NPC345": {
+    "speaker": "Vicky",
+    "text": "Khaana aa gaya hai. Mess ki daal aaj dikh rahi hai.",
+    "seconds": 4.167
+  },
+  "NPC346": {
+    "speaker": "Kabir",
+    "text": "Tu kha le. Mujhe nikalna hai.",
+    "seconds": 2.326
+  },
+  "NPC347": {
+    "speaker": "Vicky",
+    "text": "Sunday raat ko? Ladki hai ya library?",
+    "seconds": 2.966
+  },
+  "NPC348": {
+    "speaker": "Kabir",
+    "text": "Dono hoti toh bata deta.",
+    "seconds": 1.766
+  },
+  "NPC349": {
+    "speaker": "Vicky",
+    "text": "Gate se mat aa, aunty jaag rahi hai. Peeche se aa.",
+    "seconds": 3.926
+  },
+  "NPC350": {
+    "speaker": "Kabir",
+    "text": "Tujhe kaise pata main bahar tha?",
+    "seconds": 1.847
+  },
+  "NPC351": {
+    "speaker": "Vicky",
+    "text": "Tere joote nahi the. Aur teri light jal rahi thi. Chor ulta karte hain.",
+    "seconds": 5.447
+  },
+  "NPC352": {
+    "speaker": "Vicky",
+    "text": "Kal ke baad main ghar jaa raha hoon. Pass ya fail.",
+    "seconds": 3.926
+  },
+  "NPC353": {
+    "speaker": "Kabir",
+    "text": "Pakka?",
+    "seconds": 0.886
+  },
+  "NPC354": {
+    "speaker": "Vicky",
+    "text": "Haan. Har saal pakka hota hai.",
+    "seconds": 2.406
+  },
+  "NPC355": {
+    "speaker": "Vicky",
+    "text": "Sun, kuch achha sa “most important” ho toh de de.",
+    "seconds": 4.806
+  },
+  "NPC356": {
+    "speaker": "Kabir",
+    "text": "Mere paas kuch nahi hai, yaar.",
+    "seconds": 1.927
+  },
+  "NPC357": {
+    "speaker": "Vicky",
+    "text": "Arre, mazaak tha. Tu toh aise bola jaise talaashi le raha hoon.",
+    "seconds": 4.806
+  },
+  "NPC358": {
+    "speaker": "Vicky",
+    "text": "Soya nahi na? Main bhi nahi. Chal, raaste mein so lenge.",
+    "seconds": 4.806
+  },
+  "NPC359": {
+    "speaker": "Kabir",
+    "text": "Tu chal. Main aata hoon.",
+    "seconds": 1.687
+  },
+  "NPC360": {
+    "speaker": "Vicky",
+    "text": "Admit card pakad. Table pe chhod diya tha tune.",
+    "seconds": 4.407
+  },
+  "NPC361": {
+    "speaker": "Vicky",
+    "text": "Bhai! Deewar ke us paar AIR 1 sota tha. Aur main kharraaton pe maarta tha.",
+    "seconds": 5.447
+  },
+  "NPC362": {
+    "speaker": "Kabir",
+    "text": "Tera kya hua?",
+    "seconds": 1.206
+  },
+  "NPC363": {
+    "speaker": "Vicky",
+    "text": "Chhod. Aaj tera din hai.",
+    "seconds": 2.807
+  },
+  "NPC364": {
+    "speaker": "Kabir",
+    "text": "Ghar nahi gaya?",
+    "seconds": 1.206
+  },
+  "NPC365": {
+    "speaker": "Vicky",
+    "text": "Exam dobara hua toh? Maine ticket cancel kar di. Aadha paisa kat gaya.",
+    "seconds": 5.207
+  },
+  "NPC366": {
+    "speaker": "Kabir",
+    "text": "…Sorry.",
+    "seconds": 0.967
+  },
+  "NPC367": {
+    "speaker": "Vicky",
+    "text": "Tu kyun sorry bol raha hai?",
+    "seconds": 2.247
+  },
+  "NPC368": {
+    "speaker": "Vicky",
+    "text": "Bhai, main yahin hoon. Chautha saal bhi yahin hoon. Aaram se baat kar.",
+    "seconds": 4.806
+  },
+  "NPC369": {
+    "speaker": "Kamla",
+    "text": "Kaun? Tiffin laaye ho?",
+    "seconds": 1.927
+  },
+  "NPC370": {
+    "speaker": "Kabir",
+    "text": "Nahi aunty, main PG wala Kabir hoon.",
+    "seconds": 2.727
+  },
+  "NPC371": {
+    "speaker": "Kamla",
+    "text": "Toh mera dabba kahan hai? PG ke ladke hi le gaye the.",
+    "seconds": 4.646
+  },
+  "NPC372": {
+    "speaker": "Kamla",
+    "text": "Dabba mil gaya?",
+    "seconds": 1.367
+  },
+  "NPC373": {
+    "speaker": "Kabir",
+    "text": "Abhi nahi, aunty.",
+    "seconds": 1.286
+  },
+  "NPC374": {
+    "speaker": "Kamla",
+    "text": "Phir khatkhataya kyun? Khushkhabri dene aate hain, khabar poochhne nahi.",
+    "seconds": 5.287
+  },
+  "NPC375": {
+    "speaker": "Kamla",
+    "text": "Beta, teesri baar aaye ho aur teeno baar khaali haath.",
+    "seconds": 4.006
+  },
+  "NPC376": {
+    "speaker": "Kabir",
+    "text": "Main dhoondh ke laata hoon, aunty.",
+    "seconds": 1.766
+  },
+  "NPC377": {
+    "speaker": "Kamla",
+    "text": "Steel ka hai. Dhakkan pe “Kamla” likha hai. Jao.",
+    "seconds": 5.207
+  },
+  "NPC378": {
+    "speaker": "Kamla",
+    "text": "Ab bina dabbe ke khatkhataya toh PG ka number mere paas hai!",
+    "seconds": 4.407
+  },
+  "NPC379": {
+    "speaker": "Kamla",
+    "text": "Kaun hai itni raat ko? Dabba laaye ho?",
+    "seconds": 3.287
+  },
+  "NPC380": {
+    "speaker": "Kabir",
+    "text": "Nahi aunty, sorry. Galat darwaaza.",
+    "seconds": 2.886
+  },
+  "NPC381": {
+    "speaker": "Kamla",
+    "text": "Dabba wapas karne ka time nahi, darwaaza bhoolne ka time hai. Jao, so jao.",
+    "seconds": 6.167
+  },
+  "NPC382": {
+    "speaker": "Kamla",
+    "text": "Arre, topper beta! Mithai khaoge?",
+    "seconds": 3.366
+  },
+  "NPC383": {
+    "speaker": "Kabir",
+    "text": "Nahi aunty. Bas yeh bolne aaya tha ki dabba nahi mila.",
+    "seconds": 3.446
+  },
+  "NPC384": {
+    "speaker": "Kamla",
+    "text": "Chhodo dabba. Ab bolungi AIR 1 le gaya.",
+    "seconds": 4.087
+  },
+  "NPC385": {
+    "speaker": "Meena",
+    "text": "Haan, kamra dekhna hai?",
+    "seconds": 1.847
+  },
+  "NPC386": {
+    "speaker": "Kabir",
+    "text": "Bas poochhna tha, kitne ka hai?",
+    "seconds": 2.087
+  },
+  "NPC387": {
+    "speaker": "Meena",
+    "text": "Saade chaar hazaar. Khidki ek hai, aadha sooraj muft.",
+    "seconds": 4.487
+  },
+  "NPC388": {
+    "speaker": "Kabir",
+    "text": "Aur baaki aadha?",
+    "seconds": 1.127
+  },
+  "NPC389": {
+    "speaker": "Meena",
+    "text": "Saamne wali building le jaati hai.",
+    "seconds": 2.247
+  },
+  "NPC390": {
+    "speaker": "Meena",
+    "text": "Soch liya? Advance laaye?",
+    "seconds": 2.326
+  },
+  "NPC391": {
+    "speaker": "Kabir",
+    "text": "Abhi soch raha hoon.",
+    "seconds": 1.206
+  },
+  "NPC392": {
+    "speaker": "Meena",
+    "text": "Sochne ka kiraya nahi lagta, par darwaaze ka kabza ghis raha hai.",
+    "seconds": 4.487
+  },
+  "NPC393": {
+    "speaker": "Meena",
+    "text": "Lena hai ya roz darshan karna hai?",
+    "seconds": 2.727
+  },
+  "NPC394": {
+    "speaker": "Kabir",
+    "text": "Aunty, kamra shaant hai na?",
+    "seconds": 1.927
+  },
+  "NPC395": {
+    "speaker": "Meena",
+    "text": "Tum aane se pehle tak tha.",
+    "seconds": 2.087
+  },
+  "NPC396": {
+    "speaker": "Meena",
+    "text": "Kamra gaya! Kisi shaant ladke ko de diya!",
+    "seconds": 3.207
+  },
+  "NPC397": {
+    "speaker": "Meena",
+    "text": "Raat ko kamra dekhne kaun aata hai?",
+    "seconds": 2.247
+  },
+  "NPC398": {
+    "speaker": "Kabir",
+    "text": "Sorry, main… sooraj check karne aaya tha.",
+    "seconds": 2.807
+  },
+  "NPC399": {
+    "speaker": "Meena",
+    "text": "Subah aana. Aadha hi milega, par milega.",
+    "seconds": 4.087
+  },
+  "NPC400": {
+    "speaker": "Meena",
+    "text": "Tum wahi ho na, number ek? Ek photo is kamre mein khichwa lo.",
+    "seconds": 4.646
+  },
+  "NPC401": {
+    "speaker": "Kabir",
+    "text": "Par main yahan kabhi raha hi nahi.",
+    "seconds": 1.847
+  },
+  "NPC402": {
+    "speaker": "Meena",
+    "text": "Coaching walon ne poochha tha kya?",
+    "seconds": 2.247
+  },
+  "NPC403": {
+    "speaker": "Jyoti",
+    "text": "Tuition ke liye? Class chhe se barah tak hai.",
+    "seconds": 3.526
+  },
+  "NPC404": {
+    "speaker": "Kabir",
+    "text": "Ma'am, mera wala usse aage ka hai.",
+    "seconds": 2.406
+  },
+  "NPC405": {
+    "speaker": "Jyoti",
+    "text": "Aage ka sab peeche se hi aata hai. Saat ka pahaada sunao.",
+    "seconds": 4.087
+  },
+  "NPC406": {
+    "speaker": "Kabir",
+    "text": "…Main baad mein aata hoon.",
+    "seconds": 1.526
+  },
+  "NPC407": {
+    "speaker": "Jyoti",
+    "text": "Pahaada yaad ho gaya?",
+    "seconds": 1.687
+  },
+  "NPC408": {
+    "speaker": "Kabir",
+    "text": "Saat chhakka bayaalis.",
+    "seconds": 1.766
+  },
+  "NPC409": {
+    "speaker": "Jyoti",
+    "text": "Waah. Ab chaudah baar poora likh ke laao.",
+    "seconds": 3.446
+  },
+  "NPC410": {
+    "speaker": "Jyoti",
+    "text": "Likh ke laaye?",
+    "seconds": 1.367
+  },
+  "NPC411": {
+    "speaker": "Kabir",
+    "text": "Nahi, ma'am.",
+    "seconds": 1.526
+  },
+  "NPC412": {
+    "speaker": "Jyoti",
+    "text": "Toh class ke bahar khade raho. Ho toh pehle se hi.",
+    "seconds": 3.767
+  },
+  "NPC413": {
+    "speaker": "Jyoti",
+    "text": "Class chal rahi hai! Ab fees pehle, padhai baad mein!",
+    "seconds": 3.926
+  },
+  "NPC414": {
+    "speaker": "Jyoti",
+    "text": "Kaun? Itni raat ko doubt aaya hai?",
+    "seconds": 3.366
+  },
+  "NPC415": {
+    "speaker": "Kabir",
+    "text": "Ji… chhota sa.",
+    "seconds": 1.847
+  },
+  "NPC416": {
+    "speaker": "Jyoti",
+    "text": "Raat ke doubt sach ke hote hain. Subah chhe baje aana, tab bhi hua toh dekhenge.",
+    "seconds": 5.527
+  },
+  "NPC417": {
+    "speaker": "Jyoti",
+    "text": "Kabir! AIR 1! Dekho, saat ka pahaada kaam aaya na?",
+    "seconds": 4.646
+  },
+  "NPC418": {
+    "speaker": "Kabir",
+    "text": "Ji, ma'am.",
+    "seconds": 1.206
+  },
+  "NPC419": {
+    "speaker": "Jyoti",
+    "text": "Bachchon ko aa ke batana ki mehnat se hota hai.",
+    "seconds": 2.886
+  },
+  "NPC420": {
+    "speaker": "Kabir",
+    "text": "Ma'am, unhe aap hi bataiye. Aapki baat sach lagegi.",
+    "seconds": 3.526
+  },
+  "NPC421": {
+    "speaker": "Sudha",
+    "text": "Dheere khatkhatao. Bunty padh raha hai.",
+    "seconds": 3.287
+  },
+  "NPC422": {
+    "speaker": "Kabir",
+    "text": "Sorry, aunty. Kaunsa saal hai uska?",
+    "seconds": 2.567
+  },
+  "NPC423": {
+    "speaker": "Sudha",
+    "text": "Paanchva. Is baar light subah chaar baje tak jalti hai.",
+    "seconds": 3.846
+  },
+  "NPC424": {
+    "speaker": "Kabir",
+    "text": "Aunty, mere kamre ki bhi jalti hai. Main so jaata hoon.",
+    "seconds": 3.526
+  },
+  "NPC425": {
+    "speaker": "Sudha",
+    "text": "Ab kya hua?",
+    "seconds": 1.206
+  },
+  "NPC426": {
+    "speaker": "Kabir",
+    "text": "Bunty bhaiya se notes mil sakte hain?",
+    "seconds": 1.847
+  },
+  "NPC427": {
+    "speaker": "Sudha",
+    "text": "Notes uske paas nahi hain. Uske paas paanch saal ka tajurba hai.",
+    "seconds": 4.247
+  },
+  "NPC428": {
+    "speaker": "Sudha",
+    "text": "Beta, tum usko disturb kar rahe ho ya main tumhe?",
+    "seconds": 3.446
+  },
+  "NPC429": {
+    "speaker": "Kabir",
+    "text": "Main nikalta hoon, aunty.",
+    "seconds": 1.446
+  },
+  "NPC430": {
+    "speaker": "Sudha",
+    "text": "Haan. Aur chappal ghaseet ke mat chalna.",
+    "seconds": 3.287
+  },
+  "NPC431": {
+    "speaker": "Sudha",
+    "text": "Bunty ka concentration toot gaya! Ab yeh saal tumhare naam!",
+    "seconds": 4.327
+  },
+  "NPC432": {
+    "speaker": "Sudha",
+    "text": "Shhh. Kaun hai?",
+    "seconds": 2.167
+  },
+  "NPC433": {
+    "speaker": "Kabir",
+    "text": "PG wala Kabir. Bunty bhaiya jaag rahe hain?",
+    "seconds": 2.807
+  },
+  "NPC434": {
+    "speaker": "Sudha",
+    "text": "Haan. Unke kamre se hansne ki awaaz aa rahi hai. Comedy chapter hoga.",
+    "seconds": 5.606
+  },
+  "NPC435": {
+    "speaker": "Sudha",
+    "text": "Tum pehli baar mein AIR 1 le aaye?",
+    "seconds": 2.406
+  },
+  "NPC436": {
+    "speaker": "Kabir",
+    "text": "Haan, aunty.",
+    "seconds": 1.206
+  },
+  "NPC437": {
+    "speaker": "Sudha",
+    "text": "Bunty ko mat batana. Woh abhi khaana kha raha hai.",
+    "seconds": 4.327
+  },
+  "NPC438": {
+    "speaker": "Pushpa",
+    "text": "Haan, dekh rahi thi. Gali mein do baar upar-neeche gaye ho.",
+    "seconds": 4.487
+  },
+  "NPC439": {
+    "speaker": "Kabir",
+    "text": "Main toh bas raasta dhoondh raha tha.",
+    "seconds": 2.167
+  },
+  "NPC440": {
+    "speaker": "Pushpa",
+    "text": "Tum yahin rehte ho, beta.",
+    "seconds": 2.486
+  },
+  "NPC441": {
+    "speaker": "Pushpa",
+    "text": "Pichhli baar darwaaza kholne mein gyaarah second lage the. Is baar chhe. Ab bolo.",
+    "seconds": 5.846
+  },
+  "NPC442": {
+    "speaker": "Kabir",
+    "text": "Aap ginti hain?",
+    "seconds": 1.127
+  },
+  "NPC443": {
+    "speaker": "Pushpa",
+    "text": "Koi toh gine.",
+    "seconds": 1.766
+  },
+  "NPC444": {
+    "speaker": "Pushpa",
+    "text": "Main copy mein likh rahi hoon. “Teesri baar. Phir bhi koi kaam nahi.”",
+    "seconds": 5.046
+  },
+  "NPC445": {
+    "speaker": "Kabir",
+    "text": "Copy mein kyun?",
+    "seconds": 1.286
+  },
+  "NPC446": {
+    "speaker": "Pushpa",
+    "text": "Kal ko kuch hua toh sab mere paas hi aate hain.",
+    "seconds": 3.287
+  },
+  "NPC447": {
+    "speaker": "Pushpa",
+    "text": "Darwaaza nahi khulega! Khidki se sab dikh raha hai!",
+    "seconds": 3.926
+  },
+  "NPC448": {
+    "speaker": "Pushpa",
+    "text": "Darwaaza khatkhatane ki zaroorat nahi thi. Aate hue dekh liya tha.",
+    "seconds": 5.287
+  },
+  "NPC449": {
+    "speaker": "Kabir",
+    "text": "Is waqt bhi?",
+    "seconds": 1.367
+  },
+  "NPC450": {
+    "speaker": "Pushpa",
+    "text": "Din mein toh sab dekhte hain. Kaam raat ka hai.",
+    "seconds": 3.127
+  },
+  "NPC451": {
+    "speaker": "Pushpa",
+    "text": "Badhai ho. Exam se pehle wali raat bahut der se laute the tum.",
+    "seconds": 4.806
+  },
+  "NPC452": {
+    "speaker": "Kabir",
+    "text": "Padh raha tha, aunty.",
+    "seconds": 1.446
+  },
+  "NPC453": {
+    "speaker": "Pushpa",
+    "text": "Bahar?",
+    "seconds": 1.127
+  },
+  "NPC454": {
+    "speaker": "Kabir",
+    "text": "…Chal-chal ke yaad karta hoon.",
+    "seconds": 2.167
+  },
+  "NPC455": {
+    "speaker": "Sharda",
+    "text": "Kiraya laaye ho?",
+    "seconds": 1.367
+  },
+  "NPC456": {
+    "speaker": "Kabir",
+    "text": "Aunty, ek tareekh tak dena hota hai.",
+    "seconds": 2.406
+  },
+  "NPC457": {
+    "speaker": "Sharda",
+    "text": "Tareekh main yaad rakhti hoon. Tum kiraya yaad rakho.",
+    "seconds": 4.247
+  },
+  "NPC458": {
+    "speaker": "Sharda",
+    "text": "Ab kya? Paani nahi aa raha?",
+    "seconds": 2.167
+  },
+  "NPC459": {
+    "speaker": "Kabir",
+    "text": "Haan, saat baje band ho gaya.",
+    "seconds": 2.006
+  },
+  "NPC460": {
+    "speaker": "Sharda",
+    "text": "Board pe likha hai, chhe se saat. Paani bhi padhne wala hai, time pe aata hai.",
+    "seconds": 5.686
+  },
+  "NPC461": {
+    "speaker": "Sharda",
+    "text": "Beta, board pe “sirf padhne wale ladke” likha hai. Khatkhatane wale nahi.",
+    "seconds": 5.926
+  },
+  "NPC462": {
+    "speaker": "Kabir",
+    "text": "Ji, aunty. Kamre mein jaa raha hoon.",
+    "seconds": 2.406
+  },
+  "NPC463": {
+    "speaker": "Sharda",
+    "text": "Aur fan band karke nikla karo.",
+    "seconds": 2.647
+  },
+  "NPC464": {
+    "speaker": "Sharda",
+    "text": "Ab kholungi toh seedha kiraya badhaungi!",
+    "seconds": 3.287
+  },
+  "NPC465": {
+    "speaker": "Sharda",
+    "text": "Kaun hai? Gate ka time ho gaya.",
+    "seconds": 2.567
+  },
+  "NPC466": {
+    "speaker": "Kabir",
+    "text": "Kabir hoon, aunty. Library mein der ho gayi.",
+    "seconds": 3.046
+  },
+  "NPC467": {
+    "speaker": "Sharda",
+    "text": "Library mein itni dhool hoti hai? Haath-muh dho ke upar jaana.",
+    "seconds": 4.806
+  },
+  "NPC468": {
+    "speaker": "Sharda",
+    "text": "Kabir beta! Kal se board badal raha hai. “AIR 1 wala PG.”",
+    "seconds": 5.207
+  },
+  "NPC469": {
+    "speaker": "Kabir",
+    "text": "Aunty, please mat badaliye.",
+    "seconds": 2.167
+  },
+  "NPC470": {
+    "speaker": "Sharda",
+    "text": "Kiraya bhi badal raha hai. Tumhara nahi. Naye walon ka.",
+    "seconds": 4.646
+  },
+  "NPC471": {
+    "speaker": "Savitri",
+    "text": "Dheere! Murga abhi soya hai.",
+    "seconds": 2.886
+  },
+  "NPC472": {
+    "speaker": "Kabir",
+    "text": "Aapne murga paala hai?",
+    "seconds": 1.766
+  },
+  "NPC473": {
+    "speaker": "Savitri",
+    "text": "Paala nahi hai. Cricket cup ka inaam hai. Main bas sambhaal rahi hoon.",
+    "seconds": 5.447
+  },
+  "NPC474": {
+    "speaker": "Savitri",
+    "text": "Lo, utha diya na? Ab yeh poori gali ko bataayega.",
+    "seconds": 4.167
+  },
+  "NPC475": {
+    "speaker": "Kabir",
+    "text": "Sorry, kaki. Kis waqt uthta hai?",
+    "seconds": 2.567
+  },
+  "NPC476": {
+    "speaker": "Savitri",
+    "text": "Chaar tees. Tum logon ka timetable isne hi dekha hai.",
+    "seconds": 3.926
+  },
+  "NPC477": {
+    "speaker": "Savitri",
+    "text": "Team mein khelna hai?",
+    "seconds": 1.446
+  },
+  "NPC478": {
+    "speaker": "Kabir",
+    "text": "Mera score zero, zero hai, kaki.",
+    "seconds": 2.647
+  },
+  "NPC479": {
+    "speaker": "Savitri",
+    "text": "Phir khatkhatao mat. Murga jeetne walon ko hi pehchaanta hai.",
+    "seconds": 4.167
+  },
+  "NPC480": {
+    "speaker": "Savitri",
+    "text": "Ab jhaanka toh murga khol dungi!",
+    "seconds": 2.406
+  },
+  "NPC481": {
+    "speaker": "Savitri",
+    "text": "Kaun? Murga churane aaye ho?",
+    "seconds": 2.647
+  },
+  "NPC482": {
+    "speaker": "Kabir",
+    "text": "Nahi kaki! Bilkul nahi.",
+    "seconds": 2.247
+  },
+  "NPC483": {
+    "speaker": "Savitri",
+    "text": "Itni jaldi mana kiya. Chor nahi ho, par kuch toh ho.",
+    "seconds": 4.167
+  },
+  "NPC484": {
+    "speaker": "Savitri",
+    "text": "Suna tum pehle number pe aaye. Inaam kya mila?",
+    "seconds": 3.926
+  },
+  "NPC485": {
+    "speaker": "Kabir",
+    "text": "Poster laga hai, kaki.",
+    "seconds": 1.766
+  },
+  "NPC486": {
+    "speaker": "Savitri",
+    "text": "Bas poster? Hamare yahan murga milta hai.",
+    "seconds": 3.207
+  },
+  "NPC487": {
+    "speaker": "Kabir",
+    "text": "Kaunsa form bhar raha hai?",
+    "seconds": 1.526
+  },
+  "NPC488": {
+    "speaker": "Deepak",
+    "text": "Naam nahi pata. Last date aaj hai, toh bhar raha hoon.",
+    "seconds": 4.087
+  },
+  "NPC489": {
+    "speaker": "Deepak",
+    "text": "Bhai, “father's dream” wala column kahan hai?",
+    "seconds": 3.287
+  },
+  "NPC490": {
+    "speaker": "Kabir",
+    "text": "Aisa column hota hi nahi.",
+    "seconds": 1.766
+  },
+  "NPC491": {
+    "speaker": "Deepak",
+    "text": "Toh yeh form adhoora hai.",
+    "seconds": 2.087
+  },
+  "NPC492": {
+    "speaker": "Kabir",
+    "text": "Kitne form bhar chuka hai?",
+    "seconds": 1.687
+  },
+  "NPC493": {
+    "speaker": "Deepak",
+    "text": "Gyaarah. Ek mein galti se forest guard select ho gaya tha.",
+    "seconds": 4.247
+  },
+  "NPC494": {
+    "speaker": "Kabir",
+    "text": "Gaya nahi?",
+    "seconds": 1.046
+  },
+  "NPC495": {
+    "speaker": "Deepak",
+    "text": "Nahi. Us din doosra exam tha.",
+    "seconds": 3.207
+  },
+  "NPC496": {
+    "speaker": "Deepak",
+    "text": "Tu idhar? Margin wale toh is taraf nahi aate.",
+    "seconds": 4.167
+  },
+  "NPC497": {
+    "speaker": "Kabir",
+    "text": "Kisi ke ghar jaana hai.",
+    "seconds": 1.286
+  },
+  "NPC498": {
+    "speaker": "Deepak",
+    "text": "Is line mein sab ghar bade hain. Apni chappal dekh ke ghanti bajana.",
+    "seconds": 4.167
+  },
+  "NPC499": {
+    "speaker": "Deepak",
+    "text": "Form fees saat sau, photo pachaas, aur aakhir mein “server down”.",
+    "seconds": 5.527
+  },
+  "NPC500": {
+    "speaker": "Kabir",
+    "text": "Phir kya karega?",
+    "seconds": 1.127
+  },
+  "NPC501": {
+    "speaker": "Deepak",
+    "text": "Chai peeyunga. Server ke upar bhi koi baithta hoga, usko bhi chai pasand hogi.",
+    "seconds": 5.527
+  },
+  "NPC502": {
+    "speaker": "Kabir",
+    "text": "Abhi tak yahin ho?",
+    "seconds": 1.286
+  },
+  "NPC503": {
+    "speaker": "Deepak",
+    "text": "Raat ko server khaali rehta hai. Tu kyun jaag raha hai?",
+    "seconds": 3.446
+  },
+  "NPC504": {
+    "speaker": "Kabir",
+    "text": "Mera bhi… raat ko kaam jaldi hota hai.",
+    "seconds": 2.886
+  },
+  "NPC505": {
+    "speaker": "Deepak",
+    "text": "Kal Sanjeevani hai, parson railway, narson bank.",
+    "seconds": 4.327
+  },
+  "NPC506": {
+    "speaker": "Kabir",
+    "text": "Padhega kab?",
+    "seconds": 1.127
+  },
+  "NPC507": {
+    "speaker": "Deepak",
+    "text": "Train mein. Isliye har centre door ka bharta hoon.",
+    "seconds": 3.846
+  },
+  "NPC508": {
+    "speaker": "Deepak",
+    "text": "Admit card pe photo meri hai, sign meri hai. Phir bhi darr kyun lagta hai?",
+    "seconds": 5.447
+  },
+  "NPC509": {
+    "speaker": "Kabir",
+    "text": "Kyunki naam bhi tera hai.",
+    "seconds": 1.607
+  },
+  "NPC510": {
+    "speaker": "Deepak",
+    "text": "Exam dobara hua toh form bhi dobara. Saat sau aur.",
+    "seconds": 4.886
+  },
+  "NPC511": {
+    "speaker": "Kabir",
+    "text": "Fees wapas nahi karenge?",
+    "seconds": 1.367
+  },
+  "NPC512": {
+    "speaker": "Deepak",
+    "text": "Karenge. Uska bhi ek form hai.",
+    "seconds": 2.807
+  },
+  "NPC513": {
+    "speaker": "Kabir",
+    "text": "Gussa nahi aata?",
+    "seconds": 1.127
+  },
+  "NPC514": {
+    "speaker": "Deepak",
+    "text": "Aata hai. Par gusse ka column bhi nahi hai.",
+    "seconds": 3.287
+  },
+  "NPC515": {
+    "speaker": "Deepak",
+    "text": "Bhai, ek minute. OTP aa raha hai. Do saal se aa raha hai.",
+    "seconds": 5.686
+  },
+  "NPC516": {
+    "speaker": "Kabir",
+    "text": "Exam toh Mangalwaar ko hai. Abhi se centre pe?",
+    "seconds": 2.807
+  },
+  "NPC517": {
+    "speaker": "Pooja",
+    "text": "Raasta yaad kar rahi hoon. Pichhli baar syllabus yaad tha, centre nahi mila.",
+    "seconds": 5.207
+  },
+  "NPC518": {
+    "speaker": "Pooja",
+    "text": "Yahan se gate tak ek sau bees kadam hain.",
+    "seconds": 3.446
+  },
+  "NPC519": {
+    "speaker": "Kabir",
+    "text": "Gin liye?",
+    "seconds": 0.886
+  },
+  "NPC520": {
+    "speaker": "Pooja",
+    "text": "Do baar. Doosri baar ek sau bais the. Ab tension ho rahi hai.",
+    "seconds": 4.886
+  },
+  "NPC521": {
+    "speaker": "Pooja",
+    "text": "Tera centre bhi yahi hai?",
+    "seconds": 2.006
+  },
+  "NPC522": {
+    "speaker": "Kabir",
+    "text": "Haan, hall do.",
+    "seconds": 1.446
+  },
+  "NPC523": {
+    "speaker": "Pooja",
+    "text": "Toh dekh le, deewar pe likha hai “imaandaari sarvottam neeti hai”. Neeche CCTV laga hai.",
+    "seconds": 6.646
+  },
+  "NPC524": {
+    "speaker": "Kabir",
+    "text": "Roz aati ho yahan?",
+    "seconds": 1.687
+  },
+  "NPC525": {
+    "speaker": "Pooja",
+    "text": "Haan. Chowkidar ab mujhe staff samajhta hai. Kal chaabi de raha tha.",
+    "seconds": 5.367
+  },
+  "NPC526": {
+    "speaker": "Pooja",
+    "text": "Andhera ho raha hai. Main toh bas shaam ka traffic dekhne aayi thi.",
+    "seconds": 4.327
+  },
+  "NPC527": {
+    "speaker": "Kabir",
+    "text": "Exam subah nau baje hai.",
+    "seconds": 1.687
+  },
+  "NPC528": {
+    "speaker": "Pooja",
+    "text": "Aur agar us din andhera ho gaya toh?",
+    "seconds": 3.287
+  },
+  "NPC529": {
+    "speaker": "Pooja",
+    "text": "Tu bhi raat ko practice karne aaya hai?",
+    "seconds": 2.326
+  },
+  "NPC530": {
+    "speaker": "Kabir",
+    "text": "Kis cheez ki?",
+    "seconds": 1.206
+  },
+  "NPC531": {
+    "speaker": "Pooja",
+    "text": "Aane ki. Raat ko aa sake toh subah toh aa hi jaayega.",
+    "seconds": 3.366
+  },
+  "NPC532": {
+    "speaker": "Pooja",
+    "text": "Kal is waqt sab khatam ho chuka hoga.",
+    "seconds": 2.727
+  },
+  "NPC533": {
+    "speaker": "Kabir",
+    "text": "Haan. Sab.",
+    "seconds": 1.446
+  },
+  "NPC534": {
+    "speaker": "Pooja",
+    "text": "Tune aise kyun bola, jaise kuch aur khatam ho raha ho?",
+    "seconds": 3.846
+  },
+  "NPC535": {
+    "speaker": "Pooja",
+    "text": "Aaj sau aath kadam. Jaldi aa gayi main.",
+    "seconds": 3.526
+  },
+  "NPC536": {
+    "speaker": "Kabir",
+    "text": "Kadam kam kaise ho gaye?",
+    "seconds": 1.526
+  },
+  "NPC537": {
+    "speaker": "Pooja",
+    "text": "Darr mein lambe lambe chali.",
+    "seconds": 1.847
+  },
+  "NPC538": {
+    "speaker": "Kabir",
+    "text": "Tera paper kaisa gaya tha?",
+    "seconds": 1.766
+  },
+  "NPC539": {
+    "speaker": "Pooja",
+    "text": "Bahut achha. Pehli baar.",
+    "seconds": 2.247
+  },
+  "NPC540": {
+    "speaker": "Kabir",
+    "text": "Phir toh…",
+    "seconds": 1.046
+  },
+  "NPC541": {
+    "speaker": "Pooja",
+    "text": "Phir kya. Ab bol rahe hain woh wala gina hi nahi jaayega.",
+    "seconds": 4.247
+  },
+  "NPC542": {
+    "speaker": "Pooja",
+    "text": "Tu AIR 1 hai na? Ek kaam kar. Dobara hua toh is baar mere saath aana.",
+    "seconds": 5.367
+  },
+  "NPC543": {
+    "speaker": "Pooja",
+    "text": "Raasta mujhe pata hai. Answer tujhe.",
+    "seconds": 2.966
+  },
+  "NPC544": {
+    "speaker": "Pooja",
+    "text": "Ginti bhula di tune. Ab phir se gate se shuru karna padega.",
+    "seconds": 4.407
+  },
+  "NPC545": {
+    "speaker": "Mishra",
+    "text": "Beta, time kya hua?",
+    "seconds": 1.687
+  },
+  "NPC546": {
+    "speaker": "Kabir",
+    "text": "Paanch bajne wale hain.",
+    "seconds": 1.607
+  },
+  "NPC547": {
+    "speaker": "Mishra",
+    "text": "Station ki ghadi mein hamesha saade gyaarah hota hai. Isiliye koi train late nahi hui.",
+    "seconds": 5.766
+  },
+  "NPC548": {
+    "speaker": "Kabir",
+    "text": "Uncle, Chai Point kis taraf padega?",
+    "seconds": 2.567
+  },
+  "NPC549": {
+    "speaker": "Mishra",
+    "text": "Wapas coaching gali mein. Bhookhe chehron ke peeche peeche chale jao.",
+    "seconds": 4.726
+  },
+  "NPC550": {
+    "speaker": "Kabir",
+    "text": "Uncle, aap har board padhte hain?",
+    "seconds": 2.087
+  },
+  "NPC551": {
+    "speaker": "Mishra",
+    "text": "Muft ka akhbaar hai, beta. Jhooth bhi bade akshar mein likhte hain.",
+    "seconds": 4.806
+  },
+  "NPC552": {
+    "speaker": "Mishra",
+    "text": "Haath mein kaagaz aur pen. Interview hai?",
+    "seconds": 3.287
+  },
+  "NPC553": {
+    "speaker": "Kabir",
+    "text": "Nahi uncle, doubt poochhne jaa raha hoon.",
+    "seconds": 2.727
+  },
+  "NPC554": {
+    "speaker": "Mishra",
+    "text": "Meri shaadi bhi ek doubt se shuru hui thi. Aaj tak clear nahi hua.",
+    "seconds": 4.646
+  },
+  "NPC555": {
+    "speaker": "Mishra",
+    "text": "Us building ki taraf mat jaana. Chaar saal se ban rahi hai.",
+    "seconds": 4.006
+  },
+  "NPC556": {
+    "speaker": "Kabir",
+    "text": "Kaun bana raha hai?",
+    "seconds": 1.206
+  },
+  "NPC557": {
+    "speaker": "Mishra",
+    "text": "Yahi toh nahi pata. Mazdoor kam, mehmaan zyada aate hain.",
+    "seconds": 4.247
+  },
+  "NPC558": {
+    "speaker": "Kabir",
+    "text": "Uncle, is road pe raat ko koi rehta hai?",
+    "seconds": 2.567
+  },
+  "NPC559": {
+    "speaker": "Mishra",
+    "text": "Kutte, chowkidar aur main. Teeno ek doosre ko jaante hain. Tum naye ho.",
+    "seconds": 5.447
+  },
+  "NPC560": {
+    "speaker": "Mishra",
+    "text": "Tum phir? Shaam ko bhi dekha tha.",
+    "seconds": 2.406
+  },
+  "NPC561": {
+    "speaker": "Kabir",
+    "text": "Ji… bas tehal raha hoon.",
+    "seconds": 2.087
+  },
+  "NPC562": {
+    "speaker": "Mishra",
+    "text": "Tehalne wala deewar ke saath saath nahi chalta, beta. Beech mein chalo, dhool kam lagegi.",
+    "seconds": 6.087
+  },
+  "NPC563": {
+    "speaker": "Mishra",
+    "text": "Exam office ki batti raat bhar jalti hai. Kaun kaam karta hai itna?",
+    "seconds": 4.407
+  },
+  "NPC564": {
+    "speaker": "Kabir",
+    "text": "Guard honge.",
+    "seconds": 1.127
+  },
+  "NPC565": {
+    "speaker": "Mishra",
+    "text": "Maine tees saal sarkari daftar mein kaam kiya hai. Raat ki batti ka bill aata hai, kaam nahi.",
+    "seconds": 6.087
+  },
+  "NPC566": {
+    "speaker": "Mishra",
+    "text": "Aaj sadak pe sab ladke-ladkiyan chup hain.",
+    "seconds": 2.807
+  },
+  "NPC567": {
+    "speaker": "Kabir",
+    "text": "Exam hai, uncle.",
+    "seconds": 1.286
+  },
+  "NPC568": {
+    "speaker": "Mishra",
+    "text": "Pata hai. Shor toh coaching ke poster machaate hain.",
+    "seconds": 3.446
+  },
+  "NPC569": {
+    "speaker": "Mishra",
+    "text": "Akhbaar mein likha hai, register mein ek hi naam tha.",
+    "seconds": 3.446
+  },
+  "NPC570": {
+    "speaker": "Kabir",
+    "text": "Ek naam se sab saabit ho jaata hai?",
+    "seconds": 2.006
+  },
+  "NPC571": {
+    "speaker": "Mishra",
+    "text": "Daftar mein, beta, jo sign karta hai wahi fasta hai. Jo nahi karta, uski promotion hoti hai.",
+    "seconds": 6.726
+  },
+  "NPC572": {
+    "speaker": "Mishra",
+    "text": "Tumhari photo dekhi. Muskura kyun nahi rahe the?",
+    "seconds": 3.526
+  },
+  "NPC573": {
+    "speaker": "Kabir",
+    "text": "Photographer ne jaldi kheench li, uncle.",
+    "seconds": 2.247
+  },
+  "NPC574": {
+    "speaker": "Mishra",
+    "text": "Achha. Mujhe laga tum jaldi mein the.",
+    "seconds": 2.727
+  },
+  "NPC575": {
+    "speaker": "Mishra",
+    "text": "Beta, saath chalna hai toh chalo. Rukoge toh mera ghutna bhi ruk jaata hai.",
+    "seconds": 4.886
+  },
+  "NPC576": {
+    "speaker": "Dubey",
+    "text": "Side se chalo, bhai. Crossing hai, campus nahi.",
+    "seconds": 4.886
+  },
+  "NPC577": {
+    "speaker": "Kabir",
+    "text": "Sir, station udhar hai?",
+    "seconds": 1.687
+  },
+  "NPC578": {
+    "speaker": "Dubey",
+    "text": "Seedha. Par ghar bhaag rahe ho toh pehle ghar pe phone kar lo. Roz do pakadta hoon.",
+    "seconds": 5.926
+  },
+  "NPC579": {
+    "speaker": "Kabir",
+    "text": "Sir, yahan signal kab se band hai?",
+    "seconds": 2.006
+  },
+  "NPC580": {
+    "speaker": "Dubey",
+    "text": "Signal theek hai. Maan-ne wale band hain.",
+    "seconds": 3.127
+  },
+  "NPC581": {
+    "speaker": "Dubey",
+    "text": "Aaj dheere chal rahe ho. Mock kharab gaya?",
+    "seconds": 3.767
+  },
+  "NPC582": {
+    "speaker": "Kabir",
+    "text": "Aapko kaise pata, sir?",
+    "seconds": 1.687
+  },
+  "NPC583": {
+    "speaker": "Dubey",
+    "text": "Jiska achha jaata hai, woh bhi side se nahi chalta.",
+    "seconds": 3.767
+  },
+  "NPC584": {
+    "speaker": "Dubey",
+    "text": "Student ho? Bag mein kya hai?",
+    "seconds": 2.727
+  },
+  "NPC585": {
+    "speaker": "Kabir",
+    "text": "Mock paper aur red pen.",
+    "seconds": 1.927
+  },
+  "NPC586": {
+    "speaker": "Dubey",
+    "text": "Jao. Itne mein koi case nahi banta.",
+    "seconds": 3.127
+  },
+  "NPC587": {
+    "speaker": "Dubey",
+    "text": "Is taraf kahan?",
+    "seconds": 1.367
+  },
+  "NPC588": {
+    "speaker": "Kabir",
+    "text": "Bas, aage tak, sir.",
+    "seconds": 2.167
+  },
+  "NPC589": {
+    "speaker": "Dubey",
+    "text": "“Bas aage tak” bolne wale hamesha wapas bhi yahin se aate hain. Main yahin hoon.",
+    "seconds": 5.846
+  },
+  "NPC590": {
+    "speaker": "Kabir",
+    "text": "Sir, raat ko bhi aapki duty hai?",
+    "seconds": 2.247
+  },
+  "NPC591": {
+    "speaker": "Dubey",
+    "text": "Haan. Darr gaye?",
+    "seconds": 2.006
+  },
+  "NPC592": {
+    "speaker": "Kabir",
+    "text": "Nahi sir. Achha laga.",
+    "seconds": 2.326
+  },
+  "NPC593": {
+    "speaker": "Dubey",
+    "text": "Yeh aaj tak kisi ne nahi bola.",
+    "seconds": 2.087
+  },
+  "NPC594": {
+    "speaker": "Dubey",
+    "text": "Ae, ruko. Haath pe yeh choona kahan se laga?",
+    "seconds": 3.446
+  },
+  "NPC595": {
+    "speaker": "Kabir",
+    "text": "Deewar se, sir. Tik ke phone dekh raha tha.",
+    "seconds": 2.247
+  },
+  "NPC596": {
+    "speaker": "Dubey",
+    "text": "Deewar se tikte hain, chadhte nahi. Chalo, ghar.",
+    "seconds": 3.767
+  },
+  "NPC597": {
+    "speaker": "Dubey",
+    "text": "Kal exam hai na? Toh yahan kya kar rahe ho?",
+    "seconds": 3.046
+  },
+  "NPC598": {
+    "speaker": "Kabir",
+    "text": "Dimaag thanda kar raha hoon, sir.",
+    "seconds": 2.167
+  },
+  "NPC599": {
+    "speaker": "Dubey",
+    "text": "Thanda ho gaya ho toh ghar jao. Kal yahan chaar sau log garam ho ke aayenge.",
+    "seconds": 5.367
+  },
+  "NPC600": {
+    "speaker": "Dubey",
+    "text": "Exam wale is taraf! Mobile ghar chhod ke aana tha.",
+    "seconds": 4.407
+  },
+  "NPC601": {
+    "speaker": "Kabir",
+    "text": "Chhod diya, sir.",
+    "seconds": 1.367
+  },
+  "NPC602": {
+    "speaker": "Dubey",
+    "text": "Shabaash. Aaj subah se bees log ne bola chhod diya, aur unka phone baja.",
+    "seconds": 5.766
+  },
+  "NPC603": {
+    "speaker": "Dubey",
+    "text": "Tum hi ho AIR 1? Haath milao.",
+    "seconds": 2.807
+  },
+  "NPC604": {
+    "speaker": "Kabir",
+    "text": "…Ji, sir.",
+    "seconds": 1.127
+  },
+  "NPC605": {
+    "speaker": "Dubey",
+    "text": "Haath thande hain. Ghabrao mat, hum toppers ko nahi pakadte.",
+    "seconds": 4.247
+  },
+  "NPC606": {
+    "speaker": "Kabir",
+    "text": "Sir, woh paper leak wala… usme sach mein ussi ne kiya?",
+    "seconds": 4.247
+  },
+  "NPC607": {
+    "speaker": "Dubey",
+    "text": "Register mein naam hai. Naam ke aage main nahi poochhta, woh upar wale poochhte hain.",
+    "seconds": 5.447
+  },
+  "NPC608": {
+    "speaker": "Kabir",
+    "text": "Aur upar wale?",
+    "seconds": 1.206
+  },
+  "NPC609": {
+    "speaker": "Dubey",
+    "text": "Woh register dekhte hain.",
+    "seconds": 2.567
+  },
+  "NPC610": {
+    "speaker": "Dubey",
+    "text": "Baar baar aa rahe ho. Ya raasta bhool gaye ho ya kuch batana hai. Dono ka form hota hai.",
+    "seconds": 7.127
+  },
+  "NPC611": {
+    "speaker": "Kabir",
+    "text": "Bhai, class nahi jaana?",
+    "seconds": 1.927
+  },
+  "NPC612": {
+    "speaker": "Rocky",
+    "text": "Glass? Nahi, chashma nahi lagta mujhe.",
+    "seconds": 3.366
+  },
+  "NPC613": {
+    "speaker": "Kabir",
+    "text": "Kya sun raha hai?",
+    "seconds": 1.046
+  },
+  "NPC614": {
+    "speaker": "Rocky",
+    "text": "Haan, main bhi theek hoon. Tu bata.",
+    "seconds": 2.886
+  },
+  "NPC615": {
+    "speaker": "Kabir",
+    "text": "Yaar, headphone utaar le ek minute.",
+    "seconds": 2.406
+  },
+  "NPC616": {
+    "speaker": "Rocky",
+    "text": "Nahi bhai, udhaar nahi deta.",
+    "seconds": 2.486
+  },
+  "NPC617": {
+    "speaker": "Kabir",
+    "text": "Lecture sun raha hai?",
+    "seconds": 1.446
+  },
+  "NPC618": {
+    "speaker": "Rocky",
+    "text": "Haan. Teen baar. Gaana chala ke dekha, tab samajh aaya.",
+    "seconds": 4.327
+  },
+  "NPC619": {
+    "speaker": "Kabir",
+    "text": "Tune idhar se kisi ko bag le jaate dekha?",
+    "seconds": 2.727
+  },
+  "NPC620": {
+    "speaker": "Rocky",
+    "text": "Haan, tag laga hai. Original hai.",
+    "seconds": 2.966
+  },
+  "NPC621": {
+    "speaker": "Kabir",
+    "text": "Itni raat ko yahan kya kar raha hai?",
+    "seconds": 1.847
+  },
+  "NPC622": {
+    "speaker": "Rocky",
+    "text": "Saat? Nahi bhai, gyaarah baj gaye hain.",
+    "seconds": 3.287
+  },
+  "NPC623": {
+    "speaker": "Kabir",
+    "text": "Kal exam hai, yaad hai na?",
+    "seconds": 2.087
+  },
+  "NPC624": {
+    "speaker": "Rocky",
+    "text": "Naya gaana? Bhej de.",
+    "seconds": 1.927
+  },
+  "NPC625": {
+    "speaker": "Kabir",
+    "text": "Headphone andar allowed nahi hai.",
+    "seconds": 2.167
+  },
+  "NPC626": {
+    "speaker": "Rocky",
+    "text": "Loud? Nahi bhai, dheere hi baja raha hoon.",
+    "seconds": 3.607
+  },
+  "NPC627": {
+    "speaker": "Rocky",
+    "text": "Bhai, aaj pehli baar headphone utaare. Sab leak-leak chilla rahe the.",
+    "seconds": 4.726
+  },
+  "NPC628": {
+    "speaker": "Kabir",
+    "text": "Ab sun raha hai toh kaisa lag raha hai?",
+    "seconds": 2.326
+  },
+  "NPC629": {
+    "speaker": "Rocky",
+    "text": "Kharab. Wapas laga raha hoon.",
+    "seconds": 2.567
+  },
+  "NPC630": {
+    "speaker": "Kabir",
+    "text": "Rocky, maine kuch galat kiya hai.",
+    "seconds": 1.927
+  },
+  "NPC631": {
+    "speaker": "Rocky",
+    "text": "Salad? Haan, mess mein milta hai.",
+    "seconds": 3.287
+  },
+  "NPC632": {
+    "speaker": "Kabir",
+    "text": "…Thanks, yaar. Aur kisi ko nahi bata paya.",
+    "seconds": 3.046
+  },
+  "NPC633": {
+    "speaker": "Rocky",
+    "text": "Teesri baar kuch bola na tune? Ek din sab rewind karke sununga.",
+    "seconds": 4.726
+  },
+  "NPC634": {
+    "speaker": "Pappu",
+    "text": "Kya laaye ho? Loha, tin, raddi?",
+    "seconds": 3.366
+  },
+  "NPC635": {
+    "speaker": "Kabir",
+    "text": "Kuch nahi. Shamsher ji se milna hai.",
+    "seconds": 2.567
+  },
+  "NPC636": {
+    "speaker": "Pappu",
+    "text": "Toh idhar mat dekho. Main sirf woh cheez tolta hoon jo taraazu pe chadhti hai.",
+    "seconds": 5.686
+  },
+  "NPC637": {
+    "speaker": "Kabir",
+    "text": "Notes ka kya bhaav hai?",
+    "seconds": 1.766
+  },
+  "NPC638": {
+    "speaker": "Pappu",
+    "text": "Barah rupaye kilo. Topper ke bhi, fail ke bhi.",
+    "seconds": 3.687
+  },
+  "NPC639": {
+    "speaker": "Kabir",
+    "text": "Topper ke zyada nahi?",
+    "seconds": 1.446
+  },
+  "NPC640": {
+    "speaker": "Pappu",
+    "text": "Raddi mein sab ek rank pe hote hain.",
+    "seconds": 2.886
+  },
+  "NPC641": {
+    "speaker": "Pappu",
+    "text": "Bheja kisne? Coaching wale ho?",
+    "seconds": 2.406
+  },
+  "NPC642": {
+    "speaker": "Kabir",
+    "text": "Haan, Margin.",
+    "seconds": 1.446
+  },
+  "NPC643": {
+    "speaker": "Pappu",
+    "text": "Exam ke baad aana. Tum logon ke yahan se do tempo nikalte hain.",
+    "seconds": 4.327
+  },
+  "NPC644": {
+    "speaker": "Kabir",
+    "text": "Bhai, Shamsher ji kamre mein hain?",
+    "seconds": 2.006
+  },
+  "NPC645": {
+    "speaker": "Pappu",
+    "text": "Maine kisi ko nahi dekha. Tumhe bhi nahi.",
+    "seconds": 2.966
+  },
+  "NPC646": {
+    "speaker": "Pappu",
+    "text": "Dhyaan se chalna. Raat ko lohe ki awaaz door tak jaati hai.",
+    "seconds": 4.646
+  },
+  "NPC647": {
+    "speaker": "Kabir",
+    "text": "Main toh kuch utha nahi raha.",
+    "seconds": 1.766
+  },
+  "NPC648": {
+    "speaker": "Pappu",
+    "text": "Achha hai. Yahan jo utha leta hai, wahi dhota rehta hai.",
+    "seconds": 4.407
+  },
+  "NPC649": {
+    "speaker": "Pappu",
+    "text": "Aaj phir? Kabaad bechne ki umar nahi hai tumhari.",
+    "seconds": 3.846
+  },
+  "NPC650": {
+    "speaker": "Kabir",
+    "text": "Bas aakhri baar aaya hoon.",
+    "seconds": 1.847
+  },
+  "NPC651": {
+    "speaker": "Pappu",
+    "text": "Yeh line main roz kharidta hoon. Iska bhi kilo ka bhaav hai.",
+    "seconds": 4.646
+  },
+  "NPC652": {
+    "speaker": "Pappu",
+    "text": "Aaj taaza maal aaya hai. Margin ke banner. Kal “214 chayan” tha, aaj raddi hai.",
+    "seconds": 8.007
+  },
+  "NPC653": {
+    "speaker": "Kabir",
+    "text": "Isme mera photo bhi hai?",
+    "seconds": 1.526
+  },
+  "NPC654": {
+    "speaker": "Pappu",
+    "text": "Hai. Mota kaagaz hai, achha tulega.",
+    "seconds": 3.287
+  },
+  "NPC655": {
+    "speaker": "Kabir",
+    "text": "Bhai, yeh mere notes. Kitne honge?",
+    "seconds": 2.406
+  },
+  "NPC656": {
+    "speaker": "Pappu",
+    "text": "Dedh kilo. Atthaarah rupaye. Sach mein bech rahe ho?",
+    "seconds": 3.926
+  },
+  "NPC657": {
+    "speaker": "Kabir",
+    "text": "Nahi. Rehne do. Yeh toh maine khud likhe the.",
+    "seconds": 3.607
+  },
+  "NPC658": {
+    "speaker": "Pappu",
+    "text": "Kuch taulna hai toh rakho. Baatein halki hoti hain, paisa nahi banta.",
+    "seconds": 5.287
+  },
+  "NPC659": {
+    "speaker": "Shamsher",
+    "text": "Haath khaali hain.",
+    "seconds": 1.286
+  },
+  "NPC660": {
+    "speaker": "Kabir",
+    "text": "Abhi jaa raha hoon, sir.",
+    "seconds": 1.526
+  },
+  "NPC661": {
+    "speaker": "Shamsher",
+    "text": "Main ghadi nahi dekhta. Darwaaza dekhta hoon.",
+    "seconds": 2.807
+  },
+  "NPC662": {
+    "speaker": "Kabir",
+    "text": "Sir, agar unhone pakad liya toh?",
+    "seconds": 2.087
+  },
+  "NPC663": {
+    "speaker": "Shamsher",
+    "text": "Toh main tujhe jaanta nahi.",
+    "seconds": 2.167
+  },
+  "NPC664": {
+    "speaker": "Kabir",
+    "text": "Aur agar nahi pakda toh?",
+    "seconds": 1.526
+  },
+  "NPC665": {
+    "speaker": "Shamsher",
+    "text": "Toh bhi abhi nahi jaanta.",
+    "seconds": 1.927
+  },
+  "NPC666": {
+    "speaker": "Shamsher",
+    "text": "Mic jeb mein hi hai?",
+    "seconds": 1.286
+  },
+  "NPC667": {
+    "speaker": "Shamsher",
+    "text": "Jeb se main kuch nahi sun sakta.",
+    "seconds": 2.247
+  },
+  "NPC668": {
+    "speaker": "Kabir",
+    "text": "Sir, woh photo delete kar doge?",
+    "seconds": 2.486
+  },
+  "NPC669": {
+    "speaker": "Shamsher",
+    "text": "Pehle kaam kar. Phir baat kar.",
+    "seconds": 2.567
+  },
+  "NPC670": {
+    "speaker": "Kabir",
+    "text": "Sir, naksha sahi hai na?",
+    "seconds": 1.927
+  },
+  "NPC671": {
+    "speaker": "Shamsher",
+    "text": "Deewar sahi hai. Guard apni marzi se ghoomte hain.",
+    "seconds": 3.607
+  },
+  "NPC672": {
+    "speaker": "Shamsher",
+    "text": "Chaal theek kar. Aise chal raha hai jaise kuch uthaya ho.",
+    "seconds": 4.087
+  },
+  "NPC673": {
+    "speaker": "Kabir",
+    "text": "Toh kaise chalun?",
+    "seconds": 1.206
+  },
+  "NPC674": {
+    "speaker": "Shamsher",
+    "text": "Jaise tankhwah kat gayi ho. Us daftar mein sab aise hi chalte hain.",
+    "seconds": 3.846
+  },
+  "NPC675": {
+    "speaker": "Kabir",
+    "text": "Rao sir ko le gaye.",
+    "seconds": 1.766
+  },
+  "NPC676": {
+    "speaker": "Shamsher",
+    "text": "TV mere paas bhi hai.",
+    "seconds": 2.167
+  },
+  "NPC677": {
+    "speaker": "Kabir",
+    "text": "Unhone kuch nahi kiya tha.",
+    "seconds": 1.607
+  },
+  "NPC678": {
+    "speaker": "Shamsher",
+    "text": "Register ko bata.",
+    "seconds": 1.607
+  },
+  "NPC679": {
+    "speaker": "Shamsher",
+    "text": "Badhai ho. Number ek.",
+    "seconds": 2.087
+  },
+  "NPC680": {
+    "speaker": "Kabir",
+    "text": "Mujhe yeh nahi chahiye tha.",
+    "seconds": 1.927
+  },
+  "NPC681": {
+    "speaker": "Shamsher",
+    "text": "Kaagaz tune chuna tha. Keemat main nahi likhta.",
+    "seconds": 3.446
+  },
+  "NPC682": {
+    "speaker": "Shamsher",
+    "text": "Khade rehne ka bhi kiraya hota hai.",
+    "seconds": 2.247
+  },
+  "NPC683": {
+    "speaker": "Lala",
+    "text": "Ae! Tu kaun hai?",
+    "seconds": 2.087
+  },
+  "NPC684": {
+    "speaker": "Kabir",
+    "text": "Raasta bhatak gaya, bhaiya.",
+    "seconds": 2.167
+  },
+  "NPC685": {
+    "speaker": "Lala",
+    "text": "Aaj sab raasta bhatak rahe hain. Mera saamaan bhi bhatak gaya.",
+    "seconds": 3.846
+  },
+  "NPC686": {
+    "speaker": "Lala",
+    "text": "Udhaar kal se band. Kal kabhi aata nahi.",
+    "seconds": 3.287
+  },
+  "NPC687": {
+    "speaker": "Kabir",
+    "text": "Maine toh kuch maanga hi nahi.",
+    "seconds": 1.687
+  },
+  "NPC688": {
+    "speaker": "Lala",
+    "text": "Pehli baar koi aisa aaya hai. Shak ho raha hai.",
+    "seconds": 4.006
+  },
+  "NPC689": {
+    "speaker": "Kabir",
+    "text": "Bhaiya, yahan sab itne gusse mein kyun hain?",
+    "seconds": 2.486
+  },
+  "NPC690": {
+    "speaker": "Lala",
+    "text": "Ek bag gaya hai. Register mein entry hai, exit nahi.",
+    "seconds": 4.006
+  },
+  "NPC691": {
+    "speaker": "Kabir",
+    "text": "Register bhi rakhte ho?",
+    "seconds": 1.446
+  },
+  "NPC692": {
+    "speaker": "Lala",
+    "text": "Chori ka dhanda hai, beta. Hisaab toh imaandaari ka hona chahiye.",
+    "seconds": 4.247
+  },
+  "NPC693": {
+    "speaker": "Lala",
+    "text": "Padhne wala lagta hai. Hisaab aata hai?",
+    "seconds": 3.046
+  },
+  "NPC694": {
+    "speaker": "Kabir",
+    "text": "Thoda.",
+    "seconds": 1.046
+  },
+  "NPC695": {
+    "speaker": "Lala",
+    "text": "Do log pehra dein, ek thela gaayab. Kitne ullu bache?",
+    "seconds": 3.926
+  },
+  "NPC696": {
+    "speaker": "Kabir",
+    "text": "…Teen?",
+    "seconds": 0.886
+  },
+  "NPC697": {
+    "speaker": "Lala",
+    "text": "Tujhe naukri chahiye kya?",
+    "seconds": 2.167
+  },
+  "NPC698": {
+    "speaker": "Lala",
+    "text": "Tu TV wala AIR 1 hai na? Yahan kya kar raha hai?",
+    "seconds": 3.926
+  },
+  "NPC699": {
+    "speaker": "Kabir",
+    "text": "Bas guzar raha tha.",
+    "seconds": 1.607
+  },
+  "NPC700": {
+    "speaker": "Lala",
+    "text": "Padhe-likhe log hamesha bas guzar rahe hote hain. Phir TV pe aate hain.",
+    "seconds": 4.966
+  },
+  "NPC701": {
+    "speaker": "Kabir",
+    "text": "Bhaiya, aapka saamaan mila?",
+    "seconds": 1.847
+  },
+  "NPC702": {
+    "speaker": "Lala",
+    "text": "Nahi. Aur jisne liya, usko bhi kya mila hoga? Bag hamesha agle wale ke gale padta hai.",
+    "seconds": 6.726
+  },
+  "NPC703": {
+    "speaker": "Lala",
+    "text": "Teesri baar. Drone! Iska naam likh. Kaam ka column khaali chhod.",
+    "seconds": 4.966
+  },
+  "NPC704": {
+    "speaker": "Golu",
+    "text": "Drone, register mein mera naam kaise likha hai?",
+    "seconds": 3.446
+  },
+  "NPC705": {
+    "speaker": "Drone",
+    "text": "“Golu. Kaam: khada hai.”",
+    "seconds": 2.807
+  },
+  "NPC706": {
+    "speaker": "Golu",
+    "text": "Theek hai. Time bhi likh de.",
+    "seconds": 2.406
+  },
+  "NPC707": {
+    "speaker": "Drone",
+    "text": "Lala, yeh camera kaun dekhta hai?",
+    "seconds": 2.406
+  },
+  "NPC708": {
+    "speaker": "Lala",
+    "text": "Main.",
+    "seconds": 1.046
+  },
+  "NPC709": {
+    "speaker": "Drone",
+    "text": "Toh aap abhi kisko dekh rahe ho?",
+    "seconds": 2.727
+  },
+  "NPC710": {
+    "speaker": "Lala",
+    "text": "Tujhe. Kaam kar.",
+    "seconds": 2.087
+  },
+  "NPC711": {
+    "speaker": "Golu",
+    "text": "Helmet pehen ke aana zaroori hai kya? Board pe likha hai.",
+    "seconds": 4.247
+  },
+  "NPC712": {
+    "speaker": "Drone",
+    "text": "Board mazdooron ke liye hai.",
+    "seconds": 2.006
+  },
+  "NPC713": {
+    "speaker": "Golu",
+    "text": "Woh kahan hain?",
+    "seconds": 1.367
+  },
+  "NPC714": {
+    "speaker": "Drone",
+    "text": "Chaar saal se dhoondh rahe hain.",
+    "seconds": 2.006
+  },
+  "NPC715": {
+    "speaker": "Drone",
+    "text": "Kaun hai? Naam bata, entry karni hai.",
+    "seconds": 3.207
+  },
+  "NPC716": {
+    "speaker": "Drone",
+    "text": "Awaaz aayi. Ya phir bhook hai.",
+    "seconds": 3.046
+  },
+  "NPC717": {
+    "speaker": "Golu",
+    "text": "Chutney wala? Idhar aa ja.",
+    "seconds": 2.167
+  },
+  "NPC718": {
+    "speaker": "Golu",
+    "text": "Billi hai toh bol, miaow.",
+    "seconds": 2.486
+  },
+  "NPC719": {
+    "speaker": "Drone",
+    "text": "Udhar kuch gira. Likh leta hoon. “Kuch gira.”",
+    "seconds": 4.167
+  },
+  "NPC720": {
+    "speaker": "Drone",
+    "text": "Building gir rahi hai ya ban rahi hai, samajh nahi aata.",
+    "seconds": 4.247
+  },
+  "NPC721": {
+    "speaker": "Drone",
+    "text": "Koi nahi hai. “Hawa” likh diya.",
+    "seconds": 2.886
+  },
+  "NPC722": {
+    "speaker": "Golu",
+    "text": "Kuch nahi tha. Dinner ka time ho gaya kya?",
+    "seconds": 3.127
+  },
+  "NPC723": {
+    "speaker": "Drone",
+    "text": "Pakda! Spelling bata apne naam ki.",
+    "seconds": 3.046
+  },
+  "NPC724": {
+    "speaker": "Golu",
+    "text": "Lala, yeh chutney wala nahi hai!",
+    "seconds": 2.966
+  },
+  "NPC725": {
+    "speaker": "Lala",
+    "text": "Bina entry ke andar? Ab exit bhi bina entry ke nahi hogi.",
+    "seconds": 4.646
+  },
+  "NPC726": {
+    "speaker": "Bhola",
+    "text": "Kal exam hai. Paper yahin hai, soch ke ajeeb lagta hai.",
+    "seconds": 4.487
+  },
+  "NPC727": {
+    "speaker": "Dilip",
+    "text": "Sochna hamara kaam nahi hai. Ghoomna hai.",
+    "seconds": 3.607
+  },
+  "NPC728": {
+    "speaker": "Bhola",
+    "text": "Ghoomte hue hi soch raha tha.",
+    "seconds": 2.486
+  },
+  "NPC729": {
+    "speaker": "Gopal",
+    "text": "Raat ko andar aane wale ka naam likhna hai na?",
+    "seconds": 2.727
+  },
+  "NPC730": {
+    "speaker": "Jagdish",
+    "text": "Haan, register mein.",
+    "seconds": 1.847
+  },
+  "NPC731": {
+    "speaker": "Gopal",
+    "text": "Aur agar woh bataaye hi na?",
+    "seconds": 2.167
+  },
+  "NPC732": {
+    "speaker": "Jagdish",
+    "text": "Toh likh de “bataya nahi”. Column khaali nahi jaana chahiye.",
+    "seconds": 4.487
+  },
+  "NPC733": {
+    "speaker": "Dilip",
+    "text": "Tera beta bhi kal exam de raha hai na?",
+    "seconds": 2.886
+  },
+  "NPC734": {
+    "speaker": "Jagdish",
+    "text": "Haan. Poochh raha tha, Papa, paper kaisa hai?",
+    "seconds": 4.646
+  },
+  "NPC735": {
+    "speaker": "Dilip",
+    "text": "Tune kya bola?",
+    "seconds": 1.367
+  },
+  "NPC736": {
+    "speaker": "Jagdish",
+    "text": "Bhaari hai. Do aadmi uthate hain.",
+    "seconds": 2.727
+  },
+  "NPC737": {
+    "speaker": "Bhola",
+    "text": "Yeh tube light kab se phadak rahi hai?",
+    "seconds": 2.406
+  },
+  "NPC738": {
+    "speaker": "Dilip",
+    "text": "Complaint di thi. Jawab aaya, file chal rahi hai.",
+    "seconds": 3.687
+  },
+  "NPC739": {
+    "speaker": "Bhola",
+    "text": "Light nahi chal rahi, file chal rahi hai.",
+    "seconds": 2.727
+  },
+  "NPC740": {
+    "speaker": "Bhola",
+    "text": "Kaun hai? Verma ji, aap ho?",
+    "seconds": 2.567
+  },
+  "NPC741": {
+    "speaker": "Dilip",
+    "text": "Daftar band hai. Kal dus baje aana, form le ke.",
+    "seconds": 3.846
+  },
+  "NPC742": {
+    "speaker": "Gopal",
+    "text": "Chooha hai toh bhaag ja. Aadmi hai toh register mein sign kar.",
+    "seconds": 4.167
+  },
+  "NPC743": {
+    "speaker": "Jagdish",
+    "text": "Koi hai kya? Nahi hai toh bhi bata do.",
+    "seconds": 2.486
+  },
+  "NPC744": {
+    "speaker": "Gopal",
+    "text": "Photocopier apne aap chal raha hai?",
+    "seconds": 2.647
+  },
+  "NPC745": {
+    "speaker": "Jagdish",
+    "text": "Sarkari machine hai. Apne aap band hota hai, chalta nahi.",
+    "seconds": 3.767
+  },
+  "NPC746": {
+    "speaker": "Bhola",
+    "text": "Koi nahi. Umar ho gayi hai meri.",
+    "seconds": 2.647
+  },
+  "NPC747": {
+    "speaker": "Dilip",
+    "text": "Hawa thi. Khidki ki complaint bhi di thi.",
+    "seconds": 3.287
+  },
+  "NPC748": {
+    "speaker": "Gopal",
+    "text": "Khaali hai. Likh deta hoon, “khaali tha”.",
+    "seconds": 3.446
+  },
+  "NPC749": {
+    "speaker": "Bhola",
+    "text": "Ruko! Yeh visitor time nahi hai!",
+    "seconds": 2.486
+  },
+  "NPC750": {
+    "speaker": "Dilip",
+    "text": "Haath upar. Aur form kahan hai?",
+    "seconds": 3.127
+  },
+  "NPC751": {
+    "speaker": "Gopal",
+    "text": "Pakad liya! Ab register mein kya likhun?",
+    "seconds": 3.046
+  },
+  "NPC752": {
+    "speaker": "Jagdish",
+    "text": "Beta, exam kal hai. Ek raat toh ruk jaata.",
+    "seconds": 4.167
+  },
+  "NPC753": {
+    "speaker": "Pathak",
+    "text": "Admit card haath mein. Himmat bhi.",
+    "seconds": 2.966
+  },
+  "NPC754": {
+    "speaker": "Kabir",
+    "text": "Sir, seat pandrah kis taraf hai?",
+    "seconds": 2.087
+  },
+  "NPC755": {
+    "speaker": "Pathak",
+    "text": "Chaudah ke baad. Yahi aaj ka sabse aasaan sawaal tha.",
+    "seconds": 4.247
+  },
+  "NPC756": {
+    "speaker": "Kabir",
+    "text": "Sir, aap kitne saal se duty kar rahe hain?",
+    "seconds": 2.486
+  },
+  "NPC757": {
+    "speaker": "Pathak",
+    "text": "Chhabbis. Har trick do baar dekhi hai.",
+    "seconds": 2.886
+  },
+  "NPC758": {
+    "speaker": "Kabir",
+    "text": "Aur koi aisa jo pakda nahi gaya?",
+    "seconds": 2.247
+  },
+  "NPC759": {
+    "speaker": "Pathak",
+    "text": "Usko maine dekha nahi. Par usne khud ko dekha hoga.",
+    "seconds": 4.006
+  },
+  "NPC760": {
+    "speaker": "Pathak",
+    "text": "Jeb mein kya hai?",
+    "seconds": 1.687
+  },
+  "NPC761": {
+    "speaker": "Kabir",
+    "text": "Rumaal, sir.",
+    "seconds": 1.206
+  },
+  "NPC762": {
+    "speaker": "Pathak",
+    "text": "Paseena abhi se? Paper toh aaya bhi nahi.",
+    "seconds": 3.207
+  },
+  "NPC763": {
+    "speaker": "Pathak",
+    "text": "Seat pandrah. Aap bahut shaant baithe the.",
+    "seconds": 3.287
+  },
+  "NPC764": {
+    "speaker": "Kabir",
+    "text": "Yaad hai aapko, sir?",
+    "seconds": 1.607
+  },
+  "NPC765": {
+    "speaker": "Pathak",
+    "text": "Jo ladka paper palatne se pehle likhna shuru kar de, woh yaad rehta hai.",
+    "seconds": 5.207
+  },
+  "NPC766": {
+    "speaker": "Kabir",
+    "text": "Sir, kya yeh exam dobara hoga?",
+    "seconds": 2.406
+  },
+  "NPC767": {
+    "speaker": "Pathak",
+    "text": "Abhi sirf charcha hai. Notice aayega, phir notice ka sudhaar aayega.",
+    "seconds": 4.646
+  },
+  "NPC768": {
+    "speaker": "Kabir",
+    "text": "Aur jinhone mehnat ki thi?",
+    "seconds": 1.607
+  },
+  "NPC769": {
+    "speaker": "Pathak",
+    "text": "Notice mein unka column nahi hota.",
+    "seconds": 2.486
+  },
+  "NPC770": {
+    "speaker": "Pathak",
+    "text": "Baat kam. Yeh hall hai, chai ki dukaan nahi.",
+    "seconds": 4.006
+  },
+  "NPC771": {
+    "speaker": "Shreya",
+    "text": "Mat poochhna kuch. Jo yaad hai, woh bhi chala jaayega.",
+    "seconds": 4.407
+  },
+  "NPC772": {
+    "speaker": "Kabir",
+    "text": "Main toh bas bag rakhne aaya tha.",
+    "seconds": 2.087
+  },
+  "NPC773": {
+    "speaker": "Shreya",
+    "text": "Bag! Dekha, bag rakhna bhi bhool gayi thi.",
+    "seconds": 3.207
+  },
+  "NPC774": {
+    "speaker": "Kabir",
+    "text": "Aakhri panna kaunsa hai?",
+    "seconds": 1.446
+  },
+  "NPC775": {
+    "speaker": "Shreya",
+    "text": "Jo kabhi nahi aata.",
+    "seconds": 1.687
+  },
+  "NPC776": {
+    "speaker": "Kabir",
+    "text": "Phir kyun padh rahi ho?",
+    "seconds": 1.687
+  },
+  "NPC777": {
+    "speaker": "Shreya",
+    "text": "Kyunki jis din chhodungi, ussi din aayega.",
+    "seconds": 3.767
+  },
+  "NPC778": {
+    "speaker": "Shreya",
+    "text": "Paanch baje uthke aati thi main. Saat mahine.",
+    "seconds": 3.366
+  },
+  "NPC779": {
+    "speaker": "Kabir",
+    "text": "Mujhe pata hai kaisa lagta hai.",
+    "seconds": 2.006
+  },
+  "NPC780": {
+    "speaker": "Shreya",
+    "text": "Nahi. Tujhe AIR 1 pata hai kaisa lagta hai.",
+    "seconds": 3.607
+  },
+  "NPC781": {
+    "speaker": "Kabir",
+    "text": "Phir se degi?",
+    "seconds": 0.967
+  },
+  "NPC782": {
+    "speaker": "Shreya",
+    "text": "Haan. Notes sambhaal ke rakhe hain. Iss baar bag rakhna nahi bhoolungi.",
+    "seconds": 4.886
+  },
+  "NPC783": {
+    "speaker": "Shreya",
+    "text": "Please, Kabir. Teen minute. Bas ek formula aur.",
+    "seconds": 4.327
+  },
+  "NPC784": {
+    "speaker": "Kabir",
+    "text": "Tayyari kaisi hai?",
+    "seconds": 1.446
+  },
+  "NPC785": {
+    "speaker": "Ankit",
+    "text": "Pen do hain.",
+    "seconds": 1.046
+  },
+  "NPC786": {
+    "speaker": "Kabir",
+    "text": "Padhai ki poochh raha hoon.",
+    "seconds": 1.847
+  },
+  "NPC787": {
+    "speaker": "Ankit",
+    "text": "Main bhi wahi bata raha hoon.",
+    "seconds": 2.247
+  },
+  "NPC788": {
+    "speaker": "Ankit",
+    "text": "Agar sab C bhar doon toh kitne aayenge?",
+    "seconds": 2.727
+  },
+  "NPC789": {
+    "speaker": "Kabir",
+    "text": "Pata nahi. Pachaas ke aas-paas?",
+    "seconds": 2.326
+  },
+  "NPC790": {
+    "speaker": "Ankit",
+    "text": "Chal, mock se toh zyada hai.",
+    "seconds": 3.287
+  },
+  "NPC791": {
+    "speaker": "Ankit",
+    "text": "Maine sach mein sab C bhara tha.",
+    "seconds": 2.807
+  },
+  "NPC792": {
+    "speaker": "Ankit",
+    "text": "Rank teri wali nahi aayi. Par raat ko neend aayi.",
+    "seconds": 3.767
+  },
+  "NPC793": {
+    "speaker": "Kabir",
+    "text": "Dobara hua toh kya karega?",
+    "seconds": 1.847
+  },
+  "NPC794": {
+    "speaker": "Ankit",
+    "text": "Is baar B. Badlaav zaroori hai.",
+    "seconds": 2.406
+  },
+  "NPC795": {
+    "speaker": "Ankit",
+    "text": "Bhai, mujhse mat poochh. Mujhse toh mere gharwale bhi nahi poochhte.",
+    "seconds": 4.886
+  },
+  "NPC796": {
+    "speaker": "Varun",
+    "text": "Headphone jama karna padega kya?",
+    "seconds": 2.486
+  },
+  "NPC797": {
+    "speaker": "Kabir",
+    "text": "Haan, bahar hi.",
+    "seconds": 1.607
+  },
+  "NPC798": {
+    "speaker": "Varun",
+    "text": "Poora saal inme gaane sune hain. Ab khud ke khayaal sunne padenge.",
+    "seconds": 4.806
+  },
+  "NPC799": {
+    "speaker": "Kabir",
+    "text": "Kuch gungunaa raha hai?",
+    "seconds": 1.687
+  },
+  "NPC800": {
+    "speaker": "Varun",
+    "text": "Periodic table. Lori ki dhun pe.",
+    "seconds": 2.886
+  },
+  "NPC801": {
+    "speaker": "Kabir",
+    "text": "Yaad ho gaya?",
+    "seconds": 0.967
+  },
+  "NPC802": {
+    "speaker": "Varun",
+    "text": "Nahi. Neend aa rahi hai.",
+    "seconds": 2.087
+  },
+  "NPC803": {
+    "speaker": "Varun",
+    "text": "Sab news sun rahe hain. Maine headphone phir laga liye.",
+    "seconds": 3.607
+  },
+  "NPC804": {
+    "speaker": "Kabir",
+    "text": "Kya chal raha hai?",
+    "seconds": 1.046
+  },
+  "NPC805": {
+    "speaker": "Varun",
+    "text": "Kuch nahi. Battery khatam hai. Bas lagaye hue hoon.",
+    "seconds": 4.167
+  },
+  "NPC806": {
+    "speaker": "Varun",
+    "text": "Haan haan, sun raha hoon. Pehli baar kisi ko sach mein sun raha hoon.",
+    "seconds": 4.247
+  },
+  "NPC807": {
+    "speaker": "Kabir",
+    "text": "Ghar jaa rahi ho?",
+    "seconds": 1.127
+  },
+  "NPC808": {
+    "speaker": "Ritu",
+    "text": "Haan. Do saal ka saamaan ek bag mein aa gaya. Bura laga.",
+    "seconds": 4.566
+  },
+  "NPC809": {
+    "speaker": "Ritu",
+    "text": "Yeh Kiranbela wali isi platform se hai na?",
+    "seconds": 2.966
+  },
+  "NPC810": {
+    "speaker": "Kabir",
+    "text": "Haan, board pe likha hai. Platform ek.",
+    "seconds": 2.727
+  },
+  "NPC811": {
+    "speaker": "Ritu",
+    "text": "Do saal options mein se chunne ki aadat hai. Seedha likha ho toh bharosa nahi hota.",
+    "seconds": 5.527
+  },
+  "NPC812": {
+    "speaker": "Ritu",
+    "text": "Tu wahi poster wala hai na?",
+    "seconds": 2.087
+  },
+  "NPC813": {
+    "speaker": "Ritu",
+    "text": "Mummy ne tera photo bheja tha. Likha tha, “dekho, yeh bhi toh tumhare jaisa hi hai”.",
+    "seconds": 6.167
+  },
+  "NPC814": {
+    "speaker": "Kabir",
+    "text": "Main tumhare jaisa nahi hoon. Tum theek ho.",
+    "seconds": 2.807
+  },
+  "NPC815": {
+    "speaker": "Ritu",
+    "text": "Train chhoot gayi toh coaching wale wapas le jaayenge. Please, dekhne de.",
+    "seconds": 4.806
+  },
+  "NPC816": {
+    "speaker": "Kabir",
+    "text": "Kisi ka wait kar raha hai?",
+    "seconds": 2.486
+  },
+  "NPC817": {
+    "speaker": "Sameer",
+    "text": "Bhai aa raha hai. Coaching join karega.",
+    "seconds": 3.287
+  },
+  "NPC818": {
+    "speaker": "Kabir",
+    "text": "Aaj ki news ke baad bhi?",
+    "seconds": 1.367
+  },
+  "NPC819": {
+    "speaker": "Sameer",
+    "text": "News ke baad seat sasti ho gayi.",
+    "seconds": 2.247
+  },
+  "NPC820": {
+    "speaker": "Sameer",
+    "text": "Tera kaunsa saal hai?",
+    "seconds": 1.927
+  },
+  "NPC821": {
+    "speaker": "Kabir",
+    "text": "Mera ho gaya.",
+    "seconds": 1.286
+  },
+  "NPC822": {
+    "speaker": "Sameer",
+    "text": "Waah. Mere bhai ko do minute samjha dega?",
+    "seconds": 3.287
+  },
+  "NPC823": {
+    "speaker": "Kabir",
+    "text": "Kya samjhaun?",
+    "seconds": 0.967
+  },
+  "NPC824": {
+    "speaker": "Sameer",
+    "text": "Wahi, ki mehnat rang laati hai.",
+    "seconds": 2.247
+  },
+  "NPC825": {
+    "speaker": "Kabir",
+    "text": "…Tu hi bol dena.",
+    "seconds": 1.446
+  },
+  "NPC826": {
+    "speaker": "Sameer",
+    "text": "Train late hai, bhai. Tu bhi baith ja, khada hone ka koi fayda nahi.",
+    "seconds": 5.046
+  },
+  "NPC827": {
+    "speaker": "Pandey",
+    "text": "Peeli patti ke peeche, bhai.",
+    "seconds": 2.167
+  },
+  "NPC828": {
+    "speaker": "Kabir",
+    "text": "Main toh peeche hi hoon, sir.",
+    "seconds": 1.687
+  },
+  "NPC829": {
+    "speaker": "Pandey",
+    "text": "Haan, par chehra aage wala hai. Do kadam aur peeche.",
+    "seconds": 4.407
+  },
+  "NPC830": {
+    "speaker": "Kabir",
+    "text": "Sir, aaj itni police kyun hai?",
+    "seconds": 2.247
+  },
+  "NPC831": {
+    "speaker": "Pandey",
+    "text": "Leak ka mamla hai. Sabko lagta hai chor train se bhaagega.",
+    "seconds": 3.767
+  },
+  "NPC832": {
+    "speaker": "Kabir",
+    "text": "Aur nahi bhaaga toh?",
+    "seconds": 1.206
+  },
+  "NPC833": {
+    "speaker": "Pandey",
+    "text": "Toh yahin kahin khada hoga. Side ho jao, luggage aa raha hai.",
+    "seconds": 4.566
+  },
+  "NPC834": {
+    "speaker": "Pandey",
+    "text": "Kahan jaana hai?",
+    "seconds": 1.687
+  },
+  "NPC835": {
+    "speaker": "Kabir",
+    "text": "Pata nahi, sir.",
+    "seconds": 1.446
+  },
+  "NPC836": {
+    "speaker": "Pandey",
+    "text": "Ticket bina jagah ke nahi milta. Pehle soch lo.",
+    "seconds": 3.687
+  },
+  "NPC837": {
+    "speaker": "Pandey",
+    "text": "Teesri baar. Platform ghoomne ki jagah nahi hai. Ghoomna hai toh wahan chaat lagti hai.",
+    "seconds": 5.447
+  },
+  "NPC838": {
+    "speaker": "Kishan",
+    "text": "Beta, yeh gaadi jaayegi ya khadi rahegi?",
+    "seconds": 3.366
+  },
+  "NPC839": {
+    "speaker": "Kabir",
+    "text": "Board pe saat baje se pehle ka likha hai, uncle.",
+    "seconds": 2.886
+  },
+  "NPC840": {
+    "speaker": "Kishan",
+    "text": "Board toh ummeed hai. Main gaadi ki poochh raha hoon.",
+    "seconds": 3.526
+  },
+  "NPC841": {
+    "speaker": "Kabir",
+    "text": "Uncle, aap andar baith kyun nahi jaate?",
+    "seconds": 2.406
+  },
+  "NPC842": {
+    "speaker": "Kishan",
+    "text": "Main baithta hoon toh gaadi nahi chalti. Chai lene jaata hoon toh nikal jaati hai. Isliye tehal raha hoon.",
+    "seconds": 6.566
+  },
+  "NPC843": {
+    "speaker": "Kishan",
+    "text": "Poore station pe ek hi baat hai, paper leak. Mera beta bhi exam deta tha.",
+    "seconds": 5.046
+  },
+  "NPC844": {
+    "speaker": "Kishan",
+    "text": "Ab dukaan pe baithta hai. Khush hai. Kisi ko batana mat.",
+    "seconds": 4.327
+  },
+  "NPC845": {
+    "speaker": "Kishan",
+    "text": "Haan beta, abhi bhi yahin khadi hai. Tum bhi, main bhi, gaadi bhi.",
+    "seconds": 5.367
+  },
+  "NPC846": {
+    "speaker": "Ramesh",
+    "text": "Guest ho ya khabar?",
+    "seconds": 1.607
+  },
+  "NPC847": {
+    "speaker": "Kabir",
+    "text": "Farak kya hai?",
+    "seconds": 1.127
+  },
+  "NPC848": {
+    "speaker": "Ramesh",
+    "text": "Guest ko chai milti hai. Khabar ko mic.",
+    "seconds": 3.287
+  },
+  "NPC849": {
+    "speaker": "Ramesh",
+    "text": "Andar jaana hai toh naam bolo.",
+    "seconds": 2.406
+  },
+  "NPC850": {
+    "speaker": "Kabir",
+    "text": "Kabir.",
+    "seconds": 1.127
+  },
+  "NPC851": {
+    "speaker": "Ramesh",
+    "text": "AIR 1 wala? Seedha jao. Sach bolna ho toh list mein naam likhwana padega.",
+    "seconds": 6.726
+  },
+  "NPC852": {
+    "speaker": "Kabir",
+    "text": "Bhaiya, aaj bahut gaadiyan hain.",
+    "seconds": 2.326
+  },
+  "NPC853": {
+    "speaker": "Ramesh",
+    "text": "Leak ki breaking hai. Pichhle hafte isi gate pe imaandaari ki debate thi. Chaar gaadiyan aayi thi.",
+    "seconds": 6.646
+  },
+  "NPC854": {
+    "speaker": "Ramesh",
+    "text": "Andar ya bahar? Yahan beech mein khade rehne wale ko panelist kehte hain.",
+    "seconds": 4.646
+  },
+  "NPC855": {
+    "speaker": "Nikhil",
+    "text": "Jaldi bol, headline deni hai. “Topper ka raaz”. Raaz kya hai?",
+    "seconds": 4.726
+  },
+  "NPC856": {
+    "speaker": "Kabir",
+    "text": "Koi raaz nahi hai.",
+    "seconds": 1.367
+  },
+  "NPC857": {
+    "speaker": "Nikhil",
+    "text": "“Topper ne raaz chhupaya.” Perfect. Thank you.",
+    "seconds": 4.006
+  },
+  "NPC858": {
+    "speaker": "Kabir",
+    "text": "Woh Rao sahab wali khabar kisne check ki?",
+    "seconds": 2.567
+  },
+  "NPC859": {
+    "speaker": "Nikhil",
+    "text": "Check? Hum sabse pehle hain. Sahi wale kal aate hain.",
+    "seconds": 4.487
+  },
+  "NPC860": {
+    "speaker": "Kabir",
+    "text": "Tum bhi coaching mein the?",
+    "seconds": 1.766
+  },
+  "NPC861": {
+    "speaker": "Nikhil",
+    "text": "Do saal. Wahan sikhaya tha pehle sawaal ka jawab socho mat, bas bhar do.",
+    "seconds": 5.606
+  },
+  "NPC862": {
+    "speaker": "Kabir",
+    "text": "Phir yahan?",
+    "seconds": 1.127
+  },
+  "NPC863": {
+    "speaker": "Nikhil",
+    "text": "Yahan wahi kaam salary pe hai.",
+    "seconds": 2.486
+  },
+  "NPC864": {
+    "speaker": "Nikhil",
+    "text": "Phir se? Ruk, “Topper baar baar studio aaya” bhi chal jaayega.",
+    "seconds": 4.726
+  },
+  "MISSION001": {
+    "speaker": "Lala",
+    "text": "Drone, entry register mein kaun aaya?",
+    "seconds": 2.886
+  },
+  "MISSION002": {
+    "speaker": "Drone",
+    "text": "Abhi tak hawa. Uska naam bhi likh doon?",
+    "seconds": 2.807
+  },
+  "MISSION003": {
+    "speaker": "Lala",
+    "text": "Udhaar pe andar aayi hai kya?",
+    "seconds": 2.727
+  },
+  "MISSION004": {
+    "speaker": "Golu",
+    "text": "Lala, dinner ka break?",
+    "seconds": 1.766
+  },
+  "MISSION005": {
+    "speaker": "Lala",
+    "text": "Samosa diya tha. Udhaar ki bahi mein bhi likha hai.",
+    "seconds": 3.926
+  },
+  "MISSION006": {
+    "speaker": "Golu",
+    "text": "Chutney waale ko bhejo.",
+    "seconds": 2.006
+  },
+  "MISSION007": {
+    "speaker": "Kabir",
+    "text": "Thele ke dono pahiye alag syllabus mein hain.",
+    "seconds": 2.727
+  },
+  "MISSION008": {
+    "speaker": "Lala",
+    "text": "Drone, isko entry kisne di?",
+    "seconds": 2.647
+  },
+  "MISSION009": {
+    "speaker": "Rao",
+    "text": "Joote bahar. Study partner. Study kitni, partner kitna?",
+    "seconds": 4.806
+  },
+  "MISSION010": {
+    "speaker": "Kabir",
+    "text": "Nabbe aur das, sir.",
+    "seconds": 1.607
+  },
+  "MISSION011": {
+    "speaker": "Rao",
+    "text": "Total sau. Kam se kam pehla sawaal sahi hai.",
+    "seconds": 3.446
+  },
+  "MISSION012": {
+    "speaker": "Rao",
+    "text": "Raat ke do baje bhi study chal rahi hai?",
+    "seconds": 2.886
+  },
+  "MISSION013": {
+    "speaker": "Kabir",
+    "text": "Din mein guest. Raat mein bina appointment.",
+    "seconds": 2.567
+  },
+  "MISSION014": {
+    "speaker": "Kabir",
+    "text": "Operation AIR 1. Ek aadmi. Ek samosa advance.",
+    "seconds": 4.087
+  },
+  "MISSION015": {
+    "speaker": "Bhola",
+    "text": "Paper kitna safe hai?",
+    "seconds": 1.607
+  },
+  "MISSION016": {
+    "speaker": "Dilip",
+    "text": "Teen taale.",
+    "seconds": 1.127
+  },
+  "MISSION017": {
+    "speaker": "Kabir",
+    "text": "Shuuu. Bhai, paper chahiye toh token le.",
+    "seconds": 3.046
+  },
+  "MISSION018": {
+    "speaker": "Bhola",
+    "text": "Kaun hai? Andar kaun hai?",
+    "seconds": 1.847
+  },
+  "MISSION019": {
+    "speaker": "Dilip",
+    "text": "Verma ji toh nahi?",
+    "seconds": 1.286
+  },
+  "MISSION020": {
+    "speaker": "Bhola",
+    "text": "Chooha hai.",
+    "seconds": 1.127
+  },
+  "MISSION021": {
+    "speaker": "Bhola",
+    "text": "Verma ji? Pension ki file table chaar pe hai.",
+    "seconds": 3.366
+  },
+  "MISSION022": {
+    "speaker": "Kabir",
+    "text": "Sirf unhone sign kiya.",
+    "seconds": 1.687
+  },
+  "MISSION023": {
+    "speaker": "Rao",
+    "text": "Haan beta. Shamsher par shak hai. Paper dekhne aaya hoon.",
+    "seconds": 4.006
+  },
+  "EXAM001": {
+    "speaker": "Kabir",
+    "text": "Poora exam paper. Mere room mein. Haath ab tak thande hain.",
+    "seconds": 3.846
+  },
+  "EXAM002": {
+    "speaker": "Manu",
+    "text": "Kabir? Light on hai teri. Khol na yaar, neend nahi aa rahi.",
+    "seconds": 4.886
+  },
+  "EXAM003": {
+    "speaker": "Manu",
+    "text": "Itni der? Aur tu haanf kyun raha hai, bhai?",
+    "seconds": 3.846
+  },
+  "EXAM004": {
+    "speaker": "Kabir",
+    "text": "Kuch nahi yaar. Rotation revise kar raha tha. Saans phool jaati hai.",
+    "seconds": 4.087
+  },
+  "EXAM005": {
+    "speaker": "Manu",
+    "text": "Koi important question mile toh mujhe bhi bata dena. Dono saath clear karenge, yaad hai na?",
+    "seconds": 5.926
+  },
+  "EXAM006": {
+    "speaker": "Kabir",
+    "text": "Haan. Pakka. Ab so ja, Manu.",
+    "seconds": 3.046
+  },
+  "EXAM007": {
+    "speaker": "Kabir",
+    "text": "Kal galti nahi hogi, Ira. Wahi toh dikkat hai.",
+    "seconds": 3.446
+  },
+  "EXAM008": {
+    "speaker": "Kabir",
+    "text": "Answers yaad ho rahe hain. Samajh kuch nahi aa raha.",
+    "seconds": 3.046
+  },
+  "EXAM009": {
+    "speaker": "Kabir",
+    "text": "Friction wala question. Yeh toh mujhe aata tha. Bina paper ke bhi.",
+    "seconds": 4.247
+  },
+  "EXAM010": {
+    "speaker": "Kabir",
+    "text": "Timetable mein likha hai, “4:30 uthna, pakka”. Aaj pehli baar time pe jaga hoon. Soya hi nahi.",
+    "seconds": 6.247
+  },
+  "EXAM011": {
+    "speaker": "Invigilator",
+    "text": "Bag aur phone bahar. Admit card desk par.",
+    "seconds": 3.687
+  },
+  "EXAM012": {
+    "speaker": "Invigilator",
+    "text": "Bell bajne tak paper band rakhiye.",
+    "seconds": 2.486
+  },
+  "EXAM013": {
+    "speaker": "Kabir",
+    "text": "Pehla wahi. Doosra bhi. Comma tak.",
+    "seconds": 3.127
+  },
+  "EXAM014": {
+    "speaker": "Invigilator",
+    "text": "Seat pandrah. Question padh bhi rahe ho?",
+    "seconds": 3.046
+  },
+  "EXAM015": {
+    "speaker": "Kabir",
+    "text": "Ji, punctuation tak.",
+    "seconds": 1.927
+  },
+  "EXAM016": {
+    "speaker": "Invigilator",
+    "text": "Pens down.",
+    "seconds": 1.526
+  },
+  "EXAM017": {
+    "speaker": "Margin wale sir",
+    "text": "Pehle din se pata tha. Admission form gawah hai!",
+    "seconds": 3.127
+  },
+  "EXAM018": {
+    "speaker": "Doosre sir",
+    "text": "Hamara hai! Hamare cooler se paani piya tha!",
+    "seconds": 3.366
+  },
+  "EXAM019": {
+    "speaker": "Aunty",
+    "text": "Beta, banner apna hai? Selfie mein usko bhi lo.",
+    "seconds": 3.607
+  },
+  "EXAM020": {
+    "speaker": "Manu",
+    "text": "Marks poochhe the. Reply nahi aaya. Poster se pata chala.",
+    "seconds": 4.327
+  },
+  "EXAM021": {
+    "speaker": "Papa",
+    "text": "Scooter ka bura nahi lag raha. Kamaaya hai tune.",
+    "seconds": 3.526
+  },
+  "EXAM022": {
+    "speaker": "Bhanu Toofani",
+    "text": "Paper leak. Photocopier ke counter par ek copy zyada.",
+    "seconds": 5.046
+  },
+  "EXAM023": {
+    "speaker": "Bhanu Toofani",
+    "text": "Register mein ek naam. M. Rao. Raat ek das baje.",
+    "seconds": 4.806
+  },
+  "EXAM024": {
+    "speaker": "Kabir",
+    "text": "Sir...",
+    "seconds": 0.806
+  },
+  "EXAM025": {
+    "speaker": "Kabir",
+    "text": "Papa, main abhi baat nahi...",
+    "seconds": 2.087
+  },
+  "EXAM026": {
+    "speaker": "Ira",
+    "text": "Main Ira.",
+    "seconds": 1.446
+  },
+  "EXAM027": {
+    "speaker": "Ira",
+    "text": "Address poster pe tha. Tumhare Papa ne chai pilayi.",
+    "seconds": 4.327
+  },
+  "EXAM028": {
+    "speaker": "Kabir",
+    "text": "Ira, please. Unhe mat batana.",
+    "seconds": 2.486
+  },
+  "EXAM029": {
+    "speaker": "Ira",
+    "text": "Ek sach do, ek sach lo. Tum shuru karoge ya main?",
+    "seconds": 4.566
+  },
+  "GUARD001": {
+    "speaker": "Shamsher",
+    "text": "Naksha chahiye? Site pe Bajrangi ka bag pada hai.",
+    "seconds": 3.366
+  },
+  "GUARD002": {
+    "speaker": "Shamsher",
+    "text": "Imandari. Kilo ke hisaab se deta hoon.",
+    "seconds": 2.727
+  },
+  "GUARD003": {
+    "speaker": "Kabir",
+    "text": "Chashma raat ko bhi?",
+    "seconds": 1.367
+  },
+  "GUARD004": {
+    "speaker": "Shamsher",
+    "text": "Customer ko nazar aayi toh rate pe baat karega.",
+    "seconds": 2.807
+  },
+  "GUARD005": {
+    "speaker": "Kabir",
+    "text": "Customer idhar hai, sir.",
+    "seconds": 1.607
+  },
+  "GUARD006": {
+    "speaker": "Shamsher",
+    "text": "Yeh lo naksha.",
+    "seconds": 1.526
+  },
+  "END001": {
+    "speaker": "Kabir",
+    "text": "Papa, maine…",
+    "seconds": 1.446
+  },
+  "END002": {
+    "speaker": "Kabir",
+    "text": "Papa, yeh jhooth bol rahi hai.",
+    "seconds": 2.326
+  },
+  "BAG001": {
+    "speaker": "Nakul",
+    "text": "Shamsher ke paas mat le jaana. Please.",
+    "seconds": 2.886
   }
 }

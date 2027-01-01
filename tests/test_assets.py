@@ -87,11 +87,15 @@ def test_preview_is_project_original_and_not_cleared_for_distribution():
     assert preview["source"] == "qa/room.jpg"
 
 
-def test_approved_local_dialogue_has_matching_captions_and_private_rights():
+def test_dialogue_has_matching_captions_and_release_provenance():
     lines = json.loads((ROOT / "src" / "voiced-lines.json").read_text(encoding="utf-8"))
     assert {asset["name"] for asset in DIALOGUE} == set(lines)
-    assert len(lines) == 112 and all(line["speaker"] and line["text"] for line in lines.values())
-    assert all(asset["license"] == "release rights unconfirmed" and not asset["redistribution"] for asset in DIALOGUE)
+    assert all(line["speaker"] and line["text"] for line in lines.values())
+    for asset in DIALOGUE:
+        assert not asset["redistribution"]
+        if asset["license"] != "release rights unconfirmed":
+            assert asset["license"] == "Gnani account plan terms not on file"
+            assert asset["releaseDecision"] and asset["terms"].startswith("https://")
 
 
 def test_city_map_is_one_recorded_project_original():

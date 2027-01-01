@@ -63,7 +63,7 @@ This file is the source of truth for the game’s story, chapter order, dialogue
 
 ### Friday, 5 p.m. · Chai Point
 
-*When Kabir reaches the table, cut to a wide shot from across the street. Kabir sits and sets his phone down. A mustard dupatta enters the frame. Ira’s chair scrapes on the pavement, briefly echoing the dream. Reveal her face as he looks up.*
+*When Kabir reaches the table, show the Shak tutorial. The first question is practice. Two wrong replies across the next two questions end the date. When the player selects **Continue**, cut to a wide shot from across the street. Kabir sits and sets his phone down. A mustard dupatta enters the frame. Ira’s chair scrapes on the pavement, briefly echoing the dream. Reveal her face as he looks up.*
 
 **C010 · Ira** — [curious] Kabir?  
 **C020 · Kabir** — [slightly nervous] Haan. Itni jaldi pehchaana?  
@@ -90,7 +90,7 @@ This file is the source of truth for the game’s story, chapter order, dialogue
 **C067 · Kabir** — [perks up] Exam office? Matlab, jahan paper…  
 **C068 · Ira** — [smiles, watching how he answers] Haan. Office ka naam lete hi sabko papers yaad aa jaate hain. Waise, tumhare Papa kya karte hain?
 
-*Only the honest reply advances. The Shak meter appears with the first choice. On C062, Kabir’s hand stops turning the cup and the stall noise recedes for a beat. The goal changes to “Baatein nikalwao” on C067.*
+*Only the honest reply advances the first question, and the meter appears with the choices. On C062, Kabir’s hand stops turning the cup and the stall noise recedes for a beat. The goal changes to “Baatein nikalwao” on C067.*
 
 **Second reply · Rao’s work**
 

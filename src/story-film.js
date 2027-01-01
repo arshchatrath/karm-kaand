@@ -4,7 +4,7 @@ import style from './ira-meet.css?inline'
 import './story-film.css'
 import { createCinema } from './cinema.js'
 import { lightPerson } from './cast.js'
-import { line, loadVoices, playVoice, stopVoice } from './dialogue.js'
+import { cueForCaption, line, loadVoices, playVoice, stopVoice } from './dialogue.js'
 import { sounds } from './film-sound.js'
 import { filmAir, filmGrade, filmLamps } from './film-look.js'
 import { foley } from './foley.js'
@@ -253,7 +253,7 @@ export function createFilms(scene, view, { world, camera, floor, storage, sunDir
         if (!actor.walking && actor.now !== clip) { actor.now = clip; actor.play(has(actor, clip) ? clip : 'idle') }
       }
     })
-    const choose = ({ options, seconds, other }) => new Promise(done => {
+    const choose = ({ options, seconds, other, speaker: replySpeaker }) => new Promise(done => {
       let timer
       const finish = value => { clearTimeout(timer); replies.hidden = true; replies.replaceChildren(); done(value) }
       replies.hidden = false
@@ -262,7 +262,20 @@ export function createFilms(scene, view, { world, camera, floor, storage, sunDir
         button.type = 'button'
         button.dataset.letter = ''
         button.textContent = label
-        button.onclick = () => { foley('click'); finish(value) }
+        button.onclick = async () => {
+          foley('click')
+          const cue = replySpeaker && cueForCaption(`${replySpeaker} · ${label}`)
+          if (cue) {
+            clearTimeout(timer)
+            replies.hidden = true
+            speaker = replySpeaker
+            caption(speaker, label)
+            lines.hidden = false
+            voice = playVoice(cue)
+            await spoken(voice, label)
+          }
+          finish(value)
+        }
         return button
       }))
       if (seconds) {

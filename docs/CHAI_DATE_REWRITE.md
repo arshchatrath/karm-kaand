@@ -29,7 +29,7 @@ The goal reads **Date enjoy karo.**
 
 ## Round 1 · Kabir's first truth
 
-Show an empty three-segment meter and explain it on the first choice screen. Suggested text reads **Pehla sawaal practice hai. Uske baad sambhal ke jawaab dena. Teen khaane bhar gaye, toh date khatam.** Each increase fills a segment and shows the new count and **Shak badh gaya**, with a short pulse that respects reduced motion. B and C each play their two cues and return to the choices for +0 Shak. A plays its full sequence and advances for +0.
+Before the date begins, show a Shak tutorial card. **Shak shows how suspicious Ira is. The first question is practice. After that, each wrong answer fills one segment. Two wrong answers end the date.** The player selects **Continue** to start. Show the empty two-segment meter at the first choice. B and C each play their two cues and return to the choices for +0 Shak. A plays its full sequence and advances for +0.
 
 | Choice | Cue order |
 | --- | --- |
@@ -92,7 +92,7 @@ Kabir's phone buzzes and shows **Mummy calling**. Neither option changes Shak. *
 
 ## Round 3 · Seeing her again
 
-B advances at +0. A and C each add +1 and retry the round if the meter has room. The three segments carry over from round 2.
+B advances at +0. A and C each add +1 and retry the round if the meter has room. The two segments carry over from round 2.
 
 | Choice | Cue order |
 | --- | --- |
@@ -132,7 +132,7 @@ She takes her phone and leaves. Hold on Kabir's smile, then return control. The 
 
 ## If Shak fills
 
-On the third mistake across rounds 2 and 3, play the last reply first, then C097. Ira sets her glass down and leaves. Show **KAAND HO GAYA**, then **Phir se try karo**. Retry resets the count and starts at C010 with both phones reset. Only the successful ending records the meeting and unlocks the rooftop objective.
+On the second mistake across rounds 2 and 3, play the last reply first, then C097. Ira sets her glass down and leaves. Show **KAAND HO GAYA**, then **Phir se try karo**. Retry resets the count and starts at C010 with both phones reset. Only the successful ending records the meeting and unlocks the rooftop objective.
 
 | ID | Speaker | Delivery | Line | Text |
 | --- | --- | --- | --- | --- |
@@ -141,7 +141,7 @@ On the third mistake across rounds 2 and 3, play the last reply first, then C097
 ## Game wiring after approval
 
 - In `src/ira-meet.js`, let `reply()` accept an ordered list of cue IDs. Add C040a/C040b before C050, the full A path to round 1, and C077/C078 to round 2 B. Join both call answers on C084 → C085 → C086. Add C120a/C120b after C120. Leave the roof's index-based staging in its own path.
-- Give the date's rounds, call prompt, missed SMS and group notification stable identifiers. Replace `i < 5` and `i === 5` with the round 1 meter visibility and choice prompt rules. Move the goal switch to C067, and use explicit +1 on wrong round 2/3 replies instead of `i > 5`. Increment once when Ira's reply appears. After that reply finishes, play C097 at three; otherwise re-open the same round. Reset the counter and any feedback on retry. Add the count and status copy in `ira-meet.js` and the segment and reduced-motion styling in `src/ira-meet.css`.
+- Give the date's rounds, call prompt, missed SMS and group notification stable identifiers. Move the goal switch to C067. Increment once when Ira's reply to a wrong round 2 or 3 answer appears. After that reply finishes, play C097 at two Shak or reopen the same round at one. Reset the counter on retry.
 - In `src/date-stage.js`, use the round 3 identifier in `shotFor()` instead of `step === 8`. Add C061b/C085 to `closeKabir`, C068/C086 to `closeIra`, and C077/C078 to `two`. Route the missed SMS to `phone`, render its own notification content instead of the incoming-call screen, and buzz once when the text arrives. Keep the caption visible and bypass autoplay on that SMS beat. Keep the phone call and the group notification as distinct shots.
-- Add the 13 new IDs and update the seven changed captions in `src/voiced-lines.json`. After listening approval and commercial-use clearance, encode the 30 approved takes to mono Opus at 40 kb/s and put them at `public/dialogue/<cue>.ogg`; update `docs/assets.json` with resolved terms and asset records. Keep changed captions and matching audio in the same integration, or suppress stale audio for changed cues until it is ready. `src/dialogue.js` already loads by cue ID. Update `docs/story/SCRIPT.md` and the recording source/pack flow to retain letter-suffixed IDs before repacking. The current packer only reads unsuffixed IDs and rebuilds the entire caption file.
-- Verify all choices, winning with zero or two Shak, the third-strike exit in either graded round, both phone paths, retry, and the success-only rooftop unlock.
+- Keep changed captions and matching audio together. `src/dialogue.js` loads mono Opus takes from `public/dialogue/<cue>.ogg`, and `docs/assets.json` records their sources and terms. The dialogue packer accepts letter-suffixed IDs and preserves captions from other recording sessions.
+- Verify the tutorial before the date, all choices, winning with zero or one Shak, the second-mistake exit in either graded round, both phone paths, retry, and the success-only rooftop unlock.

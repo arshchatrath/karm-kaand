@@ -41,7 +41,7 @@ export function officeStory(level) {
           state.cue = 'rat'
         }
         if (!office.rat) {
-          state.line = office.time < 4 ? 'Kabir · Operation AIR 1. Ek aadmi. Ek samosa advance.' :
+          state.line = office.time < 4.4 ? 'Kabir · Operation AIR 1. Ek aadmi. Ek samosa advance.' :
             office.time < 8 ? 'Bhola · Paper kitna safe hai?' :
               office.time < 12 ? 'Dilip · Teen taale.' : ''
           if (atPaper) state.signal = 'E · Reach for the envelope'

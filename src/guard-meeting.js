@@ -1,5 +1,6 @@
 // Shamsher offers the job in the junkyard and trades the office plan for the bag.
 import './guard-meeting.css'
+import { cueForCaption, playVoice, stopVoice } from './dialogue.js'
 
 export const guardAt = [1, -5]
 
@@ -54,12 +55,13 @@ export function mountGuardMeeting({ name, missionDone, onFinish, inReach = () =>
 
   const $ = selector => dialog.querySelector(selector)
   const back = $('#guard-back'), next = $('#guard-next')
-  let lines, i
+  let lines, i, voice
 
   const draw = () => {
     const [who, words, showPlan = false] = lines[i]
     $('b').textContent = who
     $('p').textContent = words
+    voice = playVoice(cueForCaption(`${who} · ${words}`))
     $('#guard-plan').hidden = !showPlan
     if (!i) next.focus() // a disabled Back button would drop the focus
     back.disabled = !i
@@ -81,6 +83,7 @@ export function mountGuardMeeting({ name, missionDone, onFinish, inReach = () =>
     onFinish?.()
   }
   $('#guard-leave').onclick = () => dialog.close()
+  dialog.onclose = () => { if (voice) stopVoice(voice) }
   dialog.onkeydown = e => {
     if (e.code === 'Escape' || e.code === 'Tab') return
     e.stopPropagation() // walking, the phone and the doors wait until the talk is over

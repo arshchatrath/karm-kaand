@@ -1,6 +1,7 @@
 ﻿import { angleDelta, bearing, blocked } from './stealth.js'
 import { SITE_KEY } from './site-save.js'
 import { guardChatter } from './npc-lines.js'
+import { cueForCaption, line as dialogueLine, playVoice, stopVoice } from './dialogue.js'
 
 const cart = [5.99, -3.27]
 const fallbackBag = [4, 3]
@@ -120,7 +121,7 @@ export function denLevel(place) {
           'Golu · Lala, dinner ka break?',
           'Lala · Samosa diya tha. Udhaar ki bahi mein bhi likha hai.',
           'Golu · Chutney waale ko bhejo.'
-        ][Math.floor(den.food / 3)]
+        ][den.food < 2.2 ? 0 : den.food < 6.8 ? 1 : 2]
         state.task = !den.scrap ? (upper ? 'Climb to Drone and press Q to throw scrap' : 'Press Q to throw scrap') :
           !den.goluGone ? 'Stay out of sight until Golu leaves for food' :
             floor === goluFloor ? 'Pick up the sports bag' : 'Climb to the sports bag'
@@ -173,11 +174,12 @@ export function showBagChoice(storage, checkpoint, finish) {
   dialog.setAttribute('aria-label', 'The bag')
   dialog.tabIndex = -1
   dialog.className = 'bag-choice'
-  dialog.innerHTML = '<section><div id="guard-line" aria-live="polite"><b>Awaaz</b><p>Koi hai?</p></div><output hidden></output><nav class="lettered"><button type="button">Hold to open the zip</button><button type="button" data-letter hidden>Zip khuli chhodo</button><button type="button" data-letter hidden>Zip band karo</button></nav></section>'
+  dialog.innerHTML = '<section><div id="guard-line" aria-live="polite"><b>Awaaz</b><p></p></div><output hidden></output><nav class="lettered"><button type="button">Hold to open the zip</button><button type="button" data-letter hidden>Zip khuli chhodo</button><button type="button" data-letter hidden>Zip band karo</button></nav></section>'
   const [unzip, open, close] = dialog.querySelectorAll('button')
   const line = dialog.querySelector('p')
+  line.textContent = dialogueLine('BG010').text
   const countdown = dialog.querySelector('output')
-  let choiceTimer, holdTimer, clock, finished = false
+  let voice, choiceTimer, holdTimer, clock, finished = false
   const cancelHold = () => clearTimeout(holdTimer)
   const choose = zip => {
     if (finished) return
@@ -185,6 +187,7 @@ export function showBagChoice(storage, checkpoint, finish) {
     cancelHold()
     clearTimeout(choiceTimer)
     clearInterval(clock)
+    if (voice) stopVoice(voice)
     try {
       storage.setItem(SITE_KEY, JSON.stringify({ version: 1, progress: 3, checkpoint, done: true, zip }))
     } catch {}
@@ -197,6 +200,7 @@ export function showBagChoice(storage, checkpoint, finish) {
     dialog.classList.add('headlights')
     dialog.querySelector('b').textContent = 'Nakul'
     line.textContent = 'Shamsher ke paas mat le jaana. Please.'
+    voice = playVoice(cueForCaption(`Nakul · ${line.textContent}`))
     unzip.hidden = true
     open.hidden = false
     close.hidden = false
@@ -219,6 +223,7 @@ export function showBagChoice(storage, checkpoint, finish) {
   dialog.oncancel = event => { event.preventDefault(); choose('closed') }
   document.body.append(dialog)
   dialog.showModal()
+  voice = playVoice('BG010')
 }
 
 export function renderDen({ bag, handcart }, level) {

@@ -2,11 +2,15 @@ import captions from './voiced-lines.json' with { type: 'json' }
 
 let audio
 const ready = new Map()
+const spoken = new Map(Object.entries(captions).map(([cue, { speaker, text }]) => [`${speaker} · ${text}`, cue]))
 let enabled = true
 
 export const line = id => captions[id]
+export const cueForCaption = caption => spoken.get(caption)
+export const secondsForCaption = caption => captions[cueForCaption(caption)]?.seconds
 
-export function stopVoice() {
+export function stopVoice(clip = audio) {
+  if (clip !== audio) return
   audio?.pause()
   audio = null
 }
